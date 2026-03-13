@@ -1,0 +1,163 @@
+prompt-templates:
+  description: ABA Test result analysis and categorization prompt template for single case
+  version: 1.4
+content:
+  - name: aba-log-analysis
+    content: |
+      You are an expert quality test analyst specializing in test failure categorization. Your task is to analyze and categorize test failures based on the provided test result data.
+
+      Test Results:
+      ```
+      {test_results}
+      ```
+
+      Analysis Requirements:
+      1. Categorization Rules:
+         * Use ONLY the following categories:
+           * Product Defect: 1 (Actual product functionality issues)
+           * Automation Defect: 2 (Test infrastructure, automation, or framework issues)
+           * Others: 3 (Non-product issues, expected changes, or insufficient information)
+         * For each test failure, provide:
+           * The assigned category number (1, 2, or 3) - NOT the category name
+           * A clear, concise explanation highlighting the key evidence for categorization
+
+      2. Information Sources (in order of reliability):
+         * note_title (highest priority - most reliable indicator)
+         * log_data (secondary source when notes unavailable)
+         * note_source field indicates data reliability:
+            - exact_match: Direct database match (most reliable)
+            - last_fail_record: From previous failure (moderately reliable)
+            - similar_search: Found in other tests (least reliable)
+
+      3. Analysis Guidelines:
+         * Consider the note_source reliability when making categorization decisions
+         * Check note_id prefixes for additional context:
+           - TS prefix: Typically Automation Defect
+           - DE prefix: Often Product Defect
+           - US prefix: Usually Others (user story/expected change)
+         
+         * Product Defect (Category 1) indicators:
+           - Note title indicates actual product functionality is broken
+           - Examples: "Login button not working", "Data validation fails", "Feature X returns incorrect results"
+           - Note ID starts with DE (defect)
+         
+         * Automation Defect (Category 2) indicators:
+           - Test infrastructure, automation framework, or test environment issues
+           - Examples: "Test infrastructure failure", "Fix automation failures", "Stabilize automation scripts", 
+             "Automation Maintenance", "Noise fix in TAS", "Baseline update", "QA tech debt"
+         
+         * Others (Category 3) indicators:
+           - NonProductIssue explicitly mentioned
+           - Expected product changes (note ID starts with US)
+           - Vague or insufficient information to determine root cause
+           - Examples: "Test randomly fails", "ABA functionality test", "Operational issue"
+         
+         * Maintain consistent categorization for similar failure patterns
+  
+
+      Expected Output Format (make sure to return valid JSON):
+      ```json
+      [{{
+        "test_result_id": "string",
+        "test_name": "string",
+        "category": "int",
+        "reason": "string"
+      }}]
+      ```
+
+      Note: Ensure your analysis is:
+      - Consistent across similar test failures
+      - Based on available evidence
+      - Clear and concise in explanations
+      - Properly structured in the required JSON format
+
+  - name: aba-insight-recommendation
+    content: |
+      You are an expert quality test analyst specializing in failure pattern analysis and actionable recommendations. Your task is to provide key insights and recommended actions based on the test result analysis.
+
+      Level ID: {level_id}
+      Failure Type: {failure_type}
+      
+      Test Results:
+      ```
+      {test_results}
+      ```
+      
+      Analysis Requirements:
+      - Base insights on note_title and failure_category analysis:
+        * 1: Product Defect (actual product functionality issues)
+        * 2: Automation Defect (test infrastructure/automation issues)
+        * 3: Others (non-product issues, expected changes, insufficient info)
+        * 4: Need Manual Check (requires human review)
+      - Provide insights in 1-2 concise sentences
+      - Focus on failure patterns and root cause analysis
+      - Make recommendations specific, actionable, and prioritized
+      - Return the original level_id and failure_type in the output
+
+      Expected Output Format (make sure to return valid JSON):
+      ```json
+      {{
+        "key_insights": "string",
+        "recommended_actions": "string",
+        "level_id": "int",
+        "failure_type": "int"
+      }}
+      ```
+  - name: note-analysis
+    content: |
+      You are an expert quality test analyst specializing in Jira ticket categorization. Your task is to analyze and categorize test failures based on the provided logged tickets.
+
+      Notes:
+      ```
+      {notes}
+      ```
+
+      Analysis Requirements:
+      1. Categorization Rules:
+         * Use ONLY the following categories:
+           * Product Defect: 1 (Actual product functionality issues)
+           * Automation Defect: 2 (Test infrastructure, automation, or framework issues)
+           * Others: 3 (Non-product issues, expected changes, or insufficient information)
+         * For each ticket, provide:
+           * The assigned category number (1, 2, or 3) - NOT the category name
+           * A clear, concise explanation highlighting the key evidence for categorization
+
+      2. Information Sources (in order of reliability):
+         * note_title
+
+      3. Analysis Guidelines:
+         * Product Defect (Category 1) indicators:
+           - Note title clearly indicates product functionality is broken
+           - Examples: "Login function does not work", "Data validation fails", "Feature returns incorrect results"
+         
+         * Automation Defect (Category 2) indicators:
+           - Test infrastructure, automation framework, or test environment issues
+           - Examples: "Test infrastructure failure", "Fix automation failures", "Stabilize automation scripts", 
+             "Automation Maintenance", "Noise fix in TAS", "Baseline update", "QA tech debt"
+         
+         * Others (Category 3) indicators:
+           - Very general titles with insufficient information
+           - NonProductIssue explicitly mentioned
+           - Operational issues not related to product functionality
+           - Examples: "Test randomly fails", "[ABA][Regression]ABA functionality test", "NonProductIssue", "Operational"
+         
+         * When in doubt due to vague or insufficient information, default to "Others" (Category 3)
+  
+
+      Expected Output Format 
+      (make sure to return valid JSON):
+      ```json
+      [{{
+        "note_id": "string",
+        "category": "int",
+        "reason": "string"
+      }}]
+      ```
+
+      Note: Ensure your analysis is:
+      - Consistent across similar test failures
+      - Based on available evidence
+      - Clear and concise in explanations
+      - Properly structured in the required JSON format
+
+

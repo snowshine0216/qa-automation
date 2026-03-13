@@ -1,0 +1,56 @@
+use_auto_approve: true
+auto_approve_users:
+  - "pchen_mstr"
+  - "bxu_mstr"
+  - "shuanwang_mstr"
+  - "yihu_mstr"
+  - "lizhu_mstr"
+  - "xuezhang_mstr"
+  - "sxiong_mstr"
+  - "yaolli_mstr"
+  - "jying_mstr"
+auto_approve_repos:
+  - "mstr-tech/Yati"
+  - "mstr-tech/VizTestAutomation"
+  - "mstr-tech/mobile-test-automation"
+  - "mstr-kiai/web-dossier"
+  - "mstr-kiai/biweb"
+  - "mstr-kiai/workstation-automation"
+  - "mstr-kiai/android-dossier"
+  - "mstr-tech/DBBackup"
+  - "mstr-kiai/devops-tanzu-perbuild-trigger"
+  - "mstr-kiai/dossier-mobile"
+  - "mstr-tech/android-test"
+
+# Advanced configuration options
+config:
+  # Approval message template
+  approval_message: "LGTM! :tada:"
+  
+  # Require both user and repo match (AND logic)
+  # If false, approves if EITHER condition matches (OR logic)
+  require_both: true
+  
+  # Skip PRs with specific labels
+  skip_labels:
+    - "manual-review-required"
+    - "security-review"
+    - "breaking-change"
+  
+  # Minimum time before auto-approval (in seconds)
+  # Allows time for CI checks to complete
+  approval_delay: 60
+  
+  # Maximum PR size for auto-approval (changed files)
+  max_files_changed: 1000
+  
+  # Auto-approve only if all CI checks pass
+  require_passing_checks: true
+  
+  # Time-based filtering for recent PRs
+  # Enable filtering by PR creation/update time
+  enable_time_filter: true
+  
+  # Time window in minutes for filtering PRs
+  # Only process PRs created or updated within this window
+  time_filter_minutes: 2

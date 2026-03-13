@@ -1,0 +1,49 @@
+# Tavily API Configuration
+# Documentation: qm_app/services/tavily_service/docs/01_TDD_TAVILY_SERVICE_DESIGN.md
+
+tavily:
+  # Authentication
+  # API key loaded from environment variable TAVILY_API_KEY via Django settings
+  base_url: https://api.tavily.com
+
+  # Request settings
+  timeout_seconds: 60
+  default_max_results: 10
+
+  # Search defaults
+  search:
+    default_search_depth: basic  # basic, advanced
+    default_include_answer: false
+    default_include_images: false
+    default_include_raw_content: false
+
+  # Extract defaults
+  extract:
+    default_extract_depth: basic  # basic, advanced
+    default_format: markdown  # markdown, text
+    default_chunks_per_source: 3
+
+  # Crawl defaults
+  crawl:
+    default_max_depth: 2
+    default_max_breadth: 20
+    default_limit: 50
+    default_extract_depth: basic
+
+  # Map defaults
+  map:
+    default_max_depth: 1
+    default_max_breadth: 20
+    default_limit: 50
+
+  # Research defaults
+  research:
+    default_model: auto  # mini, pro, auto
+
+  # Circuit breaker configuration
+  # Provides fail-fast behavior when Tavily API is experiencing issues
+  circuit_breaker:
+    fail_max: 5
+    reset_timeout: 30
+
+  # Note: Rate limiting and retry are handled by the tavily-python SDK

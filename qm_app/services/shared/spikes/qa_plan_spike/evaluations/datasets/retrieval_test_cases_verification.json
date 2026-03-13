@@ -1,0 +1,220 @@
+{
+    "metadata": {
+        "description": "Test cases for QA Agent Retrieval evaluation. Queries are based on real 26.03 features from Confluence (CQT space). Expected results are mapped to RCA categories in the Weaviate RAG DB (RCAReports collection).",
+        "source_confluence_page": "https://microstrategy.atlassian.net/wiki/spaces/CQT/pages/5535007159/26.03",
+        "rag_collection": "RCAReports",
+        "total_issues_in_rag": 233,
+        "created": "2026-02-10",
+        "version": "1.0.0"
+    },
+    "test_cases": [
+        {
+            "id": "retrieval_26.03_01",
+            "description": "Donut chart: Multiple donuts and progress bar visualization enhancement",
+            "query": "Creating QA plan for BCED-3978 Support Multiple Donuts and progress bar in Donut chart",
+            "feature_id": "BCED-3978",
+            "confluence_url": "https://microstrategy.atlassian.net/wiki/spaces/CQT/pages/5821104256",
+            "expected_results": {
+                "expected_issues": ["BCVE-5679", "BCVE-6047", "BCVE-6326"],
+                "expected_categories": [
+                    "PDF Export - Fonts, Emojis, Pagination & UI Elements",
+                    "Auto-Narratives Dashboards - PDF Export & Subscription UX"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find visualization rendering and PDF export issues related to chart types."
+            }
+        },
+        {
+            "id": "retrieval_26.03_02",
+            "description": "RWD (Responsive Web Design) in Library authoring and consumption",
+            "query": "Creating QA plan for BCSA-2919 RWD in Library for responsive dashboard design",
+            "feature_id": "BCSA-2919",
+            "confluence_url": "https://microstrategy.atlassian.net/wiki/spaces/CQT/pages/5806063862",
+            "expected_results": {
+                "expected_issues": ["BCDA-2195", "BCDA-2181", "BCDA-6713"],
+                "expected_categories": [
+                    "Freeform Layout & Responsive Dashboard Behavior",
+                    "Library / Mobile – iOS & iPad Behavior"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find responsive layout and mobile rendering issues."
+            }
+        },
+        {
+            "id": "retrieval_26.03_03",
+            "description": "Mosaic Model Validation: Build report and preview query validation",
+            "query": "Creating QA plan for BCSM-4623 Mosaic Model Validation to validate model behavior with reports and query preview",
+            "feature_id": "BCSM-4623",
+            "confluence_url": "https://microstrategy.atlassian.net/wiki/spaces/CQT/pages/5805309983",
+            "expected_results": {
+                "expected_issues": ["BCEN-3245", "BCEN-3138", "BCEN-3678"],
+                "expected_categories": [
+                    "Mosaic Model, Cubes & Packaging",
+                    "Schema & Migration – DFCSchema / ScanMD"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find Mosaic model schema consistency and validation issues."
+            }
+        },
+        {
+            "id": "retrieval_26.03_04",
+            "description": "Modern Grid cell pagination for PDF export to handle long text",
+            "query": "Creating QA plan for BCVE-5270 Support Cell pagination for Modern Grid in PDF exports with large text values",
+            "feature_id": "BCVE-5270",
+            "confluence_url": "https://microstrategy.atlassian.net/wiki/spaces/CQT/pages/5804785918",
+            "expected_results": {
+                "expected_issues": ["BCVE-6047", "BCVE-5679", "BCIN-6594", "BCIN-6560"],
+                "expected_categories": [
+                    "PDF Export Engine - Pagination, Fonts & Formatting",
+                    "Modern Grid - Visualization Rendering & Accessibility"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find Modern Grid PDF export and cell pagination issues."
+            }
+        },
+        {
+            "id": "retrieval_26.03_05",
+            "description": "Export content to Google Sheets from Library dashboards and reports",
+            "query": "Creating QA plan for BCVE-4989 Allow business users to export Content (Report/Dashboard) to Google Sheets",
+            "feature_id": "BCVE-4989",
+            "confluence_url": "https://microstrategy.atlassian.net/wiki/spaces/CQT/pages/5804720387",
+            "expected_results": {
+                "expected_issues": ["BCVE-5633", "BCVE-5619", "BCVE-5613", "BCVE-3343"],
+                "expected_categories": [
+                    "Export – Modern Grid PDF/Excel",
+                    "Dossier Export to Excel"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find Excel export and format handling issues."
+            }
+        },
+        {
+            "id": "retrieval_26.03_06",
+            "description": "SQL-based Transaction Forms in Library Web Dashboards for data editing",
+            "query": "Creating QA plan for BCDA-37 Support SQL-based Transaction Forms in Library Web Dashboards to maintain parity with Documents",
+            "feature_id": "BCDA-37",
+            "confluence_url": "https://microstrategy.atlassian.net/wiki/spaces/CQT/pages/5781684728",
+            "expected_results": {
+                "expected_issues": ["BCDA-2979"],
+                "expected_categories": [
+                    "Transactions & Grids – Copy/Paste & Input"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find transaction grid and data input handling issues."
+            }
+        },
+        {
+            "id": "retrieval_26.03_07",
+            "description": "Application and Content Group editor integration into WebStation",
+            "query": "Creating QA plan for BCIN-6518 and BCIN-6526 Integrate the Application & Content Group into WebStation",
+            "feature_id": "BCIN-6518-6526",
+            "confluence_url": "https://microstrategy.atlassian.net/wiki/spaces/CQT/pages/5775065607",
+            "expected_results": {
+                "expected_issues": ["BCIN-6892", "BCVE-4222", "BCED-3014"],
+                "expected_categories": [
+                    "User & Content Group Management - Global Search & Timeouts",
+                    "Library Web UI - Menus & WebView"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find content management and Library UI behavior issues."
+            }
+        },
+        {
+            "id": "retrieval_26.03_08",
+            "description": "Create Library Report from Template with mode selection enhancement",
+            "query": "Creating QA plan for BCIN-7044 Create Library Report from Template Enhancement with pause/execution mode selection",
+            "feature_id": "BCIN-7044",
+            "confluence_url": "https://microstrategy.atlassian.net/wiki/spaces/CQT/pages/5773984098",
+            "expected_results": {
+                "expected_issues": ["BCIN-6968", "BCIN-6921", "BCIN-6574", "BCIN-6535"],
+                "expected_categories": [
+                    "Library - Report Creation & Error Messaging",
+                    "Performance – Report Editor & Requests"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find Library report creation and editor performance issues."
+            }
+        },
+        {
+            "id": "retrieval_26.03_09",
+            "description": "Improve grid object adjustment flexibility and accuracy",
+            "query": "Creating QA plan for BCIN-6664 Improve the flexibility and accuracy of adjusting the objects inside grid",
+            "feature_id": "BCIN-6664",
+            "confluence_url": "https://microstrategy.atlassian.net/wiki/spaces/CQT/pages/5773952073",
+            "expected_results": {
+                "expected_issues": ["BCIN-6594", "BCIN-6577", "BCIN-6560", "BCIN-6501"],
+                "expected_categories": [
+                    "Modern Grid - Visualization Rendering & Accessibility",
+                    "Grid & Modern Grid Behaviors"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find Modern Grid layout, rendering, and object manipulation issues."
+            }
+        },
+        {
+            "id": "retrieval_26.03_10",
+            "description": "Support dynamic attributes and metrics in PDF header and footer",
+            "query": "Creating QA plan for BCVE-5272 Support Attribute & Metric in PDF's header & footer",
+            "feature_id": "BCVE-5272",
+            "confluence_url": "https://microstrategy.atlassian.net/wiki/spaces/CQT/pages/5706645745",
+            "expected_results": {
+                "expected_issues": ["BCVE-6047", "BCVE-5679", "BCVE-6326", "BCVE-6160"],
+                "expected_categories": [
+                    "PDF Export Engine - Pagination, Fonts & Formatting",
+                    "Auto-Narratives Dashboards - PDF Export & Subscription UX"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find PDF header/footer and dynamic text rendering issues."
+            }
+        },
+        {
+            "id": "retrieval_26.03_11",
+            "description": "Multilingual text support in PDF header and footer",
+            "query": "Creating QA plan for BCVE-5271 Multilingual Support for PDF's header & footer",
+            "feature_id": "BCVE-5271",
+            "confluence_url": "https://microstrategy.atlassian.net/wiki/spaces/CQT/pages/5648482374",
+            "expected_results": {
+                "expected_issues": ["BCIN-5296", "BCVE-6047", "BCVE-5679"],
+                "expected_categories": [
+                    "Localization – Display Locale & Text Language",
+                    "PDF Export Engine - Pagination, Fonts & Formatting"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find localization and PDF text rendering issues."
+            }
+        },
+        {
+            "id": "retrieval_26.03_12",
+            "description": "Group and reorder attributes and metrics in dashboard datasets panel",
+            "query": "Creating QA plan for BCED-84 Group and re-order attributes and metrics in the datasets panel",
+            "feature_id": "BCED-84",
+            "confluence_url": "https://microstrategy.atlassian.net/wiki/spaces/CQT/pages/5575639163",
+            "expected_results": {
+                "expected_issues": ["BCED-3909", "BCED-2018", "BCED-1559"],
+                "expected_categories": [
+                    "Workstation / Metric & Level Editor",
+                    "Metric Editor, Filters & ACLs"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find metric/attribute editor and dataset management issues."
+            }
+        },
+        {
+            "id": "retrieval_26.03_13",
+            "description": "Modern Grid PDF pagination redesign with outline mode support",
+            "query": "Creating QA plan for BCVE-4471 Redesign and harden Modern Grid's PDF pagination to support outline mode and other missing functions",
+            "feature_id": "BCVE-4471",
+            "confluence_url": "https://microstrategy.atlassian.net/wiki/spaces/CQT/pages/5534515911",
+            "expected_results": {
+                "expected_issues": ["BCIN-6594", "BCIN-6577", "BCVE-5633", "BCVE-5619", "BCIN-6523"],
+                "expected_categories": [
+                    "Modern Grid - Visualization Rendering & Accessibility",
+                    "Export – Modern Grid PDF/Excel",
+                    "Printing & Print Preview – Modern Grid"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find Modern Grid PDF export, pagination, and outline mode issues."
+            }
+        }
+    ]
+}

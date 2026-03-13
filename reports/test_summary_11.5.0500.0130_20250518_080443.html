@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Summary Report - 11.5.0500.0130</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            background-color: #1e88e5;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            color: white;
+        }
+        .metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .metric-card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            flex: 1;
+            min-width: 200px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .metric-value {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .success {
+            color: #4caf50;
+        }
+        .warning {
+            color: #ff9800;
+        }
+        .danger {
+            color: #f44336;
+        }
+        .section {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .section-title {
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            color: #1e88e5;
+        }
+        .subsection {
+            margin-top: 20px;
+        }
+        .chart {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            table-layout: fixed;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            word-wrap: break-word;
+        }
+        th {
+            background-color: #e3f2fd;
+            font-weight: bold;
+            color: #0d47a1;
+        }
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        .highlight {
+            color: #f44336;
+        }
+        .insights {
+            background-color: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            border-left: 4px solid #1e88e5;
+        }
+        .actions {
+            list-style-type: decimal;
+            padding-left: 20px;
+        }
+        .actions li {
+            margin-bottom: 10px;
+        }
+        .os-distribution {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .os-item {
+            background-color: #e3f2fd;
+            border-radius: 5px;
+            padding: 10px;
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .os-count {
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 5px;
+            color: #1e88e5;
+        }
+        .failures-by-category {
+            margin-top: 20px;
+        }
+        .category-title {
+            font-size: 18px;
+            margin: 15px 0 10px 0;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #eee;
+            color: #1e88e5;
+        }
+        .note {
+            background-color: #fff8e1;
+            padding: 8px;
+            border-radius: 3px;
+            margin-top: 5px;
+            font-size: 0.9em;
+            border-left: 3px solid #ffc107;
+        }
+        
+        /* Collapsible styles */
+        .collapsible {
+            background-color: #e3f2fd;
+            cursor: pointer;
+            padding: 12px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 16px;
+            border-radius: 5px;
+            margin-bottom: 5px;
+            position: relative;
+            font-weight: bold;
+            color: #1e88e5;
+            border-left: 4px solid #1e88e5;
+        }
+        
+        .collapsible:after {
+            content: '\002B';
+            color: #1e88e5;
+            font-weight: bold;
+            float: right;
+        }
+        
+        .active:after {
+            content: "\2212";
+        }
+        
+        .content {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.2s ease-out;
+            background-color: white;
+            border-radius: 0 0 5px 5px;
+        }
+        
+        .content-inner {
+            padding: 15px;
+        }
+        
+        /* Button styling to match screenshot */
+        .btn {
+            background-color: #1e88e5;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            background-color: #1565c0;
+        }
+        
+        /* Small button style */
+        .btn-small {
+            padding: 4px 8px;
+            font-size: 12px;
+        }
+        
+        /* Pass rate percentage styling */
+        .percentage-high {
+            color: #4caf50;
+        }
+        
+        .percentage-medium {
+            color: #ff9800;
+        }
+        
+        .percentage-low {
+            color: #f44336;
+        }
+        
+        /* Info message styling */
+        .info-message {
+            background-color: #e3f2fd;
+            border-left: 4px solid #1e88e5;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .info-message i {
+            color: #1e88e5;
+            margin-right: 10px;
+        }
+        
+        /* Additional tooltip styling for better visibility */
+        .owner-cell {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .owner-cell:hover::after {
+            content: attr(data-email);
+            position: absolute;
+            left: 0;
+            top: 100%;
+            background: #333;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            z-index: 10;
+            white-space: nowrap;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            font-size: 14px;
+        }
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var coll = document.getElementsByClassName("collapsible");
+            for (var i = 0; i < coll.length; i++) {
+                coll[i].addEventListener("click", function() {
+                    this.classList.toggle("active");
+                    var content = this.nextElementSibling;
+                    if (content.style.maxHeight) {
+                        content.style.maxHeight = null;
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + "px";
+                    }
+                });
+            }
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>ABA Test Summary Report</h1>
+            <p>Build: <strong>11.5.0500.0130</strong> | Generated: 2025-05-18 08:04:42</p>
+        </div>
+        <div class="metrics">
+            <div class="metric-card">
+                <h3>Planned Tests</h3>
+                <div class="metric-value">334</div>
+            </div>
+            <div class="metric-card">
+                <h3>Completed Tests</h3>
+                <div class="metric-value">334</div>
+            </div>
+            <div class="metric-card">
+                <h3>Pass Rate</h3>
+                <div class="metric-value success">99.25%</div>
+            </div>
+            <div class="metric-card">
+                <h3>Fail Rate</h3>
+                <div class="metric-value warning">0.76%</div>
+            </div>
+        </div>
+        
+        <div class="metrics">
+            <div class="metric-card">
+                <h3>Total Failures</h3>
+                <div class="metric-value">27</div>
+            </div>
+            <div class="metric-card">
+                <h3>New Failures</h3>
+                <div class="metric-value">6</div>
+            </div>
+            <div class="metric-card">
+                <h3>Recurring Failures</h3>
+                <div class="metric-value">21</div>
+            </div>
+        </div>
+        
+        <!-- New Failures Section -->
+        <div class="section">
+            <h2 class="section-title">New Failures</h2>
+            
+            <div class="insights">
+                <h3>Key Insights</h3>
+                <p>Most failures are categorized as 'Others' due to insufficient information, highlighting a need for better documentation. Automation defects are prevalent, indicating potential areas for improvement in test automation stability.</p>
+            </div>
+            
+            <div class="subsection">
+                <h3>OS Distribution</h3>
+                <div class="os-distribution">
+                    
+                        
+                        <div class="os-item">
+                            <div>Windows 64-bit</div>
+                            <div class="os-count">2</div>
+                        </div>
+                        
+                        <div class="os-item">
+                            <div>Linux</div>
+                            <div class="os-count">4</div>
+                        </div>
+                        
+                    
+                </div>
+            </div>
+            
+            <div class="failures-by-category">
+                
+                <div class="subsection">
+                    <button class="collapsible">Product Defect (1)</button>
+                    <div class="content">
+                        <div class="content-inner">
+                            
+                            <table id="new-failures-product-defect">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 15%;">Test Name</th>
+                                        <th style="width: 15%;">Owner</th>
+                                        <th style="width: 35%;">Note Info</th>
+                                        <th style="width: 20%;">Reason / Source</th>
+                                        <th style="width: 15%;">Statistics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T1043.LicMgrMigration_KeyRegistry_History</td>
+                                        <td class="owner-cell" data-email="yunzhu@microstrategy.com">Zhu, Yunfeng (Jeremy)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE321748<br>
+                                            <strong>Title:</strong> [ABA] [T1043] Assertion for T1043 windows  on build 11.5.0500.0028
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title suggests a product issue related to an assertion failure.<br>
+                                            <strong>Source:</strong> last_fail_record
+                                        </td>
+                                        <td>
+                                            <strong>Total:</strong> 3<br>
+                                            <strong>Passed:</strong> 3<br>
+                                            <strong>Failed:</strong> 0
+                                        </td>
+                                    </tr>
+                                    
+                                </tbody>
+                            </table>
+                            
+                            <div style="text-align: right; margin-top: 15px;">
+                                <a href="#" onclick="this.closest('.subsection').scrollIntoView({behavior: 'smooth'}); return false;" class="btn btn-small">Go to Top</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <button class="collapsible">Automation Defect (2)</button>
+                    <div class="content">
+                        <div class="content-inner">
+                            
+                            <table id="new-failures-automation-defect">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 15%;">Test Name</th>
+                                        <th style="width: 15%;">Owner</th>
+                                        <th style="width: 35%;">Note Info</th>
+                                        <th style="width: 20%;">Reason / Source</th>
+                                        <th style="width: 15%;">Statistics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T1065.MCM_telemetry</td>
+                                        <td class="owner-cell" data-email="wqi@microstrategy.com">Qi, Weili</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US199536<br>
+                                            <strong>Title:</strong> Improve the stability of MDX MSAS server in testing period
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title suggests an automation-related issue due to stability concerns.<br>
+                                            <strong>Source:</strong> similar_search
+                                        </td>
+                                        <td>
+                                            <strong>Total:</strong> 12<br>
+                                            <strong>Passed:</strong> 11<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T930.WebDriver_MDX_LibraryAuthoring</td>
+                                        <td class="owner-cell" data-email="mizhu@microstrategy.com">Zhu,Mingzhi</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US603684<br>
+                                            <strong>Title:</strong> DEV | Adding metric and attribute enhances
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title mentions enhancements, indicating an automation issue.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>
+                                            <strong>Total:</strong> 59<br>
+                                            <strong>Passed:</strong> 58<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                </tbody>
+                            </table>
+                            
+                            <div style="text-align: right; margin-top: 15px;">
+                                <a href="#" onclick="this.closest('.subsection').scrollIntoView({behavior: 'smooth'}); return false;" class="btn btn-small">Go to Top</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <button class="collapsible">Others (3)</button>
+                    <div class="content">
+                        <div class="content-inner">
+                            
+                            <table id="new-failures-others">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 15%;">Test Name</th>
+                                        <th style="width: 15%;">Owner</th>
+                                        <th style="width: 35%;">Note Info</th>
+                                        <th style="width: 20%;">Reason / Source</th>
+                                        <th style="width: 15%;">Statistics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T1077.DS_Bucketing2</td>
+                                        <td class="owner-cell" data-email="diwang@microstrategy.com">Wang,Dizhen</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE320193<br>
+                                            <strong>Title:</strong> [ABA][T1077]unstable failed notification mail count for case "FailNotification_FTP","FailNotification_Email","FailNotification_EmailCompress"
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title does not provide enough information to categorize the failure.<br>
+                                            <strong>Source:</strong> last_fail_record
+                                        </td>
+                                        <td>
+                                            <strong>Total:</strong> 38<br>
+                                            <strong>Passed:</strong> 37<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T915.DataModeling_MTDITable_Library</td>
+                                        <td class="owner-cell" data-email="juzeng@microstrategy.com">Zeng, Jugang</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE252543<br>
+                                            <strong>Title:</strong> [ABA][NotProductIssue] randomly login fail or file import from url failed
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates a non-product related issue with random login failures.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>
+                                            <strong>Total:</strong> 19<br>
+                                            <strong>Passed:</strong> 18<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T97.RWDCaching_FT</td>
+                                        <td class="owner-cell" data-email="jinewang@microstrategy.com">Wang,Jine</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE322511<br>
+                                            <strong>Title:</strong> [Operational][ABA] Update baseline due to cache size change or workflow change
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title does not provide enough information to categorize the failure.<br>
+                                            <strong>Source:</strong> last_fail_record
+                                        </td>
+                                        <td>
+                                            <strong>Total:</strong> 215<br>
+                                            <strong>Passed:</strong> 214<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                </tbody>
+                            </table>
+                            
+                            <div style="text-align: right; margin-top: 15px;">
+                                <a href="#" onclick="this.closest('.subsection').scrollIntoView({behavior: 'smooth'}); return false;" class="btn btn-small">Go to Top</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Recurring Failures Section -->
+        <div class="section">
+            <h2 class="section-title">Recurring Failures</h2>
+            
+            <div class="insights">
+                <h3>Key Insights</h3>
+                <p>The majority of failures are categorized as Product Defects, primarily due to baseline mismatches and memory leaks. There is a notable presence of failures categorized as Others due to insufficient information or non-product issues.</p>
+            </div>
+            
+            <div class="subsection">
+                <h3>OS Distribution</h3>
+                <div class="os-distribution">
+                    
+                    <div class="os-item">
+                        <div>Windows 64-bit</div>
+                        <div class="os-count">14</div>
+                    </div>
+                    
+                    <div class="os-item">
+                        <div>Linux</div>
+                        <div class="os-count">7</div>
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="failures-by-category">
+                
+                <div class="subsection">
+                    <button class="collapsible">Product Defect (10)</button>
+                    <div class="content">
+                        <div class="content-inner">
+                            
+                            <table id="recurring-failures-product-defect">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 15%;">Test Name</th>
+                                        <th style="width: 12%;">Owner</th>
+                                        <th style="width: 33%;">Note Info</th>
+                                        <th style="width: 15%;">Reason / Source</th>
+                                        <th style="width: 10%;">Last Failed Build</th>
+                                        <th style="width: 15%;">Statistics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T1085.SemanticSearch</td>
+                                        <td class="owner-cell" data-email="linxu@microstrategy.com">Xu, Li (Linatra)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE319805<br>
+                                            <strong>Title:</strong> [ABA][T1085][11.5.0400.0055]Baseline mismtach for scenario ISRest_SemanticSearch_1000_Sanity
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates a baseline mismatch, suggesting a product issue.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>11.5.0500.0129</td>
+                                        <td>
+                                            <strong>Total:</strong> 5<br>
+                                            <strong>Passed:</strong> 1<br>
+                                            <strong>Failed:</strong> 4
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T1085.SemanticSearch</td>
+                                        <td class="owner-cell" data-email="linxu@microstrategy.com">Xu, Li (Linatra)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE319805<br>
+                                            <strong>Title:</strong> [ABA][T1085][11.5.0400.0055]Baseline mismtach for scenario ISRest_SemanticSearch_1000_Sanity
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates a baseline mismatch, suggesting a product issue.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>11.5.0500.0129</td>
+                                        <td>
+                                            <strong>Total:</strong> 5<br>
+                                            <strong>Passed:</strong> 1<br>
+                                            <strong>Failed:</strong> 4
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T27.ServerAdmin_FT</td>
+                                        <td class="owner-cell" data-email="wqi@microstrategy.com">Qi, Weili</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE323864<br>
+                                            <strong>Title:</strong> [T679][T1065][T794] Memory leaks  jsoncpp_64.dll!Json::StyledWriter::writeWithIndent
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates a memory leak, suggesting a product-related issue.<br>
+                                            <strong>Source:</strong> last_fail_record
+                                        </td>
+                                        <td>11.5.0500.0129</td>
+                                        <td>
+                                            <strong>Total:</strong> 50<br>
+                                            <strong>Passed:</strong> 46<br>
+                                            <strong>Failed:</strong> 4
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T411.Engine_AutoDataModel</td>
+                                        <td class="owner-cell" data-email="pnagri@microstrategy.com">Nagri, Puneet</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE320522<br>
+                                            <strong>Title:</strong> [25.04] Not able to publish MTDI Cube LU_CUSTOMER table error| no Error thrown in GUI|ERROR in file:PopulateIMDBHelper.cpp
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates an error in publishing a cube, suggesting a product issue.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>11.5.0500.0129</td>
+                                        <td>
+                                            <strong>Total:</strong> 72<br>
+                                            <strong>Passed:</strong> 55<br>
+                                            <strong>Failed:</strong> 17
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T5018.GTA_AutoModel</td>
+                                        <td class="owner-cell" data-email="jincai@microstrategy.com">Cai, Jinlei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US606698<br>
+                                            <strong>Title:</strong> Auto Model | Investigate T411 failures after invalid 1:M is treated as M:M instead of unrelated; Auto Join enabled OOTB
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates a product issue with auto join enabled.<br>
+                                            <strong>Source:</strong> similar_search
+                                        </td>
+                                        <td>11.5.0500.0129</td>
+                                        <td>
+                                            <strong>Total:</strong> 26<br>
+                                            <strong>Passed:</strong> 24<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T632.MessagingServices</td>
+                                        <td class="owner-cell" data-email="linxu@microstrategy.com">Xu, Li (Linatra)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE324355<br>
+                                            <strong>Title:</strong>   [ABA][11.5.0600.0021][T632]Baseline mismatch for KpiWatcher
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates a baseline mismatch, suggesting a product issue.<br>
+                                            <strong>Source:</strong> last_fail_record
+                                        </td>
+                                        <td>11.5.0500.0129</td>
+                                        <td>
+                                            <strong>Total:</strong> 50<br>
+                                            <strong>Passed:</strong> 44<br>
+                                            <strong>Failed:</strong> 6
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T632.MessagingServices</td>
+                                        <td class="owner-cell" data-email="linxu@microstrategy.com">Xu, Li (Linatra)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE324355<br>
+                                            <strong>Title:</strong>   [ABA][11.5.0600.0021][T632]Baseline mismatch for KpiWatcher
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates a baseline mismatch, suggesting a product issue.<br>
+                                            <strong>Source:</strong> last_fail_record
+                                        </td>
+                                        <td>11.5.0500.0129</td>
+                                        <td>
+                                            <strong>Total:</strong> 51<br>
+                                            <strong>Passed:</strong> 45<br>
+                                            <strong>Failed:</strong> 6
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T790.SessionRecovery</td>
+                                        <td class="owner-cell" data-email="linxu@microstrategy.com">Xu, Li (Linatra)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE319804<br>
+                                            <strong>Title:</strong> [ABA][T790][11.5.0400.0055]Baseline mismtach for scenario 10x.sessionRecovery,
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates a baseline mismatch, suggesting a product issue.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>11.5.0500.0129</td>
+                                        <td>
+                                            <strong>Total:</strong> 9<br>
+                                            <strong>Passed:</strong> 8<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T893.GTAPTF_MySQL</td>
+                                        <td class="owner-cell" data-email="rulin@microstrategy.com">Lin, Ruru</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE312810<br>
+                                            <strong>Title:</strong> [ABA][T1007]Cannot get "iServerVersion" by "/api/status" when using mstrio in Python3.6.6
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates a product issue with API status retrieval.<br>
+                                            <strong>Source:</strong> similar_search
+                                        </td>
+                                        <td>11.5.0500.0129</td>
+                                        <td>
+                                            <strong>Total:</strong> 15<br>
+                                            <strong>Passed:</strong> 7<br>
+                                            <strong>Failed:</strong> 8
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T893.GTAPTF_MySQL</td>
+                                        <td class="owner-cell" data-email="rulin@microstrategy.com">Lin, Ruru</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE323759<br>
+                                            <strong>Title:</strong> T780 | Operational | Warehouse currently not available 
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates a product issue with API status retrieval.<br>
+                                            <strong>Source:</strong> similar_search
+                                        </td>
+                                        <td>11.5.0500.0129</td>
+                                        <td>
+                                            <strong>Total:</strong> 22<br>
+                                            <strong>Passed:</strong> 7<br>
+                                            <strong>Failed:</strong> 15
+                                        </td>
+                                    </tr>
+                                    
+                                </tbody>
+                            </table>
+                            
+                            <div style="text-align: right; margin-top: 15px;">
+                                <a href="#" onclick="this.closest('.subsection').scrollIntoView({behavior: 'smooth'}); return false;" class="btn btn-small">Go to Top</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <button class="collapsible">Automation Defect (1)</button>
+                    <div class="content">
+                        <div class="content-inner">
+                            
+                            <table id="recurring-failures-automation-defect">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 15%;">Test Name</th>
+                                        <th style="width: 12%;">Owner</th>
+                                        <th style="width: 33%;">Note Info</th>
+                                        <th style="width: 15%;">Reason / Source</th>
+                                        <th style="width: 10%;">Last Failed Build</th>
+                                        <th style="width: 15%;">Statistics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T688.EmbeddedSDK</td>
+                                        <td class="owner-cell" data-email="zhe@microstrategy.com">He, Ziyu</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US617481<br>
+                                            <strong>Title:</strong> AG Grid Automation migration
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates an automation migration issue.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>11.5.0500.0129</td>
+                                        <td>
+                                            <strong>Total:</strong> 4<br>
+                                            <strong>Passed:</strong> 2<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                </tbody>
+                            </table>
+                            
+                            <div style="text-align: right; margin-top: 15px;">
+                                <a href="#" onclick="this.closest('.subsection').scrollIntoView({behavior: 'smooth'}); return false;" class="btn btn-small">Go to Top</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <button class="collapsible">Others (10)</button>
+                    <div class="content">
+                        <div class="content-inner">
+                            
+                            <table id="recurring-failures-others">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 15%;">Test Name</th>
+                                        <th style="width: 12%;">Owner</th>
+                                        <th style="width: 33%;">Note Info</th>
+                                        <th style="width: 15%;">Reason / Source</th>
+                                        <th style="width: 10%;">Last Failed Build</th>
+                                        <th style="width: 15%;">Statistics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T1029.DataAssets_Workstation_NewDI</td>
+                                        <td class="owner-cell" data-email="royu@microstrategy.com">Yu,Rong(Grace)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US611418<br>
+                                            <strong>Title:</strong> UX Redesign for Preview Page
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title does not provide enough information to categorize the failure.<br>
+                                            <strong>Source:</strong> similar_search
+                                        </td>
+                                        <td>11.5.0500.0126</td>
+                                        <td>
+                                            <strong>Total:</strong> 46<br>
+                                            <strong>Passed:</strong> 44<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T185.VIManipulation_NewofPolaris</td>
+                                        <td class="owner-cell" data-email="yamao@microstrategy.com">Mao, Yan</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE310693<br>
+                                            <strong>Title:</strong> [I-Server] Shorten the error messages for partial failure due to non-executable objects
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title suggests a non-executable object issue, which is not clearly a product or automation defect.<br>
+                                            <strong>Source:</strong> similar_search
+                                        </td>
+                                        <td>11.5.0500.0129</td>
+                                        <td>
+                                            <strong>Total:</strong> 109<br>
+                                            <strong>Passed:</strong> 108<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T4990.AutoDataModel_Library_Selenium</td>
+                                        <td class="owner-cell" data-email="royu@microstrategy.com">Yu,Rong(Grace)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE322521<br>
+                                            <strong>Title:</strong> NonProductIssue| T1010 | aba_cc_installer_windows failed, dataworld password expired. Dropbox sign in failed
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title contains 'NonProductIssue', indicating a non-product related issue.<br>
+                                            <strong>Source:</strong> similar_search
+                                        </td>
+                                        <td>11.5.0500.0129</td>
+                                        <td>
+                                            <strong>Total:</strong> 49<br>
+                                            <strong>Passed:</strong> 47<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T669.DataAssets_SDK_Request</td>
+                                        <td class="owner-cell" data-email="royu@microstrategy.com">Yu,Rong(Grace)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE322521<br>
+                                            <strong>Title:</strong> NonProductIssue| T1010 | aba_cc_installer_windows failed, dataworld password expired. Dropbox sign in failed
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title contains 'NonProductIssue', indicating a non-product related issue.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>11.5.0500.0129</td>
+                                        <td>
+                                            <strong>Total:</strong> 50<br>
+                                            <strong>Passed:</strong> 48<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T679.CrashReporter</td>
+                                        <td class="owner-cell" data-email="wqi@microstrategy.com">Qi, Weili</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US607622<br>
+                                            <strong>Title:</strong> I-13 | Test Automation maintenance
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates test automation maintenance, suggesting an automation-related issue.<br>
+                                            <strong>Source:</strong> similar_search
+                                        </td>
+                                        <td>11.5.0500.0129</td>
+                                        <td>
+                                            <strong>Total:</strong> 8<br>
+                                            <strong>Passed:</strong> 2<br>
+                                            <strong>Failed:</strong> 6
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T679.CrashReporter</td>
+                                        <td class="owner-cell" data-email="wqi@microstrategy.com">Qi, Weili</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE323864, TS103208<br>
+                                            <strong>Title:</strong> [T679][T1065][T794] Memory leaks  jsoncpp_64.dll!Json::StyledWriter::writeWithIndent
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates test automation maintenance, suggesting an automation-related issue.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>11.5.0500.0129</td>
+                                        <td>
+                                            <strong>Total:</strong> 6<br>
+                                            <strong>Passed:</strong> 5<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T750.VizLibrary</td>
+                                        <td class="owner-cell" data-email="pchen@microstrategy.com">Chen,Peipei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US608720<br>
+                                            <strong>Title:</strong> I13 - Test Automation maintenance | BI Visualiation and Export
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title does not provide enough information to categorize the failure.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>11.5.0500.0129</td>
+                                        <td>
+                                            <strong>Total:</strong> 6<br>
+                                            <strong>Passed:</strong> 5<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T787.GatewayTest_MySQL</td>
+                                        <td class="owner-cell" data-email="rulin@microstrategy.com">Lin, Ruru</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US580357<br>
+                                            <strong>Title:</strong> Configure ABA test
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title 'Configure ABA test' does not provide enough information to categorize the failure.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>11.5.0500.0129</td>
+                                        <td>
+                                            <strong>Total:</strong> 35<br>
+                                            <strong>Passed:</strong> 29<br>
+                                            <strong>Failed:</strong> 6
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T787.GatewayTest_MySQL</td>
+                                        <td class="owner-cell" data-email="rulin@microstrategy.com">Lin, Ruru</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US580357<br>
+                                            <strong>Title:</strong> Configure ABA test
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title 'Configure ABA test' does not provide enough information to categorize the failure.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>11.5.0500.0129</td>
+                                        <td>
+                                            <strong>Total:</strong> 35<br>
+                                            <strong>Passed:</strong> 28<br>
+                                            <strong>Failed:</strong> 7
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T905.DataAssets_CC_SDK_Library</td>
+                                        <td class="owner-cell" data-email="royu@microstrategy.com">Yu,Rong(Grace)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE313260<br>
+                                            <strong>Title:</strong> NonProductIssue|Elastic Search failed due to cannot connect to server
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates a non-product issue related to server connection failure.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>11.5.0500.0129</td>
+                                        <td>
+                                            <strong>Total:</strong> 20<br>
+                                            <strong>Passed:</strong> 18<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                </tbody>
+                            </table>
+                            
+                            <div style="text-align: right; margin-top: 15px;">
+                                <a href="#" onclick="this.closest('.subsection').scrollIntoView({behavior: 'smooth'}); return false;" class="btn btn-small">Go to Top</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</body>
+</html>

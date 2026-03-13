@@ -1,0 +1,76 @@
+<!-- Registrations Table Component -->
+<div class="card tanzu-registrations-card" id="registrationsCard">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="card-title mb-0">
+            <i class="fas fa-list me-2"></i>Registered Environments
+            <span id="registrationCount" class="badge bg-secondary ms-2">0</span>
+        </h5>
+        <div class="btn-group">
+            <button type="button" class="btn btn-outline-secondary btn-sm" id="refreshBtn" title="Refresh list">
+                <i class="fas fa-sync-alt me-1"></i>Refresh
+            </button>
+            <button type="button" class="btn btn-outline-info btn-sm" id="historyBtn" title="View renewal history">
+                <i class="fas fa-history me-1"></i>History
+            </button>
+        </div>
+    </div>
+    <div class="card-body">
+        <!-- Filters -->
+        <div class="row mb-3 tanzu-filters">
+            <div class="col-md-6 col-lg-5">
+                <div class="input-group">
+                    <span class="input-group-text"><i class="fas fa-search"></i></span>
+                    <input type="text" 
+                           class="form-control" 
+                           id="searchInput" 
+                           placeholder="Search by name, owner, team, or email..."
+                           aria-label="Search environments">
+                </div>
+            </div>
+            <div class="col-md-4 col-lg-3">
+                <select class="form-select" id="statusFilter" aria-label="Filter by status">
+                    <option value="">All Statuses</option>
+                    <option value="active">Active</option>
+                    <option value="pending_renewal">Pending Renewal</option>
+                    <option value="renewal_failed">Renewal Failed</option>
+                    <option value="inactive">Inactive</option>
+                </select>
+            </div>
+        </div>
+        
+        <!-- Table -->
+        <div class="table-responsive">
+            <table class="table table-hover tanzu-table" id="registrationsTable" aria-label="Registered environments for auto-renewal">
+                <thead>
+                    <tr>
+                        <th scope="col" data-sort="environment_name">Environment</th>
+                        <th scope="col" data-sort="owner_name">Owner</th>
+                        <th scope="col" data-sort="owner_team">Team</th>
+                        <th scope="col" data-sort="current_expiry">Expires</th>
+                        <th scope="col" data-sort="status">Status</th>
+                        <th scope="col" data-sort="last_renewed_at">Last Renewed</th>
+                        <th scope="col" class="text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="registrationsTableBody">
+                    <!-- Populated via JavaScript -->
+                </tbody>
+            </table>
+        </div>
+        
+        <!-- Empty State -->
+        <div id="emptyState" class="text-center py-5 d-none">
+            <i class="fas fa-inbox fa-3x mb-3"></i>
+            <p class="mb-1">No environments registered for auto-renewal yet.</p>
+            <p class="mb-0">Use the form above to register environments.</p>
+        </div>
+        
+        <!-- Loading State -->
+        <div id="loadingState" class="text-center py-5 d-none">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+            <p class="text-muted mt-3 mb-0">Loading registrations...</p>
+        </div>
+    </div>
+</div>

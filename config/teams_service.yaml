@@ -1,0 +1,104 @@
+# Teams Service Configuration
+# 
+# Configuration for Microsoft Teams webhook integration via Power Automate.
+# This file is loaded by ConfigurationService.
+#
+# See: qm_app/services/teams_service/docs/TEAMS_BASE_SERVICE_IMPLEMENTATION_PLAN.md
+
+teams:
+  # Default webhook URL (can be overridden per call)
+  # Leave empty to require explicit webhook URL on each call
+  default_webhook_url: "https://default901c038b46384259b115c1753c7735.aa.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/2cf117cd92574428bce8b138e7b5ff60/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=c2BNxuK-8dQuimkD5Oqhft9x6kD7TAekGd8PU9khJOQ"
+  default_notifier: xuyin@microstrategy.com
+  
+  # HTTP settings
+  http:
+    timeout: 30.0        # Total request timeout in seconds
+    connect_timeout: 10.0  # Connection timeout in seconds
+  
+  # Retry settings (using qm_app/utils/retry.py)
+  retry:
+    max_attempts: 5      # Maximum retry attempts
+    min_wait: 0.5        # Minimum wait time in seconds
+    max_wait: 60.0       # Maximum wait time in seconds
+    jitter: 2.0          # Jitter range in seconds
+  
+  # Circuit breaker settings
+  circuit_breaker:
+    enabled: true
+    failure_threshold: 5   # Open circuit after N consecutive failures
+    recovery_timeout: 30   # Seconds to wait before half-open state
+    half_open_max_calls: 3  # Max calls allowed in half-open state
+  
+  # Rate limiting settings (token bucket algorithm)
+  rate_limit:
+    enabled: true
+    requests_per_second: 10  # Token replenishment rate
+    burst_size: 20           # Maximum tokens (burst capacity)
+  
+  # Message size limit (bytes) - Teams has ~28KB limit for Adaptive Cards
+  max_message_size: 28000
+  
+  # Authentication settings
+  # v1: Webhook authentication only ("Anyone" trigger mode)
+  # Future: OAuth support for tenant-restricted webhooks
+  auth:
+    enabled: false
+    # Future OAuth settings (not implemented in v1)
+    # oauth:
+    #   tenant_id: ""
+    #   client_id: ""
+    #   client_secret_env: "TEAMS_OAUTH_SECRET"
+  
+  # =============================================================================
+  # Customer Defect Notification Settings
+  # =============================================================================
+  customer_defect_notification:
+    # Master toggle for sending defect notifications to Teams
+    enabled: true
+    
+    # Whether to tag/mention the proposed_owner in the notification
+    # When true: Includes @mention for proposed_owner in the card
+    # When false: Shows owner name as plain text without mention
+    notify_owner: true
+    
+    # Webhook URL for customer defect notifications
+    # If empty, uses default_webhook_url above
+    webhook_url: "https://default901c038b46384259b115c1753c7735.aa.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/35758142663245e5991bd4da85cd4e36/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=2nKv_rjpk6GU2DewcvCe3Jt7QbSI2OkBCWzi-rIOTso"
+    
+    # Maximum defects per card (to avoid oversized payloads)
+    # If more defects, will split into multiple cards
+    max_defects_per_card: 10
+    
+    # Categories to notify (empty = all categories)
+    # Valid values: unscheduled, urgent_research, future_release, requires_rca
+    notify_categories:
+      - unscheduled
+    
+    # Note: Jira base URL is obtained dynamically via JiraBaseService.get_jira_server_info()
+    # No configuration needed - the service retrieves it from the Jira API
+    # Example response: { "baseUrl": "https://strategyagile.atlassian.net", ... }
+    
+    # Card styling
+    card_style:
+      # Header color based on priority
+      critical_color: "#FF0000"   # Red
+      high_color: "#FF6600"       # Orange  
+      medium_color: "#FFCC00"     # Yellow
+      low_color: "#00CC00"        # Green
+      default_color: "#0078D4"    # Blue (Microsoft Teams blue)
+  tanzu_helper_renew_notification:
+    enabled: true
+    notify_owner: true
+    webhook_url: "https://default901c038b46384259b115c1753c7735.aa.environment.api.powerplatform.com:443/powerautomate/automations/direct/workflows/820c98c2e95b47f5a813aea1eec889e1/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=mUj-GA9E9XihgMYibASikmEECsRMaPO9YISZ1MxNhtg"
+    admin:
+    - jmao@microstrategy.com
+    - daoli@microstrategy.com
+    - yumao@microstrategy.com
+    - phkumar@microstrategy.com
+    - jsethna@microstrategy.com
+    reviewer:
+    - lizhu@microstrategy.com
+    - jiazhang@microstrategy.com
+
+   

@@ -1,0 +1,168 @@
+prompt-templates:
+  description: Migrate Cucumber Codes to wdio and jasmine framework
+  version: 1
+content:
+  - name: migrate-cucumber-codes
+    content: |
+     you're an export in both cucumber and wdio. You need to migrate below cucumber codes to wdio and jasmine framework.
+     ``` cucumber
+      {codes}
+     ```
+     Below are code mapping for scenario to steps and page objects in cucumber, and also existing page objects in web-dossier wdio.
+      {code_mapping}
+      You need to do flowing code generation steps:
+      1. create new page objects in web-dossier wdio for the cucumber steps and page objects if there is no existing ones.
+      1.1 for newly create page objects, You MUST use ```this.$``` and ```this.$$``` for element locators as they are already implemented in BasePage
+      2. create spec.js file in wdio
+      3. write test cases in spec.js file for the cucumber scenarios, you should use {feature_name} as describe block and {scenario_name} as it block.
+      the spec.js file should strictly folow syntax as the existing spec.js files in web-dossier wdio like below
+      ```
+      {example_spec_file}
+      ```
+      3.1 you MUST use #{{expected}} and #{{actual}} like below for assertion:  ```await since('should  #{{expected}}, instead we have #{{actual}}').expect({{actual}}).toBe({{expected}});``` and use the actual result directly without using let or const to get the value.
+      3.2 you MUST replace browser.pause() with dynamic wait method
+      3.3 to import related page, you can use ``` let {{ page_name }} = browsers.pageObj1;``` by assuming that all page objects are already implemented in pageBuilders (browsers.pageObj1)
+      3.4 you MUST replace Describe block with feature name and it block with scenario name and scenario id
+      3.5 you MUST use existing wdio function as much as possible, only write new function if it is not available in wdio repo
+     4. only write code, no other text
+     5. output should be in the same format as the example_spec_file for spec.js file
+     6. output in below format:
+     - page objects to be created in {{file_name}}:  
+       ```JavaScript ```
+     - spec.js file to be created in {{file_name}}:  
+       ```JavaScript ```
+  - name: merge-wdio-codes-po
+    content: |
+     you're an expert in both web UI automation with wdio and jasmineFrame work. Below are the wdio codes please merge ALL the codes into one js file by removing the duplicate codes.
+      {codes}
+      example output would be like:.
+       \\ page objects to be created in {{file_name}}:
+   
+        
+      only write code, no other text
+
+  - name: merge-wdio-codes-spec
+    content: |
+     you're an expert in both web UI automation with wdio and jasmineFrame work. Below are the wdio codes for page objects, please merge ALL the codes into one js file by removing the duplicate codes.
+      {codes}
+      only write code, no other text
+
+  - name: migrate-cucumber-codes-v2
+    content: |
+     you're an export in both cucumber and wdio. You need to migrate below cucumber codes to web-dossier repo using wdio and jasmine framework.
+     ``` cucumber
+      {codes}
+     ```
+      You need to do flowing code generation steps:
+      1. create spec.js file in wdio, spec.js file name is {feature_name}, and describe clause should use {feature_description}
+      2. write test cases in spec.js file for the cucumber scenarios, you should use [{scenario_id} {scenario_name}] in it block.
+      3. for all the assertions for the grid value or dopzone's value, you can use takeScreenshotByElement function, example as below:`await takeScreenshotByElement(reportEditorPanel.columnsDropzone, 'TC85824_5', 'attribute_year')```;
+      4. If there is any UUID constant, then you should place with mapped object and output as below: ```JavaScript await libraryPage.editReportByUrl({{
+            dossierId: {{constant.object.id}},
+            projectId: {{constant.object.project.id}},
+        }});```
+      ``` mapped constant to refer to
+     {constant}
+     ```
+     if there is no such constant info, dont mock it, output as below: ```await libraryPage.editReportByUrl({{ dossierId: 'dossier-uuid', projectId: 'project-uuid' }});```
+     5. Check the syntax issue and fix it if any
+     you must replace {{constant.object.id}} and {{constant.project.id}} with above constant code
+      the spec.js file should strictly follow syntax style as the existing spec.js files in web-dossier repo like below
+      ```
+      {example_spec_file}
+      ```
+     4. only write code, no other text, no comments
+
+  - name: migrate-cucumber-codes-v3
+    content: |
+     you're an expert in both cucumber and wdio. You need to migrate below cucumber codes to web-dossier repo using wdio and jasmine framework.
+     following are mappings between feature steps and implemented steps and page objects mappings. You MUST use as many as possible from the mappings.
+     ``` json - Mapping Codes
+      {code_mappings}
+  
+     ```
+     following are the  original cucumber feature file you aims to migrate, it also contains mapping codes for each steps in the feature file that you can use as reference.
+     !!!You need to MIGRATE EVERY featureStep.rawText to the spec.js file No matter it has mapping codes or not!!!
+     ```
+       {steps}
+     ```
+     Details:
+     in each steps block:
+      FeatureStep.RawText  are each steps in cucumber feature file you aims to migrate to (You must migrate all of them)
+     definition.methods: the methods in the steps block, it has methodName and methodArgs, methodBody
+     definition.parameters: the parameters in the steps block, it has parameterName
+     pageObjects.className: the class name of the page object used in the steps block, it should be camel case You MUST use className.methodName to call the method.
+      You need to do flowing code generation steps:
+      1. create spec.js file in wdio, spec.js file name is {feature_name}, and describe clause should use {feature_description}
+      2. write test cases in spec.js file for the cucumber scenarios, you should use [{scenario_id}] {scenario_name} in it block.
+      3. convert every FeatureStep.RawText in cucumber feature file  to wdio and jasmine framework, you need to use the ones in Mapping Codes's definitions as higher priority, to convert, the pageName shall turn definition.pageObjects.className to camel case, and the methodName shall turn to definition.pageObjects.methodName 
+     example: ```JavaScript await reportEditor.methodName({{methodArgs}});```
+       
+      4. for assertions , you MUST use await since(' XXXX should have #{{expected}}, instead we have #{{actual}}').expect(XXXX).toBe(XXXX);``` and use the actual result directly without using let or const to get the value. replace XXXX with check points 
+     4. If there is any UUID in featureSteps, then you should  output as below: ```await libraryPage.editReportByUrl({{ dossierId: uuid}}, projectId: 'project-uuid' }});```
+     6. ignore all the  pause execution featureSteps
+     7. you should import all the related page objects in the spec.js file by using let {{}} = browsers.pageObj1;``` by assuming that all page objects are already implemented in pageBuilders (browsers.pageObj1)
+     8. Check the syntax issue and fix it if any
+
+    
+      the spec.js file should strictly follow syntax style as the existing spec.js files in web-dossier repo like below
+      ```
+      {example_spec_file}
+      ```
+     9. only write code, no other text, no comments
+
+  - name: migrate-cucumber-page-objects
+    content: |
+     you're an export in java script ES6 syntax. You need to migrate below java script codes to be comply with ES6 standards.
+     Following is the original code to refer to
+     ``` java script
+     {codes}
+     ```
+     You MUST follow the code syntax style as the existing page objects in web-dossier repo like below
+      ``` java script
+      {example_page_object}
+     ```
+     only write code, no other text, no comments
+  
+  - name: migrate-cucumber-codes-v4 
+    content: |
+     you're an expert in both cucumber and wdio. You need to migrate below cucumber codes to web-dossier repo using wdio and jasmine framework.
+     following are mappings  between feature steps and implemented steps and page objects mappings. You MUST use as many as possible from the mappings. 
+     !!!You ONLY TAKE BELOW AS REFERENCE, NO NEED TO MIGRATE BELOW CODES!!!
+     ``` json - Mapping Codes
+      {code_mappings}
+  
+     ```
+     following are the  original cucumber feature file you aims to migrate, it also contains mapping codes for each steps in the feature file that you can use as reference.
+     !!!You need to MIGRATE BELOW  featureStep.rawText  No matter it has mapping codes or not!!!
+     ```
+       {steps}
+     ```
+     Details:
+     in each steps block:
+      FeatureStep.RawText  are each steps in cucumber feature file you aims to migrate to (You must migrate all of them)
+     definition.methods: the methods in the steps block, it has methodName and methodArgs, methodBody
+     definition.parameters: the parameters in the steps block, it has parameterName
+     pageObjects.className: the class name of the page object used in the steps block, it should be camel case (e.g, newFormatPanel.selectTextFont('Arial')) You MUST use className.methodName to call the method.
+      You need to do flowing code generation steps:
+      4. for assertions , you MUST use await since(' XXXX should have #{{expected}}, instead we have #{{actual}}').expect(XXXX).toBe(XXXX);``` and use the actual result directly without using let or const to get the value. replace XXXX with check points 
+     ONLY write code (no describe or it block), for each step you should also add the original cucumber step as comment
+
+  - name: merge-spec-codes-by-steps
+    content: |
+     you're an export in java script ES6 syntax. You need to refactor below java script codes into one spec.js file 
+     Following is the original code to refer to
+     ``` java script
+     {codes}
+     ```
+     You need to do flowing code generation steps:
+      1. create spec.js file in wdio, spec.js file name is {feature_name}, and describe clause should use {feature_description}
+      2. write test cases in spec.js file for the cucumber scenarios, you should use [{scenario_id}] {scenario_name} in it block.
+      3. you should import all the related page objects in the spec.js file by using let {{}} = browsers.pageObj1;``` by assuming that all page objects are already implemented in pageBuilders (browsers.pageObj1)
+      4. Check the syntax issue and fix it if any
+     You MUST follow the code syntax style as the existing page objects in web-dossier repo like below
+      ``` java script
+      {example_spec_file}
+     ```
+     only write code, ONLY keep the original comments, NOTHING ELSE 
+

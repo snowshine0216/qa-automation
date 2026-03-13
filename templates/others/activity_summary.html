@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+{% load static webpack_assets %}
+
+{% block title %}Activity Summary{% endblock %}
+
+{% block extra_css %}
+{% webpack_css 'others/activity-summary-styles' %}
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid activity-summary-container">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="page-header">
+                <h1 class="page-title">
+                    <i class="fas fa-chart-bar me-2"></i>
+                    Activity Summary
+                </h1>
+                <p class="page-description">
+                    Generate combined GitHub and Jira activity summaries for team members
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Form Section -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card form-card">
+                <div class="card-body">
+                    <form id="activity-summary-form">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <!-- Team Members -->
+                            <div class="col-md-6">
+                                <label class="form-label fw-bold">
+                                    <i class="fas fa-users me-1"></i>Team Members
+                                </label>
+                                <div id="team-selector-container"></div>
+                            </div>
+                            
+                            <!-- Date Range -->
+                            <div class="col-md-3">
+                                <label for="start-date" class="form-label fw-bold">
+                                    <i class="fas fa-calendar-alt me-1"></i>Start Date
+                                </label>
+                                <input type="date" class="form-control" id="start-date" required>
+                            </div>
+                            <div class="col-md-3">
+                                <label for="end-date" class="form-label fw-bold">
+                                    <i class="fas fa-calendar-alt me-1"></i>End Date
+                                </label>
+                                <input type="date" class="form-control" id="end-date" required>
+                            </div>
+                        </div>
+                        
+                        <div class="row mt-4">
+                            <div class="col-12">
+                                <button type="button" class="btn btn-primary" id="generate-btn">
+                                    <i class="fas fa-play me-2"></i>Generate Summary
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress Section -->
+    <div id="progress-container" class="row mb-4" style="display: none;">
+        <!-- Progress bars rendered by ProgressTracker -->
+    </div>
+
+    <!-- Results Section -->
+    <div id="results-container" class="row">
+        <!-- Results rendered by SummaryRenderer -->
+    </div>
+
+    <!-- Console Output -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h6 class="mb-0"><i class="fas fa-terminal me-2"></i>Console</h6>
+                    <button class="btn btn-sm btn-outline-secondary" id="clear-console">Clear</button>
+                </div>
+                <div class="card-body p-0">
+                    <div id="console-output" class="console-output"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% webpack_js 'runtime' False %}
+{% webpack_js 'common' False %}
+{% webpack_js 'utils/console-logger' False %}
+{% webpack_js 'utils/api-client' False %}
+{% webpack_js 'others/activity-summary' False %}
+{% endblock %}

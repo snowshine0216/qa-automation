@@ -1,0 +1,369 @@
+/*!***********************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js!./static/aba/css/user_analytics_dashboard.css ***!
+  \***********************************************************************************************/
+/* ABA User Analytics Dashboard Styles */
+
+/* Metric Cards with Blue Theme */
+.metric-card {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    color: #495057;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.metric-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(30, 136, 229, 0.2);
+}
+
+.metric-value {
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #1e88e5;
+}
+
+.metric-label {
+    font-size: 0.85rem;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 500;
+}
+
+/* Chart Containers with Blue Headers */
+.chart-container {
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 0;
+    margin-bottom: 15px;
+    height: 320px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.chart-title {
+    background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+    color: white;
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+    padding: 12px 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    display: flex;
+    align-items: center;
+}
+
+.chart-title i {
+    margin-right: 8px;
+    font-size: 0.9rem;
+}
+
+.chart-content {
+    padding: 15px;
+    height: calc(100% - 48px);
+}
+
+/* Filter Section with Blue Theme */
+.filter-section {
+    background: white;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 0;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.filter-header {
+    background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+    color: white;
+    padding: 12px 15px;
+    margin-bottom: 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+
+.filter-header i {
+    margin-right: 8px;
+    font-size: 0.9rem;
+}
+
+.filter-content {
+    padding: 15px;
+}
+
+.filter-group {
+    margin-bottom: 10px;
+}
+
+.filter-group label {
+    font-weight: 600;
+    color: #1e88e5;
+    margin-bottom: 5px;
+    display: block;
+    font-size: 0.9rem;
+}
+
+/* Form Controls */
+.form-select {
+    border-radius: 4px;
+    border: 1px solid #ced4da;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.form-select:focus {
+    border-color: #1e88e5;
+    box-shadow: 0 0 0 0.2rem rgba(30, 136, 229, 0.25);
+}
+
+/* Time Range Info */
+.time-range-info {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 12px 15px;
+    margin-bottom: 15px;
+    font-size: 0.9rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.time-range-info strong {
+    color: #1e88e5;
+}
+
+.time-range-info i {
+    color: #1e88e5;
+    margin-right: 8px;
+}
+
+/* Loading Spinner */
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.9);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.loading-spinner {
+    width: 50px;
+    height: 50px;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #2196f3;
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Error Container */
+.error-container {
+    background: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    margin: 30px 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.error-icon {
+    font-size: 3rem;
+    color: #f39c12;
+    margin-bottom: 15px;
+}
+
+/* Button Styling */
+.btn-primary {
+    background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(33, 150, 243, 0.3);
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(33, 150, 243, 0.4);
+    background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+}
+
+/* Table Styling */
+.table {
+    margin-bottom: 0;
+}
+
+.table th {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    color: #1e88e5;
+    font-weight: 600;
+    border-bottom: 2px solid #dee2e6;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 10px;
+}
+
+.table td {
+    padding: 10px;
+    vertical-align: middle;
+}
+
+.table tbody tr:hover {
+    background-color: #f8f9fa;
+}
+
+/* Badge Styling */
+.badge {
+    font-weight: 500;
+    letter-spacing: 0.025em;
+    padding: 0.35em 0.65em;
+    border-radius: 0.375rem;
+}
+
+.bg-secondary {
+    background-color: #1e88e5 !important;
+}
+
+.bg-primary {
+    background-color: #2196f3 !important;
+}
+
+/* No Data Message */
+.no-data-message {
+    text-align: center;
+    color: #6c757d;
+    font-style: italic;
+    padding: 30px;
+}
+
+/* Page Header - Reduced spacing */
+.page-header {
+    margin-bottom: 1rem; /* Reduced from 2rem */
+}
+
+.page-header h1 {
+    color: #1e88e5;
+    font-weight: 600;
+    margin-bottom: 0.25rem; /* Reduced from 0.5rem */
+}
+
+.page-header .text-muted {
+    color: #6c757d !important;
+    font-size: 1rem; /* Reduced from 1.1rem */
+    margin-bottom: 0.5rem; /* Added to reduce space below description */
+}
+
+.page-header i {
+    color: #2196f3;
+}
+
+/* Scrollable Filter Activity Table */
+.filter-activity-table-container {
+    max-height: 240px; /* Fixed height for scrollable area */
+    overflow-y: auto;
+    overflow-x: hidden;
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+}
+
+.filter-activity-table-container .table {
+    margin-bottom: 0;
+}
+
+.filter-activity-table-container .table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-bottom: 2px solid #dee2e6;
+}
+
+/* Scrollbar styling for webkit browsers */
+.filter-activity-table-container::-webkit-scrollbar {
+    width: 6px;
+}
+
+.filter-activity-table-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.filter-activity-table-container::-webkit-scrollbar-thumb {
+    background: #c1c1c1;
+    border-radius: 3px;
+}
+
+.filter-activity-table-container::-webkit-scrollbar-thumb:hover {
+    background: #a8a8a8;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .page-header h1 {
+        font-size: 1.5rem;
+    }
+    
+    .page-header .text-muted {
+        font-size: 0.9rem;
+    }
+    
+    .metric-card {
+        margin-bottom: 10px;
+    }
+    
+    .chart-container {
+        height: 280px;
+        margin-bottom: 10px;
+    }
+    
+    .filter-activity-table-container {
+        max-height: 200px;
+    }
+    
+    /* Stack filter columns on mobile */
+    .filter-content .col-md-4 {
+        margin-bottom: 15px;
+    }
+}
+
+@media (max-width: 576px) {
+    /* Further adjustments for very small screens */
+    .filter-content .row {
+        margin: 0;
+    }
+    
+    .filter-content .col-md-4 {
+        padding: 0 5px;
+        margin-bottom: 10px;
+    }
+    
+    .filter-group label {
+        font-size: 0.85rem;
+    }
+    
+    .form-select {
+        font-size: 0.9rem;
+    }
+}
+

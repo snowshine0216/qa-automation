@@ -1,0 +1,2577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Summary Report - 11.5.0600.0090</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            background-color: #1e88e5;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            color: white;
+        }
+        .metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .metric-card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            flex: 1;
+            min-width: 200px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .metric-value {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .success {
+            color: #4caf50;
+        }
+        .warning {
+            color: #ff9800;
+        }
+        .danger {
+            color: #f44336;
+        }
+        .section {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .section-title {
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            color: #1e88e5;
+        }
+        .subsection {
+            margin-top: 20px;
+        }
+        .chart {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            table-layout: fixed;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            word-wrap: break-word;
+        }
+        th {
+            background-color: #e3f2fd;
+            font-weight: bold;
+            color: #0d47a1;
+        }
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        .highlight {
+            color: #f44336;
+        }
+        .insights {
+            background-color: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            border-left: 4px solid #1e88e5;
+        }
+        .actions {
+            list-style-type: decimal;
+            padding-left: 20px;
+        }
+        .actions li {
+            margin-bottom: 10px;
+        }
+        .failures-by-category {
+            margin-top: 20px;
+        }
+        .category-title {
+            font-size: 18px;
+            margin: 15px 0 10px 0;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #eee;
+            color: #1e88e5;
+        }
+        .note {
+            background-color: #fff8e1;
+            padding: 8px;
+            border-radius: 3px;
+            margin-top: 5px;
+            font-size: 0.9em;
+            border-left: 3px solid #ffc107;
+        }
+        
+        /* Collapsible styles */
+        .collapsible {
+            background-color: #e3f2fd;
+            cursor: pointer;
+            padding: 12px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 16px;
+            border-radius: 5px;
+            margin-bottom: 5px;
+            position: relative;
+            font-weight: bold;
+            color: #1e88e5;
+            border-left: 4px solid #1e88e5;
+        }
+        
+        .collapsible:after {
+            content: '\002B';
+            color: #1e88e5;
+            font-weight: bold;
+            float: right;
+        }
+        
+        .active:after {
+            content: "\2212";
+        }
+        
+        .content {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.2s ease-out;
+            background-color: white;
+            border-radius: 0 0 5px 5px;
+        }
+        
+        .content-inner {
+            padding: 15px;
+        }
+        
+        /* Expandable cell content styles */
+        .expandable-cell {
+            position: relative;
+        }
+        
+        .cell-content {
+            max-height: 60px;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .cell-content.expanded {
+            max-height: 500px;
+        }
+        
+        .expand-btn {
+            background: none;
+            border: none;
+            color: #1e88e5;
+            cursor: pointer;
+            font-size: 12px;
+            text-decoration: underline;
+            padding: 2px 0;
+            margin-top: 5px;
+        }
+        
+        .expand-btn:hover {
+            color: #1565c0;
+        }
+        
+        /* Button styling to match screenshot */
+        .btn {
+            background-color: #1e88e5;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            background-color: #1565c0;
+        }
+        
+        /* Small button style */
+        .btn-small {
+            padding: 4px 8px;
+            font-size: 12px;
+        }
+        
+        /* Pass rate percentage styling */
+        .percentage-high {
+            color: #4caf50;
+        }
+        
+        .percentage-medium {
+            color: #ff9800;
+        }
+        
+        .percentage-low {
+            color: #f44336;
+        }
+        
+        /* Info message styling */
+        .info-message {
+            background-color: #e3f2fd;
+            border-left: 4px solid #1e88e5;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .info-message i {
+            color: #1e88e5;
+            margin-right: 10px;
+        }
+        
+        /* Additional tooltip styling for better visibility */
+        .owner-cell {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .owner-cell:hover::after {
+            content: attr(data-email);
+            position: absolute;
+            left: 0;
+            top: 100%;
+            background: #333;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            z-index: 10;
+            white-space: nowrap;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            font-size: 14px;
+        }
+        
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+        }
+        
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            border-radius: 8px;
+            width: 80%;
+            max-width: 800px;
+            max-height: 80%;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            position: absolute;
+            right: 15px;
+            top: 10px;
+        }
+        
+        .close:hover,
+        .close:focus {
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .modal-title {
+            color: #1e88e5;
+            border-bottom: 2px solid #e3f2fd;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .detail-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            border-left: 4px solid #1e88e5;
+        }
+        
+        .detail-section h4 {
+            margin-top: 0;
+            color: #1e88e5;
+        }
+        
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .detail-item {
+            background-color: white;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .detail-item strong {
+            color: #1e88e5;
+        }
+        
+        /* New styles for clickable links */
+        .test-name-link {
+            color: #1e88e5;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .test-name-link:hover {
+            text-decoration: underline;
+            color: #0d47a1;
+        }
+        
+        .note-id-link {
+            color: #1e88e5;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .note-id-link:hover {
+            text-decoration: underline;
+            color: #0d47a1;
+        }
+        
+        .clickable-text {
+            color: #1e88e5;
+            cursor: pointer;
+        }
+        
+        .clickable-text:hover {
+            text-decoration: underline;
+        }
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Collapsible sections
+            var coll = document.getElementsByClassName("collapsible");
+            for (var i = 0; i < coll.length; i++) {
+                coll[i].addEventListener("click", function() {
+                    this.classList.toggle("active");
+                    var content = this.nextElementSibling;
+                    if (content.style.maxHeight) {
+                        content.style.maxHeight = null;
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + "px";
+                    }
+                });
+            }
+            
+            // Modal functionality for expandable content
+            var modal = document.getElementById("detailModal");
+            var modalTitle = document.getElementById("modalTitle");
+            var modalBody = document.getElementById("modalBody");
+            var span = document.getElementsByClassName("close")[0];
+            
+            // Show more buttons
+            var expandBtns = document.getElementsByClassName("expand-btn");
+            for (var i = 0; i < expandBtns.length; i++) {
+                expandBtns[i].addEventListener("click", function() {
+                    var type = this.getAttribute("data-type");
+                    var content = this.getAttribute("data-content");
+                    
+                    if (type === "note") {
+                        var noteId = this.getAttribute("data-note-id");
+                        var noteTitle = this.getAttribute("data-note-title");
+                        var reason = this.getAttribute("data-reason");
+                        var source = this.getAttribute("data-source");
+                        
+                        modalTitle.textContent = "Note Details";
+                        modalBody.innerHTML = `
+                            <div class="detail-section">
+                                <h4>Note Information</h4>
+                                <div class="detail-grid">
+                                    <div class="detail-item">
+                                        <strong>Note ID:</strong><br>
+                                        <a href="#" class="note-id-link" data-note-id="${noteId}">${noteId || "N/A"}</a>
+                                    </div>
+                                    <div class="detail-item">
+                                        <strong>Note Title:</strong><br>
+                                        ${noteTitle || "N/A"}
+                                    </div>
+                                    <div class="detail-item">
+                                        <strong>Reason:</strong><br>
+                                        ${reason || "N/A"}
+                                    </div>
+                                    <div class="detail-item">
+                                        <strong>Source:</strong><br>
+                                        ${source || "N/A"}
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    } else if (type === "scenario") {
+                        modalTitle.textContent = "Scenario Details";
+                        
+                        // Debug: log the content to console
+                        console.log("Raw scenario content:", content);
+                        
+                        // Parse scenario content and display
+                        var scenarios = [];
+                        var rawContent = content || "";
+                        
+                        if (!rawContent || rawContent.trim() === "") {
+                            scenarios = ["No scenario data available"];
+                        } else {
+                            // Split by newlines first (from our Python filter)
+                            var lines = rawContent.split('\n').map(s => s.trim()).filter(s => s.length > 0);
+                            
+                            if (lines.length > 0) {
+                                scenarios = lines;
+                            } else {
+                                // Fallback: try other delimiters
+                                if (rawContent.includes(',')) {
+                                    scenarios = rawContent.split(',').map(s => s.trim()).filter(s => s.length > 0);
+                                } else {
+                                    scenarios = [rawContent.trim()];
+                                }
+                            }
+                        }
+                        
+                        // Create the HTML content
+                        var scenarioHtml = '<div class="detail-section"><h4>Scenarios (' + scenarios.length + ')</h4>';
+                        
+                        if (scenarios.length === 1) {
+                            // Single scenario - display as a simple box
+                            scenarioHtml += '<div class="detail-item" style="margin-top: 10px; padding: 15px; border: 1px solid #ddd; border-radius: 5px; background: white;"><strong>Scenario:</strong><br><div style="margin-top: 8px; font-family: monospace; background: #f9f9f9; padding: 10px; border-radius: 3px; word-break: break-word;">' + scenarios[0] + '</div></div>';
+                        } else {
+                            // Multiple scenarios - display in grid
+                            scenarioHtml += '<div class="detail-grid" style="margin-top: 10px;">';
+                            scenarios.forEach(function(scenario, index) {
+                                scenarioHtml += '<div class="detail-item"><strong>Scenario ' + (index + 1) + ':</strong><br><div style="margin-top: 8px; font-family: monospace; background: #f9f9f9; padding: 8px; border-radius: 3px; word-break: break-word;">' + scenario + '</div></div>';
+                            });
+                            scenarioHtml += '</div>';
+                        }
+                        
+                        scenarioHtml += '</div>';
+                        
+                        modalBody.innerHTML = scenarioHtml;
+                    }
+                    
+                    modal.style.display = "block";
+                });
+            }
+            
+            // Close modal
+            span.onclick = function() {
+                modal.style.display = "none";
+            }
+            
+            window.onclick = function(event) {
+                if (event.target == modal) {
+                    modal.style.display = "none";
+                }
+            }
+            
+            // Handle test name link clicks
+            document.addEventListener('click', function(event) {
+                if (event.target.classList.contains('test-name-link')) {
+                    event.preventDefault();
+                    var testName = event.target.getAttribute('data-test-name');
+                    var testResultLink = event.target.getAttribute('data-test-result-link');
+                    
+                    if (testResultLink && testResultLink.trim() !== '') {
+                        window.open(testResultLink, '_blank');
+                    } else {
+                        console.log('Test name clicked:', testName);
+                        alert('Test result link not available for: ' + testName);
+                    }
+                }
+            });
+            
+            // Handle note ID link clicks
+            document.addEventListener('click', function(event) {
+                if (event.target.classList.contains('note-id-link')) {
+                    event.preventDefault();
+                    var noteId = event.target.getAttribute('data-note-id');
+                    
+                    if (noteId && noteId !== 'N/A' && noteId.trim() !== '') {
+                        // Create Rally URL format: https://rally1.rallydev.com/#/search/?keywords=DExxxxxx
+                        var rallyUrl = 'https://rally1.rallydev.com/#/search/?keywords=' + noteId;
+                        window.open(rallyUrl, '_blank');
+                    } else {
+                        console.log('Invalid note ID:', noteId);
+                        alert('Invalid note ID: ' + noteId);
+                    }
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>ABA Test Summary Report - Acceptance</h1>
+            <p>Build: <strong>11.5.0600.0090</strong> | Level: <strong>Acceptance (3)</strong> | Consolidate Status: <strong>not consolidated</strong> | Generated: 2025-06-04 06:59:10</p>
+        </div>
+        <div class="metrics">
+            <div class="metric-card">
+                <h3>Planned Tests</h3>
+                <div class="metric-value">354</div>
+            </div>
+            <div class="metric-card">
+                <h3>Completed Tests</h3>
+                <div class="metric-value">354</div>
+            </div>
+            <div class="metric-card">
+                <h3>Pass Rate</h3>
+                <div class="metric-value success">98.30%</div>
+            </div>
+            <div class="metric-card">
+                <h3>Fail Rate</h3>
+                <div class="metric-value warning">1.70%</div>
+            </div>
+        </div>
+        
+        <div class="metrics">
+            <div class="metric-card">
+                <h3>Total Failures</h3>
+                <div class="metric-value">47</div>
+            </div>
+            <div class="metric-card">
+                <h3>New Failures</h3>
+                <div class="metric-value">16</div>
+            </div>
+            <div class="metric-card">
+                <h3>Recurring Failures</h3>
+                <div class="metric-value">19</div>
+            </div>
+            <div class="metric-card">
+                <h3>Similar Recurring Failures</h3>
+                <div class="metric-value">12</div>
+            </div>
+        </div>
+        
+        <!-- New Failures Section -->
+        <div class="section">
+            <h2 class="section-title">New Failures</h2>
+            
+            <div class="insights">
+                <h3>Key Insights</h3>
+                <p>The test results indicate a mix of product defects and automation defects, with a notable pattern of baseline mismatches and issues related to data handling and server stability. Additionally, some failures are attributed to expected product changes or non-product issues.</p>
+            </div>
+            
+            
+            <div class="insights">
+                <h3>Recommended Actions</h3>
+                <p>Prioritize addressing the product defects related to data handling and server stability. For automation defects, focus on resolving baseline mismatches and improving test setup reliability. Consider reviewing and updating test cases to align with expected product changes.</p>
+            </div>
+            
+            
+            <div class="failures-by-category">
+                
+                <div class="subsection">
+                    <button class="collapsible">Product Defect (3)</button>
+                    <div class="content">
+                        <div class="content-inner">
+                            
+                            
+                            <!-- Regular table structure for other categories -->
+                            <table id="new-failures-product-defect">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 12%;">Test Name</th>
+                                        <th style="width: 12%;">Owner</th>
+                                        <th style="width: 28%;">Note Info</th>
+                                        <th style="width: 12%;">Scenario Group</th>
+                                        <th style="width: 15%;">Scenario</th>
+                                        <th style="width: 12%;">Note Build Number</th>
+                                        <th style="width: 9%;">Statistics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    
+                                    <tr>
+                                        <td id="2255026" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T794.JobMonitoringAPI" data-test-result-link="">T794.JobMonitoringAPI</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="tjiang@microstrategy.com">Jiang, Tianfeng (Jimmy)</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE325076">DE325076</a><br>
+                                                <strong>Title:</strong> [ACR][Random][ABA]the customer_dsi is not retrievd...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE325076" data-note-title="[ACR][Random][ABA]the customer_dsi is not retrievd correctly" data-reason="The incorrect retrieval of customer_dsi indicates a product defect in data handling." data-source="last_failed_history_data">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                Job Monitor Sorting, Job Monitor Filtering, Job Cancellation Security
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="scenario" data-content="Job Monitor Sorting
+Job Monitor Filtering
+Job Cancellation Security">Show More</button>
+                                            
+                                        </td>
+                                        <td>11.5.0600.0030</td>
+                                        <td>
+                                            <strong>Total:</strong> 23<br>
+                                            <strong>Passed:</strong> 8<br>
+                                            <strong>Failed:</strong> 15
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2255100" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T4139.EMMA_FT_CSI_AE14" data-test-result-link="">T4139.EMMA_FT_CSI_AE14</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="pnagri@microstrategy.com">Nagri, Puneet</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE320273">DE320273</a><br>
+                                                <strong>Title:</strong> T4996, T5015,  T5016 failed due to failed to get s...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE320273" data-note-title="T4996, T5015,  T5016 failed due to failed to get secret from vault server on build 11.5.0400.0072" data-reason="The failure is due to an inability to get a secret from the vault server, indicating a product defect." data-source="chroma_db_similar">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                Comprehensive_Metric_SF_IM
+                                            </div>
+                                            
+                                        </td>
+                                        <td>11.5.0400.0072</td>
+                                        <td>
+                                            <strong>Total:</strong> 40<br>
+                                            <strong>Passed:</strong> 39<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2254859" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T1016.HierarchyReporting_BfA_02" data-test-result-link="">T1016.HierarchyReporting_BfA_02</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="shxu@microstrategy.com">Xu, Shushu</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE320273">DE320273</a><br>
+                                                <strong>Title:</strong> T4996, T5015,  T5016 failed due to failed to get s...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE320273" data-note-title="T4996, T5015,  T5016 failed due to failed to get secret from vault server on build 11.5.0400.0072" data-reason="The failure is due to an inability to get a secret from the vault server, indicating a product defect." data-source="chroma_db_similar">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                F25887
+                                            </div>
+                                            
+                                        </td>
+                                        <td>11.5.0400.0072</td>
+                                        <td>
+                                            <strong>Total:</strong> 17<br>
+                                            <strong>Passed:</strong> 16<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                </tbody>
+                            </table>
+                            
+                            
+                            <div style="text-align: right; margin-top: 15px;">
+                                <a href="#" onclick="this.closest('.subsection').scrollIntoView({behavior: 'smooth'}); return false;" class="btn btn-small">Go to Top</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <button class="collapsible">Automation Defect (9)</button>
+                    <div class="content">
+                        <div class="content-inner">
+                            
+                            
+                            <!-- Regular table structure for other categories -->
+                            <table id="new-failures-automation-defect">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 12%;">Test Name</th>
+                                        <th style="width: 12%;">Owner</th>
+                                        <th style="width: 28%;">Note Info</th>
+                                        <th style="width: 12%;">Scenario Group</th>
+                                        <th style="width: 15%;">Scenario</th>
+                                        <th style="width: 12%;">Note Build Number</th>
+                                        <th style="width: 9%;">Statistics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    
+                                    <tr>
+                                        <td id="2255215" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T688.EmbeddedSDK" data-test-result-link="">T688.EmbeddedSDK</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="zhe@microstrategy.com">He, Ziyu</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="US617481">US617481</a><br>
+                                                <strong>Title:</strong> AG Grid Automation migration
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="US617481" data-note-title="AG Grid Automation migration" data-reason="The note title mentions 'Automation migration', indicating an Automation Defect." data-source="last_failed_history_data">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                T906.EmbeddedSDK_Defects, T900.EmbeddedSDK_Filter
+                                            </div>
+                                            
+                                        </td>
+                                        <td>11.5.0500.0130</td>
+                                        <td>
+                                            <strong>Total:</strong> 4<br>
+                                            <strong>Passed:</strong> 2<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2255200" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T1090.AutoDataModel_CC" data-test-result-link="">T1090.AutoDataModel_CC</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="royu@microstrategy.com">Yu,Rong(Grace)</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE321846">DE321846</a><br>
+                                                <strong>Title:</strong> [ABA][11.5.0500.0028][T1085]Baseline mismatch for ...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE321846" data-note-title="[ABA][11.5.0500.0028][T1085]Baseline mismatch for ISRest_SemanticSearch_1000_Sanity" data-reason="The baseline mismatch suggests an automation defect related to baseline updates." data-source="chroma_db_similar">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                PG_Data_Model_DataWorld_01_Sanity
+                                            </div>
+                                            
+                                        </td>
+                                        <td>11.5.0500.0028</td>
+                                        <td>
+                                            <strong>Total:</strong> 20<br>
+                                            <strong>Passed:</strong> 12<br>
+                                            <strong>Failed:</strong> 8
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2255200" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T1090.AutoDataModel_CC" data-test-result-link="">T1090.AutoDataModel_CC</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="royu@microstrategy.com">Yu,Rong(Grace)</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="US518621">US518621</a><br>
+                                                <strong>Title:</strong> [ABA Maintain] |Remote servers are unstable,  eg: ...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="US518621" data-note-title="[ABA Maintain] |Remote servers are unstable,  eg: VRA(Proxy, URL)/DB /OData and save 0.5 pts per iteration" data-reason="The note title mentions 'ABA Maintain', indicating an Automation Defect related to remote server stability." data-source="chroma_db_similar">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                PG_Data_Model_Fitbit_01_Sanity
+                                            </div>
+                                            
+                                        </td>
+                                        <td>11.5.0400.0072</td>
+                                        <td>
+                                            <strong>Total:</strong> 20<br>
+                                            <strong>Passed:</strong> 12<br>
+                                            <strong>Failed:</strong> 8
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2254998" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T1085.SemanticSearch" data-test-result-link="">T1085.SemanticSearch</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="linxu@microstrategy.com">Xu, Li (Linatra)</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE321426">DE321426</a><br>
+                                                <strong>Title:</strong>  [ABA][11.5.0500.0026][T1085]Baseline mismatch for...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE321426" data-note-title=" [ABA][11.5.0500.0026][T1085]Baseline mismatch for ISRest_SemanticSearch_1000_Sanity" data-reason="Baseline mismatch for semantic search indicates an automation defect in test setup." data-source="last_failed_history_data">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                ISRest_SemanticSearch_1004_MultiTenant
+                                            </div>
+                                            
+                                        </td>
+                                        <td>11.5.0500.0026</td>
+                                        <td>
+                                            <strong>Total:</strong> 5<br>
+                                            <strong>Passed:</strong> 4<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2255095" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T1085.SemanticSearch" data-test-result-link="">T1085.SemanticSearch</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="linxu@microstrategy.com">Xu, Li (Linatra)</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE319805">DE319805</a><br>
+                                                <strong>Title:</strong> [ABA][T1085][11.5.0400.0055]Baseline mismtach for ...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE319805" data-note-title="[ABA][T1085][11.5.0400.0055]Baseline mismtach for scenario ISRest_SemanticSearch_1000_Sanity" data-reason="The note title indicates a baseline mismatch, suggesting an automation defect." data-source="last_failed_history_data">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                ISRest_SemanticSearch_1000_Sanity
+                                            </div>
+                                            
+                                        </td>
+                                        <td>11.5.0400.0105</td>
+                                        <td>
+                                            <strong>Total:</strong> 5<br>
+                                            <strong>Passed:</strong> 4<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2255001" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T1070.GD_Framework_OSCAR" data-test-result-link="">T1070.GD_Framework_OSCAR</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="royu@microstrategy.com">Yu,Rong(Grace)</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE321846">DE321846</a><br>
+                                                <strong>Title:</strong> [ABA][11.5.0500.0028][T1085]Baseline mismatch for ...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE321846" data-note-title="[ABA][11.5.0500.0028][T1085]Baseline mismatch for ISRest_SemanticSearch_1000_Sanity" data-reason="The baseline mismatch suggests an automation defect related to baseline updates." data-source="chroma_db_similar">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                OSCAR_CloudConnector
+                                            </div>
+                                            
+                                        </td>
+                                        <td>11.5.0500.0028</td>
+                                        <td>
+                                            <strong>Total:</strong> 18<br>
+                                            <strong>Passed:</strong> 17<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2255166" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T1070.GD_Framework_OSCAR" data-test-result-link="">T1070.GD_Framework_OSCAR</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="royu@microstrategy.com">Yu,Rong(Grace)</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE321846">DE321846</a><br>
+                                                <strong>Title:</strong> [ABA][11.5.0500.0028][T1085]Baseline mismatch for ...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE321846" data-note-title="[ABA][11.5.0500.0028][T1085]Baseline mismatch for ISRest_SemanticSearch_1000_Sanity" data-reason="The baseline mismatch suggests an automation defect related to baseline updates." data-source="chroma_db_similar">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                OSCAR_CloudConnector
+                                            </div>
+                                            
+                                        </td>
+                                        <td>11.5.0500.0028</td>
+                                        <td>
+                                            <strong>Total:</strong> 17<br>
+                                            <strong>Passed:</strong> 16<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2254873" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T1068.ParameterSelector" data-test-result-link="">T1068.ParameterSelector</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="qima@microstrategy.com">Ma, Qinyuan</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="US616041">US616041</a><br>
+                                                <strong>Title:</strong> Stability and ABA Automation Maintenance in I-14
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="US616041" data-note-title="Stability and ABA Automation Maintenance in I-14" data-reason="The note title mentions 'Stability and ABA Automation Maintenance', indicating an automation defect." data-source="last_failed_history_data">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                A003.DatasetParameter_Sort
+                                            </div>
+                                            
+                                        </td>
+                                        <td>11.5.0400.0086</td>
+                                        <td>
+                                            <strong>Total:</strong> 102<br>
+                                            <strong>Passed:</strong> 73<br>
+                                            <strong>Failed:</strong> 29
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2255044" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T1065.MCM_telemetry" data-test-result-link="">T1065.MCM_telemetry</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="tjiang@microstrategy.com">Jiang, Tianfeng (Jimmy)</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="TS102681">TS102681</a><br>
+                                                <strong>Title:</strong> [25.04][CF] ABA investigation and Stability Test f...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="TS102681" data-note-title="[25.04][CF] ABA investigation and Stability Test for BI service team" data-reason="The note ID starts with TS, indicating an automation defect related to stability testing." data-source="last_failed_history_data">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                001MCMTelemetry_fun_linux1.MCMTelemetry
+                                            </div>
+                                            
+                                        </td>
+                                        <td>11.5.0400.0055</td>
+                                        <td>
+                                            <strong>Total:</strong> 12<br>
+                                            <strong>Passed:</strong> 7<br>
+                                            <strong>Failed:</strong> 5
+                                        </td>
+                                    </tr>
+                                    
+                                </tbody>
+                            </table>
+                            
+                            
+                            <div style="text-align: right; margin-top: 15px;">
+                                <a href="#" onclick="this.closest('.subsection').scrollIntoView({behavior: 'smooth'}); return false;" class="btn btn-small">Go to Top</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <button class="collapsible">Others (3)</button>
+                    <div class="content">
+                        <div class="content-inner">
+                            
+                            
+                            <!-- Regular table structure for other categories -->
+                            <table id="new-failures-others">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 12%;">Test Name</th>
+                                        <th style="width: 12%;">Owner</th>
+                                        <th style="width: 28%;">Note Info</th>
+                                        <th style="width: 12%;">Scenario Group</th>
+                                        <th style="width: 15%;">Scenario</th>
+                                        <th style="width: 12%;">Note Build Number</th>
+                                        <th style="width: 9%;">Statistics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    
+                                    <tr>
+                                        <td id="2255206" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T915.DataModeling_MTDITable_Library" data-test-result-link="">T915.DataModeling_MTDITable_Library</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="juzeng@microstrategy.com">Zeng, Jugang</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE252543">DE252543</a><br>
+                                                <strong>Title:</strong> [ABA][NotProductIssue] randomly login fail or file...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE252543" data-note-title="[ABA][NotProductIssue] randomly login fail or file import from url failed" data-reason="The note title indicates a non-product issue with random login failures, suggesting it is categorized as 'Others'." data-source="last_failed_history_data">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                Request_CrossTab_TC28783
+                                            </div>
+                                            
+                                        </td>
+                                        <td>11.5.0400.0086</td>
+                                        <td>
+                                            <strong>Total:</strong> 19<br>
+                                            <strong>Passed:</strong> 18<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2255194" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T4990.AutoDataModel_Library_Selenium" data-test-result-link="">T4990.AutoDataModel_Library_Selenium</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="yuwyang@microstrategy.com">Yang, Yuwei</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="US612172">US612172</a><br>
+                                                <strong>Title:</strong> Validation and Automation for Edit Local File/GA/W...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="US612172" data-note-title="Validation and Automation for Edit Local File/GA/Web Service" data-reason="The note title 'Validation and Automation for Edit Local File/GA/Web Service' suggests a product expected change, categorizing it as Others." data-source="last_failed_history_data">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                PG_Data_Model_Disk_02_Multiple_Sheets, PG_Data_Model_Python_01_Sanity, PG_Data_Model_URL_02_Netwo...
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="scenario" data-content="PG_Data_Model_Disk_02_Multiple_Sheets
+PG_Data_Model_Python_01_Sanity
+PG_Data_Model_URL_02_Network_Browser
+PG_Data_Model_SalesforceReport_01_Sanity
+PG_Data_Model_ADLS2_OAuth_01_Sanity
+PG_Data_Model_Disk_01_File_Types
+PG_Data_Model_S3_Basic_02_MultiSheets
+PG_Data_Model_SAPOData_01_Sanity
+PG_Data_Model_S3_OAuth_01_Sanity
+PG_Data_Model_SharePoint_List_01_With_Files
+PG_Data_Model_Disk_Refresh">Show More</button>
+                                            
+                                        </td>
+                                        <td>11.5.0400.0086</td>
+                                        <td>
+                                            <strong>Total:</strong> 26<br>
+                                            <strong>Passed:</strong> 7<br>
+                                            <strong>Failed:</strong> 19
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2255200" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T1090.AutoDataModel_CC" data-test-result-link="">T1090.AutoDataModel_CC</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="royu@microstrategy.com">Yu,Rong(Grace)</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="US611418">US611418</a><br>
+                                                <strong>Title:</strong> UX Redesign for Preview Page
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="US611418" data-note-title="UX Redesign for Preview Page" data-reason="The note title 'UX Redesign for Preview Page' indicates a product expected change, categorizing it as Others." data-source="chroma_db_similar">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                PG_Data_Model_Box_Refresh
+                                            </div>
+                                            
+                                        </td>
+                                        <td>11.5.0400.0055</td>
+                                        <td>
+                                            <strong>Total:</strong> 20<br>
+                                            <strong>Passed:</strong> 12<br>
+                                            <strong>Failed:</strong> 8
+                                        </td>
+                                    </tr>
+                                    
+                                </tbody>
+                            </table>
+                            
+                            
+                            <div style="text-align: right; margin-top: 15px;">
+                                <a href="#" onclick="this.closest('.subsection').scrollIntoView({behavior: 'smooth'}); return false;" class="btn btn-small">Go to Top</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <button class="collapsible">Need Manual Check (1)</button>
+                    <div class="content">
+                        <div class="content-inner">
+                            
+                            
+                            <!-- Special table structure for Need Manual Check -->
+                            <table id="new-failures-need-manual-check">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 20%;">Test Name</th>
+                                        <th style="width: 15%;">Owner</th>
+                                        <th style="width: 10%;">Scenario Group</th>
+                                        <th style="width: 35%;">Scenario</th>
+                                        <th style="width: 20%;">Statistics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    
+                                    <tr>
+                                        <td id="2254873" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T1068.ParameterSelector" data-test-result-link="">T1068.ParameterSelector</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="qima@microstrategy.com">Ma, Qinyuan</td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                D202.DE322510_ChangeToTopBottom, A031.DT_TX_VP_VF, DE316670_UnsetConsolidationOP, E004.ELP_Locati...
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="scenario" data-content="D202.DE322510_ChangeToTopBottom
+A031.DT_TX_VP_VF
+DE316670_UnsetConsolidationOP
+E004.ELP_Location_TH
+D204.DE324307_AddReferenceLineForDM
+A033.Delete_Update_Parameter_selector
+D207.DE324420_AnswerSameWithNormalObject
+D05.ElementParameter_SourceSelectAll
+D01.ElementParameter_SourceChosen
+D02.ElementParameter_SourceUnset
+D03.ElementParameter_SourceExclude
+D07.ValueParameter_SourceSelected
+D04.ElementParameter_SourceDynamic
+E003.ELP_Location_DM
+DE317025.Mstrfile
+E002.ELP_Location_VF
+D205.DE324556_SwapWhenOPOnSizeby
+US610380.UseOPinDropZone
+D203.DE323927_DE324311_MetricNamesPosition
+A003.DatasetParameter_Sort
+A032.DT_TX_VP_TH
+A006.DatasetParameter_Undo_Empty_Dataset_Error
+D201.DE317108_DE317111_AddSameObjToViz
+US610380.VizNumberFormatAndSort
+A012.DashOP_Selector_FilterPanel
+DE316123_DE316516_RemoveOPUsedObjectFromDataset
+D206.DE324319_ChangeShapeAndEnableTrend
+D208.DE320163_OPinMicrochart">Show More</button>
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Total:</strong> 102<br>
+                                            <strong>Passed:</strong> 73<br>
+                                            <strong>Failed:</strong> 29
+                                        </td>
+                                    </tr>
+                                    
+                                </tbody>
+                            </table>
+                            
+                            
+                            <div style="text-align: right; margin-top: 15px;">
+                                <a href="#" onclick="this.closest('.subsection').scrollIntoView({behavior: 'smooth'}); return false;" class="btn btn-small">Go to Top</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Recurring Failures Section -->
+        <div class="section">
+            <h2 class="section-title">Recurring Failures</h2>
+            
+            <div class="insights">
+                <h3>Key Insights</h3>
+                <p>The test results indicate a mix of product defects and automation defects, with a notable number of failures related to persisted status issues in remote dashboards and unstable automation scripts. Additionally, there are non-product issues such as random login failures and validation of new drivers.</p>
+            </div>
+            
+            
+            <div class="insights">
+                <h3>Recommended Actions</h3>
+                <p>Prioritize fixing product defects related to persisted status and notification mail count. Enhance the stability of automation scripts and address non-product issues to improve overall test reliability.</p>
+            </div>
+            
+            
+            <div class="failures-by-category">
+                
+                <div class="subsection">
+                    <button class="collapsible">Product Defect (7)</button>
+                    <div class="content">
+                        <div class="content-inner">
+                            
+                            
+                            <!-- Regular table structure for other categories -->
+                            <table id="recurring-failures-product-defect">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 12%;">Test Name</th>
+                                        <th style="width: 12%;">Owner</th>
+                                        <th style="width: 28%;">Note Info</th>
+                                        <th style="width: 12%;">Scenario Group</th>
+                                        <th style="width: 15%;">Scenario</th>
+                                        <th style="width: 12%;">Last Failed Build</th>
+                                        <th style="width: 9%;">Statistics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    
+                                    <tr>
+                                        <td id="2254955" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T935.RESTLogConfig" data-test-result-link="">T935.RESTLogConfig</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="jinewang@microstrategy.com">Wang,Jine</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE320091">DE320091</a><br>
+                                                <strong>Title:</strong> [Operational defect][T631][Random] Scenario "ACS-R...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE320091" data-note-title="[Operational defect][T631][Random] Scenario "ACS-RWDCacheSyncWithPrompt.xyati.xml" random fail due to the remote dashboard contains persisted status " data-reason="The failure is due to a persisted status issue in the remote dashboard, indicating a product defect." data-source="last_failed_history_data">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                Find the specific message in Job Trace
+                                            </div>
+                                            
+                                        </td>
+                                        <td>11.5.0600.0061</td>
+                                        <td>
+                                            <strong>Total:</strong> 3<br>
+                                            <strong>Passed:</strong> 2<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2255125" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T935.RESTLogConfig" data-test-result-link="">T935.RESTLogConfig</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="jinewang@microstrategy.com">Wang,Jine</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE320091">DE320091</a><br>
+                                                <strong>Title:</strong> [Operational defect][T631][Random] Scenario "ACS-R...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE320091" data-note-title="[Operational defect][T631][Random] Scenario "ACS-RWDCacheSyncWithPrompt.xyati.xml" random fail due to the remote dashboard contains persisted status " data-reason="The failure is due to a persisted status issue in the remote dashboard, indicating a product defect." data-source="last_failed_history_data">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                Find the specific message in Job Trace
+                                            </div>
+                                            
+                                        </td>
+                                        <td>11.5.0600.0061</td>
+                                        <td>
+                                            <strong>Total:</strong> 3<br>
+                                            <strong>Passed:</strong> 2<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2255013" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T930.WebDriver_MDX_LibraryAuthoring" data-test-result-link="">T930.WebDriver_MDX_LibraryAuthoring</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="mizhu@microstrategy.com">Zhu,Mingzhi</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE325405">DE325405</a><br>
+                                                <strong>Title:</strong> [ABA][T930] Can't change the search text after err...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE325405" data-note-title="[ABA][T930] Can't change the search text after error appears in ICS" data-reason="The note title describes an inability to change search text, indicating a product defect." data-source="last_failed_history_data">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                f14189 searchNDEinSearchBox R
+                                            </div>
+                                            
+                                        </td>
+                                        <td>11.5.0600.0061</td>
+                                        <td>
+                                            <strong>Total:</strong> 59<br>
+                                            <strong>Passed:</strong> 56<br>
+                                            <strong>Failed:</strong> 3
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2255019" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T4973.GTA_NewDI" data-test-result-link="">T4973.GTA_NewDI</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="yahuang@microstrategy.com">Huang, Yang</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE325941">DE325941</a><br>
+                                                <strong>Title:</strong> [T4973] failed on PG_NewDatasets_ChangeDbroleCatal...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE325941" data-note-title="[T4973] failed on PG_NewDatasets_ChangeDbroleCatalogOptions" data-reason="The note title indicates a failure related to database role catalog options, suggesting a product defect." data-source="last_failed_history_data">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                PG_NewDatasets_ChangeDbroleCatalogOptions
+                                            </div>
+                                            
+                                        </td>
+                                        <td>11.5.0600.0051</td>
+                                        <td>
+                                            <strong>Total:</strong> 55<br>
+                                            <strong>Passed:</strong> 54<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2254899" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T4973.GTA_NewDI" data-test-result-link="">T4973.GTA_NewDI</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="yahuang@microstrategy.com">Huang, Yang</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE325941">DE325941</a><br>
+                                                <strong>Title:</strong> [T4973] failed on PG_NewDatasets_ChangeDbroleCatal...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE325941" data-note-title="[T4973] failed on PG_NewDatasets_ChangeDbroleCatalogOptions" data-reason="The note title indicates a failure related to database role catalog options, suggesting a product defect." data-source="last_failed_history_data">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                PG_NewDatasets_ChangeDbroleCatalogOptions
+                                            </div>
+                                            
+                                        </td>
+                                        <td>11.5.0600.0051</td>
+                                        <td>
+                                            <strong>Total:</strong> 55<br>
+                                            <strong>Passed:</strong> 54<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2255069" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T1077.DS_Bucketing2" data-test-result-link="">T1077.DS_Bucketing2</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="jzhou@microstrategy.com">Zhou,Jian</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE320193">DE320193</a><br>
+                                                <strong>Title:</strong> [ABA][T1077]unstable failed notification mail coun...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE320193" data-note-title="[ABA][T1077]unstable failed notification mail count for case "FailNotification_FTP","FailNotification_Email","FailNotification_EmailCompress"" data-reason="The failure is related to an unstable notification mail count, indicating a product defect." data-source="last_failed_history_data">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                DE308228_Dashboard_CacheUpdate
+                                            </div>
+                                            
+                                        </td>
+                                        <td>11.5.0600.0061</td>
+                                        <td>
+                                            <strong>Total:</strong> 38<br>
+                                            <strong>Passed:</strong> 37<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2254928" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T1077.DS_Bucketing2" data-test-result-link="">T1077.DS_Bucketing2</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="jzhou@microstrategy.com">Zhou,Jian</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE320193">DE320193</a><br>
+                                                <strong>Title:</strong> [ABA][T1077]unstable failed notification mail coun...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE320193" data-note-title="[ABA][T1077]unstable failed notification mail count for case "FailNotification_FTP","FailNotification_Email","FailNotification_EmailCompress"" data-reason="The failure is related to an unstable notification mail count, indicating a product defect." data-source="last_failed_history_data">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                FailNotification_Email, DE308228_Dashboard_CacheUpdate
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="scenario" data-content="FailNotification_Email
+DE308228_Dashboard_CacheUpdate">Show More</button>
+                                            
+                                        </td>
+                                        <td>11.5.0600.0061</td>
+                                        <td>
+                                            <strong>Total:</strong> 38<br>
+                                            <strong>Passed:</strong> 36<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                </tbody>
+                            </table>
+                            
+                            
+                            <div style="text-align: right; margin-top: 15px;">
+                                <a href="#" onclick="this.closest('.subsection').scrollIntoView({behavior: 'smooth'}); return false;" class="btn btn-small">Go to Top</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <button class="collapsible">Automation Defect (9)</button>
+                    <div class="content">
+                        <div class="content-inner">
+                            
+                            
+                            <!-- Regular table structure for other categories -->
+                            <table id="recurring-failures-automation-defect">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 12%;">Test Name</th>
+                                        <th style="width: 12%;">Owner</th>
+                                        <th style="width: 28%;">Note Info</th>
+                                        <th style="width: 12%;">Scenario Group</th>
+                                        <th style="width: 15%;">Scenario</th>
+                                        <th style="width: 12%;">Last Failed Build</th>
+                                        <th style="width: 9%;">Statistics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    
+                                    <tr>
+                                        <td id="2255034" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T896.MDLiveUpdate" data-test-result-link="">T896.MDLiveUpdate</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="tyin@microstrategy.com">Yin, Ting</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="US619801">US619801</a><br>
+                                                <strong>Title:</strong> Iteration 19| Stabilize automation script in YES f...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="US619801" data-note-title="Iteration 19| Stabilize automation script in YES framework" data-reason="The note title mentions 'Stabilize automation script', indicating an automation defect." data-source="last_failed_history_data">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                TC77048 - [FUN][11.3GA MD update to 11.3.3] Test the MD live update for objects in PDS - 1
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="scenario" data-content="TC77048 - [FUN][11.3GA MD update to 11.3.3] Test the MD live update for objects in PDS - 1">Show More</button>
+                                            
+                                        </td>
+                                        <td>11.5.0600.0051</td>
+                                        <td>
+                                            <strong>Total:</strong> 70<br>
+                                            <strong>Passed:</strong> 68<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2254903" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T896.MDLiveUpdate" data-test-result-link="">T896.MDLiveUpdate</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="tyin@microstrategy.com">Yin, Ting</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="US619801">US619801</a><br>
+                                                <strong>Title:</strong> Iteration 19| Stabilize automation script in YES f...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="US619801" data-note-title="Iteration 19| Stabilize automation script in YES framework" data-reason="The note title mentions 'Stabilize automation script', indicating an automation defect." data-source="last_failed_history_data">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                TC77048 - [FUN][11.3GA MD update to 11.3.3] Test the MD live update for objects in PDS - 1
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="scenario" data-content="TC77048 - [FUN][11.3GA MD update to 11.3.3] Test the MD live update for objects in PDS - 1">Show More</button>
+                                            
+                                        </td>
+                                        <td>11.5.0600.0051</td>
+                                        <td>
+                                            <strong>Total:</strong> 70<br>
+                                            <strong>Passed:</strong> 68<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2255026" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T794.JobMonitoringAPI" data-test-result-link="">T794.JobMonitoringAPI</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="tjiang@microstrategy.com">Jiang, Tianfeng (Jimmy)</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE326302">DE326302</a><br>
+                                                <strong>Title:</strong> [ABA][test tool only][not production] Morgue is no...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE326302" data-note-title="[ABA][test tool only][not production] Morgue is not installed successfully, thus crash reporter related ABAs failed. " data-reason="The note title specifies a test tool issue not related to production, indicating an automation defect." data-source="last_failed_history_data">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                Job Monitor Sorting, ae_version_no_project.Download backtrace, Job Cancellation Functional, Job M...
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="scenario" data-content="Job Monitor Sorting
+ae_version_no_project.Download backtrace
+Job Cancellation Functional
+Job Monitor Security
+Publish Cube
+Job Cancellation Functional_cancelChildJob
+Job Monitor Filtering
+Job Cancellation Security
+ae_version.Download backtrace
+Job Cancellation Functional_cancelParentJob
+check_backtrace_files_for_Job_WS_telemetry.MCMTelemetry
+JobMonitorFunctional">Show More</button>
+                                            
+                                        </td>
+                                        <td>11.5.0600.0061</td>
+                                        <td>
+                                            <strong>Total:</strong> 23<br>
+                                            <strong>Passed:</strong> 8<br>
+                                            <strong>Failed:</strong> 15
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2254911" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T794.JobMonitoringAPI" data-test-result-link="">T794.JobMonitoringAPI</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="tjiang@microstrategy.com">Jiang, Tianfeng (Jimmy)</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE326302">DE326302</a><br>
+                                                <strong>Title:</strong> [ABA][test tool only][not production] Morgue is no...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE326302" data-note-title="[ABA][test tool only][not production] Morgue is not installed successfully, thus crash reporter related ABAs failed. " data-reason="The note title specifies a test tool issue not related to production, indicating an automation defect." data-source="last_failed_history_data">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                check_backtrace_files_for_Job_WS_telemetry.MCMTelemetry, ae_version.Download backtrace, ae_versio...
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="scenario" data-content="check_backtrace_files_for_Job_WS_telemetry.MCMTelemetry
+ae_version.Download backtrace
+ae_version_no_project.Download backtrace">Show More</button>
+                                            
+                                        </td>
+                                        <td>11.5.0600.0051</td>
+                                        <td>
+                                            <strong>Total:</strong> 22<br>
+                                            <strong>Passed:</strong> 19<br>
+                                            <strong>Failed:</strong> 3
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2254906" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T15.MDUpdate_FT" data-test-result-link="">T15.MDUpdate_FT</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="tyin@microstrategy.com">Yin, Ting</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="US619801">US619801</a><br>
+                                                <strong>Title:</strong> Iteration 19| Stabilize automation script in YES f...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="US619801" data-note-title="Iteration 19| Stabilize automation script in YES framework" data-reason="The note title mentions 'Stabilize automation script', indicating an automation defect." data-source="last_failed_history_data">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                CheckAllProperties_4tier, CheckVersions_4tier
+                                            </div>
+                                            
+                                        </td>
+                                        <td>11.5.0600.0061</td>
+                                        <td>
+                                            <strong>Total:</strong> 68<br>
+                                            <strong>Passed:</strong> 64<br>
+                                            <strong>Failed:</strong> 4
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2255068" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T15.MDUpdate_FT" data-test-result-link="">T15.MDUpdate_FT</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="tyin@microstrategy.com">Yin, Ting</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="US619801">US619801</a><br>
+                                                <strong>Title:</strong> Iteration 19| Stabilize automation script in YES f...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="US619801" data-note-title="Iteration 19| Stabilize automation script in YES framework" data-reason="The note title mentions 'Stabilize automation script', indicating an automation defect." data-source="last_failed_history_data">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                CheckVersions_4tier, CheckAllProperties_4tier
+                                            </div>
+                                            
+                                        </td>
+                                        <td>11.5.0600.0061</td>
+                                        <td>
+                                            <strong>Total:</strong> 58<br>
+                                            <strong>Passed:</strong> 54<br>
+                                            <strong>Failed:</strong> 4
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2254873" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T1068.ParameterSelector" data-test-result-link="">T1068.ParameterSelector</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="qima@microstrategy.com">Ma, Qinyuan</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="US611152">US611152</a><br>
+                                                <strong>Title:</strong> Stability automation-related bugs fix and stabilit...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="US611152" data-note-title="Stability automation-related bugs fix and stability test usage/result analysis" data-reason="The note title mentions 'stability automation-related bugs fix', indicating an automation defect." data-source="last_failed_history_data">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                A012.DashOP_Selector_FilterPanel, A003.DatasetParameter_Sort
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="scenario" data-content="A012.DashOP_Selector_FilterPanel
+A003.DatasetParameter_Sort">Show More</button>
+                                            
+                                        </td>
+                                        <td>11.5.0400.0055</td>
+                                        <td>
+                                            <strong>Total:</strong> 102<br>
+                                            <strong>Passed:</strong> 73<br>
+                                            <strong>Failed:</strong> 29
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2255044" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T1065.MCM_telemetry" data-test-result-link="">T1065.MCM_telemetry</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="tjiang@microstrategy.com">Jiang, Tianfeng (Jimmy)</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE326302">DE326302</a><br>
+                                                <strong>Title:</strong> [ABA][test tool only][not production] Morgue is no...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE326302" data-note-title="[ABA][test tool only][not production] Morgue is not installed successfully, thus crash reporter related ABAs failed. " data-reason="The note title specifies a test tool issue not related to production, indicating an automation defect." data-source="last_failed_history_data">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                004MCMTelemetry_fun_linux2.MCMTelemetry, 006check_backtrace_files_linux.MCMTelemetry, 007MCMTelem...
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="scenario" data-content="004MCMTelemetry_fun_linux2.MCMTelemetry
+006check_backtrace_files_linux.MCMTelemetry
+007MCMTelemetry_fun_file_size.MCMTelemetry
+005MCMTelemetry_acc_disable_linux.MCMTelemetry">Show More</button>
+                                            
+                                        </td>
+                                        <td>11.5.0600.0061</td>
+                                        <td>
+                                            <strong>Total:</strong> 12<br>
+                                            <strong>Passed:</strong> 7<br>
+                                            <strong>Failed:</strong> 5
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2254907" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T1065.MCM_telemetry" data-test-result-link="">T1065.MCM_telemetry</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="tjiang@microstrategy.com">Jiang, Tianfeng (Jimmy)</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE326302">DE326302</a><br>
+                                                <strong>Title:</strong> [ABA][test tool only][not production] Morgue is no...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE326302" data-note-title="[ABA][test tool only][not production] Morgue is not installed successfully, thus crash reporter related ABAs failed. " data-reason="The note title specifies a test tool issue not related to production, indicating an automation defect." data-source="last_failed_history_data">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                001MCMTelemetry_fun.MCMTelemetry, 005MCMTelemetry_acc_disable.MCMTelemetry, 007MCMTelemetry_fun_f...
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="scenario" data-content="001MCMTelemetry_fun.MCMTelemetry
+005MCMTelemetry_acc_disable.MCMTelemetry
+007MCMTelemetry_fun_file_size.MCMTelemetry
+006check_backtrace_files.MCMTelemetry">Show More</button>
+                                            
+                                        </td>
+                                        <td>11.5.0600.0061</td>
+                                        <td>
+                                            <strong>Total:</strong> 11<br>
+                                            <strong>Passed:</strong> 7<br>
+                                            <strong>Failed:</strong> 4
+                                        </td>
+                                    </tr>
+                                    
+                                </tbody>
+                            </table>
+                            
+                            
+                            <div style="text-align: right; margin-top: 15px;">
+                                <a href="#" onclick="this.closest('.subsection').scrollIntoView({behavior: 'smooth'}); return false;" class="btn btn-small">Go to Top</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <button class="collapsible">Others (3)</button>
+                    <div class="content">
+                        <div class="content-inner">
+                            
+                            
+                            <!-- Regular table structure for other categories -->
+                            <table id="recurring-failures-others">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 12%;">Test Name</th>
+                                        <th style="width: 12%;">Owner</th>
+                                        <th style="width: 28%;">Note Info</th>
+                                        <th style="width: 12%;">Scenario Group</th>
+                                        <th style="width: 15%;">Scenario</th>
+                                        <th style="width: 12%;">Last Failed Build</th>
+                                        <th style="width: 9%;">Statistics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    
+                                    <tr>
+                                        <td id="2254902" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T914.DataModeling_MTDIObject_Library" data-test-result-link="">T914.DataModeling_MTDIObject_Library</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="juzeng@microstrategy.com">Zeng, Jugang</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE252543">DE252543</a><br>
+                                                <strong>Title:</strong> [ABA][NotProductIssue] randomly login fail or file...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE252543" data-note-title="[ABA][NotProductIssue] randomly login fail or file import from url failed" data-reason="The note title indicates a non-product issue with random login failures, suggesting it is categorized as 'Others'." data-source="last_failed_history_data">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                Request_ChangeMapping_MFAGEO_TC28061_01, Request_GEO_Geometry_02_TC41240
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="scenario" data-content="Request_ChangeMapping_MFAGEO_TC28061_01
+Request_GEO_Geometry_02_TC41240">Show More</button>
+                                            
+                                        </td>
+                                        <td>11.5.0600.0061</td>
+                                        <td>
+                                            <strong>Total:</strong> 39<br>
+                                            <strong>Passed:</strong> 37<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2255140" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T893.GTAPTF_MySQL" data-test-result-link="">T893.GTAPTF_MySQL</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="rulin@microstrategy.com">Lin, Ruru</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="US617888">US617888</a><br>
+                                                <strong>Title:</strong> 5. Validation of new driver
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="US617888" data-note-title="5. Validation of new driver" data-reason="The note title mentions 'Validation of new driver', which is a non-product issue." data-source="last_failed_history_data">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                Select_Table_DDA_DSNless, Type_Query_INM_DSNless, Build_Query_INM_DSNless, Build_Query_DDA_DSNles...
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="scenario" data-content="Select_Table_DDA_DSNless
+Type_Query_INM_DSNless
+Build_Query_INM_DSNless
+Build_Query_DDA_DSNless
+ODBC_DSNless
+Select_Table_INM_DSNless
+Type_Query_DDA_DSNless">Show More</button>
+                                            
+                                        </td>
+                                        <td>11.5.0600.0051</td>
+                                        <td>
+                                            <strong>Total:</strong> 22<br>
+                                            <strong>Passed:</strong> 15<br>
+                                            <strong>Failed:</strong> 7
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2254966" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T647.DataModeling_MTDITable_Request" data-test-result-link="">T647.DataModeling_MTDITable_Request</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="juzeng@microstrategy.com">Zeng, Jugang</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE252543">DE252543</a><br>
+                                                <strong>Title:</strong> [ABA][NotProductIssue] randomly login fail or file...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE252543" data-note-title="[ABA][NotProductIssue] randomly login fail or file import from url failed" data-reason="The note title indicates a non-product issue with random login failures, suggesting it is categorized as 'Others'." data-source="last_failed_history_data">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                Request_CrossTab_TC28783
+                                            </div>
+                                            
+                                        </td>
+                                        <td>11.5.0600.0061</td>
+                                        <td>
+                                            <strong>Total:</strong> 36<br>
+                                            <strong>Passed:</strong> 35<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                </tbody>
+                            </table>
+                            
+                            
+                            <div style="text-align: right; margin-top: 15px;">
+                                <a href="#" onclick="this.closest('.subsection').scrollIntoView({behavior: 'smooth'}); return false;" class="btn btn-small">Go to Top</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <button class="collapsible">Need Manual Check (0)</button>
+                    <div class="content">
+                        <div class="content-inner">
+                            
+                            <p>No failures in this category</p>
+                            
+                            <div style="text-align: right; margin-top: 15px;">
+                                <a href="#" onclick="this.closest('.subsection').scrollIntoView({behavior: 'smooth'}); return false;" class="btn btn-small">Go to Top</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Similar Recurring Failures Section -->
+        <div class="section">
+            <h2 class="section-title">Similar Recurring Failures</h2>
+            
+            <div class="insights">
+                <h3>Key Insights</h3>
+                <p>The test results indicate a mix of product defects and automation defects, with a significant number of failures related to automation scripts and random errors in product features. Product defects are primarily associated with data validation and web object errors, while automation defects are linked to script stability and baseline mismatches.</p>
+            </div>
+            
+            
+            <div class="insights">
+                <h3>Recommended Actions</h3>
+                <p>Prioritize fixing product defects related to data validation and web object errors to improve feature reliability. Additionally, enhance the stability of automation scripts and address baseline mismatches to reduce automation-related failures.</p>
+            </div>
+            
+            
+            <div class="failures-by-category">
+                
+                <div class="subsection">
+                    <button class="collapsible">Product Defect (6)</button>
+                    <div class="content">
+                        <div class="content-inner">
+                            
+                            
+                            <!-- Regular table structure for other categories -->
+                            <table id="similar-recurring-failures-product-defect">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 12%;">Test Name</th>
+                                        <th style="width: 12%;">Owner</th>
+                                        <th style="width: 28%;">Note Info</th>
+                                        <th style="width: 12%;">Scenario Group</th>
+                                        <th style="width: 15%;">Scenario</th>
+                                        <th style="width: 12%;">Last Failed Build</th>
+                                        <th style="width: 9%;">Statistics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    
+                                    <tr>
+                                        <td id="2255013" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T930.WebDriver_MDX_LibraryAuthoring" data-test-result-link="">T930.WebDriver_MDX_LibraryAuthoring</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="mizhu@microstrategy.com">Zhu,Mingzhi</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE324558">DE324558</a><br>
+                                                <strong>Title:</strong> [ABA][T620/T603/T930] web error appears when tryin...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE324558" data-note-title="[ABA][T620/T603/T930] web error appears when trying to custom sort on recursive attribute in some cases" data-reason="The note title describes a web error related to a specific feature, indicating a product defect." data-source="history_data_chroma_db_similar">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                f10612 groupEditor R
+                                            </div>
+                                            
+                                        </td>
+                                        <td>11.5.0600.0030</td>
+                                        <td>
+                                            <strong>Total:</strong> 59<br>
+                                            <strong>Passed:</strong> 56<br>
+                                            <strong>Failed:</strong> 3
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2255020" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T614.DocumentServiceKernel_GUID" data-test-result-link="">T614.DocumentServiceKernel_GUID</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="jiahuang@microstrategy.com">Huang, Jiaqi</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE319683">DE319683</a><br>
+                                                <strong>Title:</strong> [T614] Error happens to com.microstrategy.web.obje...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE319683" data-note-title="[T614] Error happens to com.microstrategy.web.objects.WebIServerSubscriptionContentDocumentImpl.getFormat() shows when open Flash RSD from subscription" data-reason="The note title describes an error in a web object method, indicating a product defect." data-source="history_data_chroma_db_similar">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                TA1012.SaveDossierWithOverwriting
+                                            </div>
+                                            
+                                        </td>
+                                        <td>11.5.0400.0055</td>
+                                        <td>
+                                            <strong>Total:</strong> 95<br>
+                                            <strong>Passed:</strong> 94<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2254901" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T614.DocumentServiceKernel_GUID" data-test-result-link="">T614.DocumentServiceKernel_GUID</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="jiahuang@microstrategy.com">Huang, Jiaqi</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE319683">DE319683</a><br>
+                                                <strong>Title:</strong> [T614] Error happens to com.microstrategy.web.obje...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE319683" data-note-title="[T614] Error happens to com.microstrategy.web.objects.WebIServerSubscriptionContentDocumentImpl.getFormat() shows when open Flash RSD from subscription" data-reason="The note title describes an error in a web object method, indicating a product defect." data-source="history_data_chroma_db_similar">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                TA1012.SaveDossierWithOverwriting
+                                            </div>
+                                            
+                                        </td>
+                                        <td>11.5.0400.0055</td>
+                                        <td>
+                                            <strong>Total:</strong> 79<br>
+                                            <strong>Passed:</strong> 78<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2255194" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T4990.AutoDataModel_Library_Selenium" data-test-result-link="">T4990.AutoDataModel_Library_Selenium</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="yuwyang@microstrategy.com">Yang, Yuwei</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE326334">DE326334</a><br>
+                                                <strong>Title:</strong> [Random] T4990 Mosaic Model |Publish failed random...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE326334" data-note-title="[Random] T4990 Mosaic Model |Publish failed randomly with error "Following constraint violations have beendetected: undefined is not a valid value for GUID"" data-reason="The error 'undefined is not a valid value for GUID' indicates a product defect related to data validation." data-source="history_data_chroma_db_similar">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                PG_Data_Model_ADLS2_OAuth_Refresh, PG_Data_Model_S3_Basic_03_Partition, PG_Data_Model_S3_Basic_01...
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="scenario" data-content="PG_Data_Model_ADLS2_OAuth_Refresh
+PG_Data_Model_S3_Basic_03_Partition
+PG_Data_Model_S3_Basic_01_Sanity_FileTypes">Show More</button>
+                                            
+                                        </td>
+                                        <td>11.5.0600.0061</td>
+                                        <td>
+                                            <strong>Total:</strong> 26<br>
+                                            <strong>Passed:</strong> 7<br>
+                                            <strong>Failed:</strong> 19
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2255016" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T4988.AutoDataModel_LibraryRequest" data-test-result-link="">T4988.AutoDataModel_LibraryRequest</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="royu@microstrategy.com">Yu,Rong(Grace)</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE319432">DE319432</a><br>
+                                                <strong>Title:</strong> Auto Model | bit, boolean type data incorrect
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE319432" data-note-title="Auto Model | bit, boolean type data incorrect" data-reason="The note title describes incorrect data type handling, indicating a product defect." data-source="history_data_chroma_db_similar">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                Request_Data_Model_DB_T610MD_JDBC_08_Error
+                                            </div>
+                                            
+                                        </td>
+                                        <td>11.5.0400.0055</td>
+                                        <td>
+                                            <strong>Total:</strong> 75<br>
+                                            <strong>Passed:</strong> 74<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2255200" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T1090.AutoDataModel_CC" data-test-result-link="">T1090.AutoDataModel_CC</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="royu@microstrategy.com">Yu,Rong(Grace)</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE325836">DE325836</a><br>
+                                                <strong>Title:</strong> Mosaic Model | Dropbox, failed to publish a table ...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE325836" data-note-title="Mosaic Model | Dropbox, failed to publish a table with special name" data-reason="The note title indicates a failure in publishing a table, suggesting a product defect." data-source="chroma_db_similar">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                PG_Data_Model_ElasticSearch_01_Sanity, PG_Data_Model_Jira_01_Sanity, PG_Data_Model_Box_01_Sanity,...
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="scenario" data-content="PG_Data_Model_ElasticSearch_01_Sanity
+PG_Data_Model_Jira_01_Sanity
+PG_Data_Model_Box_01_Sanity
+PG_Data_Model_SDK_02_MultiSheets
+PG_Data_Model_Alchemer_01_Sanity">Show More</button>
+                                            
+                                        </td>
+                                        <td>11.5.0600.0045</td>
+                                        <td>
+                                            <strong>Total:</strong> 20<br>
+                                            <strong>Passed:</strong> 12<br>
+                                            <strong>Failed:</strong> 8
+                                        </td>
+                                    </tr>
+                                    
+                                </tbody>
+                            </table>
+                            
+                            
+                            <div style="text-align: right; margin-top: 15px;">
+                                <a href="#" onclick="this.closest('.subsection').scrollIntoView({behavior: 'smooth'}); return false;" class="btn btn-small">Go to Top</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <button class="collapsible">Automation Defect (5)</button>
+                    <div class="content">
+                        <div class="content-inner">
+                            
+                            
+                            <!-- Regular table structure for other categories -->
+                            <table id="similar-recurring-failures-automation-defect">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 12%;">Test Name</th>
+                                        <th style="width: 12%;">Owner</th>
+                                        <th style="width: 28%;">Note Info</th>
+                                        <th style="width: 12%;">Scenario Group</th>
+                                        <th style="width: 15%;">Scenario</th>
+                                        <th style="width: 12%;">Last Failed Build</th>
+                                        <th style="width: 9%;">Statistics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    
+                                    <tr>
+                                        <td id="2255203" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T790.SessionRecovery" data-test-result-link="">T790.SessionRecovery</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="linxu@microstrategy.com">Xu, Li (Linatra)</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE319804">DE319804</a><br>
+                                                <strong>Title:</strong> [ABA][T790][11.5.0400.0055]Baseline mismtach for s...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE319804" data-note-title="[ABA][T790][11.5.0400.0055]Baseline mismtach for scenario 10x.sessionRecovery," data-reason="The note title indicates a baseline mismatch, suggesting an automation defect." data-source="history_data_chroma_db_similar">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                N/A
+                                            </div>
+                                            
+                                        </td>
+                                        <td>11.5.0400.0086</td>
+                                        <td>
+                                            <strong>Total:</strong> 9<br>
+                                            <strong>Passed:</strong> 9<br>
+                                            <strong>Failed:</strong> 0
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2254871" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T738.TrustAuth" data-test-result-link="">T738.TrustAuth</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="yunzhu@microstrategy.com">Zhu, Yunfeng (Jeremy)</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE323316">DE323316</a><br>
+                                                <strong>Title:</strong> [Session fail over] [T894][T1039[T1074] Random fai...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE323316" data-note-title="[Session fail over] [T894][T1039[T1074] Random failure for T738, T894, T1039 and T1074, T1075" data-reason="The random failure across multiple tests suggests an automation defect." data-source="history_data_chroma_db_similar">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                0013.TC81221DE224520SAMLRemoveMembershipUserGroupCreateMemImport, 0004.TC81221DE224520SAMLRemoveM...
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="scenario" data-content="0013.TC81221DE224520SAMLRemoveMembershipUserGroupCreateMemImport
+0004.TC81221DE224520SAMLRemoveMembershipUserGroupImportMemImport
+0012.TC81221DE224520SAMLRemoveMembershipUserCreateGroupImportMemBoth
+0009.TC81221DE224520SAMLRemoveMembershipUserImportGroupCreateMemBoth
+0015.TC81221DE224520SAMLRemoveMembershipUserGroupCreateMemBoth
+0006.TC81221DE224520SAMLRemoveMembershipUserGroupImportMemBoth
+0007.TC81221DE224520SAMLRemoveMembershipUserImportGroupCreateMemImport">Show More</button>
+                                            
+                                        </td>
+                                        <td>11.5.0600.0030</td>
+                                        <td>
+                                            <strong>Total:</strong> 31<br>
+                                            <strong>Passed:</strong> 22<br>
+                                            <strong>Failed:</strong> 9
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2255056" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T736.DossierRESTGeneral" data-test-result-link="">T736.DossierRESTGeneral</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="bizhu@microstrategy.com">Zhu,Bingjie</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="US617465">US617465</a><br>
+                                                <strong>Title:</strong> Stability and ABA Automation Maintenance in I-19
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="US617465" data-note-title="Stability and ABA Automation Maintenance in I-19" data-reason="The note title mentions 'Automation Maintenance', indicating an automation defect." data-source="chroma_db_similar">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                LIQ01_LinkItemsQuery_ContentBundleLink
+                                            </div>
+                                            
+                                        </td>
+                                        <td>11.5.0600.0045</td>
+                                        <td>
+                                            <strong>Total:</strong> 66<br>
+                                            <strong>Passed:</strong> 65<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2255056" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T736.DossierRESTGeneral" data-test-result-link="">T736.DossierRESTGeneral</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="bizhu@microstrategy.com">Zhu,Bingjie</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="US611840">US611840</a><br>
+                                                <strong>Title:</strong> Iteration 10| Stabilize automation script in YES f...
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="US611840" data-note-title="Iteration 10| Stabilize automation script in YES framework" data-reason="The note title 'Stabilize automation script in YES framework' indicates an automation defect." data-source="history_data_chroma_db_similar">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                LIQ01_LinkItemsQuery_ContentBundleLink
+                                            </div>
+                                            
+                                        </td>
+                                        <td>11.5.0400.0055</td>
+                                        <td>
+                                            <strong>Total:</strong> 66<br>
+                                            <strong>Passed:</strong> 65<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td id="2254873" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T1068.ParameterSelector" data-test-result-link="">T1068.ParameterSelector</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="qima@microstrategy.com">Ma, Qinyuan</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="US617465">US617465</a><br>
+                                                <strong>Title:</strong> Stability and ABA Automation Maintenance in I-19
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="US617465" data-note-title="Stability and ABA Automation Maintenance in I-19" data-reason="The note title mentions 'Automation Maintenance', indicating an automation defect." data-source="chroma_db_similar">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                A012.DashOP_Selector_FilterPanel, E004.ELP_Location_TH
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="scenario" data-content="A012.DashOP_Selector_FilterPanel
+E004.ELP_Location_TH">Show More</button>
+                                            
+                                        </td>
+                                        <td>11.5.0600.0045</td>
+                                        <td>
+                                            <strong>Total:</strong> 102<br>
+                                            <strong>Passed:</strong> 73<br>
+                                            <strong>Failed:</strong> 29
+                                        </td>
+                                    </tr>
+                                    
+                                </tbody>
+                            </table>
+                            
+                            
+                            <div style="text-align: right; margin-top: 15px;">
+                                <a href="#" onclick="this.closest('.subsection').scrollIntoView({behavior: 'smooth'}); return false;" class="btn btn-small">Go to Top</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <button class="collapsible">Others (1)</button>
+                    <div class="content">
+                        <div class="content-inner">
+                            
+                            
+                            <!-- Regular table structure for other categories -->
+                            <table id="similar-recurring-failures-others">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 12%;">Test Name</th>
+                                        <th style="width: 12%;">Owner</th>
+                                        <th style="width: 28%;">Note Info</th>
+                                        <th style="width: 12%;">Scenario Group</th>
+                                        <th style="width: 15%;">Scenario</th>
+                                        <th style="width: 12%;">Last Failed Build</th>
+                                        <th style="width: 9%;">Statistics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    
+                                    <tr>
+                                        <td id="2254942" style="word-break: break-word;">
+                                            <a href="#" class="test-name-link" data-test-name="T1200.MemKickInExit" data-test-result-link="">T1200.MemKickInExit</a>
+                                        </td>
+                                        <td class="owner-cell" data-email="tjiang@microstrategy.com">Jiang, Tianfeng (Jimmy)</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                
+                                                <strong>ID:</strong> <a href="#" class="note-id-link" data-note-id="DE321534">DE321534</a><br>
+                                                <strong>Title:</strong> [ABA] T1200 failed on 11.5.0500.0026
+                                                
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="note" data-note-id="DE321534" data-note-title="[ABA] T1200 failed on 11.5.0500.0026" data-reason="The note lacks specific information about the failure, categorizing it as Others." data-source="history_data_chroma_db_similar">Details</button>
+                                            
+                                        </td>
+                                        <td>ALL</td>
+                                        <td class="expandable-cell">
+                                            <div class="cell-content">
+                                                TC93663IServerMemoryStatusEventWin.Test IServer memory status and event for different IServer ava...
+                                            </div>
+                                            
+                                            <button class="expand-btn" data-type="scenario" data-content="TC93663IServerMemoryStatusEventWin.Test IServer memory status and event for different IServer available memory percentages">Show More</button>
+                                            
+                                        </td>
+                                        <td>11.5.0500.0026</td>
+                                        <td>
+                                            <strong>Total:</strong> 5<br>
+                                            <strong>Passed:</strong> 4<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                </tbody>
+                            </table>
+                            
+                            
+                            <div style="text-align: right; margin-top: 15px;">
+                                <a href="#" onclick="this.closest('.subsection').scrollIntoView({behavior: 'smooth'}); return false;" class="btn btn-small">Go to Top</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <button class="collapsible">Need Manual Check (0)</button>
+                    <div class="content">
+                        <div class="content-inner">
+                            
+                            <p>No failures in this category</p>
+                            
+                            <div style="text-align: right; margin-top: 15px;">
+                                <a href="#" onclick="this.closest('.subsection').scrollIntoView({behavior: 'smooth'}); return false;" class="btn btn-small">Go to Top</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal for expanded content -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+</body>
+</html> 

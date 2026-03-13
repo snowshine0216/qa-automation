@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}ABA Review - Quality Management{% endblock %}
+
+{% block extra_css %}
+{% load webpack_assets %}
+{% webpack_css 'aba/review' %}
+<style>
+    /* Hide sidebar for full-width layout */
+    .sidebar {
+        display: none !important;
+    }
+    .main-content {
+        margin-left: 0 !important;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="aba-review-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <h1><i class="fas fa-search-plus"></i> ABA Review</h1>
+        <p>View automated analysis reviews for build quality assessment</p>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loading-spinner" class="loading-spinner">
+        <div class="spinner"></div>
+        <p>Processing your request...</p>
+    </div>
+
+    <!-- Review Builds Section -->
+    <div class="section-card" style="margin-bottom: 30px;">
+        <h2><i class="fas fa-list"></i> Review Builds</h2>
+        <p class="text-muted mb-3">Click on a build number to view analysis review reports</p>
+        <div id="builds-list" class="builds-list">
+            {% if builds %}
+                {% for build in builds %}
+                <div class="build-item" data-build="{{ build }}">
+                    <a href="{% url 'aba_review_detail' build %}" class="build-number">{{ build }}</a>
+                    <span class="build-date">Click to view report</span>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="empty-state">
+                    <i class="fas fa-database"></i>
+                    <h3>No Builds Available</h3>
+                    <p>No builds found in the database.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Help Section -->
+    <div class="section-card">
+        <h2><i class="fas fa-question-circle"></i> How to Use</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+            <div>
+                <h4><i class="fas fa-list text-primary"></i> Browse Review Builds</h4>
+                <p class="text-muted">Click on any build number from the Review Builds list to view analysis review reports. Each build contains test results with accuracy metrics and detailed analysis data.</p>
+            </div>
+            <div>
+                <h4><i class="fas fa-chart-line text-success"></i> Analysis Review</h4>
+                <p class="text-muted">Review detailed test analysis including note matching accuracy, exact vs similar match categorization, and comprehensive failure analysis for quality assessment.</p>
+            </div>
+            <div>
+                <h4><i class="fas fa-filter text-info"></i> Filtering & Actions</h4>
+                <p class="text-muted">Use filters to view specific test categories (exact match vs similar match) and test names. Update reasons for failed tests directly from the analysis view.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% load webpack_assets %}
+{% webpack_js 'aba/review/main' %}
+{% endblock %}

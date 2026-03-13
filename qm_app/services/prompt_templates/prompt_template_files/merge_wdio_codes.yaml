@@ -1,0 +1,15 @@
+prompt-templates:
+  description: Merge Wdio codes
+  version: 1
+content:
+  - name: merge-wdio-codes
+    content: |
+     you're an export in both web UI automation with wdio and jasmineFrame work. Below are the wdio codes, please merge the page-objects codes,  the spec.js files by removing the duplicate codes.
+     ``` JS
+      {codes}
+     ```
+      example output would be like:
+      - page objects to be created in {{file_name}} ``` JavaScript ```
+      - spec.js file to be created in {{file_name}} ``` JavaScript ```
+     5. only write code, no other text
+      

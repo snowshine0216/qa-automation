@@ -1,0 +1,80 @@
+# config/analyzer_config.yaml
+# Visual Diff Analyzer Business Logic Configuration File
+# Can be committed to Git - does not contain sensitive information
+# Sensitive information (API keys, etc.) should be configured in .env file
+
+analyzer:
+  # OpenRouter AI Configuration (Image Analysis - Using Free Model)
+  openrouter:
+    model: "nvidia/nemotron-nano-12b-v2-vl:free"
+    base_url: "https://openrouter.ai/api/v1"
+    max_tokens: 2048
+    temperature: 0.1
+    max_concurrent_requests: 5  # Concurrent request limit
+    retry_times: 3
+    retry_delay: 2  # Retry delay (seconds)
+  
+  # Azure OpenAI Configuration (Result Summarization - Using GPT-4o)
+  # API key and endpoint read from .env (reusing existing configuration)
+  azure_openai:
+    max_tokens: 3000
+    temperature: 0.1
+  
+  # Web Scraper Configuration
+  scraper:
+    browser: "chromium"
+    headless: true
+    timeout: 30000  # 30 seconds
+    retry_times: 3
+    screenshot_format: "png"
+    wait_for_images: true  # Wait for images to load
+    navigate_delay: 1000  # Page navigation delay (milliseconds)
+  
+  # Screenshot Configuration
+  screenshot:
+    quality: 90  # Image quality (1-100)
+    max_size: 5242880  # 5MB - Maximum size per screenshot
+    viewport_width: 1920
+    viewport_height: 1080
+    capture_only_baseline_and_current: true  # Only capture baseline and current (no diff image)
+  
+  # Classification Configuration
+  classification:
+    confidence_threshold: 0.7  # AI confidence threshold
+    auto_classify: true
+    fallback_to_manual: true  # Mark for manual review when AI is uncertain
+    supported_categories:
+      - TEXT_CHANGE              # Text content change
+      - NUMBER_FORMAT            # Number format difference
+      - DATE_FORMAT              # Date format difference
+      - COLOR_DEVIATION          # Color deviation
+      - LAYOUT_SHIFT             # Layout shift
+      - CHART_VALUE_ANOMALY      # Chart value anomaly
+      - INTERACTIVE_CONTROL_STATE # Interactive control state
+      - MISSING_ELEMENT          # Missing element
+      - EXTRA_ELEMENT            # Extra element
+      - RENDERING_ISSUE          # Rendering issue
+  
+  # Report Configuration
+  report:
+    default_format: "html"
+    include_images: true
+    max_report_size: 52428800  # 50MB
+    template: "default"
+    embed_images: false  # Whether to embed images in HTML (base64)
+    include_summary: true  # Include Azure GPT-4o summary results
+  
+  # Storage Configuration
+  # base_path is read from .env
+  storage:
+    cleanup_days: 30  # Automatically cleanup data older than 30 days
+    compress_old_files: true
+    save_screenshots: false  # Whether to save screenshots to disk (default: memory-only processing)
+  
+  # Cache Configuration
+  # Redis URL is read from .env (reusing existing configuration)
+  cache:
+    enabled: true
+    ttl: 86400  # 24 hours (seconds)
+    cache_vision_results: true  # Cache Nemotron analysis results
+    cache_summary_results: true  # Cache GPT-4o summary results

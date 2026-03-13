@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %}
+    {% include 'components/head.html' %}
+    
+    <!-- Page-specific CSS -->
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center" href="{% url 'dashboard' %}">
+                <i class="fas fa-chart-line me-2"></i> Strategy
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <!-- ABA Related Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle {% if 'aba_test_analysis' in request.resolver_match.url_name or 'aba_view_report' in request.resolver_match.url_name or 'aba_report' in request.resolver_match.url_name or 'qm_aba_view_report' in request.resolver_match.url_name or 'aba_review' in request.resolver_match.url_name or 'aba_consolidation' in request.resolver_match.url_name or 'aba_user_analytics' in request.resolver_match.url_name or current_section == 'aba_analysis' or current_section == 'aba_reports' or current_section == 'aba_review' or current_section == 'aba_consolidation' or current_section == 'aba_user_analytics' %}active{% endif %}" href="#" id="abaRelatedDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-cogs me-1"></i> ABA Related
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="abaRelatedDropdown">
+                            {% if user.is_authenticated and user_can_access_aba_analysis %}
+                            <li>
+                                <a class="dropdown-item {% if request.resolver_match.url_name == 'aba_test_analysis' or current_section == 'aba_analysis' %}active{% endif %}" href="{% url 'aba_test_analysis' %}">
+                                    <i class="fas fa-flask me-2"></i> ABA Analysis
+                                </a>
+                            </li>
+                            {% endif %}
+                            <li>
+                                <a class="dropdown-item {% if 'aba_view_report' in request.resolver_match.url_name or 'aba_report' in request.resolver_match.url_name or 'qm_aba_view_report' in request.resolver_match.url_name or current_section == 'aba_reports' %}active{% endif %}" href="{% url 'aba_view_report' %}">
+                                    <i class="fas fa-chart-bar me-2"></i> ABA Reports
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item {% if 'aba_review' in request.resolver_match.url_name or current_section == 'aba_review' %}active{% endif %}" href="{% url 'aba_review_home' %}">
+                                    <i class="fas fa-search-plus me-2"></i> ABA Review
+                                </a>
+                            </li>
+                            {% if user.is_authenticated %}
+                            <li>
+                                <a class="dropdown-item {% if 'aba_consolidation' in request.resolver_match.url_name or current_section == 'aba_consolidation' %}active{% endif %}" href="{% url 'aba_consolidation_home' %}">
+                                    <i class="fas fa-chart-line me-2"></i> ABA Consolidation
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item {% if 'aba_user_analytics' in request.resolver_match.url_name or current_section == 'aba_user_analytics' %}active{% endif %}" href="{% url 'aba_user_analytics_dashboard' %}">
+                                    <i class="fas fa-users me-2"></i> User Analytics
+                                </a>
+                            </li>
+                            {% endif %}
+                        </ul>
+                    </li>
+                    
+                    <!-- Environment Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle {% if 'aws' in request.resolver_match.url_name or current_section == 'environment' %}active{% endif %}" href="#" id="environmentDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-server me-1"></i> Environment
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="environmentDropdown">
+                            <li>
+                                <a class="dropdown-item {% if 'aws' in request.resolver_match.url_name or current_section == 'aws' %}active{% endif %}" href="{% url 'aws:dashboard' %}">
+                                    <i class="fas fa-cloud me-2"></i> AWS Management
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Automation Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle {% if 'visual_diff' in request.resolver_match.url_name or 'tanzu_renewal' in request.resolver_match.url_name or current_section == 'visual_diff' or current_section == 'tanzu_renewal' %}active{% endif %}" href="#" id="automationDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-robot me-1"></i> Automation
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="automationDropdown">
+                            <li>
+                                <a class="dropdown-item {% if request.resolver_match.url_name == 'visual_diff:dashboard' %}active{% endif %}" href="{% url 'visual_diff:dashboard' %}">
+                                    <i class="fas fa-chart-line me-2"></i> Visual Diff Analysis
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item {% if request.resolver_match.url_name == 'visual_diff:reports' %}active{% endif %}" href="{% url 'visual_diff:reports' %}">
+                                    <i class="fas fa-history me-2"></i> Visual Diff Analysis Report History
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item {% if 'tanzu_renewal' in request.resolver_match.url_name or current_section == 'tanzu_renewal' %}active{% endif %}" href="{% url 'tanzu_renewal:dashboard' %}">
+                                    <i class="fas fa-sync-alt me-2"></i> Tanzu Auto-Renewal
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    
+                    <li class="nav-item">
+                        <a class="nav-link {% if 'code_migration' in request.resolver_match.url_name or current_section == 'code_migration' %}active{% endif %}" href="{% url 'code_migration_home' %}">
+                            <i class="fas fa-code-branch me-1"></i> Code Migration
+                        </a>
+                    </li>
+                    {% if user.is_authenticated and user.is_staff %}
+                    <li class="nav-item">
+                        <a class="nav-link {% if 'android_main' in request.resolver_match.url_name or 'android_details' in request.resolver_match.url_name or current_section == 'android' %}active{% endif %}" href="{% url 'android:android_main' %}">
+                            <i class="fas fa-mobile-alt me-1"></i> Android Tests
+                        </a>
+                    </li>
+                    {% endif %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle {% if 'jira' in request.resolver_match.url_name or current_section == 'jira' %}active{% endif %}" href="#" id="jiraDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fab fa-jira me-1"></i> Jira
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="jiraDropdown">
+                            <li>
+                                <a class="dropdown-item {% if request.resolver_match.url_name == 'jira_copy_test_sets' %}active{% endif %}" href="{% url 'jira_copy_test_sets' %}">
+                                    <i class="fas fa-copy me-2"></i> Copy Test Sets
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item {% if request.resolver_match.url_name == 'jira_link_defects_dashboard' %}active{% endif %}" href="{% url 'jira_link_defects_dashboard' %}">
+                                    <i class="fas fa-link me-2"></i> Link Defects
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item {% if request.resolver_match.url_name == 'jira_ready_for_test' %}active{% endif %}" href="{% url 'jira_ready_for_test' %}">
+                                    <i class="fas fa-check-circle me-2"></i> Ready for Test
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item {% if request.resolver_match.url_name == 'jira_customer_defects' %}active{% endif %}" href="{% url 'jira_customer_defects' %}">
+                                    <i class="fas fa-bug me-2"></i> Customer Defects
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    
+                    <!-- Others Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle {% if 'downloads' in request.resolver_match.url_name or 'activity_summary' in request.resolver_match.url_name or current_section == 'others' %}active{% endif %}" href="#" id="othersDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-ellipsis-h me-1"></i> Others
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="othersDropdown">
+                            <li>
+                                <a class="dropdown-item {% if request.resolver_match.url_name == 'downloads_page' %}active{% endif %}" href="{% url 'downloads_page' %}">
+                                    <i class="fas fa-download me-2"></i> Downloads
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item {% if request.resolver_match.url_name == 'activity_summary' %}active{% endif %}" href="{% url 'activity_summary' %}">
+                                    <i class="fas fa-chart-bar me-2"></i> Activity Summary
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+                {% include 'components/user_menu.html' %}
+            </div>
+        </div>
+    </nav>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <ul class="nav flex-column">
+            <li class="nav-item">
+                <a class="nav-link {% if request.resolver_match.url_name == 'dashboard' or current_section == 'home' %}active{% endif %}" href="{% url 'dashboard' %}">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+            </li>
+            <!-- ABA Related Dropdown -->
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle {% if 'aba_test_analysis' in request.resolver_match.url_name or 'aba_view_report' in request.resolver_match.url_name or 'aba_report' in request.resolver_match.url_name or 'qm_aba_view_report' in request.resolver_match.url_name or 'aba_review' in request.resolver_match.url_name or 'aba_consolidation' in request.resolver_match.url_name or 'aba_user_analytics' in request.resolver_match.url_name or current_section == 'aba_analysis' or current_section == 'aba_reports' or current_section == 'aba_review' or current_section == 'aba_consolidation' or current_section == 'aba_user_analytics' %}active{% endif %}" href="#" id="sidebarAbaRelatedDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="fas fa-cogs"></i>
+                    <span>ABA Related</span>
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="sidebarAbaRelatedDropdown">
+                    {% if user.is_authenticated and user.profile.can_access_aba_analysis %}
+                    <li>
+                        <a class="dropdown-item {% if request.resolver_match.url_name == 'aba_test_analysis' or current_section == 'aba_analysis' %}active{% endif %}" href="{% url 'aba_test_analysis' %}">
+                            <i class="fas fa-flask me-2"></i> ABA Analysis
+                        </a>
+                    </li>
+                    {% endif %}
+                    <li>
+                        <a class="dropdown-item {% if 'aba_view_report' in request.resolver_match.url_name or 'aba_report' in request.resolver_match.url_name or 'qm_aba_view_report' in request.resolver_match.url_name or current_section == 'aba_reports' %}active{% endif %}" href="{% url 'aba_view_report' %}">
+                            <i class="fas fa-file-alt me-2"></i> ABA Reports
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item {% if 'aba_review' in request.resolver_match.url_name or current_section == 'aba_review' %}active{% endif %}" href="{% url 'aba_review_home' %}">
+                            <i class="fas fa-search-plus me-2"></i> ABA Review
+                        </a>
+                    </li>
+                    {% if user.is_authenticated %}
+                    <li>
+                        <a class="dropdown-item {% if 'aba_consolidation' in request.resolver_match.url_name or current_section == 'aba_consolidation' %}active{% endif %}" href="{% url 'aba_consolidation_home' %}">
+                            <i class="fas fa-chart-line me-2"></i> ABA Consolidation
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item {% if 'aba_user_analytics' in request.resolver_match.url_name or current_section == 'aba_user_analytics' %}active{% endif %}" href="{% url 'aba_user_analytics_dashboard' %}">
+                            <i class="fas fa-users me-2"></i> User Analytics
+                        </a>
+                    </li>
+                    {% endif %}
+                </ul>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link {% if 'code_migration' in request.resolver_match.url_name or current_section == 'code_migration' %}active{% endif %}" href="{% url 'code_migration_home' %}">
+                    <i class="fas fa-code-branch"></i>
+                    <span>Code Migration</span>
+                </a>
+            </li>
+            {% if user.is_authenticated and user.is_staff %}
+            <li class="nav-item">
+                <a class="nav-link {% if 'android_main' in request.resolver_match.url_name or 'android_details' in request.resolver_match.url_name or current_section == 'android' %}active{% endif %}" href="{% url 'android:android_main' %}">
+                    <i class="fas fa-mobile-alt"></i>
+                    <span>Android Tests</span>
+                </a>
+            </li>
+            {% endif %}
+            <li class="nav-item">
+                <a class="nav-link {% if 'jira' in request.resolver_match.url_name or current_section == 'jira' %}active{% endif %}" href="{% url 'jira_home' %}">
+                    <i class="fab fa-jira"></i>
+                    <span>Jira</span>
+                </a>
+            </li>
+            <!-- Others Dropdown -->
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle {% if 'downloads' in request.resolver_match.url_name or 'activity_summary' in request.resolver_match.url_name or current_section == 'others' %}active{% endif %}" href="#" id="sidebarOthersDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <i class="fas fa-ellipsis-h"></i>
+                    <span>Others</span>
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="sidebarOthersDropdown">
+                    <li>
+                        <a class="dropdown-item {% if request.resolver_match.url_name == 'downloads_page' %}active{% endif %}" href="{% url 'downloads_page' %}">
+                            <i class="fas fa-download me-2"></i> Downloads
+                        </a>
+                    </li>
+                    <li>
+                        <a class="dropdown-item {% if request.resolver_match.url_name == 'activity_summary' %}active{% endif %}" href="{% url 'activity_summary' %}">
+                            <i class="fas fa-chart-bar me-2"></i> Activity Summary
+                        </a>
+                    </li>
+                </ul>
+            </li>
+            {% if user.is_authenticated and user.profile.can_manage_users %}
+            <li class="nav-item">
+                <a class="nav-link {% if request.resolver_match.url_name == 'settings' or current_section == 'settings' %}active{% endif %}" href="{% url 'settings' %}">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </li>
+            {% endif %}
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        {% block content %}{% endblock %}
+    </div>
+
+
+    <!-- Loading Modal -->
+    {% include 'components/loading_modal.html' %}
+
+    <!-- Scripts -->
+    {% include 'components/scripts.html' %}
+    
+    <!-- Page-specific JavaScript -->
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

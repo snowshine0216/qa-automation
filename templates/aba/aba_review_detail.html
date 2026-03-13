@@ -1,0 +1,582 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}ABA Review - {{ build_number }} - Quality Management{% endblock %}
+
+{% block extra_css %}
+{% load webpack_assets %}
+{% webpack_css 'aba/review' %}
+{% webpack_css 'aba/report_styles' %}
+{% endblock %}
+
+{% block content %}
+<div class="aba-review-detail-container">
+    <!-- Page Header -->
+    <div class="page-header">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h1><i class="fas fa-search-plus"></i> ABA Review - Build {{ build_number }}</h1>
+                <p>Detailed analysis review for build {{ build_number }}</p>
+            </div>
+            <div>
+                <a href="{% url 'aba_review_home' %}" class="btn btn-outline-light" id="back-to-list-btn">
+                    <i class="fas fa-arrow-left"></i> Back to List
+                </a>
+                <button class="btn btn-outline-light" id="export-report-btn" style="margin-left: 10px;">
+                    <i class="fas fa-download"></i> Export
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Statistics Explanation Section -->
+    <div class="section-card">
+        <h2><i class="fas fa-info-circle"></i> Classification Metrics Explanation</h2>
+        <div class="explanation-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; margin-bottom: 20px;">
+            <div class="explanation-card tp">
+                <h4><strong>TP (True Positive)</strong></h4>
+                <p>Expected: Product Issue (Category 1) <br> Actual: Product Issue (Category 1)</p>
+                <div class="metric-small success">{{ summary.tp_cnt }}</div>
+            </div>
+            <div class="explanation-card tn">
+                <h4><strong>TN (True Negative)</strong></h4>
+                <p>Expected: Non-Product Issue (Category 2/3) <br> Actual: Non-Product Issue (Category 2/3)</p>
+                <div class="metric-small success">{{ summary.tn_cnt }}</div>
+            </div>
+            <div class="explanation-card fp">
+                <h4><strong>FP (False Positive)</strong></h4>
+                <p>Expected: Non-Product Issue (Category 2/3) <br> Actual: Product Issue (Category 1)</p>
+                <div class="metric-small danger">{{ summary.fp_cnt }}</div>
+            </div>
+            <div class="explanation-card fn">
+                <h4><strong>FN (False Negative)</strong></h4>
+                <p>Expected: Product Issue (Category 1) <br> Actual: Non-Product Issue (Category 2/3)</p>
+                <div class="metric-small danger">{{ summary.fn_cnt }}</div>
+            </div>
+        </div>
+        
+        <!-- Category Legend -->
+        <div class="category-legend" style="background: #f8f9fa; padding: 15px; border-radius: 5px; margin-bottom: 20px;">
+            <h5><i class="fas fa-tags"></i> Category Legend:</h5>
+            <span class="category-badge category-1">Category 1: Product Issue</span>
+            <span class="category-badge category-2">Category 2: Automation Issue</span>
+            <span class="category-badge category-3">Category 3: Others</span>
+        </div>
+    </div>
+
+    <!-- Summary Section -->
+    <div class="section-card">
+        <h2><i class="fas fa-chart-pie"></i> Review Summary</h2>
+        {% if summary %}
+        <div class="metrics">
+            <div class="metric-card">
+                <h3>Total Tests</h3>
+                <div class="metric-value">{{ summary.total_cnt }}</div>
+            </div>
+            <div class="metric-card">
+                <h3>Reviewed</h3>
+                <div class="metric-value success">{{ total_reviewed }}</div>
+            </div>
+            <div class="metric-card">
+                <h3>No Review</h3>
+                <div class="metric-value warning">{{ summary.no_review_cnt }}</div>
+            </div>
+            <div class="metric-card">
+                <h3>Accuracy</h3>
+                <div class="metric-value {% if accuracy >= 80 %}success{% elif accuracy >= 60 %}warning{% else %}danger{% endif %}">
+                    {{ accuracy }}%
+                </div>
+            </div>
+            <div class="metric-card">
+                <h3>Precision</h3>
+                <div class="metric-value {% if precision >= 80 %}success{% elif precision >= 60 %}warning{% else %}danger{% endif %}">
+                    {{ precision }}%
+                </div>
+            </div>
+            <div class="metric-card">
+                <h3>Recall</h3>
+                <div class="metric-value {% if recall >= 80 %}success{% elif recall >= 60 %}warning{% else %}danger{% endif %}">
+                    {{ recall }}%
+                </div>
+            </div>
+            <div class="metric-card">
+                <h3>F1 Score</h3>
+                <div class="metric-value {% if f1_score >= 80 %}success{% elif f1_score >= 60 %}warning{% else %}danger{% endif %}">
+                    {{ f1_score }}%
+                </div>
+            </div>
+        </div>
+
+        <!-- Accuracy Breakdown -->
+        <div class="insights" style="margin-top: 20px;">
+            <h4><i class="fas fa-lightbulb"></i> Accuracy Analysis</h4>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-top: 15px;">
+                <div>
+                    {% with match_correct=summary.match_tp_cnt|add:summary.match_tn_cnt match_incorrect=summary.match_fp_cnt|add:summary.match_fn_cnt %}
+                    <strong>Exact Matches:</strong> {{ match_correct }} correct, {{ match_incorrect }} incorrect
+                    {% if match_correct|add:match_incorrect > 0 %}
+                    <br><em>Match Accuracy: {% widthratio match_correct match_correct|add:match_incorrect 100 %}%</em>
+                    {% endif %}
+                    {% endwith %}
+                </div>
+                <div>
+                    {% with similar_correct=summary.similar_tp_cnt|add:summary.similar_tn_cnt similar_incorrect=summary.similar_fp_cnt|add:summary.similar_fn_cnt %}
+                    <strong>Similar Matches:</strong> {{ similar_correct }} correct, {{ similar_incorrect }} incorrect
+                    {% if similar_correct|add:similar_incorrect > 0 %}
+                    <br><em>Similar Accuracy: {% widthratio similar_correct similar_correct|add:similar_incorrect 100 %}%</em>
+                    {% endif %}
+                    {% endwith %}
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="alert alert-info">
+            <i class="fas fa-info-circle"></i>
+            No summary data available for this build. Please generate a review first.
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Detailed Results Section -->
+    {% if detail_data %}
+    <div class="section-card">
+        <h2><i class="fas fa-list-alt"></i> Detailed Results</h2>
+        <p class="text-muted">Showing {{ detail_data|length }} test results with analysis details</p>
+        
+        <!-- Filter Controls -->
+        <div class="filter-container">
+            <div class="filter-group">
+                <label class="filter-label">Filter by Note Source:</label>
+                <select class="filter-select" id="note-source-filter">
+                    <option value="">All Sources</option>
+                    <option value="exact_match">Exact Match</option>
+                    <option value="similar_match">Similar Match</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label class="filter-label">Filter by Failure Type:</label>
+                <select class="filter-select" id="failure-type-filter">
+                    <option value="">All</option>
+                    <option value="repeat">Repeat</option>
+                    <option value="similar">Similar</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label class="filter-label">Filter by Category:</label>
+                <select class="filter-select" id="category-filter">
+                    <option value="">All Categories</option>
+                    <option value="1">Product Issue</option>
+                    <option value="2">Automation Issue</option>
+                    <option value="3">Others</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label class="filter-label">Filter by Test Name:</label>
+                <input type="text" class="filter-select" id="test-name-filter" placeholder="Enter test name..." style="min-width: 200px;">
+            </div>
+            <button class="filter-clear-btn" id="clear-filters">Clear Filters</button>
+        </div>
+
+        <div class="table-container">
+            <table class="data-table" id="detail-results-table">
+                <thead>
+                    <tr>
+                        <th style="width: 15%;">Test Name</th>
+                        <th style="width: 8%;">Note Source</th>
+                        <th style="width: 8%;">Failure Type</th>
+                        <th style="width: 8%;">Actual Category</th>
+                        <th style="width: 8%;">Expected Category</th>
+                        <th style="width: 20%;">Actual Note (ID, Title)</th>
+                        <th style="width: 20%;">Expected Note (ID, Title)</th>
+                        <th style="width: 8%;">Reason</th>
+                        <th style="width: 5%;">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for detail in detail_data %}
+                    <tr id="row_{{ detail.id }}" 
+                        data-note-source="{% if 'similar' in detail.note_source|lower|default:'' %}similar_match{% else %}exact_match{% endif %}" 
+                        data-raw-note-source="{{ detail.note_source|default:'unknown' }}"
+                        data-test-name="{{ detail.test_name|lower }}" 
+                        data-record-id="{{ detail.id }}"
+                        data-failure-type="{% if detail.failure_type == 3 %}similar{% elif detail.failure_type == 2 %}repeat{% else %}unknown{% endif %}"
+                        data-actual-category="{{ detail.actual_category_id|default:'' }}"
+                        data-expected-category="{{ detail.expected_category_id|default:'' }}">
+                        <td>
+                            <div class="test-name-display">
+                                <strong>{{ detail.test_name }}</strong>
+                            </div>
+                        </td>
+                        <td>
+                            <span class="status-badge 
+                                {% if 'similar' in detail.note_source|lower|default:'' %}status-pending{% else %}status-completed{% endif %}" 
+                                title="Raw Source: {{ detail.note_source|default:'Unknown' }}">
+                                {% if 'similar' in detail.note_source|lower|default:'' %}Similar Match{% else %}Exact Match{% endif %}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="status-badge 
+                                {% if detail.failure_type == 3 %}status-warning{% elif detail.failure_type == 2 %}status-info{% else %}status-secondary{% endif %}" 
+                                title="Failure Type: {{ detail.failure_type|default:'Unknown' }}">
+                                {% if detail.failure_type == 3 %}Similar{% elif detail.failure_type == 2 %}Repeat{% else %}Unknown{% endif %}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="category-badge 
+                                {% if detail.actual_category_id == 1 %}category-1{% elif detail.actual_category_id == 2 %}category-2{% elif detail.actual_category_id == 3 %}category-3{% else %}category-unknown{% endif %}" 
+                                title="Actual Category ID: {{ detail.actual_category_id|default:'Unknown' }}">
+                                {% if detail.actual_category_id == 1 %}Product Issue{% elif detail.actual_category_id == 2 %}Automation Issue{% elif detail.actual_category_id == 3 %}Others{% else %}Unknown{% endif %}
+                            </span>
+                        </td>
+                        <td>
+                            <span class="category-badge 
+                                {% if detail.expected_category_id == 1 %}category-1{% elif detail.expected_category_id == 2 %}category-2{% elif detail.expected_category_id == 3 %}category-3{% else %}category-unknown{% endif %}" 
+                                title="Expected Category ID: {{ detail.expected_category_id|default:'Unknown' }}">
+                                {% if detail.expected_category_id == 1 %}Product Issue{% elif detail.expected_category_id == 2 %}Automation Issue{% elif detail.expected_category_id == 3 %}Others{% else %}Unknown{% endif %}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="note-info">
+                                <div class="note-id">
+                                    <strong>ID:</strong> 
+                                    {% if detail.actual_note_id %}
+                                        <span class="note-id-link" title="Actual Note ID">{{ detail.actual_note_id }}</span>
+                                    {% else %}
+                                        <span class="text-muted">N/A</span>
+                                    {% endif %}
+                                </div>
+                                <div class="note-title expandable-cell">
+                                    <strong>Title:</strong>
+                                    <div class="cell-content">
+                                        {{ detail.actual_note_title|default:'N/A' }}
+                                    </div>
+                                    {% if detail.actual_note_title and detail.actual_note_title|length > 50 %}
+                                    <button class="expand-btn" onclick="toggleCellContent(this)">Show more</button>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="note-info">
+                                <div class="note-id">
+                                    <strong>ID:</strong> 
+                                    {% if detail.expected_note_id %}
+                                        <span class="note-id-link" title="Expected Note ID">{{ detail.expected_note_id }}</span>
+                                    {% else %}
+                                        <span class="text-muted">N/A</span>
+                                    {% endif %}
+                                </div>
+                                <div class="note-title expandable-cell">
+                                    <strong>Title:</strong>
+                                    <div class="cell-content">
+                                        {{ detail.expected_note_title|default:'N/A' }}
+                                    </div>
+                                    {% if detail.expected_note_title and detail.expected_note_title|length > 50 %}
+                                    <button class="expand-btn" onclick="toggleCellContent(this)">Show more</button>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="reason-display" id="reason_{{ detail.id }}">
+                                {% if detail.reason %}
+                                    <span class="reason-text" title="{{ detail.reason }}">{{ detail.reason|truncatechars:50 }}</span>
+                                {% else %}
+                                    <span class="text-muted">No reason</span>
+                                {% endif %}
+                            </div>
+                        </td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-small btn-primary" onclick="updateReason({{ detail.id }}, '{{ detail.test_name|escapejs }}')" title="Reason">
+                                    <i class="fas fa-edit"></i> Reason
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    {% else %}
+    <div class="section-card">
+        <h2><i class="fas fa-list-alt"></i> Detailed Results</h2>
+        <div class="empty-state">
+            <i class="fas fa-search"></i>
+            <h3>No Detail Data Available</h3>
+            <p>No detailed analysis results found for this build.</p>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Report Information -->
+    <div class="section-card">
+        <h2><i class="fas fa-info-circle"></i> Report Information</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px;">
+            <div class="detail-section">
+                <h4>Build Information</h4>
+                <strong>Build Number:</strong> {{ build_number }}<br>
+                {% if summary %}
+                <strong>Level ID:</strong> {{ summary.level_id|default:'N/A' }}<br>
+                <strong>Created:</strong> {{ summary.create_time_stamp|date:'Y-m-d H:i:s' }}<br>
+                <strong>Updated:</strong> {{ summary.update_time_stamp|date:'Y-m-d H:i:s' }}
+                {% endif %}
+            </div>
+            <div class="detail-section">
+                <h4>Analysis Metrics</h4>
+                <strong>Coverage:</strong> {% widthratio total_reviewed summary.total_cnt 100 %}% of tests reviewed<br>
+                <strong>Data Quality:</strong> 
+                {% if accuracy >= 90 %}Excellent
+                {% elif accuracy >= 80 %}Good
+                {% elif accuracy >= 70 %}Fair
+                {% else %}Needs Improvement{% endif %}<br>
+                <strong>Total Records:</strong> {{ detail_data|length|default:0 }}
+            </div>
+            <div class="detail-section">
+                <h4>Actions</h4>
+                <a href="{% url 'aba_review_home' %}" class="btn btn-small">
+                    <i class="fas fa-list"></i> View All Reviews
+                </a><br><br>
+                <button class="btn btn-small" onclick="window.print()">
+                    <i class="fas fa-print"></i> Print Report
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Test Detail Modal -->
+<div id="test-detail-modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h3 class="modal-title">Test Detail Information</h3>
+        <div id="modal-body">
+            <!-- Content will be populated by JavaScript -->
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% load webpack_assets %}
+{% webpack_js 'aba/review/detail' %}
+<script>
+// Additional JavaScript for detail page functionality
+function toggleCellContent(button) {
+    const cellContent = button.previousElementSibling;
+    const isExpanded = cellContent.classList.contains('expanded');
+    
+    if (isExpanded) {
+        cellContent.classList.remove('expanded');
+        button.textContent = 'Show more';
+    } else {
+        cellContent.classList.add('expanded');
+        button.textContent = 'Show less';
+    }
+}
+
+function updateReason(recordId, testName) {
+    const modal = document.getElementById('test-detail-modal');
+    const modalBody = document.getElementById('modal-body');
+    
+    // Get current reason if it exists
+    const currentReasonElement = document.querySelector(`#reason_${recordId} .reason-text`);
+    const currentReason = currentReasonElement ? currentReasonElement.getAttribute('title') || currentReasonElement.textContent : '';
+    
+    modalBody.innerHTML = `
+        <div class="detail-section">
+            <h4>Update Reason for Test</h4>
+            <strong>Test Name:</strong> ${testName}<br>
+            <strong>Record ID:</strong> ${recordId}<br>
+            <strong>Build:</strong> {{ build_number|escapejs  }}
+            <form id="update-reason-form" style="margin-top: 20px;">
+                <div class="form-group">
+                    <label for="reason-input">Reason:</label>
+                    <textarea id="reason-input" class="form-control" rows="4" 
+                              placeholder="Enter the reason for this test failure...">${currentReason}</textarea>
+                    <small class="form-text text-muted">Describe the reason for the test failure or issue.</small>
+                </div>
+                <div class="form-actions" style="margin-top: 20px;">
+                    <button type="button" class="btn btn-primary" onclick="saveReason(${recordId})">Save Reason</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal()" style="margin-left: 10px;">Cancel</button>
+                </div>
+            </form>
+        </div>
+    `;
+    
+    modal.style.display = 'block';
+    
+    // Focus on the textarea
+    setTimeout(() => {
+        document.getElementById('reason-input').focus();
+    }, 100);
+}
+
+async function saveReason(recordId) {
+    const reasonInput = document.getElementById('reason-input');
+    const reason = reasonInput.value.trim();
+    
+    if (!reason) {
+        alert('Please enter a reason.');
+        return;
+    }
+    
+    // Show loading state
+    const saveBtn = document.querySelector('.btn-primary');
+    const originalText = saveBtn.textContent;
+    saveBtn.textContent = 'Saving...';
+    saveBtn.disabled = true;
+    
+    try {
+        const response = await fetch('/aba/review/api/reason/update/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': getCsrfToken()
+            },
+            body: JSON.stringify({
+                id: recordId,
+                reason: reason,
+                build_number: '{{ build_number|escapejs }}'
+            })
+        });
+        
+        const data = await response.json();
+        
+        if (data.success) {
+            // Update the reason display in the table
+            updateReasonDisplay(recordId, reason);
+            
+            alert('Reason saved successfully!');
+            closeModal();
+        } else {
+            alert('Error: ' + (data.error || 'Failed to save reason'));
+        }
+    } catch (error) {
+        console.error('Error saving reason:', error);
+        alert('Error saving reason. Please try again.');
+    } finally {
+        // Restore button state
+        saveBtn.textContent = originalText;
+        saveBtn.disabled = false;
+    }
+}
+
+function updateReasonDisplay(recordId, reason) {
+    const reasonContainer = document.getElementById(`reason_${recordId}`);
+    if (reasonContainer) {
+        if (reason && reason.trim()) {
+            // Create the reason text with proper escaping
+            const displayText = reason.length > 50 ? reason.substring(0, 50) + '...' : reason;
+            const escapedReason = reason.replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+            reasonContainer.innerHTML = `<span class="reason-text" title="${escapedReason}">${displayText}</span>`;
+        } else {
+            reasonContainer.innerHTML = '<span class="text-muted">No reason</span>';
+        }
+    }
+}
+
+function getCsrfToken() {
+    const token = document.querySelector('[name=csrfmiddlewaretoken]');
+    return token ? token.value : '';
+}
+
+function closeModal() {
+    document.getElementById('test-detail-modal').style.display = 'none';
+}
+
+// Filter functionality
+document.addEventListener('DOMContentLoaded', function() {
+    const noteSourceFilter = document.getElementById('note-source-filter');
+    const failureTypeFilter = document.getElementById('failure-type-filter');
+    const categoryFilter = document.getElementById('category-filter');
+    const testNameFilter = document.getElementById('test-name-filter');
+    const clearFiltersBtn = document.getElementById('clear-filters');
+    const table = document.getElementById('detail-results-table');
+    
+    if (noteSourceFilter && failureTypeFilter && categoryFilter && testNameFilter && table) {
+        function applyFilters() {
+            const sourceValue = noteSourceFilter.value.toLowerCase();
+            const failureTypeValue = failureTypeFilter.value.toLowerCase();
+            const categoryValue = categoryFilter.value;
+            const nameValue = testNameFilter.value.toLowerCase();
+            const rows = table.querySelectorAll('tbody tr');
+            
+            rows.forEach(row => {
+                const noteSource = row.dataset.noteSource; // This is now 'exact_match' or 'similar_match'
+                const failureType = row.dataset.failureType; // This is now 'repeat', 'similar', or 'unknown'
+                const actualCategory = row.dataset.actualCategory;
+                const expectedCategory = row.dataset.expectedCategory;
+                const testName = row.dataset.testName;
+                
+                // Filter logic for grouped note sources
+                let sourceMatch = true;
+                if (sourceValue) {
+                    if (sourceValue === 'exact_match') {
+                        sourceMatch = noteSource === 'exact_match';
+                    } else if (sourceValue === 'similar_match') {
+                        sourceMatch = noteSource === 'similar_match';
+                    } else {
+                        sourceMatch = noteSource.includes(sourceValue);
+                    }
+                } else {
+                    sourceMatch = true; // Show all if no filter selected
+                }
+                
+                // Filter logic for failure type
+                let failureTypeMatch = true;
+                if (failureTypeValue) {
+                    if (failureTypeValue === 'repeat') {
+                        failureTypeMatch = failureType === 'repeat';
+                    } else if (failureTypeValue === 'similar') {
+                        failureTypeMatch = failureType === 'similar';
+                    } else {
+                        failureTypeMatch = failureType.includes(failureTypeValue);
+                    }
+                } else {
+                    failureTypeMatch = true; // Show all if no filter selected
+                }
+                
+                // Filter logic for category (matches either actual or expected category)
+                let categoryMatch = true;
+                if (categoryValue) {
+                    categoryMatch = actualCategory === categoryValue || expectedCategory === categoryValue;
+                } else {
+                    categoryMatch = true; // Show all if no filter selected
+                }
+                
+                const nameMatch = !nameValue || testName.includes(nameValue);
+                
+                if (sourceMatch && failureTypeMatch && categoryMatch && nameMatch) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        }
+        
+        noteSourceFilter.addEventListener('change', applyFilters);
+        failureTypeFilter.addEventListener('change', applyFilters);
+        categoryFilter.addEventListener('change', applyFilters);
+        testNameFilter.addEventListener('input', applyFilters);
+        
+        clearFiltersBtn.addEventListener('click', function() {
+            noteSourceFilter.value = '';
+            failureTypeFilter.value = '';
+            categoryFilter.value = '';
+            testNameFilter.value = '';
+            applyFilters();
+        });
+    }
+});
+
+// Close modal when clicking outside of it
+window.onclick = function(event) {
+    const modal = document.getElementById('test-detail-modal');
+    if (event.target === modal) {
+        modal.style.display = 'none';
+    }
+}
+</script>
+{% endblock %}

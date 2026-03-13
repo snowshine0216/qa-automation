@@ -1,0 +1,638 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Customer Defect Analysis{% endblock %}
+
+{% block extra_css %}
+{% load webpack_assets %}
+{% webpack_css 'jira/customer_defects' %}
+<meta name="csrf-token" content="{{ csrf_token }}">
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <!-- Main Content -->
+        <div class="col-md-8">
+            <!-- Header Section -->
+            <div class="header-section">
+                <h1 class="mb-0 text-primary">
+                    <i class="fas fa-bug"></i> Customer Defect Analysis
+                </h1>
+                <p class="lead">Automated defect identification and owner assignment</p>
+            </div>
+
+            <!-- Category Selection and Controls -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0" style="color: white;">
+                        <i class="fas fa-sliders-h"></i> Analysis Configuration
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <label class="form-label">Category Selection</label>
+                            <select class="form-select" id="categorySelect" multiple size="4">
+                                <option value="all" selected>All Categories</option>
+                                <option value="unscheduled">Unscheduled Defects</option>
+                                <option value="urgent_research">Urgent Research</option>
+                                <option value="future_release">Future Release</option>
+                                <option value="requires_rca">Requires RCA</option>
+                            </select>
+                            <small class="form-text text-muted">Hold Ctrl/Cmd to select multiple categories</small>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="form-check form-switch mb-3">
+                                <input class="form-check-input" type="checkbox" id="forceRefreshCheck">
+                                <label class="form-check-label" for="forceRefreshCheck">
+                                    Force Refresh (Bypass Cache)
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="d-grid">
+                        <button class="btn btn-primary btn-lg" id="startAnalysisBtn">
+                            <i class="fas fa-play"></i> Start Analysis
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Console Panel -->
+        <div class="col-md-4">
+            {% include 'components/console-panel.html' with title='Console' %}
+        </div>
+    </div>
+
+    <!-- Defect Analysis Results Section -->
+    <div class="row mt-4" id="completedDefectsSection" style="display: none;">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 text-white">
+                            <i class="fas fa-list-check me-2"></i>Defect Analysis Results
+                        </h5>
+                        <div class="d-flex gap-2">
+                            <select class="form-select form-select-sm" id="completedOwnerFilter" style="width: 200px;">
+                                <option value="">All Proposed Owners</option>
+                                <option value="unassigned">Unassigned</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <!-- Category Tabs -->
+                    <ul class="nav nav-tabs mb-3" id="completedCategoryTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="completed-all-tab" data-bs-toggle="tab" 
+                                    data-bs-target="#completed-all-panel" data-category="all" type="button" role="tab">
+                                All <span class="badge bg-primary ms-1" id="completed-count-all">0</span>
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="completed-unscheduled-tab" data-bs-toggle="tab" 
+                                    data-bs-target="#completed-unscheduled-panel" data-category="unscheduled" type="button" role="tab">
+                                Unscheduled <span class="badge bg-secondary ms-1" id="completed-count-unscheduled">0</span>
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="completed-urgent-tab" data-bs-toggle="tab" 
+                                    data-bs-target="#completed-urgent_research-panel" data-category="urgent_research" type="button" role="tab">
+                                Urgent Research <span class="badge bg-warning ms-1" id="completed-count-urgent_research">0</span>
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="completed-future-tab" data-bs-toggle="tab" 
+                                    data-bs-target="#completed-future_release-panel" data-category="future_release" type="button" role="tab">
+                                Future Release <span class="badge bg-info ms-1" id="completed-count-future_release">0</span>
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="completed-rca-tab" data-bs-toggle="tab" 
+                                    data-bs-target="#completed-requires_rca-panel" data-category="requires_rca" type="button" role="tab">
+                                Requires RCA <span class="badge bg-danger ms-1" id="completed-count-requires_rca">0</span>
+                            </button>
+                        </li>
+                    </ul>
+
+                    <!-- Tab Content -->
+                    <div class="tab-content" id="completedCategoryTabContent">
+                        <!-- All Tab -->
+                        <div class="tab-pane fade show active" id="completed-all-panel" role="tabpanel">
+                            <div class="table-responsive">
+                                <table class="table table-hover completed-defect-table" id="completedDefectsTable-all">
+                                    <thead>
+                                        <tr>
+                                            <th class="col-issue-key">Issue Key</th>
+                                            <th class="col-summary">Summary</th>
+                                            <th class="col-affected-customers">Affected Customers</th>
+                                            <th class="col-category">Category</th>
+                                            <th class="col-priority">Priority</th>
+                                            <th class="col-status">Status</th>
+                                            <th class="col-owner">Proposed Owner</th>
+                                            <th class="col-actions">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Unscheduled Tab -->
+                        <div class="tab-pane fade" id="completed-unscheduled-panel" role="tabpanel">
+                            <div class="table-responsive">
+                                <table class="table table-hover completed-defect-table" id="completedDefectsTable-unscheduled">
+                                    <thead>
+                                        <tr>
+                                            <th class="col-issue-key">Issue Key</th>
+                                            <th class="col-summary">Summary</th>
+                                            <th class="col-affected-customers">Affected Customers</th>
+                                            <th class="col-priority">Priority</th>
+                                            <th class="col-status">Status</th>
+                                            <th class="col-owner">Proposed Owner</th>
+                                            <th class="col-actions">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Urgent Research Tab -->
+                        <div class="tab-pane fade" id="completed-urgent_research-panel" role="tabpanel">
+                            <div class="table-responsive">
+                                <table class="table table-hover completed-defect-table" id="completedDefectsTable-urgent_research">
+                                    <thead>
+                                        <tr>
+                                            <th class="col-issue-key">Issue Key</th>
+                                            <th class="col-summary">Summary</th>
+                                            <th class="col-affected-customers">Affected Customers</th>
+                                            <th class="col-priority">Priority</th>
+                                            <th class="col-status">Status</th>
+                                            <th class="col-owner">Proposed Owner</th>
+                                            <th class="col-actions">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Future Release Tab -->
+                        <div class="tab-pane fade" id="completed-future_release-panel" role="tabpanel">
+                            <div class="table-responsive">
+                                <table class="table table-hover completed-defect-table" id="completedDefectsTable-future_release">
+                                    <thead>
+                                        <tr>
+                                            <th class="col-issue-key">Issue Key</th>
+                                            <th class="col-summary">Summary</th>
+                                            <th class="col-affected-customers">Affected Customers</th>
+                                            <th class="col-priority">Priority</th>
+                                            <th class="col-status">Status</th>
+                                            <th class="col-owner">Proposed Owner</th>
+                                            <th class="col-actions">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Requires RCA Tab -->
+                        <div class="tab-pane fade" id="completed-requires_rca-panel" role="tabpanel">
+                            <!-- Single Issue RCA Generation Input -->
+                            <div class="card mb-3 border-success" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);">
+                                <div class="card-body py-3">
+                                    <div class="mb-2">
+                                        <label for="singleIssueIdInput" class="form-label mb-1">
+                                            <strong><i class="fas fa-ticket-alt me-1"></i>Jira Issue ID</strong>
+                                        </label>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <div>
+                                            <input 
+                                                type="text" 
+                                                class="form-control" 
+                                                id="singleIssueIdInput" 
+                                                placeholder="e.g., BCIN-123"
+                                                maxlength="20"
+                                                style="font-family: 'Courier New', monospace; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; min-width: 250px;"
+                                            >
+                                        </div>
+                                        <div>
+                                            <button class="btn btn-success" id="singleGenerateRcaBtn">
+                                                <i class="fas fa-magic me-1"></i>Generate RCA
+                                            </button>
+                                        </div>
+                                    </div>
+                                    <small class="form-text text-muted mt-1 d-block">
+                                        Enter the Jira issue key to generate RCA content
+                                    </small>
+                                </div>
+                            </div>
+                            
+                            <div class="table-responsive">
+                                <table class="table table-hover completed-defect-table" id="completedDefectsTable-requires_rca">
+                                    <thead>
+                                        <tr>
+                                            <th class="col-issue-key">Issue Key</th>
+                                            <th class="col-summary">Summary</th>
+                                            <th class="col-affected-customers">Affected Customers</th>
+                                            <th class="col-priority">Priority</th>
+                                            <th class="col-status">Status</th>
+                                            <th class="col-owner">Proposed Owner</th>
+                                            <th class="col-actions">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Results Section with Tabs -->
+    <div class="row mt-4" id="resultsSection" style="display: none;">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0 text-white">
+                            <i class="fas fa-list-check me-2"></i>Defect Analysis Results
+                        </h5>
+                        <div class="d-flex gap-2">
+                            <select class="form-select form-select-sm" id="ownerFilter" style="width: 200px;">
+                                <option value="">All Proposed Owners</option>
+                                <option value="unassigned">Unassigned</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <!-- Category Tabs -->
+                    <ul class="nav nav-tabs mb-3" id="categoryTabs" role="tablist">
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link active" id="all-tab" data-bs-toggle="tab" 
+                                    data-bs-target="#all-panel" type="button" role="tab">
+                                All <span class="badge bg-primary ms-1" id="count-all">0</span>
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="unscheduled-tab" data-bs-toggle="tab" 
+                                    data-bs-target="#unscheduled-panel" type="button" role="tab">
+                                Unscheduled <span class="badge bg-secondary ms-1" id="count-unscheduled">0</span>
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="urgent-tab" data-bs-toggle="tab" 
+                                    data-bs-target="#urgent_research-panel" type="button" role="tab">
+                                Urgent Research <span class="badge bg-warning ms-1" id="count-urgent_research">0</span>
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="future-tab" data-bs-toggle="tab" 
+                                    data-bs-target="#future_release-panel" type="button" role="tab">
+                                Future Release <span class="badge bg-info ms-1" id="count-future_release">0</span>
+                            </button>
+                        </li>
+                        <li class="nav-item" role="presentation">
+                            <button class="nav-link" id="rca-tab" data-bs-toggle="tab" 
+                                    data-bs-target="#requires_rca-panel" type="button" role="tab">
+                                Requires RCA <span class="badge bg-danger ms-1" id="count-requires_rca">0</span>
+                            </button>
+                        </li>
+                    </ul>
+
+                    <!-- Tab Content -->
+                    <div class="tab-content" id="categoryTabContent">
+                        <!-- All Tab -->
+                        <div class="tab-pane fade show active" id="all-panel" role="tabpanel">
+                            <div class="table-responsive">
+                                <table class="table table-hover defect-table" id="defectsTable-all">
+                                    <thead>
+                                        <tr>
+                                            <th>Issue Key</th>
+                                            <th>Summary</th>
+                                            <th>Category</th>
+                                            <th>Priority</th>
+                                            <th>Status</th>
+                                            <th>Proposed Owner</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Unscheduled Tab -->
+                        <div class="tab-pane fade" id="unscheduled-panel" role="tabpanel">
+                            <div class="table-responsive">
+                                <table class="table table-hover defect-table" id="defectsTable-unscheduled">
+                                    <thead>
+                                        <tr>
+                                            <th>Issue Key</th>
+                                            <th>Summary</th>
+                                            <th>Category</th>
+                                            <th>Priority</th>
+                                            <th>Status</th>
+                                            <th>Proposed Owner</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Urgent Research Tab -->
+                        <div class="tab-pane fade" id="urgent_research-panel" role="tabpanel">
+                            <div class="table-responsive">
+                                <table class="table table-hover defect-table" id="defectsTable-urgent_research">
+                                    <thead>
+                                        <tr>
+                                            <th>Issue Key</th>
+                                            <th>Summary</th>
+                                            <th>Category</th>
+                                            <th>Priority</th>
+                                            <th>Status</th>
+                                            <th>Proposed Owner</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Future Release Tab -->
+                        <div class="tab-pane fade" id="future_release-panel" role="tabpanel">
+                            <div class="table-responsive">
+                                <table class="table table-hover defect-table" id="defectsTable-future_release">
+                                    <thead>
+                                        <tr>
+                                            <th>Issue Key</th>
+                                            <th>Summary</th>
+                                            <th>Category</th>
+                                            <th>Priority</th>
+                                            <th>Status</th>
+                                            <th>Proposed Owner</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- Requires RCA Tab -->
+                        <div class="tab-pane fade" id="requires_rca-panel" role="tabpanel">
+                            <div class="table-controls mb-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <button class="btn btn-sm btn-primary" id="updateAllRcaBtn">
+                                            <i class="fas fa-refresh"></i> Update All Selected
+                                        </button>
+                                        <span class="text-muted ms-2" id="selectedRcaCount">0 selected</span>
+                                    </div>
+
+                                </div>
+                            </div>
+                            
+                            <div class="table-responsive">
+                                <table class="table table-hover defect-table" id="defectsTable-requires_rca">
+                                    <thead>
+                                        <tr>
+                                            <th style="width: 40px;">
+                                                <input type="checkbox" id="selectAllRca" class="form-check-input">
+                                            </th>
+                                            <th>Issue Key</th>
+                                            <th>Summary</th>
+                                            <th>Category</th>
+                                            <th>Priority</th>
+                                            <th>Status</th>
+                                            <th>Proposed Owner</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Job History Section -->
+    <div class="row mt-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-history me-2"></i>Job History (Recent 3 Jobs)
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="reportsTable">
+                            <thead>
+                                <tr>
+                                    <th>Job ID</th>
+                                    <th>Category</th>
+                                    <th>Status</th>
+                                    <th>Defects (Total/Processed)</th>
+                                    <th>Created At</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td colspan="5" class="text-center text-muted">Loading job history...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Defect Details Modal -->
+<div class="modal fade" id="defectDetailsModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Defect Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="defectDetailsContent">
+                    <!-- Content will be loaded dynamically -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Edit Owner Modal -->
+<div class="modal fade" id="editOwnerModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Edit Proposed Owner</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="form-label"><strong>Issue Key:</strong></label>
+                    <div id="editOwnerIssueKey" class="form-control-plaintext"></div>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label"><strong>Current Owner:</strong></label>
+                    <div id="editOwnerCurrent" class="form-control-plaintext"></div>
+                </div>
+                <div class="mb-3">
+                    <label for="editOwnerSelect" class="form-label"><strong>New Proposed Owner:</strong></label>
+                    <select class="form-select" id="editOwnerSelect">
+                        <option value="">Select Owner...</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="saveOwnerBtn">
+                    <span class="btn-text">Save</span>
+                    <span class="spinner-border spinner-border-sm d-none" role="status"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- RCA Generation Modal -->
+<div class="modal fade" id="rcaGenerationModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-robot"></i> Generated RCA Content
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Single issue RCA editor -->
+                <div id="singleRcaEditor" style="display: none;">
+                    <div class="mb-3">
+                        <label class="form-label"><strong>Issue:</strong></label>
+                        <div id="rcaIssueKey" class="form-control-plaintext"></div>
+                    </div>
+                    <div class="mb-3">
+                        <label for="rcaContentEditor" class="form-label"><strong>RCA Content:</strong></label>
+                        <textarea 
+                            class="form-control" 
+                            id="rcaContentEditor" 
+                            rows="10"
+                            placeholder="Generated RCA content will appear here..."
+                        ></textarea>
+                        <small class="form-text text-muted">You can edit the generated content before updating Jira</small>
+                    </div>
+                    <div class="mb-3">
+                        <label for="rcaLabelsInput" class="form-label">
+                            <strong>Labels (Optional):</strong>
+                        </label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            id="rcaLabelsInput" 
+                            placeholder="e.g., xuyin_q1_rca, high_priority, q1_2026"
+                            maxlength="1000"
+                        >
+                        <small class="form-text text-muted">
+                            Add labels to tag this issue. Separate multiple labels with commas.
+                            Use letters, numbers, underscores, or hyphens only.
+                        </small>
+                    </div>
+                </div>
+                
+                <!-- Batch RCA editor -->
+                <div id="batchRcaEditor" style="display: none;">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i>
+                        Review and edit RCA content for each issue below. Click "Update All" to save to Jira.
+                    </div>
+                    <div id="batchRcaList"></div>
+                </div>
+                
+                <!-- Progress indicator -->
+                <div id="rcaProgressIndicator" style="display: none;">
+                    <div class="text-center py-4">
+                        <div class="spinner-border text-primary mb-3" role="status">
+                            <span class="visually-hidden">Loading...</span>
+                        </div>
+                        <div id="rcaProgressText">Generating RCA content...</div>
+                        <div class="progress mt-3" style="height: 20px;">
+                            <div 
+                                class="progress-bar progress-bar-striped progress-bar-animated" 
+                                id="rcaProgressBar" 
+                                role="progressbar" 
+                                style="width: 0%"
+                            ></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="updateRcaBtn">
+                    <span class="btn-text">Update Jira</span>
+                    <span class="spinner-border spinner-border-sm d-none" role="status"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<!-- Simple test to verify JavaScript works -->
+<script>
+console.log('✅ INLINE SCRIPT IN extra_js BLOCK IS EXECUTING!');
+console.log('Document ready state:', document.readyState);
+console.log('Page loaded at:', new Date().toISOString());
+
+// Check if webpack scripts are in the DOM
+setTimeout(() => {
+  const scripts = Array.from(document.querySelectorAll('script[src]'));
+  console.log('📋 All script tags:', scripts.length);
+  scripts.forEach(s => console.log('  -', s.src));
+  
+  const runtime = document.querySelector('script[src*="runtime.js"]');
+  console.log('🔍 Runtime script found:', !!runtime);
+  
+  if (runtime) {
+    console.log('   Runtime src:', runtime.src);
+    console.log('   Runtime loaded:', runtime.readyState || 'unknown');
+  }
+  
+  console.log('🔧 Webpack initialized:', typeof __webpack_require__ !== 'undefined');
+}, 1000);
+</script>
+
+{% load webpack_assets %}
+{% webpack_js 'jira/customer-defects/main' False %}
+{% endblock %}

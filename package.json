@@ -1,0 +1,28 @@
+{
+  "name": "qanalyst-frontend",
+  "version": "1.0.0",
+  "description": "Frontend build system for Quality Analyst application",
+  "private": true,
+  "scripts": {
+    "build": "webpack --mode production",
+    "build:dev": "webpack --mode development",
+    "watch": "webpack --mode development --watch",
+    "clean": "rm -rf static/dist"
+  },
+  "keywords": ["django", "webpack", "quality-management"],
+  "author": "Quality Analyst Team",
+  "license": "MIT",
+  "devDependencies": {
+    "webpack": "^5.89.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-manifest-plugin": "^5.0.0",
+    "mini-css-extract-plugin": "^2.7.6",
+    "terser-webpack-plugin": "^5.3.9",
+    "css-loader": "^6.8.1",
+    "css-minimizer-webpack-plugin": "^5.0.1"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

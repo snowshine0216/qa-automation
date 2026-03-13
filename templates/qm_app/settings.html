@@ -1,0 +1,228 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Settings - Quality Management Dashboard{% endblock %}
+
+{% block extra_css %}
+<style>
+.settings-tabs .nav-link {
+    color: #495057;
+    border: 1px solid transparent;
+    border-radius: 0.375rem;
+    margin-bottom: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.settings-tabs .nav-link:hover {
+    background-color: #f8f9fa;
+    color: #0d6efd;
+}
+
+.settings-tabs .nav-link.active {
+    background-color: #0d6efd;
+    color: white;
+    border-color: #0d6efd;
+}
+
+.settings-section {
+    background: #f8f9fa;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border: 1px solid #e9ecef;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 mb-0">
+                <i class="fas fa-cog text-primary me-2"></i>
+                Settings
+            </h1>
+            <p class="text-muted mb-0">Manage system configuration and users</p>
+        </div>
+    </div>
+    
+    <!-- Main Settings Tabs -->
+    <div class="row">
+        <div class="col-md-3">
+            <div class="nav flex-column nav-pills settings-tabs" role="tablist">
+                <a class="nav-link {% if not request.GET.tab or request.GET.tab == 'jenkins' %}active{% endif %}" 
+                   href="{% url 'settings' %}?tab=jenkins&server_type={{ server_type }}">
+                    <i class="fas fa-server me-2"></i>
+                    Jenkins Configuration
+                </a>
+                {% if request.user.profile.can_manage_users %}
+                <a class="nav-link {% if request.GET.tab == 'users' %}active{% endif %}" 
+                   href="{% url 'user_management' %}">
+                    <i class="fas fa-users me-2"></i>
+                    User Management
+                </a>
+                <a class="nav-link {% if request.GET.tab == 'security' %}active{% endif %}" 
+                   href="{% url 'login_attempts' %}">
+                    <i class="fas fa-shield-alt me-2"></i>
+                    Security & Logs
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        
+        <div class="col-md-9">
+            {% if not request.GET.tab or request.GET.tab == 'jenkins' %}
+            <!-- Jenkins Settings Tab Content -->
+            <div class="settings-section">
+                <h5 class="mb-3">
+                    <i class="fas fa-server text-primary me-2"></i>
+                    Jenkins Server Configuration
+                </h5>
+                <div class="nav nav-pills mb-3" role="tablist">
+                    {% for type in server_types %}
+                    <a class="nav-link {% if type == server_type %}active{% endif %}" 
+                       href="{% url 'settings' %}?tab=jenkins&server_type={{ type }}">
+                        {{ type|title }} Server
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+            {% if messages %}
+            <div class="messages">
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}">
+                    {{ message }}
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Cache Management</h5>
+                </div>
+                <div class="card-body">
+                    <p>Clear all Redis cache and database job information for the <strong>{{ server_type|title }}</strong> server.</p>
+                    <form method="post" action="{% url 'clear_cache' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="server_type" value="{{ server_type }}">
+                        <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#clearCacheModal">
+                            <i class="bi bi-trash"></i> Clear Cache and Job Data
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="card mb-4">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Sync Schedule</h5>
+                </div>
+                <div class="card-body">
+                    <p>Configure when to automatically fetch data from the <strong>{{ server_type|title }}</strong> Jenkins server.</p>
+                    <form method="post" action="{% url 'update_cron_schedule' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="server_type" value="{{ server_type }}">
+                        
+                        <div class="mb-3">
+                            <label for="cron_schedule" class="form-label">Cron Schedule</label>
+                            <input type="text" class="form-control" id="cron_schedule" name="cron_schedule" 
+                                  value="{{ server.cron_schedule }}" placeholder="0 1 * * 3">
+                            <div class="form-text">
+                                Enter a cron expression to define when to fetch data from Jenkins.<br>
+                                Default: <code>0 1 * * 3</code> (Every Wednesday at 1 AM)<br>
+                                Format: <code>minute hour day-of-month month day-of-week</code>
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Save Schedule</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">View Settings</h5>
+                </div>
+                <div class="card-body">
+                    <p>Configure which Jenkins views should be included or excluded when fetching jobs.</p>
+                    <form method="post" action="{% url 'update_view_settings' %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="server_type" value="{{ server_type }}">
+                        
+                        <div class="mb-3">
+                            <label for="included_views" class="form-label">Included Views</label>
+                            <textarea class="form-control" id="included_views" name="included_views" rows="3" 
+                                      placeholder="Enter comma-separated view names to include">{{ view_settings.included_views }}</textarea>
+                            <div class="form-text">Leave empty to include all views. Otherwise, only the specified views will be included.</div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="excluded_views" class="form-label">Excluded Views</label>
+                            <textarea class="form-control" id="excluded_views" name="excluded_views" rows="3" 
+                                      placeholder="Enter comma-separated view names to exclude">{{ view_settings.excluded_views }}</textarea>
+                            <div class="form-text">Specify view names to exclude. These will override included views.</div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="excluded_jobs" class="form-label">Excluded Jobs</label>
+                            <textarea class="form-control" id="excluded_jobs" name="excluded_jobs" rows="3" 
+                                      placeholder="Enter comma-separated job names to exclude">{{ view_settings.excluded_jobs }}</textarea>
+                            <div class="form-text">Specify job names to exclude. These jobs will not be shown in any view.</div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Save View Settings</button>
+                    </form>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Clear Cache Confirmation Modal -->
+<div class="modal fade" id="clearCacheModal" tabindex="-1" aria-labelledby="clearCacheModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-danger text-white">
+                <h5 class="modal-title" id="clearCacheModalLabel">Confirm Cache Clearing</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="mb-0">
+                    <strong>Warning:</strong> This will delete all cached data and job information for the 
+                    <strong>{{ server_type|title }}</strong> server from both Redis cache and the database.
+                </p>
+                <p class="mt-3">
+                    This action cannot be undone. Are you sure you want to continue?
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <form method="post" action="{% url 'clear_cache' %}" id="clearCacheForm">
+                    {% csrf_token %}
+                    <input type="hidden" name="server_type" value="{{ server_type }}">
+                    <button type="submit" class="btn btn-danger" id="clearCacheBtn">Yes, Clear Cache & Data</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Disable the Clear Cache button after click to prevent multiple submissions
+    document.addEventListener('DOMContentLoaded', function() {
+        const clearCacheForm = document.getElementById('clearCacheForm');
+        const clearCacheBtn = document.getElementById('clearCacheBtn');
+        
+        if (clearCacheForm && clearCacheBtn) {
+            clearCacheForm.addEventListener('submit', function() {
+                // Disable button and change text to indicate loading
+                clearCacheBtn.disabled = true;
+                clearCacheBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Processing...';
+            });
+        }
+    });
+</script>
+{% endblock %} 

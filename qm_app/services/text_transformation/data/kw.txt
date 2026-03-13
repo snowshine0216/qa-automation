@@ -1,0 +1,722 @@
+Bite Pair Encoding : mint a new symbol (decreasing the length / increasing the symbol size)
+tokenization: converting raw texts into a series of tokens
+gpt4: use c100k_base: 100,277 symols
+neural network training
+prupose: model the statistical relationships of how these tokens follow each other in the sequence
+methods: take a token window (long would be computationally expensive). and predict the token comes next in the sequence
+context(a series of tokens) -> neural network -> prediction(probabilities of next token)
+inference: generate a new data from the model
+sochasitc
+these parameters fixed by pre-training is a compression of internet . not a loss less compression, but a lossy compression
+post-train: sft datasets
+vague recollection vs working memory:
+knowledge in the parameters == vauge recollection
+knowledge in the context window == working memory (in-context learning)
+knowledge of self
+it has no persistence of itself
+it has no sense of self
+it's token tumblers follows statistic regualrity
+models needs token to think. avoid let model to sovel problem in a single token
+for each token only a finite compute there
+not make a too big a leap for any token
+not good at computational tasks / count / spelling ralated work. Should lean on the tool
+they are on par
+thinking models, overkill knowledge based question
+realm , swiss cheese, human to robot ratio
+workflow of asking chatgpt
+chopped up to tokens (tiktokenizer)
+conversation protocol / format
+token sequence (a one dimensional token sequence under the hood)
+got appending tokens (like token auto compleete)
+why are the tokens this model responding with
+shift gears: pre-trained stage (knowledge acquisition from the internet)
+just a neural network simuulation of a data labeler at openai
+coganitive differences
+a swiss cheese capabilites
+upsides / downsides / shortcommings
+----------------------------------------------------
+
+if it rings true of RLHF models 听起来可信
+cover the whole spectrum 覆盖整个范围
+keep the human in the loop
+probe the boundry
+best thing -> short lived
+massive boosts and wins
+curate (对内容进行精心的筛选, 改造) , fuse
+a meta prompt , make another model to do this
+mind space
+eak out / draw out
+externalize your brain
+having an education in the thing is really a good way to descirbe the thing
+nooks and crannies 各个角落
+---------------------------------------------
+
+source: https://cdn.openai.com/pdf/6a2631dc-783e-479b-b1a4-af0cfbd38630/how-openai-uses-codex.pdf
+
+anecdotes: 轶事 趣闻
+code understanding
+Where is the authentication logic implemented in this repo?
+Summarize how requests flow through this service from entrypoint to response.
+Which modules interact with [insert module name] and how are failures handled?
+refactoring and migrations
+Split this file into separate modules by concern and generate tests for each one.
+Convert all callback-based database access to async/await
+performance optimizations
+Optimize this loop for memory efficiency and explain why your version is faster.
+Find repeated expensive operations in this request handler and suggest caching opportunities.
+Suggest a faster way to batch DB queries in this function.
+imporving test coverages
+Write unit tests for this function, including edge cases and failure paths.
+Generate a property-based test for this sorting utility.
+Extend this test file to cover missing scenarios around null inputs and invalid states.
+Increasing development velocity (scaffold boilerplate)
+Scaffold a new API route for POST /events with basic validation and logging.
+Generate a telemetry hook for tracking success/failure of the new onboarding flow, using this template [insert example of your telemetry code].
+Create a stub implementation based on this spec: [insert spec or product feedback].
+staying in flow
+generate a plan to refactor this service and split into smaller modules
+stub out (搭建框架) the retry logic and add a TODO - I'll fill in the backoff logic later
+Summarzie this file so I can pick up where I left off tomorrow
+Exploration and ideation
+How would this work if the system were event-driven instead of request/response
+Find all modules that manually build SQL strings instead of using our query builder
+Rewrite this in a more functional style, avoid mutation and side effects.
+Others:
+Implement this the same way it’s done in [module X]
+be given room to iterate
+tangential ideas (side thoughts related to the main topic but not central)
+incidental fixes (small, opportunisitc repairs made while doing a main task)
+know quirks
+-------------------------------
+
+Context windows
+primacy/recency bias (recency ends up still being strong) 首位/近因偏差
+Lost-in-the-middle effect
+--------------------------------
+
+lingua franca: 通用语言. (franca: 拉丁语, 法兰克的)
+MCP has become the lingua franca for allowing LLMs to interact with the real-world
+k-shot prompting: ideal for tasks that don't have too many reasoing steps (1, 3, 5 some empirical(实证的) results justify these numbers, 覆盖边界, 异常 与常见坑)
+主要通过少量高质量示例把输出的“格式、风格、命名约定、API用法”等模式灌输给模型
+best for domain-specific apis (languages LLM hasn’t seen, typically in enterprise use-cases)
+Generate code in specific style, format, or with consistent naming conventions
+avoid: applying for well-known libraries / general coding tasks. and over-constraining the LLM (too many examples)
+COT prompting:
+best for steps with multiple logical steps
+self-consistency prompting
+Tool usage
+Reflextion / self-critique
+workhorse(主力) of autonomous coding agents
+best practices
+prompt improvment: https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-4-best-practices
+clear prompting:
+Give Prompt to sb. with minimal context and if they're confused with LLM will be too
+use role prompting aggressively to make system prompts more powerful
+----------------------------------------
+
+https://david-gilbertson.medium.com/llm-output-formats-why-json-costs-more-than-tsv-ebaf590bd541
+
+https://github.com/modelcontextprotocol/python-sdk
+
+https://gofastmcp.com/getting-started/welcome
+
+https://gofastmcp.com/llms.txt
+
+TL;DR: too long; didn't read的缩写, 意为 长话短说, 摘要
+```Use compact single-line JSON with double quotes. ```
+token hog
+`Return a top-level object with fields as keys and values as lists.` (类似 {[]} 的json)
+`Return a top-level list.` (e.g, [{}]) (for yaml: So if your data has escape sequences, it’s best to explicitly request double quotes for strings.)
+columnar json: e.g: {"name": ["Austria", "Belgium"],"population": [9000000, 11600000]}
+strength: 按列存取、向量化处理更高效，便于直接喂给像 Pandas、列式数据库或向量化计算
+shortcome: 是对单条记录的读取不直观，需要按索引把各列的同一位置“拼”回一行。页面里的解析器也是用 ‎`json.loads` 后直接构造成 ‎`pd.DataFrame`，因为 DataFrame 天生按列组织数据。
+TOML: Tom's Obvious, Minimal Language. can't have a top-level list (more tokens because all string values must be in quotes)
+tabular data**:** 按行和列组织的表格化数据
+gotchas: 容易被忽略但会坑你的细节或陷阱
+to parse yaml, use pyyaml(no dependencies)
+anecdotally: 基于个人经历或零散案例, 而非系统数据
+thorough prompt
+defacto format: 结构化数据的默认选择
+ballpark: 大致范围的估算, 粗略, 不精确但供参考
+fiddle with: 对某物做些小修小改, 反复折腾微调
+insurmountable: 无法克服的, 难以逾越的 (impossible to overcome)
+we should skate to where the puck is going: 顺势而为, 提前布局未来的趋势
+upfront: 预先的, upfront payment 预付款
+stance: 立场
+get your hands dirty: 亲手做某事
+crash course: 短时间内集中教授某一主题的速成课
+feed into IDE: https://gofastmcp.com/llms.txt
+npx @modelcontextprotocol/inspector uv run mcp_server.py
+--------------------------------------------------
+
+play out 发展. Let's look at a hands-on(实际操作的) example of how this all plays out.
+in stealth: 以隐秘的模式
+caveat v. 提出保留意见: it‘s important to caveat the above with what's needed for it to work well.
+gatekeeping 把手关隘, 控制信息流
+bail you out: 帮助你脱身 摆脱麻烦
+coin: 创造,发明 coined the phrase "cyberspace"
+quantum: 量子力学, 量子的. quantum leaps
+reshape product teams
+spotlight: 聚光灯. the spotlight is shifting from implementation work to understanding work.
+set apart: 区别, 使与众不同. The core skills that have always set apart the best PMs.
+align teams mentally = keep them on the same page
+frontier model 前沿模型
+long contexts kneecapped RAG enthusiasm 严重削弱
+get out of hand: 失控
+call out: 点名指出
+break down: 出故障 崩溃
+the deep mind team called out(指出,谴责) context poisioning in the Gemini2.5 technical report, which we broke down last aweek.
+become fixated on achieving impossible or irrelevant goals 专注的, 着迷的
+develop nonsensical strategies: 无意义的, 荒谬的
+in pursuit of a goal that cannot be met
+over-focuses on the context
+the agent showed a tendency(倾向, 趋势) toward favoring repeating actions from its vast history rather than syntehesizing novel plans.
+this phenomenon, albeit anecdotal...
+distinction: 区别. highlights an importatnt distinction between long-context for retrieval and long-context for multi-step, generative reasoning
+In a nutshell: (简而言之) summarization and fact retrieval.
+be wary of your chosen model's distraction ceiling.
+superfluous(多余的,不必要的) content
+mundane(平凡的, 普通的, 琐碎的) tasks felt within reach.
+quantized. 量化的
+trip up(使困惑, 使陷入困境) agents. (but we continually see worthless information trip up agents)
+context clash 冲突
+accrue 积累 when you accrue new information and tools in your context that conflicts with other information
+shard 分割 分片 shard their information across multiple prompts
+vaunted 自诩的, 被誉为. OpenAI's vaunted o3's score.
+entirety: 完整性
+prematurely adv 过早的;仓促的 (we find that LLMs often make assumptions in ealry turns and prematurely attempt to generate final solutions, on which they overly rely. In simpler terms, we discover that when LLMs take a wrong turn in a conversation, they get losgtand do not recover.)
+bode: v 预示, 预示吉凶. This does not bode well for agent builders.
+transformative: 变革的, 根本性的.
+Context poisoning embeds (嵌入) erros that compound(使增加, 使恶化) over time.
+spin up: 启动, 开始运行, from methods for dynamically loading tools to spinning up context quarantines(隔离).
+-------------------------------
+
+https://www.dbreunig.com/2025/06/26/how-to-fix-your-context.html
+
+adage: 谚语, we're back to the old programming adage of "Garbage in, garbage out"
+tactics 策略, 战术, (context management tactics)
+antie: 赌注, 挑战, Every time a model ups(增加) the context window ante. a new "RAG is Dead" debate is born.
+“Screw it, throw it all in" and call it a day. 算了 别管了, 把所有东西塞进去就收工
+junk drawer: 杂物抽屉.
+tool loadout: 装备, 装载
+beyond saying: 除了说
+it's very much alive: 它非常活跃.
+hand-curated 人工精心挑选的
+context quarantine: 上下文隔离
+don't sport(展现) irrelevant content
+write up: 文章 报告. but an accessible (易于理解的) write up of this strategy
+trajectories: 轨迹
+lend: 使适合. This research lends itself to a multi-agent approach. 这项研究就适合采用多智能体方法.
+breadth-first: 广度优先的
+archetypes: 典型 (在心理学和文学中，它是指跨越时空、在所有人脑海中都存在的通用形象。) archetype: 这类东西应该是什么样的 (标准答案/本质特征), prototype: 这件东西现在是什么样的(实验版本/第一件实物)
+spin out : 脱离. the challenge for agent builders, then, is to find opportunities for isolated tasks to spin out ont seperate threads.
+context pruning 上下文修剪
+fire off 发射 发射出去 Agents accrue context as they fire off tools and assemble documents.
+at times: 有时
+cruft: 无用的杂物, 废弃品. At times, it's worth pausing to access what's been assembled and remove the cruft. (the code if full of cruft / we need to clear out the cruft in the configuration file)
+"This codebase is caked in cruft." （这代码库上积了厚厚一层“垢”。—— caked in 形象地表达了那种陈年老账的感觉。）
+"The project has accumulated so much cruft over the years that it's becoming unmaintainable." （这些年这项目积攒了太多冗余垃圾，已经快没法维护了。）
+"We need to clear out the cruft to improve performance." （我们需要清理掉这些冗余积垢来提升性能。）
+"The app is bloated with legacy cruft." （这 App 塞满了过时的废代码，臃肿不堪。）
+"This is some crufty old C code." (这是一些破旧冗余的老 C 代码。)
+"We’re aiming for a cruft-free implementation." (我们的目标是实现一个干净、无冗余的版本。)
+nail: 成功完成, 完美的做到: It nailed it. She nailed the presentation.
+cull: 精选,淘汰. One could employ Provence or a similar function to cull down documents or the entire context.
+boil down: 浓缩 总结. Context summarization is the act of boiling down an accured context into a condensed summary.
+break out: 独立出来: It's worth breaking out this function as it's own LLM-powered stage or app.
+scratchpad 草稿纸
+designated: 制定的
+it's a place for the model to write down notes that don't cloud(使模糊, 使混乱) its context.
+needless 不必要的. it was needlessly complicated 这完全是不必要的复杂
+digress: 跑题 but I digress
+pair: 搭配组合. Anthropic shows pairing the think tool with a domain-specific prompt yields significant gains.
+sloppy: 懒惰的. but they're not an excuse to be sloppy with information management.
+earn its keep: 发挥作用, is everything in this context earning its keep?
+-----------------------------
+
+https://devin.ai/agents101#introduction
+
+senior to staff: 从高级到专家
+intellisense 智能感知到
+carry out: 进行
+reach new heights 达到新的高度
+alongside: 在... 旁边, 与... 一起. Adapting to working effectively alongside these new AI colleagues.
+proficient: 熟练的, 精通的. become proficient with these tools
+commonplace: 普通的常见的. ultimately, these tools will become commonplace accross all levels of engineering.
+outset : 开始, 起头. but for complex tasks, clearly outline your preferred approace from the outset.
+upfront: 坦率的, 直接的. Providing the agent with the overall architecture and logic upfront not only boosts its chances of success but also reduce your time reviewing code.
+human oversight( 监督)
+get the basics of get talking agent down 掌握了和agent 交流的基础(have / get somethign down: 把某事学会、掌握熟练)
+delegate to your agent and circle back(稍后再回到这个话题 / 任务) later
+this thing is going in circles(陷入无效循环)
+skecthy 不可靠的, 可疑的. even if your wifi is sketchy.
+hand off 移交, hand off your chores
+bisect: 二分处理, stuck bisecting for old commits or updating documentation for a new feature?
+user-facing: 面向用户的 user-facing changes
+paralysis: 瘫痪, skip the analysis paralysis 因过度分析而迟迟不绝, 无法行动.
+intermediate: 中级的, this is an intermediate level course.
+a single pass: 一次性完成, 不分阶段的单轮处理. handling them in a single pass becomes challenging.
+delegate medium-to-large tasks
+reclaim hours of productivity. Our AI tool helps you reclaim hours of productivity by automating data entry.
+buy back your time(赎回你的时间)
+unlock deep work 开启深度工作模式
+maximize output 产出最大化
+effortlessly: 不费力的
+stretch the capabilities of agents to handle larger tasks brings the biggest returns.
+substantial: 重要的,实质的, 相当分量的. for substantial tasks
+kickstart: 启动, 开始 using an autonomous agent to create an initial draft of your PR can kickstart progress and dramatically cut down your workload.
+I kickstarted the project by setting clear goals and aligning the team(我通过XXXX, 强力推进了项目的启动——听起来 你是个领导者)
+hands-free: 解放双手 - 物理层面
+You must use a hands-free kit while driving. 开车时你必须使用免提设备.
+hands-off: 不插手(管理/心理层面) 指一种不直接参与、不干预的管理风格或处理方式
+The CEO has a very hands-off management style. (CEO 的管理风格是“无为而治”，从不细枝末节地干预。)
+"Hands off! That's my cake." (别碰！那是我的蛋糕。)
+A hands-off investment. (一种不需要费心打理的投资，如被动基金。)
+nuance: 细微差别. It's perfectly okay if you initially don't know every nuance or requirement.
+early on: 在早期, 在一开始的阶段. you can also ask the agent to identify specific relevant code targets for you to confirm early on.
+dedicated: 专门用于特定目的. offer dedicated planning modes
+hassle: 麻烦: removing the hassle of manual authentication and making testing much easier
+don't hassle me. 别烦我
+overlook 忽略, 忽视. (无心的疏忽)
+My boss was kind enough to overlook my lateness this morning. (老板人很好，没计较我早上的迟到。) —— 潜台词：他看到了，但决定放我一马。
+ignore: 果断的无视
+surface: 显露; We have a customer who has had a lot of success with creating a CLI tool that surfaces only the first failing test in a test suite.
+"The app surfaces personalized content based on your habits." (App 根据你的习惯浮现个性化内容。—— 听起来后台有一套聪明的逻辑，能把好东西“捞”给你。)
+codify: 将...成文, 制定, it's greate time to codify your feedback in the agent's knowledge base.
+"I codified the team's testing protocols, ensuring consistent quality across all releases." (我系统化地制定了团队的测试协议，确保了所有发布版本的质量一致性。—— 感觉你是个流程的设计者和管理者)
+boilerplate: 样板代码; 固定格式文本 bolierplate code.
+deceptively adv. 迷惑地; 看似 the bug reports can be deceptively simple. 错误报告看似简单.
+Deceptively simple：看似简单，其实很难。（重点在“难”）
+Deceptively spacious：外面看起来很小，里面其实很宽敞。（重点在“宽敞”）
+The exam was deceptively easy. (考试看似简单，其实暗藏陷阱/很难。)
+在现代英语中，它通常指**“实际情况比外表看起来更……”**。比如 deceptively strong 通常指“看起来瘦弱，实际力气很大”。
+Deceptively：就像一个魔术师。他给你展示一个空盒子，其实里面藏了鸽子。你会说："The box is deceptively empty." (盒子看似空的，其实另有乾坤。)
+Likely：就像一个天气预报员。他看到云层很厚，于是说："It is likely to rain." (根据目前的情况，下雨的几率很大。)
+"It looks deceptively like a network issue, but it's actually a memory leak." (它看似是网络问题，其实是内存泄漏。) —— 这里用 Deceptively 强调了误导性。
+fine-grained: 细粒度的. poor fine-grained visual reasoning
+cutoff: 切断,中断. knowledge cutoffs
+be mindful of this (remember, the agent doesn't even know that there are new versions of these libraries)
+veer 偏离 转向, even when an agent's work is verring off track. (this thing is going in circles)
+Veer off 是“猛然拐弯”（由于外力或突然转向）；Drift off 是“慢悠悠地漂走”（由于失去专注或无意识）。
+The interview veered off in a completely unexpected direction. (面试的话题突然转向了一个完全预料之外的方向。)
+I’m sorry, I drifted off for a second. What did you say? (抱歉，我刚才走神/打盹了。你刚才说什么？) He was drifting off to sleep when the phone rang. (他正迷迷糊糊要睡着时，电话响了。)
+只能用 Drift off 表达睡觉。你不能说 "I veered off to sleep"（除非你是开车撞树撞晕了）。
+discontinue that conversation or manually take over.
+inherent 内在的, 固有的
+double down: 加倍下注: double down on the types of tasks you see the agents naturally performing well on
+cut the losses on the ones they don't. 在他们不擅长的事情上止损.
+start over: 从头来, Starting over is the right answer a lot more often with agents than with humans.
+spit out 说出. The ability of an agent to correct a messed-up environment is much worse than its ability to spit out fresh code from scratch.
+throwaway: 一次性使用的. 临时性的. Use a throwaway email for testing.
+initmate: 亲密的, 详细的. deep technical expertise and intimate knowledge of your codebase remain invaludable.
+oversee: 监督, 管理, 监视 engineers are expected to oversee multiple systems while still maintaining deep understanding and thoughtful judgment.
+as automation amplifiles your impact.
+Amplify 是“调大音量”（把原有的东西放大） 更有力；Augment 是“查漏补缺”（通过添加新东西来增强） 更丰富。
+amplify : 信号、声音、情绪、影响力、重要性。
+augment: 收入、团队、现实、功能、能力。
+juggle: 使同时进行, the ability to juggle parallel tasks won't just become possible.
+----------------------------
+
+rework: v 重新加工, 修改
+slop: 粗糙的实现. rework the slop that was shipped last week . (social media is now just a sea of AI slop 社交媒体现在简直就是AI垃圾的汪洋大海)
+established(已建立的, 稳固的) code bases
+existisng: 现有的, established: 资深的, 公认的(强调建立并使之稳固)
+Existing 就像是你手机里现有的所有 App。不管你喜不喜欢，哪怕是刚下载还没打开过的，它们都叫 existing apps。
+Established 就像是微信、支付宝这种国民级 App。它们不仅存在，而且有庞大的用户群、成熟的规则，地位很难被动摇。
+"We are an established company in the tech sector." (我们是科技领域一家根基深厚/知名的公司。—— 听起来非常靠谱。)
+"Let's stick to established procedures." (我们按既定的/标准程序办。—— 强调这些程序是经过验证、科学合理的。)
+pessimist: 悲观主义者, optmist 乐观主义者
+"I consider myself a rational optimist."（我是一个理性的乐观主义者。）
+"I am a solution-oriented realist."（我是一个以解决方案为导向的现实主义者。）
+measured 稳重的 He gave a measured response
+tinkering: 对某事物进行修补或小改动(的行为) After several months of tinkering.
+embrace: 欣然接受. you can get really far with today's models if you embrace core context engineering principles.
+accept: 被动, 中性, , 可能带有妥协或没办法的意思
+He accepted the job offer. (他接受了那份工作。—— 一个正式的决定)
+"I embraced the new challenges last year." (去年我积极迎接了新挑战。—— 听起来你像是个充满了斗志和进取心的猛将。)
+pitch: (职业化的提案)推销, 宣传. He gave a sales pitch to the potential customers.
+Hype 关注的是公众的情绪。如果一个东西还没面世就被吹得神乎其神，那就是 Hype。
+Hype Train (炒作之车)： 指那种全民疯狂期待某种新产品的现象。
+Elevator Pitch (电梯演讲)： 用 30 秒时间简述你的创意。
+interface: 打交道, hype, 对某事物过度宣传、炒作. I tend to be pretty measured when it comes to interfacing with the ai hype machine(机制)
+stumble into 无意间遇到, 不经意闯入, 偶然发现. We've stumbled into workflows that leave me with considerable optimism for what's possbile.
+LOC: lines of code
+------------------------------------
+
+https://github.com/humanlayer/advanced-context-engineering-for-coding-agents/blob/main/ace-fca.md
+
+groudning context: 基础语境
+assembly: 汇编
+orthogonal: 正交的, 垂直的.
+diminish: 逐渐减少 降低. diminishing the perceived productivity gains.
+Diminish 强调“规模或价值被削弱”；Decline 强调“趋势向下或逐渐衰落”。
+diminish: 重要性、权力、资源、吸引力
+decline: 数字、价格、人口、健康、文明。
+如果你想说“我们的市场份额变小了”：用 diminish (Our market share has diminished)。
+如果你想说“利润连续三个月下滑”：用 decline (Profits have declined for three consecutive months)。
+"His authority is diminishing." (他的威信正在被削弱。—— 可能有人在挑战他)
+"His health is declining." (他的健康状况在下滑。—— 自然的衰老过程)
+Diminish 是变少、变弱、变没面子。
+Decline 是下坡、下降、谢绝好意。
+分析一个行业趋势（用 Decline 更多），还是在抱怨某个东西的影响力大不如前（用 Diminish 更多）？ 顺便提一下，如果你想用在代码里描述某个变量减少，通常直接用 Decrease 最稳妥。
+counter-productive
+Ineffective 是“没用”（原地踏步）；Counter-productive 是“帮倒忙”（倒退Ineffective 是“白干了”。Counter-productive 是“还不如不干”。
+leap to: 迅速做出反应; 立即行动. I generally leap to excalim that's what context engineering is all about.
+Respond：成熟理性的“反馈”
+Leap to：瞬间爆发的“急切”
+Leap to a conclusion (草率下结论)： 这是最常见的贬义用法。指在还没看清事实时，就拍脑袋做决定。Don't leap to conclusions before you hear the whole story! (在听完整个故事之前，别急着下结论！)
+Leap to someone's aid/defense (挺身而出)： 这是褒义用法。指看到别人有难，一秒钟都不耽搁，立刻冲过去帮忙。
+"The team responded to the server crash." (团队处理了服务器崩溃。—— 听起来很稳重。)
+"The team leaped to action when the server crashed." (服务器一崩，团队立刻全员出动。—— 听起来非常紧急、有战斗力。)
+在汇报中，永远不要说自己 "leaped to a decision"，这会让你显得很不稳重。应该说 "responded to the market changes with a strategic decision"。
+Respond 是“收到，请讲”。Leap to 是“闪开，我来！”
+I had to learn to let go of reading every line of PR code. I still read the tests pretty carefully, but the specs became our source of truth for what was being built and why.
+vibing 与... 共鸣, 与.. 合拍. You talk (or drunkenly shout) back and forth with it, vibing your way through a problem until you either run out of context, give up, or the agent starts apologizing.
+get off track.
+Get off track 是“跑偏了/跑题了”（侧重于进度或逻辑上的偏离）；Drift off 是“飘走了/打盹了”（侧重于意识或注意力的涣散）。
+"My life is off track." (我的人生偏离了轨道/一团乱。)
+当大家讨论得太激烈但偏离了主题：用 "We are getting off track."
+steering 方向盘, 控制. 驾驶 操纵. A slightly smarter way is to just start over when you get off track, discarding your session and starting a new one, perhaps with a little more steering in the prompt. (resteering in context)
+Control 是“控制生死/开关”，Steer 是“掌握舵盘/导向”。
+如果你说： "I control the team." 感觉： 你像个独裁者，什么都要管，下属可能没什么自主权。
+如果你说： "I steer the team." 感觉： 你像个领航员，你设定愿景和方向，让大家各司其职向目标前进。这是一个更有领导魅力的词。Steer 是“看准路在哪、怎么走”。
+Control 是“管得严不严、动不动”。
+obsess: 痴迷 why obsess over context
+wield: 熟练掌控, 有效运用 this is true for wielding codeing agents as it is for general agent design.
+Master 是“学成了”（内在的境界）；Wield 是“使出来了”（外在的运用）。
+The CEO wields enormous power within the company. (CEO 在公司内行使着巨大的权力。)
+Media outlets wield significant influence over public opinion. (媒体机构对公众舆论施加着重大影响。)
+如果你说： "I have mastered Python." 意思： 你是一个资深开发者，代码写得炉火纯青。
+如果你说： "I wield Python as a tool for data analysis." 意思： 强调应用场景——你把 Python 当作利器，用来解决实际的数据问题。（这种表达更具动态感和侵略性）。
+写简历（适合用 Master），还是在描述某位高管的权势（适合用 Wield）
+lever: 杠杆 That is, the contents of your context window are the ONLY lever you have to affect the quality of your output.
+battle-tested: 经过实战经验的 it comes with battle-tested workflows that enable AI to solve hard problems in large, complex codebases.
+-ish: 表示有点多, 差不多, small-ish 有点小, 算比较小. five-ish: 大概五点左右, blue-ish: 有点蓝
+unrest: 不稳定的状态. but the biggest source of internal unrest and frustration on the team was the lack of mental alignment.
+Unstable 是“摇摇欲坠”（可能还没出事）；Unrest 是“闹起来了”（已经爆发了抗议或动乱）。
+例句："The unstable economy led to widespread civil unrest." (不稳定的经济导致了广泛的民事动荡。)
+spelunk: 探险. I can't go spelunking through 40+ files of daemon code for an hour+ when something is broken
+speed-run: 快速完成. I can steer a research prompt to give me the speed-run on where I should be looking and why.
+opus 作品集, 杰作 our team of three is averaging about $12k on opus per month
+comoditized 使商品化. I'm reasonably confident that coding agents will be commoditized.
+bullish: 乐观的. We're pretty bullish on spec-first, agentic workflows, so we're building tools to make it easier.
+Optimistic 是“心态好”，Bullish 是“看涨/要出手”。
+如果你说： "I'm optimistic about this project." 感觉： 我觉得这个项目能成，希望大家加油。
+如果你说： "I'm very bullish on this project." 感觉： 我非常看好这个项目的价值和回报。我已经做好了全力以赴的准备，甚至愿意押上筹码。
+Optimistic -> Pessimistic (悲观的)
+Bullish -> Bearish (看跌的/熊市思维——熊掌向下拍)
+你是在讨论股票行情，还是在评价某个人的性格？ 如果你在商业周报里写 "I'm bullish on our new feature," 你的老板会觉得你非常有信心！
+flak: 严厉批评, 激烈反对. she caught some flak 她挨了一顿猛劈
+这个词带有很强的“压力感”。当你做了一个大胆或有争议的决定，导致所有人都在骂你时，你就正在 "taking flak"。
+Criticism 可能是为了你好（评价）；Flak 绝对是让你难受（攻击）。
+The CEO took a lot of flak for the massive layoffs. (CEO 因为大规模裁员遭到了猛烈的舆论抨击。)
+I caught some flak from my wife for forgetting our anniversary. (因为忘了纪念日，我被我老婆臭骂/炮轰了一顿。)
+"I'm taking a lot of flak from the higher-ups about the budget." (因为预算的事，我正承受着高层领导的狂轰滥炸/巨大压力。)
+Criticism 是“说你错在哪儿”，是有逻辑的。Flak 是“把你骂个半死”，是有火气的。
+--------------------------------
+
+slides
+
+see-saw: 跷跷板: 引申为两端来回拉扯的此消彼长. (there's always a see-saw between functionality consolidation and developer customization)
+precursor: 某个事物的前身或先驱. first usage of Intellisense(precursor to tab-complete).
+future-proof: 面向未来, 可持续.
+take shortcuts 走捷径. what changes will be relevant later so the LLM can future-proof its design and not take shortcuts.
+clutter: 杂乱, 冗余的内容, and conventions that might clutter a README or aren't relevant to human contributors.
+不要 Cloud context： 把笔记写在别处，这样 AI 的对话内存（Context）里就没有垃圾信息，它能始终**精准（Clear）**地理解你的意图。
+不要 Clutter README： 把那些机器人才需要的条条框框（Conventions）移走，保持 README 的干净（Clean），让它对人类开发者友好。
+总结一句话： Cloud 关乎的是智力输出的准确性，而 Clutter 关乎的是信息展示的整洁度。
+Heuristic 指的是一种“经验法则”或“投机取巧”的办法，它不保证 100% 完美，但足以解决大部分问题。
+If nothing matched, heuristically split into sentences and pick imperative-like ones. (启发式的拆分)
+predefined heuristics (预定义的启发式规则) which currently extracts action items using predefined heuristics.
+introspect: 内省 反省
+show case: 展现: Students learn how AI can introspect a codebase and produce documentation automatically, showcasing Cursor’s ability to parse code context and translate it into human‑readable form.
+rubric 评分标准
+resilience: 弹性. 恢复力
+Implement basic resilience:
+Cloud-based 是“大脑在远方”, Edge-based 是“大脑就在手边”。
+---------------------------------
+
+https://www.anthropic.com/engineering/writing-tools-for-agents
+
+namespace: 分组并隔离名字: namespacing tools to define clear boundaries in functionality
+ergonomic: 符合人体工学的. the tools that are most “ergonomic” for agents also end up being surprisingly intuitive to grasp as humans.
+stand up: to set up or establish sth. quickly. Start by standing up a quick prototype of your tools and testing them locally.
+tackle complex projects, bridge skill gaps. (弥合/缩小技能差距)
+end-of-session documentation updates: 一次工作会话或任务流程结束的时刻 / 阶段, 更新文档
+create self-sufficient loops
+improve development velocity
+peripheral: 边缘的 次要的. peripheral features, prototyping
+Synthesized troubleshooting guides and runbooks from multiple sources, create more efficient debugging processes
+Synthesized: In this context, it means “combined and condensed from multiple sources into a single, coherent document.” Instead of reading scattered docs, logs, and references, Claude Code merges the relevant pieces and summarizes them into usable guidance.
+Runbooks: Operational, step‑by‑step guides used during routine procedures or incidents (common in SRE/DevOps). A runbook typically lists actions, commands, expected outcomes, and decision points to troubleshoot or execute tasks reliably.
+Putting it together: By synthesizing troubleshooting guides and runbooks from various sources, teams get streamlined, ready‑to‑use instructions, which makes debugging faster and more efficient.
+Synthesized：指“从多个来源整合并提炼成一个连贯的文档/指南”。
+Runbooks：指运行手册/操作手册，常用于 SRE/运维场景，包含分步骤的操作、命令、预期结果与决策点，用于排障或执行标准流程。
+eliminating developer blocks while waiting for security team approval.
+context building 背景知识构建.
+Team members can meaningfully contribute to projects within days instead of weeks of context building.
+instead weeks of onboarding / getting up to speed(侧重掌握进度) / knowledge transfer(侧重只是获取) / raming up(侧重学习曲线)
+extensively: 广泛的, 大量的, 深入的. (强调 广泛性和深度, a lot 强调频率)
+Use custom slash commands extensively
+heavily / widely / broadly
+streamline: 简化并优化流程, 使其更高效顺畅
+These custom commands streamline specific workflows and speed up repeated tasks.
+monorepo: 是指将多个项目或组件的代码集中存放在一个单一的代码仓库中，而不是为每个项目分别建独立仓库。
+targeted questions. periodic check-ins
+leverage it for documentation
+leverage: 杠杆作用/借力。暗示这个工具是个强大的资源，你通过使用它极大地提升了效率。强调这个工具的价值
+utilize (强调有效的利用(原本有其他用途的东西))
+empower 通过这个工具来加强文档工作. empower your docmenttation with it
+streamline: 通过使用它来简化/优化文档流程
+Streamline documentation using this tool
+excels at: Beyond coding, Claude Code excels at synthesizing documentation and creating structured outputs.
+bridge the knowledge gap and accelerate their work
+Language barrier elimination
+codebase comprehension (深度理解, 领悟, 倾向于过程性)
+在软件工程领域，Program Comprehension 是一个专门的研究方向。使用 "Comprehension" 往往暗示了：
+认知的复杂性： 指的是从阅读字符到在大脑中构建出完整系统模型（Mental Model）的复杂过程。
+广度： 包含对代码上下文、业务逻辑和潜在副作用的全面掌握。
+completing what would normally take significant mental energy in minutes
+command recall: 专有名词。 它指的是计算机系统（如终端、命令行界面）记录并允许用户重新调用之前输入过的命令的功能（例如按“向上箭头”键）。Recall 在这里强调的是系统的检索能力。
+Command history / retrieval / invocation / re-entry
+semi-complicated file refactoring
+slot machine: let Claude work autonomously for 30 minutes, and either accept the solution or restart fresh if it doesn’t work.
+throwaway , one-off notebook
+non-trivial: 不简单的, 非显而易见的, 需要认真思考或较复杂的处理
+which "is actually non-trivial and simple tools can't get too much signal from looking at a single number go up."
+citations: 引文, 出处标注, 引用来源
+first-step workflow planning: 把 Claude Code 作为开展任务的第一步来做流程规划。
+the team uses Claude Code as their "first stop" for any task.
+tackel bugs 重点在于着手应对.
+feasible: 可行的、切实可行的、能够实现的。它强调在现有资源、时间、技术或约束条件下，某个方案或任务具有现实可操作性。
+which wasn’t feasible before given the time investment required
+dogfooding: 是指公司内部先用自己开发的产品，在真实工作场景里“自我试用”和验证（也叫“吃自己的狗粮”）。
+Model iteration testing through dogfooding
+overhead: 额外开销/负担/成本. 指不产生价值但为完成任务所必须的时间、经历、或资源消耗
+context-switching overhead: 因在不同工具/页面/代码片段之间来回切换而产生的额外心智负担与时间损耗
+significantly reducing mental overhead.
+Faster rotation onboarding: 指的是当工程师轮岗到新团队或新代码域时，更快完成上手阶段（onboarding）。也就是缩短适应期：迅速理解陌生代码库的结构、相关文件、系统架构与工作流程，从而在更短时间内开始有效贡献。
+friction: 让工作变慢或不顺的障碍与不便，包括额外沟通、工具与页面间的频繁切换、重复性操作、难以发现信息的流程等。
+Team reports feeling happier and more productive with reduced firction in daily works.
+iterative partner: 可反复协作的伙伴
+Treat it as an iterative partner, not a one-shot solution
+bare minimum: 仅仅够到最低要求、几乎不加额外内容，带有“极度克制/刚好够用”的语气。
+“front-loading” 指把大量工作或信息在流程一开始就提前投入/堆到前面。
+Begin with just the bare minimum of what you need and let Claude guide you through the process, rather than front-loading extensive explanations.
+building out performance marketing channels
+build out: 强调完整性与系统性(completeness). 不仅要建起来, 还要扩充、完善、细化.
+强调扩展与规模化 (expansion). Build out 常用于描述一个框架已经存在，现在需要往里面填充内容或向外延伸。在营销语境下，这暗示你正在把渠道做深、做透。比如你已经有了 FB 广告，现在要全面铺开搜索、社交、联盟营销等多个渠道，这种“铺开”的感觉就是 build out。
+build out a team (组建并完善团队)
+Build out the interior: 完成内部装修、铺电线、装水管，使其真正具备功能。
+Scaling performance marketing channels (强调规模化增长)
+Establishing performance marketing channels (强调从 0 到 1 的建立)
+Architecting performance marketing channels (强调架构设计，非常高端)
+underperforming ads - outperforming
+exceeding expectations: 不仅达标, 而且超额完成
+high-performing: 高水平 / 顶尖
+thriving / flourishing: 蓬勃发展 / 超出预期
+top-tier 处于顶尖系列
+at scale: 在大规模下、规模化地. 它强调不是零散地做一两次，而是能以批量、系统化的方式持续执行，并在数量级扩大时仍保持效率与质量。文中如“test and iterate at scale”就是指能批量生成、测试和迭代大量广告或功能，而不仅是少量试验。
+This has enabled them to test and iterate at scale, something that would have taken a significant amount of time to achieve previously.
+rudimentary: “初级的、基础的、粗浅的、未完善的”。用来形容功能或系统只具备最基本的部分，结构简单、复杂度低，通常还需要进一步打磨和增强。
+Rudimentary 侧重“简陋”；Preliminary 侧重“开头”。
+如果你用几根树枝搭了一个避雨棚，那是 rudimentary shelter（简陋的避难所）。
+如果你在盖大楼前先搭了一个临时工棚，那是 preliminary structure（初步/临时建筑）。
+如果你想表达**“虽然现在功能很少，但我们是先做个样板试试”**，用 preliminary。
+如果你想表达**“由于资源有限，我们只搞了一个非常基础、没啥高级功能的版本”**，用 rudimentary。
+solid state drive - ssd (固态硬盘)
+dynamic random-access memory: DRAM: 动态随机存储器
+specializing: 专门从事, 专注于某领域或技能.
+specializing in building AI products 表示该团队的重点工作是构建 AI 产品。
+Specializing in: 强调专业性(expertise). focusing on: 强调中心(concentration)
+Dedicated to: 强调“投入与承诺”，听起来非常有热情。
+"A team dedicated to building AI products."
+Centering on: 强调“以...为核心”。
+Our strategy is centering on building AI products.
+Expert in: 最直接的专业表达。
+"Expert in building AI products."
+Pioneering: 如果你的 AI 产品具有创新性。
+"Pioneering the development of AI products."
+exensive: 有时会让人联想到“冗长”（wordy），甚至可能暗示文档里废话有点多。
+comprehensive: 听起来更具策略性和专业性，意味着你不仅写得多，而且写到了点子上，具备很高的指导意义。
+In-depth: 强调“有深度、透彻”。"Creating in-depth design documentation."
+Thorough: 强调“严谨、不放过任何细节”。"Creating thorough design documentation."
+Robust: 强调“扎实、经得起推敲”（常用于技术或架构文档）。"Creating robust design documentation."
+如果你想强调文档很长、工作量很大：用 extensive。
+如果你想强调文档质量高、覆盖全面、逻辑严密：用 comprehensive（推荐）。
+"Creating comprehensive design documentation to streamline cross-team handoffs."（创建全面的设计文档以优化跨团队交接。）
+“typefaces” 指“字体款式/字形设计”，也就是一套具有一致视觉风格的字符设计（例如 Times New Roman、Helvetica、Inter）。一个 typeface 通常包含多个“font”（具体的字重与样式，如 Regular、Bold、Italic、Semibold）。在文档语境中，设计团队通过调整 typefaces（以及颜色、间距等）来实现前端的视觉微调与品质统一。
+“envision” 的意思是“设想、想象、预见”。常用于描述在脑海中形成对未来事物或方案的清晰构想，例如“achieve the exact quality they envision”指实现他们所设想的精确品质与效果。
+“map out”“map out” 的意思是“（系统地）规划/梳理/勾勒出”。它强调把目标、步骤、状态、依赖关系等完整地列清楚，形成可执行或可讨论的全貌。例如文中说“map out error states, logic flows, and system statuses”，就是把错误状态、逻辑流程、系统状态全面梳理出来。
+“legal compliance” 指遵守法律与监管要求的状态与过程。它涵盖识别适用的法律法规、制定与执行内部政策与控制、进行审计与记录留存、确保产品与流程不触犯法律或行业规定。在文档语境中，设计/工程团队在做文案更新、数据访问、MCP集成等工作时，需要考虑法律合规，以平衡创新与风险管理。
+transform core workflow
+transform: 意味着根本性的、深刻的变革。它暗示你不仅改动了流程，还使其变得更高效、更现代或更具竞争优势。它传达的是一种“优化后”的结果。
+Streamlined core workflow: 如果你的改动是让流程更简洁、去掉了繁琐步骤。
+Optimized core workflow: 如果你的改动是让流程运行得更快、成本更低。
+Revamped core workflow: 如果你对旧流程进行了翻新/大修（带有一点酷酷的极客感）。
+Automated core workflow: 如果你通过技术手段实现了自动化。
+“holy crap” 是一种非常口语化的感叹语，表示强烈的惊讶、震撼、震惊或难以置信，语气偏随意甚至略粗俗，相当于“天哪/卧槽/我去/哇靠”。在文中用于形容非技术用户用 Claude Code 后的感受：从原本做不到，到突然能像开发者一样完成任务的震撼与惊喜。
+transformative: “具有变革性的、能带来重大改变的”。它强调某个工具、方案或经历不仅是改进，而是从根本上改变了做事方式、效率或结果。例如文中说配置完成后对日常工作“becomes transformative”，表示它显著重塑了工作流与产出质量。
+but once configured, it becomse transformative for daily workflow
+allowing Claude to take the lead but steering it when it goes of track
+provide oversight: 监督
+----------------
+
+https://www.anthropic.com/engineering/claude-code-best-practices
+
+A common mistake is adding extensive content without iterating on its effectiveness
+iterate: 反复迭代 循环改进.
+emerge:
+several successful patterns for effectively using Claude Code have emerged across our community of users
+versatile: adj. 多功能的; 万能的
+This versatile workflow suits many problems:
+safe YOLO mode:
+you only live once: 用来形容: 无审批, 敢做就做的状态
+graft patches: 把补丁“嫁接/移植”到另一处代码或系统上
+aesthetic: 美学的, 审美的 make aesthetic improvements
+uplevel: 提升, 升级:
+uplevel with multi-claude workflows
+Fanning out (分批处理)handles large migrations or analyses
+-----------------------
+
+https://blog.stockapp.com/good-context-good-code/
+
+ai-native eng culture
+materially: 实质性的, 显著的
+“materially (~2.5x) more productive”表示生产率提升是实实在在、幅度很大，远不只是小改进或微弱提升。
+它常用于商业、法律、技术上下文，指对结果或判断有重要影响的差异或变化。比如：“materially different”= 差异足以影响结论；“material impact”= 带来显著影响。
+systematic: 系统的, 有条理的
+meticulously: 仔细的, 精确的.
+craft: adj, 手工制作的, v 制作
+it's about creating systematic human-AI collaboration through meticulously crafted shared context
+ensembles: 偏向算法集成, 表达 人机协作 的感觉
+synergy (强调 1 + 1 > 2) . Hybrid Teams (强调身份多样性)
+Human and multi-agent ensembles consistently outperform single agent or agent only approaches.
+retrofitting: 加装, 改造 -> 补丁
+语感： 带有“克服阻力”和“被迫适应”的意味。
+Retrofitting AI tools into existing processes.将人工智能工具加装到现有流程中。
+integrating: 强调协调和顺滑。
+architect: 设计, 构建, 专门用于描述大型、复杂且具有多层结构的系统。当你提到“整个开发工作流（entire development workflow）”时，这是一个包含工具链、人员分工、自动化脚本等多个模块的复杂工程，用 Architected 能体现出这种架构的宏大。
+Design: 侧重于外观、体验和逻辑（它看起来怎么样？怎么用？）。
+we architected our entire development workflow to leverage human-AI collaboration systematically
+notoriously adv 众所周知的, 出名的
+While measuring developer productivity is notoriously difficult
+collective: 集体的, 共同的
+. With collective experience from top-tier engineering organizations like Google
+measurably: adv 可测量的
+The improvement was measurable.这种改进是可以测量到的。
+superior: adj 更高级的, 更优秀的
+When done effectively, superior software artifacts naturally emerge.
+the blast radius when agents screw up can be large
+nuke: 炸毁
+misbehaving agents have nuked our dev databases a few times
+vigilant: adj: 警觉的, 警惕的
+and it requires a vigilant, attentive and experienced eye to stop them
+stem from: All five principles stem from one idea
+intermediate artifact: the code itself becomes an intermediate artifact
+much as assembly sits between high-level and machine code
+English prose(英文性的说明文档): so we treat English prose with the same care we give TypeScript or Python
+Our document-driven approach treats natural language artifacts as first-class citizens.
+canonical: adj 规范的, 标准的.权威的正宗的
+A single, canonical schema for the entire project, providing ground truth for data structures
+backstop: 备用措施, 最终保障
+erode: 侵蚀, 削弱
+hard-won: 通过艰苦努力获得的.
+Backstop – Tests and other safeguards ensure later changes don't erode hard-won context.
+As mentioned above, we rarely – if ever – let agents take the steering wheel unsupervised.
+enumerate : 列举. (更正式、强调“详尽”与“条理”) 非常专业且严谨。它暗示了你已经对这些方法进行了分类或整理，并且打算一个一个地向读者展示。
+We wanted to enumerate some of the perhaps unconventional ways we use agents enumerate
+List (最通用、最直接). 中性，不强调顺序或细节。它只告诉你“有哪些”，而不强调“为什么”或“具体是怎么回事”。
+Illustrate (侧重“解释”与“展示”) 它不只是列举名字，而是要解释这个方法具体是怎么操作的，或者是为了证明某个道理。如果你用 illustrate，读者会期待看到具体的案例分析（Case Studies）或图解。
+We will illustrate how these agents work with a real-life example.
+sounding boards: 意见反馈者. Agents are excellent sounding boards for ideas.代理人是绝佳的意见反馈者。
+menial: adj.指体力劳动的，卑贱的，琐碎的
+Agents are excellent sounding boards for ideas and can help with the more menial aspects of research such as surveying the available libraries for a task.
+joint activity: Debugging is a joint activity between human and agent.
+gnarly: 很棘手的, 很复杂的.完美形容了那种物理上的复杂和扭曲。
+We had a particularly gnarly bug where information had to go through four libraries between the LLM and the frontend.
+tricky: 指问题有陷阱、不直观。. 一个 tricky bug 可能代码量并不大，但逻辑很绕，或者只有在特定条件下才会触发（比如竞态条件）。它强调的是“难发现、易误导”，而不一定是“规模宏大或结构复杂”。
+non-trivial: 非常正式（Formal）。常用于论文、技术文档或向管理层汇报。 说一个 bug 是 non-trivial，意味着它不是那种改个拼写就能修好的小错，而是需要深入研究、可能涉及架构调整的问题。它缺乏 gnarly 那种“混乱、糟糕”的感情色彩
+convoluted: （形容链路极其绕）："We had a particularly convoluted issue where information had to pass through..."
+dead code
+old-school: 老派的, 传统的.
+preemptively: adv 预先的, 抢先的
+Gemini has shown significantly better results in preemptively identifying security issues.
+pragmatic: 务实的, 实用的
+strike: 达到 / 实现平衡
+calling it "the most pragmatic and scalable solution" that "strikes the best balance between performance, scalability, and maintainability."
+cautious: 小心的, 谨慎的
+More cautious, ranking per-user clients as #1 for production systems, citing security concerns and LLM interference.
+-------------------------------------------------------
+
+https://medium.com/@outsightai/peeking-under-the-hood-of-claude-code-70f5a94a9a62
+
+safety rails: 安全护栏
+What we found isn’t a single “magic trick”, it’s a careful stack of prompt scaffolding, safety rails, and tiny reminders that keep the agent honest and focused.
+front-loads: 把重要信息或工作提前到一开始
+Claude Code front-loads context with tiny, targeted prompts (titles, topic checks, summaries) before doing real work.
+sprinkles: 到处少量地加入或分散地添加
+t sprinkles “system-reminders” everywhere including system/user prompts, tool calls, even tool results, to reduce drift.
+gates risk: 设立门槛/把关以控制或限制
+t gates risk with explicit command-prefix extraction and injection checks before Bash runs.
+spawns: 生成, 衍生, 创建新的(子进程 / 子实体)
+spawns sub-agents (“Task” tool) with narrower instructions when work gets multi-step, then adapts their context dynamically based on task complexity.
+continue onwards: 强调“向前推进”的连贯性 (Forward Momentum). 强调的是**“沿着这条路继续走下去”**。
+Continue: 只是一个中性的动作，表示“不停止”。
+如果你说 continue from there，有时可能听起来像是“留在那个点继续做同样的事”。
+而 onwards 明确表示了时间或逻辑上的延伸。它暗示了之后还有一系列的步骤要走。这在描述算法、工作流或对话逻辑时非常地道。
+Proceed from there: 正式、具有权威感。
+Then it will analyze your current message to judge if the current conversation is a new topic or not and then continue onwards from there.
+stay on track :
+As if above
+IRL: in real life
+idempotent: 幂等的. The API prefers idempotent steps to ensure data consistency.该API倾向于幂等的步骤以确保数据一致性.
+------------------------------------------------------------
+
+https://notion.warp.dev/How-Warp-uses-Warp-to-build-Warp-21643263616d81a6b9e3e63fd8a7380c
+
+mandate: 授权 委托
+coding mandate: 团队的统一要求, 或准则. 编码上的硬性规则
+wrt: with respect to: 关于
+engineer the change: engineer 表示以工程方法把变更具体落地 (设计并实现变更)
+be up to our standards : the agent is likely to produce code that isn’t up to our standards.
+从濒临死亡到爆发式成功（near-death to breakout hit）
+wean off: 逐渐摆脱, 过渡
+shave off: 把不必要的东西减掉, 比如按键次数、等待时间、点击步骤或心智负担. If you can shave off a single keystorke, do it
+contrived: 人为的, 刻意的, 不自然的.
+Code is inherently a contrived representation of human intent
+braintrust: 智囊团, 智库: using context7 for up-to-date braintrust
+near real-time: 几乎实时更新. Panels and dashboards that change in near real-time based on prompts
+“explainability” 指可解释性，强调系统的行为、输出和决策过程能够被清晰说明、理解和审查
+explainability is first-class citizen
+tracebility: 可溯源性
+substantive: 实质性的、重要的、非琐碎的
+full autonomy for substantive tasks
+agent-take-the-wheel approach
+-------------------
+
+slides:
+
+bundling: 捆绑: Software companies often use bundling to package multiple tools together.软件公司经常使用捆绑将多个工具打包在一起。
+'point solutions'指的是针对特定问题的具体解决方案。
+consolidation: 整合 合并: The action or process of combining several things into a single more effective or coherent whole.
+monolithic: adj. 巨大的，整体一块的
+a monolithic platform or a bundled suite all-in-one
+sharp: 锋利的, 敏锐的.That is a very sharp observation
+Interoperability: 互操作性
+vendor lock-in 供应商锁定: which is when you are stuck with one company because your data or rules don't work anywhere else.
+walled gardens: Companies like Microsoft (GitHub/VS Code) and Cursor are building "walled gardens."
+best of breed: 同类最佳
+glue: 黏贴, 整合, It takes more work for you to "glue" (粘贴/整合) these tools together.
+up the ladder: 表示在职业或地位上不断提升，进步。 If AI is writing 90% of the code, your value as a human developer moves "up the ladder."
+2025, we call this the shift from Syntax (语法 - the specific rules of a language) to System Design (系统设计).
+paradox: 自相矛盾
+debated topic
+There is a softening demand (需求疲软) for traditional junior roles because AI can do the simple tasks they used to do (like fixing basic bugs or writing tests).
+high-fiedlity: 高保真, 指对原始设计高度还原(HI-FI)
+unlocking high-fidelity, reliable AI for code generation and engineering workflows is a massive opportunity
+terminal-wedge
+the terminal is a grate wedge for building this company becuase it's widely used, has experienced no real innovation in the past 40 years, and sits at the lowest spot in the developer tooling stack.
+ambient: 环境的, 周围的
+the best developer experience for interactive and ambient agents.
+the state of art coding agent 最先进的coding agent

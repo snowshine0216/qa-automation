@@ -1,0 +1,34 @@
+{% load static %}
+{% load webpack_assets %}
+
+<!-- Scripts Component -->
+
+<!-- Bootstrap Bundle -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- jQuery (if needed) -->
+<script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+
+<!-- Webpack Runtime (MUST load synchronously first!) -->
+{% webpack_js 'runtime' False %}
+
+<!-- Webpack Common Chunk (shared code, MUST load before page-specific bundles) -->
+{% webpack_js 'common' False %}
+
+<!-- Shared Utilities (Webpack bundled with cache busting) -->
+<!-- Load without defer to ensure they execute immediately after runtime -->
+{% webpack_js 'utils/modal-manager' False %}
+{% webpack_js 'utils/console-logger' False %}
+{% webpack_js 'utils/api-client' False %}
+{% webpack_js 'utils/error-handler' False %}
+
+<!-- Initialize tooltips -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Enable Bootstrap tooltips
+        var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+        var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+            return new bootstrap.Tooltip(tooltipTriggerEl);
+        });
+    });
+</script>

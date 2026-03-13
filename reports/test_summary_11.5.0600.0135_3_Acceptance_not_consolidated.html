@@ -1,0 +1,3728 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Summary Report - 11.5.0600.0135</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    background-color: #f5f5f5;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+.header {
+    background-color: #1e88e5;
+    padding: 20px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.metric-card {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 12px;
+    flex: 1;
+    min-width: 180px;
+    max-width: calc(20% - 12px); /* Optimize for 5 cards with gap */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.metric-card h3 {
+    font-size: 14px;
+    margin: 0 0 8px 0;
+    font-weight: 600;
+    color: #333;
+}
+
+.metric-card-placeholder {
+    visibility: hidden;
+}
+
+/* Responsive adjustments for metric cards */
+@media (max-width: 1200px) {
+    .metric-card {
+        max-width: calc(25% - 11.25px); /* 4 cards on smaller screens */
+        min-width: 160px;
+    }
+}
+
+@media (max-width: 992px) {
+    .metric-card {
+        max-width: calc(33.333% - 10px); /* 3 cards on tablets */
+        min-width: 140px;
+    }
+}
+
+@media (max-width: 768px) {
+    .metric-card {
+        max-width: calc(50% - 7.5px); /* 2 cards on mobile */
+        min-width: 120px;
+        padding: 10px;
+    }
+    
+    .metric-card h3 {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .metric-card {
+        max-width: 100%; /* 1 card on very small screens */
+        min-width: unset;
+    }
+}
+
+.metric-value {
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.success {
+    color: #4caf50;
+}
+
+.warning {
+    color: #ff9800;
+}
+
+.danger {
+    color: #f44336;
+}
+
+.section {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.section-title {
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    color: #1e88e5;
+}
+
+.subsection {
+    margin-top: 20px;
+}
+
+.chart {
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    table-layout: fixed;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-wrap: break-word;
+}
+
+th {
+    background-color: #e3f2fd;
+    font-weight: bold;
+    color: #0d47a1;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+/* Table container for proper scrolling with sticky headers */
+.table-container {
+    max-height: 80vh;
+    min-height: 400px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    scroll-behavior: smooth;
+}
+
+.table-container table {
+    margin-top: 0;
+}
+
+/* Responsive table heights */
+@media (max-height: 600px) {
+    .table-container {
+        max-height: 70vh;
+        min-height: 300px;
+    }
+}
+
+@media (min-height: 900px) {
+    .table-container {
+        max-height: 85vh;
+        min-height: 500px;
+    }
+}
+
+@media (min-height: 1200px) {
+    .table-container {
+        max-height: 90vh;
+        min-height: 600px;
+    }
+}
+
+/* Mobile and tablet responsive adjustments */
+@media (max-width: 768px) {
+    .table-container {
+        max-height: 75vh;
+        min-height: 250px;
+    }
+    
+    /* Adjust table layout for smaller screens */
+    table {
+        font-size: 14px;
+    }
+    
+    th, td {
+        padding: 8px 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .table-container {
+        max-height: 70vh;
+        min-height: 200px;
+    }
+    
+    table {
+        font-size: 12px;
+    }
+    
+    th, td {
+        padding: 6px 8px;
+    }
+}
+
+tr:hover {
+    background-color: #f9f9f9;
+}
+
+.highlight {
+    color: #f44336;
+}
+
+.insights {
+    background-color: #e3f2fd;
+    padding: 15px;
+    border-radius: 5px;
+    margin-top: 15px;
+    border-left: 4px solid #1e88e5;
+}
+
+.actions {
+    list-style-type: decimal;
+    padding-left: 20px;
+}
+
+.actions li {
+    margin-bottom: 10px;
+}
+
+.failures-by-category {
+    margin-top: 20px;
+}
+
+.category-title {
+    font-size: 18px;
+    margin: 15px 0 10px 0;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #eee;
+    color: #1e88e5;
+}
+
+.note {
+    background-color: #fff8e1;
+    padding: 8px;
+    border-radius: 3px;
+    margin-top: 5px;
+    font-size: 0.9em;
+    border-left: 3px solid #ffc107;
+}
+
+/* Collapsible styles */
+.collapsible {
+    background-color: #e3f2fd;
+    cursor: pointer;
+    padding: 12px;
+    width: 100%;
+    border: none;
+    text-align: left;
+    outline: none;
+    font-size: 16px;
+    border-radius: 5px;
+    margin-bottom: 5px;
+    position: relative;
+    font-weight: bold;
+    color: #1e88e5;
+    border-left: 4px solid #1e88e5;
+}
+
+.collapsible:after {
+    content: '\002B';
+    color: #1e88e5;
+    font-weight: bold;
+    float: right;
+}
+
+.active:after {
+    content: "\2212";
+}
+
+.content {
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.2s ease-out;
+    background-color: white;
+    border-radius: 0 0 5px 5px;
+}
+
+.content-inner {
+    padding: 15px;
+}
+
+/* Expandable cell content styles */
+.expandable-cell {
+    position: relative;
+}
+
+.cell-content {
+    max-height: 60px;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.cell-content.expanded {
+    max-height: 500px;
+}
+
+.expand-btn {
+    background: none;
+    border: none;
+    color: #007bff;
+    cursor: pointer;
+    font-size: 12px;
+    text-decoration: underline;
+    padding: 0;
+    margin-top: 5px;
+    display: inline;
+}
+
+.expand-btn:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+/* Button styling to match screenshot */
+.btn {
+    background-color: #1e88e5;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn:hover {
+    background-color: #1565c0;
+}
+
+/* Small button style */
+.btn-small {
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+/* Details button for long content */
+.details-btn {
+    background: none;
+    border: none;
+    color: #007bff;
+    cursor: pointer;
+    font-size: 12px;
+    text-decoration: underline;
+    padding: 0;
+    margin-left: 5px;
+}
+
+.details-btn:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+/* Pass rate percentage styling */
+.percentage-high {
+    color: #4caf50;
+}
+
+.percentage-medium {
+    color: #ff9800;
+}
+
+.percentage-low {
+    color: #f44336;
+}
+
+/* Info message styling */
+.info-message {
+    background-color: #e3f2fd;
+    border-left: 4px solid #1e88e5;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 0 5px 5px 0;
+}
+
+.info-message i {
+    color: #1e88e5;
+    margin-right: 10px;
+}
+
+/* Additional tooltip styling for better visibility */
+.owner-cell {
+    position: relative;
+    cursor: pointer;
+}
+
+.owner-cell:hover::after {
+    content: attr(data-email);
+    position: absolute;
+    left: 0;
+    top: 100%;
+    background: #333;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 3px;
+    z-index: 10;
+    white-space: nowrap;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    font-size: 14px;
+}
+
+/* Modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 1000px;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+/* Enhanced modal body for long content */
+.modal-body-scrollable {
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    font-family: 'Courier New', monospace;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    margin-top: 10px;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    right: 15px;
+    top: 10px;
+}
+
+.close:hover,
+.close:focus {
+    color: #000;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-title {
+    color: #1e88e5;
+    border-bottom: 2px solid #e3f2fd;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.detail-section {
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+    border-left: 4px solid #1e88e5;
+}
+
+.detail-section h4 {
+    margin-top: 0;
+    color: #1e88e5;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.detail-item {
+    background-color: white;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #e0e0e0;
+}
+
+.detail-item strong {
+    color: #1e88e5;
+}
+
+/* New styles for clickable links */
+.test-name-link {
+    color: #1e88e5;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.test-name-link:hover {
+    text-decoration: underline;
+    color: #0d47a1;
+}
+
+.note-id-link {
+    color: #1e88e5;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.note-id-link:hover {
+    text-decoration: underline;
+    color: #0d47a1;
+}
+
+.build-link {
+    color: #1e88e5;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.build-link:hover {
+    text-decoration: underline;
+    color: #0d47a1;
+}
+
+.clickable-text {
+    color: #1e88e5;
+    cursor: pointer;
+}
+
+.clickable-text:hover {
+    text-decoration: underline;
+}
+
+/* Collapsible Section Styles */
+.collapsible-section {
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.section-header {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 15px 20px;
+    cursor: pointer;
+    border: none;
+    width: 100%;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: inherit;
+    transition: background-color 0.3s ease;
+}
+
+.section-header:hover {
+    background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+}
+
+.section-header h2 {
+    margin: 0;
+    color: #1e88e5;
+    font-size: 1.5em;
+    font-weight: 600;
+}
+
+.section-arrow {
+    font-size: 1.2em;
+    color: #1e88e5;
+    transition: transform 0.3s ease;
+    font-weight: bold;
+}
+
+.section-header.collapsed .section-arrow {
+    transform: rotate(-90deg);
+}
+
+.section-content {
+    padding: 20px;
+    background: white;
+    max-height: none;
+    overflow: visible;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.section-content.collapsed {
+    max-height: 0;
+    padding: 0 20px;
+    overflow: hidden;
+}
+
+/* Go to Top Button Styles */
+.go-to-top-container {
+    text-align: right;
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.go-to-top-btn {
+    background: linear-gradient(135deg, #1e88e5 0%, #1976d2 100%);
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 3px rgba(30, 136, 229, 0.3);
+}
+
+.go-to-top-btn:hover {
+    background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(30, 136, 229, 0.4);
+}
+
+.go-to-top-btn:active {
+    transform: translateY(0);
+}
+
+/* Text truncation styles */
+.truncated-text {
+    display: inline;
+}
+
+.truncated-content {
+    max-width: 150px;
+    display: inline-block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: top;
+} 
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>ABA Test Summary Report - Acceptance</h1>
+            <p>Build: <strong>11.5.0600.0135</strong> | Level: <strong>Acceptance (3)</strong> | Consolidate Status: <strong>not consolidated</strong> | Generated: 2025-06-10 11:02:20</p>
+        </div>
+        
+        <!-- Metrics Section -->
+<div class="metrics">
+    <div class="metric-card">
+        <h3>Planned Tests</h3>
+        <div class="metric-value">354</div>
+    </div>
+    <div class="metric-card">
+        <h3>Completed Tests</h3>
+        <div class="metric-value">354</div>
+    </div>
+    <div class="metric-card">
+        <h3>Pass Rate</h3>
+        <div class="metric-value success">98.36%</div>
+    </div>
+    <div class="metric-card">
+        <h3>Fail Rate</h3>
+        <div class="metric-value warning">1.64%</div>
+    </div>
+</div>
+
+<div class="metrics">
+    <div class="metric-card">
+        <h3>Total Failures</h3>
+        <div class="metric-value">23</div>
+    </div>
+    <div class="metric-card">
+        <h3>Unique New</h3>
+        <div class="metric-value">3</div>
+    </div>
+    <div class="metric-card">
+        <h3>Recent Similar</h3>
+        <div class="metric-value">14</div>
+    </div>
+    <div class="metric-card">
+        <h3>Recent Repeat</h3>
+        <div class="metric-value">1</div>
+    </div>
+    <div class="metric-card">
+        <h3>Past Repeat</h3>
+        <div class="metric-value">5</div>
+    </div>
+</div> 
+        
+        <!-- Unique New Failures Section -->
+        
+        
+<!-- Simplified Failure Table for Django Template with OS Row Merging -->
+<div class="collapsible-section" id="new-failures-section">
+    <button class="section-header" type="button">
+        <h2>Unique New (3)</h2>
+        <span class="section-arrow">▼</span>
+    </button>
+    <div class="section-content">
+        
+        <div class="table-container">
+            <table id="new-failures-table">
+                <thead>
+                    <tr>
+                        <th style="width: 12%;">Test Name</th>
+                        <th style="width: 8%;">Owner</th>
+                        <th style="width: 6%;">OS</th>
+                        <th style="width: 8%;">Total:Pass/Fail</th>
+                        <th style="width: 14%;">Scenario</th>
+                        <th style="width: 8%;">Failure Type</th>
+                        <th style="width: 16%;">Reference Note</th>
+                        <th style="width: 8%;">Note Category</th>
+                        <th style="width: 12%;">Note Build</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                        
+
+<tr>
+    
+    <td id="new-failures-section-2308433" style="word-break: break-word;" rowspan="1">
+        T916.DataModeling_MTDICube_Library
+    </td>
+    <td class="owner-cell" data-email="juzeng@microstrategy.com" rowspan="1">
+        Zeng, Jugang
+    </td>
+    
+    
+    
+    <td rowspan="1">
+        <a href="#" class="test-name-link" data-test-name="T916.DataModeling_MTDICube_Library" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0135/Acceptance/T916/Linux/output.html">Linux</a>
+    </td>
+    <td rowspan="1">14:0/14</td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">Z:/Yati/Yes/WindowsNT/../../Tests/Funct…</div>
+        <button class="expand-btn" data-type="scenario" data-content="Z:/Yati/Yes/WindowsNT/../../Tests/Functionality/AllWebTests/T916.DataModeling_MTDICube_Library/Output/Linux/Request_MergeCube_TC12263_PTURL.xml
+Z:/Yati/Yes/WindowsNT/../../Tests/Functionality/AllWebTests/T916.DataModeling_MTDICube_Library/Output/Linux/Request_PreSQL_TC70571_linux.xml
+Z:/Yati/Yes/WindowsNT/../../Tests/Functionality/AllWebTests/T916.DataModeling_MTDICube_Library/Output/Linux/Request_DIVI_TC39501.xml
+Z:/Yati/Yes/WindowsNT/../../Tests/Functionality/AllWebTests/T916.DataModeling_MTDICube_Library/Output/Linux/Request_DIVI_TC39545.xml
+Z:/Yati/Yes/WindowsNT/../../Tests/Functionality/AllWebTests/T916.DataModeling_MTDICube_Library/Output/Linux/Request_DIVI_TC6197.xml
+Z:/Yati/Yes/WindowsNT/../../Tests/Functionality/AllWebTests/T916.DataModeling_MTDICube_Library/Output/Linux/Request_DIVI_TC39730_03.xml
+Z:/Yati/Yes/WindowsNT/../../Tests/Functionality/AllWebTests/T916.DataModeling_MTDICube_Library/Output/Linux/Request_MergeCube_TC12240_PTURL.xml
+Z:/Yati/Yes/WindowsNT/../../Tests/Functionality/AllWebTests/T916.DataModeling_MTDICube_Library/Output/Linux/Request_GBQ_MergeCube_DE157255.xml
+Z:/Yati/Yes/WindowsNT/../../Tests/Functionality/AllWebTests/T916.DataModeling_MTDICube_Library/Output/Linux/Request_MergeCube_TC12238_PTURL.xml
+Z:/Yati/Yes/WindowsNT/../../Tests/Functionality/AllWebTests/T916.DataModeling_MTDICube_Library/Output/Linux/Request_MergeCube_TC12931_Remove_Duplicate.xml
+Z:/Yati/Yes/WindowsNT/../../Tests/Functionality/AllWebTests/T916.DataModeling_MTDICube_Library/Output/Linux/Request_MergeCube_TC11971_Link_MFA.xml
+Z:/Yati/Yes/WindowsNT/../../Tests/Functionality/AllWebTests/T916.DataModeling_MTDICube_Library/Output/Linux/Request_DIVI_TC39730_01.xml
+Z:/Yati/Yes/WindowsNT/../../Tests/Functionality/AllWebTests/T916.DataModeling_MTDICube_Library/Output/Linux/Request_DIVI_TC32776.xml
+Z:/Yati/Yes/WindowsNT/../../Tests/Functionality/AllWebTests/T916.DataModeling_MTDICube_Library/Output/Linux/Request_DIVI_TC39730_02.xml">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Unique New
+    </td>
+    
+    <td>
+        
+        
+        
+        Failure Location: <strong>OutputParser</strong> with log: 
+        <span class="truncated-content">the test might not have been run. the expected ou…</span>
+        <button class="details-btn" data-type="log" data-content="the test might not have been run. the expected output file was not found: z:/yati/tests/functionality/allwebtests/t916.datamodeling_mtdicube_library/output/linux/request_presql_tc70571_linux.xml" data-title="Full Log for OutputParser">Details</button>
+        
+        
+        
+    </td>
+    
+    <td>
+        Need Manual Check
+    </td>
+    
+    <td>
+        
+        N/A
+        
+    </td>
+</tr>
+ 
+                    
+                        
+
+<tr>
+    
+    <td id="new-failures-section-2308624" style="word-break: break-word;" rowspan="2">
+        T721.DS_Regression
+    </td>
+    <td class="owner-cell" data-email="xucui.microstrategy.com" rowspan="2">
+        Cui, Xu
+    </td>
+    
+    
+    
+    <td rowspan="2">
+        <a href="#" class="test-name-link" data-test-name="T721.DS_Regression" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0135/Acceptance/T721/Win64/output.html">Windows 64-bit</a>
+    </td>
+    <td rowspan="2">99:97/2</td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">TC8940.Hit_Dos_Sub_Cache_A, TC8940.Hit_…</div>
+        <button class="expand-btn" data-type="scenario" data-content="TC8940.Hit_Dos_Sub_Cache_A
+TC8940.Hit_Dos_Sub_Cache_C">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Unique New
+    </td>
+    
+    <td>
+        
+        
+        
+        Failure Location: <strong>CheckXMLA</strong>
+        
+        
+        
+    </td>
+    
+    <td>
+        Need Manual Check
+    </td>
+    
+    <td>
+        
+        N/A
+        
+    </td>
+</tr>
+
+<tr>
+    
+    
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">TC8940.Hit_Dos_Sub_Cache_A</div>
+        
+        
+    </td>
+    
+    <td>
+        Recent Similar
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=US585446" target="_blank" class="note-id-link" data-note-id="US585446">US585446</a>:Stability and ABA Automation Maintenance in I-4
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="US585446" data-note-title="Stability and ABA Automation Maintenance in I-4" data-reason="The note title mentions &#x27;Stability and ABA Automation Maintenance&#x27;, indicating an automation defect." data-source="history_data_chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0300.0144/Acceptance/T721/Win64/output.html" target="_blank" class="build-link">11.5.0300.0144</a>
+        
+    </td>
+</tr>
+ 
+                    
+                        
+
+<tr>
+    
+    <td id="new-failures-section-2307834" style="word-break: break-word;" rowspan="5">
+        T185.VIManipulation_NewofPolaris
+    </td>
+    <td class="owner-cell" data-email="yamao@microstrategy.com" rowspan="5">
+        Mao, Yan
+    </td>
+    
+    
+    
+    <td rowspan="5">
+        <a href="#" class="test-name-link" data-test-name="T185.VIManipulation_NewofPolaris" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0135/Acceptance/T185/Linux/output.html">Linux</a>
+    </td>
+    <td rowspan="5">115:113/2</td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">TS2000.Copy Paste Panel Stack - Basic D…</div>
+        <button class="expand-btn" data-type="scenario" data-content="TS2000.Copy Paste Panel Stack - Basic Document">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Unique New
+    </td>
+    
+    <td>
+        
+        
+        
+        Failure Location: <strong>CheckXMLD</strong>
+        
+        
+        
+    </td>
+    
+    <td>
+        Need Manual Check
+    </td>
+    
+    <td>
+        
+        N/A
+        
+    </td>
+</tr>
+
+<tr>
+    
+    
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">TS2000.Copy Paste Panel Stack - Basic D…</div>
+        <button class="expand-btn" data-type="scenario" data-content="TS2000.Copy Paste Panel Stack - Basic Document
+TS2004.Copy Paste Panel Stack - Selector - Across Layout">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Unique New
+    </td>
+    
+    <td>
+        
+        
+        
+        Failure Location: <strong>CheckXML</strong>
+        
+        
+        
+    </td>
+    
+    <td>
+        Need Manual Check
+    </td>
+    
+    <td>
+        
+        N/A
+        
+    </td>
+</tr>
+
+<tr>
+    
+    
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">TS2000.Copy Paste Panel Stack - Basic D…</div>
+        <button class="expand-btn" data-type="scenario" data-content="TS2000.Copy Paste Panel Stack - Basic Document
+TS2004.Copy Paste Panel Stack - Selector - Across Layout">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Unique New
+    </td>
+    
+    <td>
+        
+        
+        
+        Failure Location: <strong>CheckXMLA</strong>
+        
+        
+        
+    </td>
+    
+    <td>
+        Need Manual Check
+    </td>
+    
+    <td>
+        
+        N/A
+        
+    </td>
+</tr>
+
+<tr>
+    
+    
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">TS2000.Copy Paste Panel Stack - Basic D…</div>
+        <button class="expand-btn" data-type="scenario" data-content="TS2000.Copy Paste Panel Stack - Basic Document">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Unique New
+    </td>
+    
+    <td>
+        
+        
+        
+        Failure Location: <strong>CheckXMLB</strong>
+        
+        
+        
+    </td>
+    
+    <td>
+        Need Manual Check
+    </td>
+    
+    <td>
+        
+        N/A
+        
+    </td>
+</tr>
+
+<tr>
+    
+    
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">TS2000.Copy Paste Panel Stack - Basic D…</div>
+        <button class="expand-btn" data-type="scenario" data-content="TS2000.Copy Paste Panel Stack - Basic Document">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Unique New
+    </td>
+    
+    <td>
+        
+        
+        
+        Failure Location: <strong>CheckXMLC</strong>
+        
+        
+        
+    </td>
+    
+    <td>
+        Need Manual Check
+    </td>
+    
+    <td>
+        
+        N/A
+        
+    </td>
+</tr>
+ 
+                    
+                </tbody>
+            </table>
+        </div>
+        
+        
+        <div class="go-to-top-container">
+            <button class="go-to-top-btn" data-section="new-failures-section">
+                ↑ Top
+            </button>
+        </div>
+    </div>
+</div> 
+        
+
+        <!-- Recent Similar Failures Section -->
+        
+        
+<!-- Simplified Failure Table for Django Template with OS Row Merging -->
+<div class="collapsible-section" id="similar-recurring-failures-section">
+    <button class="section-header" type="button">
+        <h2>Recent Similar (14)</h2>
+        <span class="section-arrow">▼</span>
+    </button>
+    <div class="section-content">
+        
+        <div class="table-container">
+            <table id="similar-recurring-failures-table">
+                <thead>
+                    <tr>
+                        <th style="width: 12%;">Test Name</th>
+                        <th style="width: 8%;">Owner</th>
+                        <th style="width: 6%;">OS</th>
+                        <th style="width: 8%;">Total:Pass/Fail</th>
+                        <th style="width: 14%;">Scenario</th>
+                        <th style="width: 8%;">Failure Type</th>
+                        <th style="width: 16%;">Reference Note</th>
+                        <th style="width: 8%;">Note Category</th>
+                        <th style="width: 12%;">Note Build</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                        
+
+<tr>
+    
+    <td id="similar-recurring-failures-section-2309035" style="word-break: break-word;" rowspan="5">
+        T918.Document_ModelingService
+    </td>
+    <td class="owner-cell" data-email="jiahuang@microstrategy.com" rowspan="5">
+        Huang, Jiaqi
+    </td>
+    
+    
+    
+    <td rowspan="5">
+        <a href="#" class="test-name-link" data-test-name="T918.Document_ModelingService" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0135/Acceptance/T918/Win64/output.html">Windows 64-bit</a>
+    </td>
+    <td rowspan="5">28:19/9</td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">PD04_SaveReport_NewReport, IRR01_NoActi…</div>
+        <button class="expand-btn" data-type="scenario" data-content="PD04_SaveReport_NewReport
+IRR01_NoActionToPreview
+RD00_Drill_ACL
+RD01_Drill_In_NormalReport">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Recent Similar
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=US585597" target="_blank" class="note-id-link" data-note-id="US585597">US585597</a>:Iteration 5| Stabilize automation script in YES framework
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="US585597" data-note-title="Iteration 5| Stabilize automation script in YES framework" data-reason="The note title mentions stabilizing an automation script, categorizing it as an Automation Defect." data-source="history_data_chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0300.0149/Acceptance/T918/REDHAT9_4/output.html" target="_blank" class="build-link">11.5.0300.0149</a>
+        
+    </td>
+</tr>
+
+<tr>
+    
+    
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">RD01_Drill_In_NormalReport, RD00_Drill_…</div>
+        <button class="expand-btn" data-type="scenario" data-content="RD01_Drill_In_NormalReport
+RD00_Drill_ACL">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Recent Similar
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=US585597" target="_blank" class="note-id-link" data-note-id="US585597">US585597</a>:Iteration 5| Stabilize automation script in YES framework
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="US585597" data-note-title="Iteration 5| Stabilize automation script in YES framework" data-reason="The note title mentions stabilizing an automation script, categorizing it as an Automation Defect." data-source="history_data_chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0300.0159/Acceptance/T918/Linux/output.html" target="_blank" class="build-link">11.5.0300.0159</a>
+        
+    </td>
+</tr>
+
+<tr>
+    
+    
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">RD05_Drill_In_SubsetReport, CP02.Report…</div>
+        <button class="expand-btn" data-type="scenario" data-content="RD05_Drill_In_SubsetReport
+CP02.ReportCancelAfterResumeData
+CP03.ReportCancelInRunningMode
+RD01_Drill_In_NormalReport
+RD02_Drill_In_WorkingSetReport
+RD12_DrillOption_InheritSubtotal">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Recent Similar
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=US585597" target="_blank" class="note-id-link" data-note-id="US585597">US585597</a>:Iteration 5| Stabilize automation script in YES framework
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="US585597" data-note-title="Iteration 5| Stabilize automation script in YES framework" data-reason="The note title mentions stabilizing an automation script, categorizing it as an Automation Defect." data-source="history_data_chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0300.0149/Acceptance/T918/AMALNX2023/output.html" target="_blank" class="build-link">11.5.0300.0149</a>
+        
+    </td>
+</tr>
+
+<tr>
+    
+    
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">IRR01_NoActionToPreview</div>
+        
+        
+    </td>
+    
+    <td>
+        Recent Similar
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=US611840" target="_blank" class="note-id-link" data-note-id="US611840">US611840</a>:Iteration 10| Stabilize automation script in YES framework
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="US611840" data-note-title="Iteration 10| Stabilize automation script in YES framework" data-reason="The note title &#x27;Stabilize automation script in YES framework&#x27; indicates an automation defect." data-source="history_data_chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0400.0055/Acceptance/T918/Linux/output.html" target="_blank" class="build-link">11.5.0400.0055</a>
+        
+    </td>
+</tr>
+
+<tr>
+    
+    
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">IRR01_NoActionToPreview, RD01_Drill_In_…</div>
+        <button class="expand-btn" data-type="scenario" data-content="IRR01_NoActionToPreview
+RD01_Drill_In_NormalReport
+RD00_Drill_ACL">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Recent Similar
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=US619801" target="_blank" class="note-id-link" data-note-id="US619801">US619801</a>:Iteration 19| Stabilize automation script in YES framework
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="US619801" data-note-title="Iteration 19| Stabilize automation script in YES framework" data-reason="The note title mentions &#x27;Stabilize automation script&#x27;, indicating an automation defect." data-source="history_data_chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0051/Acceptance/T918/AMALNX2023/output.html" target="_blank" class="build-link">11.5.0600.0051</a>
+        
+    </td>
+</tr>
+ 
+                    
+                        
+
+<tr>
+    
+    <td id="similar-recurring-failures-section-2308466" style="word-break: break-word;" rowspan="3">
+        T903.GTAPTF_MongoDB_Linux
+    </td>
+    <td class="owner-cell" data-email="rulin@microstrategy.com" rowspan="3">
+        Lin, Ruru
+    </td>
+    
+    
+    
+    <td rowspan="3">
+        <a href="#" class="test-name-link" data-test-name="T903.GTAPTF_MongoDB_Linux" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0135/Acceptance/T903/Linux/output.html">Linux</a>
+    </td>
+    <td rowspan="3">23:0/23</td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">Type_Query_INM_DSN, ODBC_DSN, Type_Quer…</div>
+        <button class="expand-btn" data-type="scenario" data-content="Type_Query_INM_DSN
+ODBC_DSN
+Type_Query_DDA_DSN">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Past Repeat
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=US402047" target="_blank" class="note-id-link" data-note-id="US402047">US402047</a>:[MongoDB] MongoDB ODBC v8.1 Driver Upgrade
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="US402047" data-note-title="[MongoDB] MongoDB ODBC v8.1 Driver Upgrade" data-reason="The note title refers to a driver upgrade, which is a product expected change." data-source="last_failed_history_data">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Others
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0300.0060/Acceptance/T903/MCI/output.html" target="_blank" class="build-link">11.5.0300.0060</a>
+        
+    </td>
+</tr>
+
+<tr>
+    
+    
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">Type_Query_DDA_DSNless, JDBC, Type_Quer…</div>
+        <button class="expand-btn" data-type="scenario" data-content="Type_Query_DDA_DSNless
+JDBC
+Type_Query_INM_JDBC
+JDBC_Proxy
+ODBC_DSNless
+Type_Query_INM_DSNless
+Type_Query_DDA_JDBC">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Recent Similar
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE312844" target="_blank" class="note-id-link" data-note-id="DE312844">DE312844</a>:T902 T903 T1048 | 11.5.0300.0021 11.5.0300.0028 |  MongoDB TLS connection reports error. Standard connection is fine.
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE312844" data-note-title="T902 T903 T1048 | 11.5.0300.0021 11.5.0300.0028 |  MongoDB TLS connection reports error. Standard connection is fine." data-reason="Title mentions a MongoDB TLS connection error, indicating a Product Defect." data-source="history_data_chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Product Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0300.0021/Acceptance/T903/Linux/output.html" target="_blank" class="build-link">11.5.0300.0021</a>
+        
+    </td>
+</tr>
+
+<tr>
+    
+    
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">Type_Query_DDA_DSNless, Type_Query_INM_…</div>
+        <button class="expand-btn" data-type="scenario" data-content="Type_Query_DDA_DSNless
+Type_Query_INM_JDBC
+Build_Query_INM_DSN_MongoDB
+ODBC_DSN
+Build_Query_INM_DSNless
+Build_Query_INM_JDBC
+Select_Table_DDA_DSN
+Build_Query_DDA_DSNless
+Type_Query_DDA_DSN
+Type_Query_INM_DSN
+Build_Query_DDA_JDBC
+Select_Table_INM_DSNless
+Select_Table_DDA_DSNless
+Type_Query_INM_DSNless
+Build_Query_DDA_DSN_MongoDB
+JDBC_Proxy
+Select_Table_INM_DSN
+JDBC
+Select_Table_INM_JDBC
+Enable_Quoting_Special_Characters_MongoDB
+Type_Query_DDA_JDBC
+ODBC_DSNless
+Select_Table_DDA_JDBC">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Recent Similar
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=US402047" target="_blank" class="note-id-link" data-note-id="US402047">US402047</a>:[MongoDB] MongoDB ODBC v8.1 Driver Upgrade
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="US402047" data-note-title="[MongoDB] MongoDB ODBC v8.1 Driver Upgrade" data-reason="The note title refers to a driver upgrade, which is a product expected change." data-source="history_data_chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Others
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0300.0060/Acceptance/T903/MCI/output.html" target="_blank" class="build-link">11.5.0300.0060</a>
+        
+    </td>
+</tr>
+ 
+                    
+                        
+
+<tr>
+    
+    <td id="similar-recurring-failures-section-2308714" style="word-break: break-word;" rowspan="1">
+        T902.GTAPTF_MongoDB_Windows
+    </td>
+    <td class="owner-cell" data-email="rulin@microstrategy.com" rowspan="1">
+        Lin, Ruru
+    </td>
+    
+    
+    
+    <td rowspan="1">
+        <a href="#" class="test-name-link" data-test-name="T902.GTAPTF_MongoDB_Windows" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0135/Acceptance/T902/Win64/output.html">Windows 64-bit</a>
+    </td>
+    <td rowspan="1">23:0/23</td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">Type_Query_DDA_DSNless, Type_Query_INM_…</div>
+        <button class="expand-btn" data-type="scenario" data-content="Type_Query_DDA_DSNless
+Type_Query_INM_JDBC
+Build_Query_INM_DSN_MongoDB
+ODBC_DSN
+Build_Query_INM_DSNless
+Build_Query_INM_JDBC
+Select_Table_DDA_DSN
+Build_Query_DDA_DSNless
+Type_Query_DDA_DSN
+Type_Query_INM_DSN
+Build_Query_DDA_JDBC
+Select_Table_INM_DSNless
+Select_Table_DDA_DSNless
+Type_Query_INM_DSNless
+Build_Query_DDA_DSN_MongoDB
+JDBC_Proxy
+Select_Table_INM_DSN
+JDBC
+Select_Table_INM_JDBC
+Enable_Quoting_Special_Characters_MongoDB
+Type_Query_DDA_JDBC
+ODBC_DSNless
+Select_Table_DDA_JDBC">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Recent Similar
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE312844" target="_blank" class="note-id-link" data-note-id="DE312844">DE312844</a>:T902 T903 T1048 | 11.5.0300.0021 11.5.0300.0028 |  MongoDB TLS connection reports error. Standard connection is fine.
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE312844" data-note-title="T902 T903 T1048 | 11.5.0300.0021 11.5.0300.0028 |  MongoDB TLS connection reports error. Standard connection is fine." data-reason="Title mentions a MongoDB TLS connection error, indicating a Product Defect." data-source="history_data_chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Product Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0300.0021/Acceptance/T902/Win64/output.html" target="_blank" class="build-link">11.5.0300.0021</a>
+        
+    </td>
+</tr>
+ 
+                    
+                        
+
+<tr>
+    
+    <td id="similar-recurring-failures-section-2308400" style="word-break: break-word;" rowspan="1">
+        T897.GatewayTest_MongoDB_Linux
+    </td>
+    <td class="owner-cell" data-email="rulin@microstrategy.com" rowspan="1">
+        Lin, Ruru
+    </td>
+    
+    
+    
+    <td rowspan="1">
+        <a href="#" class="test-name-link" data-test-name="T897.GatewayTest_MongoDB_Linux" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0135/Acceptance/T897/Linux/output.html">Linux</a>
+    </td>
+    <td rowspan="1">32:4/28</td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">5.Data Write Back, MissingBaseline_JDBC…</div>
+        <button class="expand-btn" data-type="scenario" data-content="5.Data Write Back
+MissingBaseline_JDBC
+MissingBaseline2_JDBC
+MissingBaseline
+10.Capability_JDBC
+2.VLDB_JDBC
+3.Function_extra_JDBC
+1.Function_JDBC
+11.DataTypes_JDBC
+12.Case_Functions_JDBC
+11.DataTypes
+0.Connectivity_JDBC
+3.Function_extra
+2.VLDB
+10.Capability
+MissingBaseline2
+8.Parameterized Query
+8.Parameterized Query_JDBC
+4.Defects_JDBC
+4.Defects
+13.CaseCaseV_Nested_JDBC
+9.Query Gateway_JDBC
+1.Function
+12.Case_Functions
+13.CaseCaseV_Nested
+9.Query Gateway
+0.Connectivity
+5.Data Write Back_JDBC">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Recent Similar
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE326577" target="_blank" class="note-id-link" data-note-id="DE326577">DE326577</a>:ABA | T754.GatewayTest_MongoDB Acceptance Failed
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE326577" data-note-title="ABA | T754.GatewayTest_MongoDB Acceptance Failed" data-reason="The note title mentions an acceptance test failure, which suggests an automation defect." data-source="history_data_chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0051/Acceptance/T897/REDHAT9_4/output.html" target="_blank" class="build-link">11.5.0600.0051</a>
+        
+    </td>
+</tr>
+ 
+                    
+                        
+
+<tr>
+    
+    <td id="similar-recurring-failures-section-2308364" style="word-break: break-word;" rowspan="3">
+        T790.SessionRecovery
+    </td>
+    <td class="owner-cell" data-email="linxu@microstrategy.com" rowspan="3">
+        Xu, Li (Linatra)
+    </td>
+    
+    
+    
+    <td rowspan="2">
+        <a href="#" class="test-name-link" data-test-name="T790.SessionRecovery" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0135/Acceptance/T790/Linux/output.html">Linux</a>
+    </td>
+    <td rowspan="2">8:6/2</td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">11X.AutoAddToHL</div>
+        
+        
+    </td>
+    
+    <td>
+        Recent Similar
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE318341" target="_blank" class="note-id-link" data-note-id="DE318341">DE318341</a>:[T790][SessionRecovery] [Random] Baseline mismatch when clicking mstrLogo button
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE318341" data-note-title="[T790][SessionRecovery] [Random] Baseline mismatch when clicking mstrLogo button" data-reason="The note title mentions a random baseline mismatch, suggesting an automation defect related to baseline updates." data-source="history_data_chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0500.0130/Acceptance/T790/Win64/output.html" target="_blank" class="build-link">11.5.0500.0130</a>
+        
+    </td>
+</tr>
+
+<tr>
+    
+    
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">DE143534</div>
+        
+        
+    </td>
+    
+    <td>
+        Recent Similar
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE319804" target="_blank" class="note-id-link" data-note-id="DE319804">DE319804</a>:[ABA][T790][11.5.0400.0055]Baseline mismtach for scenario 10x.sessionRecovery,
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE319804" data-note-title="[ABA][T790][11.5.0400.0055]Baseline mismtach for scenario 10x.sessionRecovery," data-reason="The note title indicates a baseline mismatch, suggesting an automation defect." data-source="history_data_chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0400.0086/Acceptance/T790/Win64/output.html" target="_blank" class="build-link">11.5.0400.0086</a>
+        
+    </td>
+</tr>
+
+<tr>
+    
+    
+    
+    <td rowspan="1">
+        <a href="#" class="test-name-link" data-test-name="T790.SessionRecovery" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0135/Acceptance/T790/Win64/output.html">Windows 64-bit</a>
+    </td>
+    <td rowspan="1">9:8/1</td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">DE143534</div>
+        
+        
+    </td>
+    
+    <td>
+        Recent Similar
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE318341" target="_blank" class="note-id-link" data-note-id="DE318341">DE318341</a>:[T790][SessionRecovery] [Random] Baseline mismatch when clicking mstrLogo button
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE318341" data-note-title="[T790][SessionRecovery] [Random] Baseline mismatch when clicking mstrLogo button" data-reason="The note title mentions a random baseline mismatch, suggesting an automation defect related to baseline updates." data-source="history_data_chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0500.0130/Acceptance/T790/Win64/output.html" target="_blank" class="build-link">11.5.0500.0130</a>
+        
+    </td>
+</tr>
+ 
+                    
+                        
+
+<tr>
+    
+    <td id="similar-recurring-failures-section-2308663" style="word-break: break-word;" rowspan="1">
+        T754.GatewayTest_MongoDB
+    </td>
+    <td class="owner-cell" data-email="rulin@microstrategy.com" rowspan="1">
+        Lin, Ruru
+    </td>
+    
+    
+    
+    <td rowspan="1">
+        <a href="#" class="test-name-link" data-test-name="T754.GatewayTest_MongoDB" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0135/Acceptance/T754/Win64/output.html">Windows 64-bit</a>
+    </td>
+    <td rowspan="1">32:3/29</td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">5.Data Write Back, MissingBaseline, 10.…</div>
+        <button class="expand-btn" data-type="scenario" data-content="5.Data Write Back
+MissingBaseline
+10.Capability_JDBC
+2.VLDB_JDBC
+3.Function_extra_JDBC
+1.Function_JDBC
+11.DataTypes_JDBC
+Z:/Yati/Yes/WindowsNT/../../Tests/Functionality/AllEngineTests/T754.GatewayTest_MongoDB//Output/WindowsNT/MissingBaseline2_JDBC.xml
+Z:/Yati/Yes/WindowsNT/../../Tests/Functionality/AllEngineTests/T754.GatewayTest_MongoDB//Output/WindowsNT/MissingBaseline3_0211208_JDBC.xml
+11.DataTypes
+12.Case_Functions_JDBC
+0.Connectivity_JDBC
+3.Function_extra
+Z:/Yati/Yes/WindowsNT/../../Tests/Functionality/AllEngineTests/T754.GatewayTest_MongoDB//Output/WindowsNT/MissingBaseline_JDBC.xml
+2.VLDB
+10.Capability
+MissingBaseline2
+8.Parameterized Query
+8.Parameterized Query_JDBC
+4.Defects_JDBC
+4.Defects
+9.Query Gateway_JDBC
+Z:/Yati/Yes/WindowsNT/../../Tests/Functionality/AllEngineTests/T754.GatewayTest_MongoDB//Output/WindowsNT/13.CaseCaseV_Nested_JDBC.xml
+1.Function
+12.Case_Functions
+13.CaseCaseV_Nested
+9.Query Gateway
+0.Connectivity
+5.Data Write Back_JDBC">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Recent Similar
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE317709" target="_blank" class="note-id-link" data-note-id="DE317709">DE317709</a>:Gateway Test does not run in Win2025 environment
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE317709" data-note-title="Gateway Test does not run in Win2025 environment" data-reason="The note title suggests an environment-specific issue with the Gateway Test, indicating a product defect." data-source="history_data_chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Product Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0300.0149/Acceptance/T754/Win2025/output.html" target="_blank" class="build-link">11.5.0300.0149</a>
+        
+    </td>
+</tr>
+ 
+                    
+                        
+
+<tr>
+    
+    <td id="similar-recurring-failures-section-2307844" style="word-break: break-word;" rowspan="4">
+        T738.TrustAuth
+    </td>
+    <td class="owner-cell" data-email="yunzhu@microstrategy.com" rowspan="4">
+        Zhu, Yunfeng (Jeremy)
+    </td>
+    
+    
+    
+    <td rowspan="4">
+        <a href="#" class="test-name-link" data-test-name="T738.TrustAuth" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0135/Acceptance/T738/Linux/output.html">Linux</a>
+    </td>
+    <td rowspan="4">31:22/9</td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">0004.TC81221DE224520SAMLRemoveMembershi…</div>
+        <button class="expand-btn" data-type="scenario" data-content="0004.TC81221DE224520SAMLRemoveMembershipUserGroupImportMemImport">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Recent Similar
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE323316" target="_blank" class="note-id-link" data-note-id="DE323316">DE323316</a>:[Session fail over] [T894][T1039[T1074] Random failure for T738, T894, T1039 and T1074, T1075
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE323316" data-note-title="[Session fail over] [T894][T1039[T1074] Random failure for T738, T894, T1039 and T1074, T1075" data-reason="The random failure across multiple tests suggests an automation defect." data-source="history_data_chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0303.0337/Acceptance/T738/Linux/output.html" target="_blank" class="build-link">11.5.0303.0337</a>
+        
+    </td>
+</tr>
+
+<tr>
+    
+    
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">0004.TC81221DE224520SAMLRemoveMembershi…</div>
+        <button class="expand-btn" data-type="scenario" data-content="0004.TC81221DE224520SAMLRemoveMembershipUserGroupImportMemImport
+0012.TC81221DE224520SAMLRemoveMembershipUserCreateGroupImportMemBoth
+0013.TC81221DE224520SAMLRemoveMembershipUserGroupCreateMemImport
+0006.TC81221DE224520SAMLRemoveMembershipUserGroupImportMemBoth
+0007.TC81221DE224520SAMLRemoveMembershipUserImportGroupCreateMemImport
+0010.TC81221DE224520SAMLRemoveMembershipUserCreateGroupImportMemImport
+0009.TC81221DE224520SAMLRemoveMembershipUserImportGroupCreateMemBoth">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Recent Similar
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE323316" target="_blank" class="note-id-link" data-note-id="DE323316">DE323316</a>:[Session fail over] [T894][T1039[T1074] Random failure for T738, T894, T1039 and T1074, T1075
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE323316" data-note-title="[Session fail over] [T894][T1039[T1074] Random failure for T738, T894, T1039 and T1074, T1075" data-reason="The random failure across multiple tests suggests an automation defect." data-source="history_data_chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0030/Acceptance/T738/Linux/output.html" target="_blank" class="build-link">11.5.0600.0030</a>
+        
+    </td>
+</tr>
+
+<tr>
+    
+    
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">0013.TC81221DE224520SAMLRemoveMembershi…</div>
+        <button class="expand-btn" data-type="scenario" data-content="0013.TC81221DE224520SAMLRemoveMembershipUserGroupCreateMemImport
+0015.TC81221DE224520SAMLRemoveMembershipUserGroupCreateMemBoth
+0007.TC81221DE224520SAMLRemoveMembershipUserImportGroupCreateMemImport
+0010.TC81221DE224520SAMLRemoveMembershipUserCreateGroupImportMemImport
+0009.TC81221DE224520SAMLRemoveMembershipUserImportGroupCreateMemBoth">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Past Repeat
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE323316" target="_blank" class="note-id-link" data-note-id="DE323316">DE323316</a>:[Session fail over] [T894][T1039[T1074] Random failure for T738, T894, T1039 and T1074, T1075
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE323316" data-note-title="[Session fail over] [T894][T1039[T1074] Random failure for T738, T894, T1039 and T1074, T1075" data-reason="The random failure across multiple tests suggests an automation defect." data-source="last_failed_history_data">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0303.0337/Acceptance/T738/Linux/output.html" target="_blank" class="build-link">11.5.0303.0337</a>
+        
+    </td>
+</tr>
+
+<tr>
+    
+    
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">0004.TC81221DE224520SAMLRemoveMembershi…</div>
+        <button class="expand-btn" data-type="scenario" data-content="0004.TC81221DE224520SAMLRemoveMembershipUserGroupImportMemImport
+0012.TC81221DE224520SAMLRemoveMembershipUserCreateGroupImportMemBoth
+0013.TC81221DE224520SAMLRemoveMembershipUserGroupCreateMemImport
+0015.TC81221DE224520SAMLRemoveMembershipUserGroupCreateMemBoth
+0003.TC75862DE200721SAMLMembershipChangeSecurityFilter
+0009.TC81221DE224520SAMLRemoveMembershipUserImportGroupCreateMemBoth
+0006.TC81221DE224520SAMLRemoveMembershipUserGroupImportMemBoth
+0007.TC81221DE224520SAMLRemoveMembershipUserImportGroupCreateMemImport
+0010.TC81221DE224520SAMLRemoveMembershipUserCreateGroupImportMemImport">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Recent Repeat
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE323316" target="_blank" class="note-id-link" data-note-id="DE323316">DE323316</a>:[Session fail over] [T894][T1039[T1074] Random failure for T738, T894, T1039 and T1074, T1075
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE323316" data-note-title="[Session fail over] [T894][T1039[T1074] Random failure for T738, T894, T1039 and T1074, T1075" data-reason="The random failure across multiple tests suggests an automation defect." data-source="last_failed_history_data">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0030/Acceptance/T738/Linux/output.html" target="_blank" class="build-link">11.5.0600.0030</a>
+        
+    </td>
+</tr>
+ 
+                    
+                        
+
+<tr>
+    
+    <td id="similar-recurring-failures-section-2309020" style="word-break: break-word;" rowspan="1">
+        T4990.AutoDataModel_Library_Selenium
+    </td>
+    <td class="owner-cell" data-email="yuwyang@microstrategy.com" rowspan="1">
+        Yang, Yuwei
+    </td>
+    
+    
+    
+    <td rowspan="1">
+        <a href="#" class="test-name-link" data-test-name="T4990.AutoDataModel_Library_Selenium" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0135/Acceptance/T4990/Win64/output.html">Windows 64-bit</a>
+    </td>
+    <td rowspan="1">26:24/2</td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">PG_Data_Model_Python_01_Sanity, PG_Data…</div>
+        <button class="expand-btn" data-type="scenario" data-content="PG_Data_Model_Python_01_Sanity
+PG_Data_Model_URL_02_Network_Browser">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Recent Similar
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE326334" target="_blank" class="note-id-link" data-note-id="DE326334">DE326334</a>:[Random] T4990 Mosaic Model |Publish failed randomly with error &quot;Following constraint violations have beendetected: undefined is not a valid value for GUID&quot;
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE326334" data-note-title="[Random] T4990 Mosaic Model |Publish failed randomly with error &quot;Following constraint violations have beendetected: undefined is not a valid value for GUID&quot;" data-reason="The error &#x27;undefined is not a valid value for GUID&#x27; indicates a product defect related to data validation." data-source="history_data_chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Product Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0061/Acceptance/T4990/Win64/output.html" target="_blank" class="build-link">11.5.0600.0061</a>
+        
+    </td>
+</tr>
+ 
+                    
+                        
+
+<tr>
+    
+    <td id="similar-recurring-failures-section-2308702" style="word-break: break-word;" rowspan="4">
+        T4982.Python_MultiTenancy
+    </td>
+    <td class="owner-cell" data-email="yuwyang@microstrategy.com" rowspan="4">
+        Yang, Yuwei
+    </td>
+    
+    
+    
+    <td rowspan="4">
+        <a href="#" class="test-name-link" data-test-name="T4982.Python_MultiTenancy" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0135/Acceptance/T4982/Win64/output.html">Windows 64-bit</a>
+    </td>
+    <td rowspan="4">16:4/12</td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">RestfulAPI_Python_02_Script_10_Whitelis…</div>
+        <button class="expand-btn" data-type="scenario" data-content="RestfulAPI_Python_02_Script_10_Whitelist_FQDN_Redshift
+RestfulAPI_Python_03_Datasources_Script_02_FetchData
+Request_Python_01_NewDataSet_01_Sanity">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Recent Similar
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE312166" target="_blank" class="note-id-link" data-note-id="DE312166">DE312166</a>:NonProductionIssue | Python | Update mstrio version in Default Runtime for each release
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE312166" data-note-title="NonProductionIssue | Python | Update mstrio version in Default Runtime for each release" data-reason="The update of mstrio version in non-production runtime is categorized as &#x27;Others&#x27;." data-source="history_data_chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Others
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0400.0086/Acceptance/T4982/Win64/output.html" target="_blank" class="build-link">11.5.0400.0086</a>
+        
+    </td>
+</tr>
+
+<tr>
+    
+    
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">RestfulAPI_Python_01_Runtime_02_Package…</div>
+        <button class="expand-btn" data-type="scenario" data-content="RestfulAPI_Python_01_Runtime_02_Packages_01_Sanity
+Request_Python_00_RT_DS_Prepare">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Recent Similar
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE312166" target="_blank" class="note-id-link" data-note-id="DE312166">DE312166</a>:NonProductionIssue | Python | Update mstrio version in Default Runtime for each release
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE312166" data-note-title="NonProductionIssue | Python | Update mstrio version in Default Runtime for each release" data-reason="The update of mstrio version in non-production runtime is categorized as &#x27;Others&#x27;." data-source="history_data_chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Others
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0300.0021/Acceptance/T4982/Win64/output.html" target="_blank" class="build-link">11.5.0300.0021</a>
+        
+    </td>
+</tr>
+
+<tr>
+    
+    
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">RestfulAPI_Python_02_Script_02_Content_…</div>
+        <button class="expand-btn" data-type="scenario" data-content="RestfulAPI_Python_02_Script_02_Content_01_DefaultRuntime_02_mstrio_sanity">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Past Repeat
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE316326" target="_blank" class="note-id-link" data-note-id="DE316326">DE316326</a>:Runtime default with MicroStrategy name
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE316326" data-note-title="Runtime default with MicroStrategy name" data-reason="The note title refers to a runtime default issue, indicating a product defect." data-source="last_failed_history_data">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Product Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0300.0186/Acceptance/T4982/Win64/output.html" target="_blank" class="build-link">11.5.0300.0186</a>
+        
+    </td>
+</tr>
+
+<tr>
+    
+    
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">RestfulAPI_Python_02_Script_02_Content_…</div>
+        <button class="expand-btn" data-type="scenario" data-content="RestfulAPI_Python_02_Script_02_Content_04_Variables
+RestfulAPI_Python_01_Runtime_02_Packages_01_Sanity
+RestfulAPI_Python_02_Script_11_SegmentedExecution
+RestfulAPI_Python_95_SecurityCheck_03
+RestfulAPI_Python_04_Variables_01_Sanity
+RestfulAPI_Python_04_Variables_07_PersonalAnswer_01
+RestfulAPI_Python_95_SecurityCheck">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Recent Similar
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE316326" target="_blank" class="note-id-link" data-note-id="DE316326">DE316326</a>:Runtime default with MicroStrategy name
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE316326" data-note-title="Runtime default with MicroStrategy name" data-reason="The note title refers to a runtime default issue, indicating a product defect." data-source="history_data_chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Product Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0300.0186/Acceptance/T4982/Win64/output.html" target="_blank" class="build-link">11.5.0300.0186</a>
+        
+    </td>
+</tr>
+ 
+                    
+                        
+
+<tr>
+    
+    <td id="similar-recurring-failures-section-2308417" style="word-break: break-word;" rowspan="1">
+        T4139.EMMA_FT_CSI_AE14
+    </td>
+    <td class="owner-cell" data-email="pnagri@microstrategy.com" rowspan="1">
+        Nagri, Puneet
+    </td>
+    
+    
+    
+    <td rowspan="1">
+        <a href="#" class="test-name-link" data-test-name="T4139.EMMA_FT_CSI_AE14" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0135/Acceptance/T4139/Linux/output.html">Linux</a>
+    </td>
+    <td rowspan="1">40:39/1</td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">Comprehensive_Metric_SF_IM</div>
+        
+        
+    </td>
+    
+    <td>
+        Recent Similar
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE319743" target="_blank" class="note-id-link" data-note-id="DE319743">DE319743</a>:AE14 noise fix in TAS
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE319743" data-note-title="AE14 noise fix in TAS" data-reason="The note title mentions a noise fix in TAS, which is related to automation maintenance." data-source="history_data_chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0400.0055/Acceptance/T4139/Linux/output.html" target="_blank" class="build-link">11.5.0400.0055</a>
+        
+    </td>
+</tr>
+ 
+                    
+                        
+
+<tr>
+    
+    <td id="similar-recurring-failures-section-2308616" style="word-break: break-word;" rowspan="4">
+        T411.Engine_AutoDataModel
+    </td>
+    <td class="owner-cell" data-email="pnagri@microstrategy.com" rowspan="4">
+        Nagri, Puneet
+    </td>
+    
+    
+    
+    <td rowspan="4">
+        <a href="#" class="test-name-link" data-test-name="T411.Engine_AutoDataModel" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0135/Acceptance/T411/Win64/output.html">Windows 64-bit</a>
+    </td>
+    <td rowspan="4">72:55/17</td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">SC05.0_F40866_SF_cube_publish.Time attr…</div>
+        <button class="expand-btn" data-type="scenario" data-content="SC05.0_F40866_SF_cube_publish.Time attribute cube Publish">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Past Repeat
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE320522" target="_blank" class="note-id-link" data-note-id="DE320522">DE320522</a>:[25.04] Not able to publish MTDI Cube LU_CUSTOMER table error| no Error thrown in GUI|ERROR in file:PopulateIMDBHelper.cpp
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE320522" data-note-title="[25.04] Not able to publish MTDI Cube LU_CUSTOMER table error| no Error thrown in GUI|ERROR in file:PopulateIMDBHelper.cpp" data-reason="The error in the file &#x27;PopulateIMDBHelper.cpp&#x27; suggests a product defect related to the MTDI Cube LU_CUSTOMER table." data-source="last_failed_history_data">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Product Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0400.0086/Acceptance/T411/Win64/output.html" target="_blank" class="build-link">11.5.0400.0086</a>
+        
+    </td>
+</tr>
+
+<tr>
+    
+    
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">SC01.0_F40308_ADM_Publish_Workflows.Pub…</div>
+        <button class="expand-btn" data-type="scenario" data-content="SC01.0_F40308_ADM_Publish_Workflows.Publish Auto Data Models">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Past Repeat
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE325268" target="_blank" class="note-id-link" data-note-id="DE325268">DE325268</a>:[2506][Modeling Server Data Server Merge] Need to Update ABA T411
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE325268" data-note-title="[2506][Modeling Server Data Server Merge] Need to Update ABA T411" data-reason="The note title mentions updating ABA, which suggests automation maintenance." data-source="last_failed_history_data">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0500.0130/Acceptance/T411/Win64/output.html" target="_blank" class="build-link">11.5.0500.0130</a>
+        
+    </td>
+</tr>
+
+<tr>
+    
+    
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">AutoModel_Subtotal_from_Source_InMem_SF…</div>
+        <button class="expand-btn" data-type="scenario" data-content="AutoModel_Subtotal_from_Source_InMem_SF
+Blending_AutoModel_InMem_vs_OLAP_InMem_Paramsf
+Blending_AutoModel_InMem_vs_OLAP_InMem
+AutoModel_Subtotal_from_Source_Live
+AutoModel_Subtotal_from_Source_InMem
+Blending_AutoModel_InMem_vs_AutoModel_InMem
+ManytoMany_Dashboards
+Blending_AutoModel_InMem_vs_OLAP_InMem_SF_Day
+ManytoMany_Dashboards_LiveCases
+DE306440
+Blending_AutoModel_InMem_vs_AutoModel_InMem_SF
+F41720_live_TimeEnrichment_xijiang.xml
+Blending_AutoModel_Live_vs_AutoModel_InMem
+Blending_AutoModel_Live_vs_AutoModel_InMem_SF
+F41720_NDE_multipleNDE_LM_CM_DA_SM_blending_LIVE_btan">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Recent Similar
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE325268" target="_blank" class="note-id-link" data-note-id="DE325268">DE325268</a>:[2506][Modeling Server Data Server Merge] Need to Update ABA T411
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE325268" data-note-title="[2506][Modeling Server Data Server Merge] Need to Update ABA T411" data-reason="The note title mentions updating ABA, which suggests automation maintenance." data-source="history_data_chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0030/Acceptance/T411/Win64/output.html" target="_blank" class="build-link">11.5.0600.0030</a>
+        
+    </td>
+</tr>
+
+<tr>
+    
+    
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">Blending_AutoModel_InMem_vs_OLAP_InMem_…</div>
+        <button class="expand-btn" data-type="scenario" data-content="Blending_AutoModel_InMem_vs_OLAP_InMem_Paramsf
+Blending_AutoModel_InMem_vs_OLAP_InMem
+Blending_AutoModel_Live_vs_AutoModel_InMem
+Blending_AutoModel_InMem_vs_OLAP_InMem_SF_Day
+Blending_AutoModel_Live_vs_AutoModel_InMem_SF">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Recent Similar
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=US609939" target="_blank" class="note-id-link" data-note-id="US609939">US609939</a>:Test Plan: Define test cases
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="US609939" data-note-title="Test Plan: Define test cases" data-reason="The note title &#x27;Test Plan: Define test cases&#x27; lacks information to determine a defect category." data-source="history_data_chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Others
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0400.0105/Acceptance/T411/Win64/output.html" target="_blank" class="build-link">11.5.0400.0105</a>
+        
+    </td>
+</tr>
+ 
+                    
+                        
+
+<tr>
+    
+    <td id="similar-recurring-failures-section-2308348" style="word-break: break-word;" rowspan="1">
+        T3410.Engine_NonAggAttr_AE13
+    </td>
+    <td class="owner-cell" data-email="xijiang@microstrategy.com" rowspan="1">
+        Jiang, Xiaofan
+    </td>
+    
+    
+    
+    <td rowspan="1">
+        <a href="#" class="test-name-link" data-test-name="T3410.Engine_NonAggAttr_AE13" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0135/Acceptance/T3410/Linux/output.html">Linux</a>
+    </td>
+    <td rowspan="1">218:217/1</td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">Yueliu_D01_3_MultiDS_ChapterFltr1Elmnt_…</div>
+        <button class="expand-btn" data-type="scenario" data-content="Yueliu_D01_3_MultiDS_ChapterFltr1Elmnt_17">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Recent Similar
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE299376" target="_blank" class="note-id-link" data-note-id="DE299376">DE299376</a>:[NAA] Element filters and selectors giving blank listings form some attributes for certain attribute/NAA combinations
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE299376" data-note-title="[NAA] Element filters and selectors giving blank listings form some attributes for certain attribute/NAA combinations" data-reason="The note title indicates a problem with element filters and selectors, suggesting a product defect." data-source="history_data_chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Product Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0300.0021/Acceptance/T3410/Linux/output.html" target="_blank" class="build-link">11.5.0300.0021</a>
+        
+    </td>
+</tr>
+ 
+                    
+                        
+
+<tr>
+    
+    <td id="similar-recurring-failures-section-2309023" style="word-break: break-word;" rowspan="1">
+        T1090.AutoDataModel_CC
+    </td>
+    <td class="owner-cell" data-email="royu@microstrategy.com" rowspan="1">
+        Yu,Rong(Grace)
+    </td>
+    
+    
+    
+    <td rowspan="1">
+        <a href="#" class="test-name-link" data-test-name="T1090.AutoDataModel_CC" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0135/Acceptance/T1090/Win64/output.html">Windows 64-bit</a>
+    </td>
+    <td rowspan="1">20:18/2</td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">PG_Data_Model_Box_Refresh, PG_Data_Mode…</div>
+        <button class="expand-btn" data-type="scenario" data-content="PG_Data_Model_Box_Refresh
+PG_Data_Model_Box_01_Sanity">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Recent Similar
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE326683" target="_blank" class="note-id-link" data-note-id="DE326683">DE326683</a>:Edit existing mosaic model will show schedule dialog and cannot close it
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE326683" data-note-title="Edit existing mosaic model will show schedule dialog and cannot close it" data-reason="The note title describes a specific issue with a product feature, indicating a product defect." data-source="chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Product Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0094/Regression/T1090/Win64/output.html" target="_blank" class="build-link">11.5.0600.0094</a>
+        
+    </td>
+</tr>
+ 
+                    
+                        
+
+<tr>
+    
+    <td id="similar-recurring-failures-section-2308491" style="word-break: break-word;" rowspan="4">
+        T1085.SemanticSearch
+    </td>
+    <td class="owner-cell" data-email="linxu@microstrategy.com" rowspan="4">
+        Xu, Li (Linatra)
+    </td>
+    
+    
+    
+    <td rowspan="2">
+        <a href="#" class="test-name-link" data-test-name="T1085.SemanticSearch" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0135/Acceptance/T1085/Linux/output.html">Linux</a>
+    </td>
+    <td rowspan="2">5:2/3</td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">ISRest_SemanticSearch_1000_Sanity, ISRe…</div>
+        <button class="expand-btn" data-type="scenario" data-content="ISRest_SemanticSearch_1000_Sanity
+ISRest_SemanticSearch_1004_MultiTenant
+ISRest_SemanticSearch_1003_Compatibility">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Recent Similar
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE324357" target="_blank" class="note-id-link" data-note-id="DE324357">DE324357</a>: [ABA][11.5.0600.0021][T1085]Baseline mismatch for ISRest_SemanticSearch_1000_Sanity
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE324357" data-note-title=" [ABA][11.5.0600.0021][T1085]Baseline mismatch for ISRest_SemanticSearch_1000_Sanity" data-reason="The note title mentions a baseline mismatch, which is typically an automation defect." data-source="history_data_chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0500.0130/Acceptance/T1085/Linux/output.html" target="_blank" class="build-link">11.5.0500.0130</a>
+        
+    </td>
+</tr>
+
+<tr>
+    
+    
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">ISRest_SemanticSearch_1003_Compatibility</div>
+        
+        
+    </td>
+    
+    <td>
+        Past Repeat
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE325794" target="_blank" class="note-id-link" data-note-id="DE325794">DE325794</a>:[ABA][11.5.0600.0045][T1085]Baseline mismatch for ISRest_SemanticSearch_1000_Sanity
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE325794" data-note-title="[ABA][11.5.0600.0045][T1085]Baseline mismatch for ISRest_SemanticSearch_1000_Sanity" data-reason="The note title mentions a &#x27;Baseline mismatch&#x27;, indicating an automation defect." data-source="last_failed_history_data">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0061/Acceptance/T1085/Win64/output.html" target="_blank" class="build-link">11.5.0600.0061</a>
+        
+    </td>
+</tr>
+
+<tr>
+    
+    
+    
+    <td rowspan="2">
+        <a href="#" class="test-name-link" data-test-name="T1085.SemanticSearch" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0135/Acceptance/T1085/Win64/output.html">Windows 64-bit</a>
+    </td>
+    <td rowspan="2">5:2/3</td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">ISRest_SemanticSearch_1000_Sanity, ISRe…</div>
+        <button class="expand-btn" data-type="scenario" data-content="ISRest_SemanticSearch_1000_Sanity
+ISRest_SemanticSearch_1004_MultiTenant
+ISRest_SemanticSearch_1003_Compatibility">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Recent Similar
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE324357" target="_blank" class="note-id-link" data-note-id="DE324357">DE324357</a>: [ABA][11.5.0600.0021][T1085]Baseline mismatch for ISRest_SemanticSearch_1000_Sanity
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE324357" data-note-title=" [ABA][11.5.0600.0021][T1085]Baseline mismatch for ISRest_SemanticSearch_1000_Sanity" data-reason="The note title mentions a baseline mismatch, which is typically an automation defect." data-source="history_data_chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0500.0130/Acceptance/T1085/Linux/output.html" target="_blank" class="build-link">11.5.0500.0130</a>
+        
+    </td>
+</tr>
+
+<tr>
+    
+    
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">ISRest_SemanticSearch_1000_Sanity, ISRe…</div>
+        <button class="expand-btn" data-type="scenario" data-content="ISRest_SemanticSearch_1000_Sanity
+ISRest_SemanticSearch_1003_Compatibility">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Past Repeat
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE325794" target="_blank" class="note-id-link" data-note-id="DE325794">DE325794</a>:[ABA][11.5.0600.0045][T1085]Baseline mismatch for ISRest_SemanticSearch_1000_Sanity
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE325794" data-note-title="[ABA][11.5.0600.0045][T1085]Baseline mismatch for ISRest_SemanticSearch_1000_Sanity" data-reason="The note title mentions a &#x27;Baseline mismatch&#x27;, indicating an automation defect." data-source="last_failed_history_data">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0061/Acceptance/T1085/Win64/output.html" target="_blank" class="build-link">11.5.0600.0061</a>
+        
+    </td>
+</tr>
+ 
+                    
+                </tbody>
+            </table>
+        </div>
+        
+        
+        <div class="go-to-top-container">
+            <button class="go-to-top-btn" data-section="similar-recurring-failures-section">
+                ↑ Top
+            </button>
+        </div>
+    </div>
+</div> 
+        
+
+        <!-- Recent Repeat Failures Section -->
+        
+        
+<!-- Simplified Failure Table for Django Template with OS Row Merging -->
+<div class="collapsible-section" id="recurring-failures-section">
+    <button class="section-header" type="button">
+        <h2>Recent Repeat (1)</h2>
+        <span class="section-arrow">▼</span>
+    </button>
+    <div class="section-content">
+        
+        <div class="table-container">
+            <table id="recurring-failures-table">
+                <thead>
+                    <tr>
+                        <th style="width: 12%;">Test Name</th>
+                        <th style="width: 8%;">Owner</th>
+                        <th style="width: 6%;">OS</th>
+                        <th style="width: 8%;">Total:Pass/Fail</th>
+                        <th style="width: 14%;">Scenario</th>
+                        <th style="width: 8%;">Failure Type</th>
+                        <th style="width: 16%;">Reference Note</th>
+                        <th style="width: 8%;">Note Category</th>
+                        <th style="width: 12%;">Note Build</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                        
+
+<tr>
+    
+    <td id="recurring-failures-section-2308393" style="word-break: break-word;" rowspan="2">
+        T1077.DS_Bucketing2
+    </td>
+    <td class="owner-cell" data-email="jzhou@microstrategy.com" rowspan="2">
+        Zhou,Jian
+    </td>
+    
+    
+    
+    <td rowspan="1">
+        <a href="#" class="test-name-link" data-test-name="T1077.DS_Bucketing2" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0135/Acceptance/T1077/Linux/output.html">Linux</a>
+    </td>
+    <td rowspan="1">38:37/1</td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">DE308228_Dashboard_CacheUpdate</div>
+        
+        
+    </td>
+    
+    <td>
+        Recent Repeat
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE320193" target="_blank" class="note-id-link" data-note-id="DE320193">DE320193</a>:[ABA][T1077]unstable failed notification mail count for case &quot;FailNotification_FTP&quot;,&quot;FailNotification_Email&quot;,&quot;FailNotification_EmailCompress&quot;
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE320193" data-note-title="[ABA][T1077]unstable failed notification mail count for case &quot;FailNotification_FTP&quot;,&quot;FailNotification_Email&quot;,&quot;FailNotification_EmailCompress&quot;" data-reason="The failure is related to an unstable notification mail count, indicating a product defect." data-source="last_failed_history_data">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Product Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0061/Acceptance/T1077/Linux/output.html" target="_blank" class="build-link">11.5.0600.0061</a>
+        
+    </td>
+</tr>
+
+<tr>
+    
+    
+    
+    <td rowspan="1">
+        <a href="#" class="test-name-link" data-test-name="T1077.DS_Bucketing2" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0135/Acceptance/T1077/Win64/output.html">Windows 64-bit</a>
+    </td>
+    <td rowspan="1">38:37/1</td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">ChapterAccess_Case01_02</div>
+        
+        
+    </td>
+    
+    <td>
+        Past Repeat
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE320193" target="_blank" class="note-id-link" data-note-id="DE320193">DE320193</a>:[ABA][T1077]unstable failed notification mail count for case &quot;FailNotification_FTP&quot;,&quot;FailNotification_Email&quot;,&quot;FailNotification_EmailCompress&quot;
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE320193" data-note-title="[ABA][T1077]unstable failed notification mail count for case &quot;FailNotification_FTP&quot;,&quot;FailNotification_Email&quot;,&quot;FailNotification_EmailCompress&quot;" data-reason="The failure is related to an unstable notification mail count, indicating a product defect." data-source="last_failed_history_data">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Product Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0030/Acceptance/T1077/Win64/output.html" target="_blank" class="build-link">11.5.0600.0030</a>
+        
+    </td>
+</tr>
+ 
+                    
+                </tbody>
+            </table>
+        </div>
+        
+        
+        <div class="go-to-top-container">
+            <button class="go-to-top-btn" data-section="recurring-failures-section">
+                ↑ Top
+            </button>
+        </div>
+    </div>
+</div> 
+        
+
+        
+        <!-- Past Repeat Failures Section -->
+        
+        
+<!-- Simplified Failure Table for Django Template with OS Row Merging -->
+<div class="collapsible-section" id="history-recurring-failures-section">
+    <button class="section-header" type="button">
+        <h2>Past Repeat (5)</h2>
+        <span class="section-arrow">▼</span>
+    </button>
+    <div class="section-content">
+        
+        <div class="table-container">
+            <table id="history-recurring-failures-table">
+                <thead>
+                    <tr>
+                        <th style="width: 12%;">Test Name</th>
+                        <th style="width: 8%;">Owner</th>
+                        <th style="width: 6%;">OS</th>
+                        <th style="width: 8%;">Total:Pass/Fail</th>
+                        <th style="width: 14%;">Scenario</th>
+                        <th style="width: 8%;">Failure Type</th>
+                        <th style="width: 16%;">Reference Note</th>
+                        <th style="width: 8%;">Note Category</th>
+                        <th style="width: 12%;">Note Build</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                        
+
+<tr>
+    
+    <td id="history-recurring-failures-section-2308339" style="word-break: break-word;" rowspan="1">
+        T930.WebDriver_MDX_LibraryAuthoring
+    </td>
+    <td class="owner-cell" data-email="mizhu@microstrategy.com" rowspan="1">
+        Zhu,Mingzhi
+    </td>
+    
+    
+    
+    <td rowspan="1">
+        <a href="#" class="test-name-link" data-test-name="T930.WebDriver_MDX_LibraryAuthoring" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0135/Acceptance/T930/Linux/output.html">Linux</a>
+    </td>
+    <td rowspan="1">59:58/1</td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">f10376 ImportOptions R</div>
+        
+        
+    </td>
+    
+    <td>
+        Past Repeat
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE289476" target="_blank" class="note-id-link" data-note-id="DE289476">DE289476</a>:[None Product] Issue to track ABA Script update for none_production issue
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE289476" data-note-title="[None Product] Issue to track ABA Script update for none_production issue" data-reason="The issue is related to tracking script updates for non-production, categorized as &#x27;Others&#x27;." data-source="last_failed_history_data">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Others
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0400.0086/Acceptance/T930/Linux/output.html" target="_blank" class="build-link">11.5.0400.0086</a>
+        
+    </td>
+</tr>
+ 
+                    
+                        
+
+<tr>
+    
+    <td id="history-recurring-failures-section-2308385" style="word-break: break-word;" rowspan="2">
+        T777.OAuth2
+    </td>
+    <td class="owner-cell" data-email="jzhou@microstrategy.com" rowspan="2">
+        Zhou,Jian
+    </td>
+    
+    
+    
+    <td rowspan="1">
+        <a href="#" class="test-name-link" data-test-name="T777.OAuth2" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0135/Acceptance/T777/Linux/output.html">Linux</a>
+    </td>
+    <td rowspan="1">21:19/2</td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">0101.Create_Doc_Subs_Email_IAM_E2E, DE2…</div>
+        <button class="expand-btn" data-type="scenario" data-content="0101.Create_Doc_Subs_Email_IAM_E2E
+DE290394_UpdateIAMandSendEmail">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Past Repeat
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE323774" target="_blank" class="note-id-link" data-note-id="DE323774">DE323774</a>:[ABA][T777]|Random fail for End to end oauth subscription case(timeout to check email) 
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE323774" data-note-title="[ABA][T777]|Random fail for End to end oauth subscription case(timeout to check email) " data-reason="The random failure due to timeout suggests instability in the automation scripts." data-source="last_failed_history_data">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0303.0337/Acceptance/T777/Linux/output.html" target="_blank" class="build-link">11.5.0303.0337</a>
+        
+    </td>
+</tr>
+
+<tr>
+    
+    
+    
+    <td rowspan="1">
+        <a href="#" class="test-name-link" data-test-name="T777.OAuth2" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0135/Acceptance/T777/Win64/output.html">Windows 64-bit</a>
+    </td>
+    <td rowspan="1">21:19/2</td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">0101.Create_Doc_Subs_Email_IAM_E2E, DE2…</div>
+        <button class="expand-btn" data-type="scenario" data-content="0101.Create_Doc_Subs_Email_IAM_E2E
+DE290394_UpdateIAMandSendEmail">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Past Repeat
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE323774" target="_blank" class="note-id-link" data-note-id="DE323774">DE323774</a>:[ABA][T777]|Random fail for End to end oauth subscription case(timeout to check email) 
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE323774" data-note-title="[ABA][T777]|Random fail for End to end oauth subscription case(timeout to check email) " data-reason="The random failure due to timeout suggests instability in the automation scripts." data-source="last_failed_history_data">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0303.0337/Acceptance/T777/Linux/output.html" target="_blank" class="build-link">11.5.0303.0337</a>
+        
+    </td>
+</tr>
+ 
+                    
+                        
+
+<tr>
+    
+    <td id="history-recurring-failures-section-2309039" style="word-break: break-word;" rowspan="1">
+        T688.EmbeddedSDK
+    </td>
+    <td class="owner-cell" data-email="zhe@microstrategy.com" rowspan="1">
+        He, Ziyu
+    </td>
+    
+    
+    
+    <td rowspan="1">
+        <a href="#" class="test-name-link" data-test-name="T688.EmbeddedSDK" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0135/Acceptance/T688/Win64/output.html">Windows 64-bit</a>
+    </td>
+    <td rowspan="1">4:2/2</td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">T906.EmbeddedSDK_Defects, T900.Embedded…</div>
+        <button class="expand-btn" data-type="scenario" data-content="T906.EmbeddedSDK_Defects
+T900.EmbeddedSDK_Filter">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Past Repeat
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=US617481" target="_blank" class="note-id-link" data-note-id="US617481">US617481</a>:AG Grid Automation migration
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="US617481" data-note-title="AG Grid Automation migration" data-reason="The note title mentions &#x27;Automation migration&#x27;, indicating an Automation Defect." data-source="last_failed_history_data">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0500.0130/Acceptance/T688/Win64/output.html" target="_blank" class="build-link">11.5.0500.0130</a>
+        
+    </td>
+</tr>
+ 
+                    
+                        
+
+<tr>
+    
+    <td id="history-recurring-failures-section-2308662" style="word-break: break-word;" rowspan="3">
+        T679.CrashReporter
+    </td>
+    <td class="owner-cell" data-email="tjiang@microstrategy.com" rowspan="3">
+        Jiang, Tianfeng (Jimmy)
+    </td>
+    
+    
+    
+    <td rowspan="3">
+        <a href="#" class="test-name-link" data-test-name="T679.CrashReporter" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0135/Acceptance/T679/Win64/output.html">Windows 64-bit</a>
+    </td>
+    <td rowspan="3">7:6/1</td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">50.Check_server_stop_and_server_start_e…</div>
+        <button class="expand-btn" data-type="scenario" data-content="50.Check_server_stop_and_server_start_event">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Past Repeat
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=TS103208" target="_blank" class="note-id-link" data-note-id="TS103208">TS103208</a>:[25.05][RV] ABA investigation and Stability Test for BI service team
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="TS103208" data-note-title="[25.05][RV] ABA investigation and Stability Test for BI service team" data-reason="ABA investigation and stability test for BI service team indicates an automation defect related to test stability." data-source="chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0015/Regression/T679/Win64/output.html" target="_blank" class="build-link">11.5.0600.0015</a>
+        
+    </td>
+</tr>
+
+<tr>
+    
+    
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">50.Check_server_stop_and_server_start_e…</div>
+        <button class="expand-btn" data-type="scenario" data-content="50.Check_server_stop_and_server_start_event">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Past Repeat
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE323864" target="_blank" class="note-id-link" data-note-id="DE323864">DE323864</a>:[T679][T1065][T794] Memory leaks  jsoncpp_64.dll!Json::StyledWriter::writeWithIndent
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE323864" data-note-title="[T679][T1065][T794] Memory leaks  jsoncpp_64.dll!Json::StyledWriter::writeWithIndent" data-reason="The note title mentions memory leaks in a specific DLL, indicating a product defect." data-source="chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Product Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0015/Regression/T679/Win64/output.html" target="_blank" class="build-link">11.5.0600.0015</a>
+        
+    </td>
+</tr>
+
+<tr>
+    
+    
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">50.Check_server_stop_and_server_start_e…</div>
+        <button class="expand-btn" data-type="scenario" data-content="50.Check_server_stop_and_server_start_event">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Past Repeat
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=TS103208" target="_blank" class="note-id-link" data-note-id="TS103208">TS103208</a>:[25.05][RV] ABA investigation and Stability Test for BI service team
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="TS103208" data-note-title="[25.05][RV] ABA investigation and Stability Test for BI service team" data-reason="ABA investigation and stability test for BI service team indicates an automation defect related to test stability." data-source="chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0015/Regression/T679/Linux/output.html" target="_blank" class="build-link">11.5.0600.0015</a>
+        
+    </td>
+</tr>
+ 
+                    
+                        
+
+<tr>
+    
+    <td id="history-recurring-failures-section-2308342" style="word-break: break-word;" rowspan="1">
+        T4988.AutoDataModel_LibraryRequest
+    </td>
+    <td class="owner-cell" data-email="royu@microstrategy.com" rowspan="1">
+        Yu,Rong(Grace)
+    </td>
+    
+    
+    
+    <td rowspan="1">
+        <a href="#" class="test-name-link" data-test-name="T4988.AutoDataModel_LibraryRequest" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0135/Acceptance/T4988/Linux/output.html">Linux</a>
+    </td>
+    <td rowspan="1">75:73/2</td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">Request_Python_03_Data_Model_Sanity, Re…</div>
+        <button class="expand-btn" data-type="scenario" data-content="Request_Python_03_Data_Model_Sanity
+Request_Python_03_Data_Model_MultiTable">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        Past Repeat
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE322521" target="_blank" class="note-id-link" data-note-id="DE322521">DE322521</a>:NonProductIssue| T1010 | aba_cc_installer_windows failed, dataworld password expired. Dropbox sign in failed
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE322521" data-note-title="NonProductIssue| T1010 | aba_cc_installer_windows failed, dataworld password expired. Dropbox sign in failed" data-reason="The note_title contains &#x27;NonProductIssue&#x27;, indicating it&#x27;s not a product defect." data-source="last_failed_history_data">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Others
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0303.0337/Acceptance/T4988/Linux/output.html" target="_blank" class="build-link">11.5.0303.0337</a>
+        
+    </td>
+</tr>
+ 
+                    
+                </tbody>
+            </table>
+        </div>
+        
+        
+        <div class="go-to-top-container">
+            <button class="go-to-top-btn" data-section="history-recurring-failures-section">
+                ↑ Top
+            </button>
+        </div>
+    </div>
+</div> 
+        
+        
+    </div>
+    
+    <!-- Modal for expanded content -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+    // Collapsible sections functionality
+    var sectionHeaders = document.getElementsByClassName("section-header");
+    for (var i = 0; i < sectionHeaders.length; i++) {
+        sectionHeaders[i].addEventListener("click", function() {
+            this.classList.toggle("collapsed");
+            var content = this.nextElementSibling;
+            content.classList.toggle("collapsed");
+        });
+    }
+    
+    // Go to top functionality
+    var goToTopBtns = document.getElementsByClassName("go-to-top-btn");
+    for (var i = 0; i < goToTopBtns.length; i++) {
+        goToTopBtns[i].addEventListener("click", function() {
+            var sectionId = this.getAttribute("data-section");
+            var targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    }
+    
+    // Modal functionality for expandable content
+    var modal = document.getElementById("detailModal");
+    var modalTitle = document.getElementById("modalTitle");
+    var modalBody = document.getElementById("modalBody");
+    var span = document.getElementsByClassName("close")[0];
+    
+    // Show more buttons (expand-btn)
+    var expandBtns = document.getElementsByClassName("expand-btn");
+    for (var i = 0; i < expandBtns.length; i++) {
+        expandBtns[i].addEventListener("click", function() {
+            var type = this.getAttribute("data-type");
+            var content = this.getAttribute("data-content");
+            
+            if (type === "note") {
+                var noteId = this.getAttribute("data-note-id");
+                var noteTitle = this.getAttribute("data-note-title");
+                var reason = this.getAttribute("data-reason");
+                var source = this.getAttribute("data-source");
+                
+                modalTitle.textContent = "Note Details";
+                modalBody.innerHTML = `
+                    <div class="detail-section">
+                        <h4>Note Information</h4>
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <strong>Note ID:</strong><br>
+                                <a href="#" class="note-id-link" data-note-id="${noteId}">${noteId || "N/A"}</a>
+                            </div>
+                            <div class="detail-item">
+                                <strong>Note Title:</strong><br>
+                                ${noteTitle || "N/A"}
+                            </div>
+                            <div class="detail-item">
+                                <strong>Reason:</strong><br>
+                                ${reason || "N/A"}
+                            </div>
+                            <div class="detail-item">
+                                <strong>Source:</strong><br>
+                                ${source || "N/A"}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (type === "scenario") {
+                modalTitle.textContent = "Scenario Details";
+                
+                // Debug: log the content to console
+                console.log("Raw scenario content:", content);
+                
+                // Parse scenario content and display
+                var scenarios = [];
+                var rawContent = content || "";
+                
+                if (!rawContent || rawContent.trim() === "") {
+                    scenarios = ["No scenario data available"];
+                } else {
+                    // Split by newlines first (from our Python filter)
+                    var lines = rawContent.split('\n').map(s => s.trim()).filter(s => s.length > 0);
+                    
+                    if (lines.length > 0) {
+                        scenarios = lines;
+                    } else {
+                        // Fallback: try other delimiters
+                        if (rawContent.includes(',')) {
+                            scenarios = rawContent.split(',').map(s => s.trim()).filter(s => s.length > 0);
+                        } else {
+                            scenarios = [rawContent.trim()];
+                        }
+                    }
+                }
+                
+                // Create the HTML content
+                var scenarioHtml = '<div class="detail-section"><h4>Scenarios (' + scenarios.length + ')</h4>';
+                
+                if (scenarios.length === 1) {
+                    // Single scenario - display as a list item
+                    scenarioHtml += '<ul style="margin-top: 10px; padding-left: 20px;"><li style="margin-bottom: 10px; font-family: monospace; background: #f9f9f9; padding: 10px; border-radius: 3px; word-break: break-word;">' + scenarios[0] + '</li></ul>';
+                } else {
+                    // Multiple scenarios - display in list
+                    scenarioHtml += '<ul style="margin-top: 10px; padding-left: 20px;">';
+                    scenarios.forEach(function(scenario, index) {
+                        scenarioHtml += '<li style="margin-bottom: 10px; font-family: monospace; background: #f9f9f9; padding: 8px; border-radius: 3px; word-break: break-word;">' + scenario + '</li>';
+                    });
+                    scenarioHtml += '</ul>';
+                }
+                
+                scenarioHtml += '</div>';
+                
+                modalBody.innerHTML = scenarioHtml;
+            } else if (type === "log") {
+                var title = this.getAttribute("data-title") || "Log Details";
+                modalTitle.textContent = title;
+                
+                // Create scrollable content for log
+                modalBody.innerHTML = '<div class="modal-body-scrollable">' + content + '</div>';
+            }
+            
+            modal.style.display = "block";
+        });
+    }
+    
+    // Use event delegation for details buttons to handle dynamically loaded content
+    document.addEventListener('click', function(event) {
+        if (event.target.classList.contains('details-btn')) {
+            event.preventDefault();
+            var type = event.target.getAttribute("data-type");
+            var content = event.target.getAttribute("data-content");
+            var title = event.target.getAttribute("data-title") || "Details";
+            
+            modalTitle.textContent = title;
+            
+            if (type === "log") {
+                // Create scrollable content for log
+                modalBody.innerHTML = '<div class="modal-body-scrollable">' + content + '</div>';
+            } else if (type === "scenario") {
+                // Parse scenario content and display
+                var scenarios = [];
+                var rawContent = content || "";
+                
+                if (!rawContent || rawContent.trim() === "") {
+                    scenarios = ["No scenario data available"];
+                } else {
+                    // Split by newlines first (from our Python filter)
+                    var lines = rawContent.split('\n').map(s => s.trim()).filter(s => s.length > 0);
+                    
+                    if (lines.length > 0) {
+                        scenarios = lines;
+                    } else {
+                        // Fallback: try other delimiters
+                        if (rawContent.includes(',')) {
+                            scenarios = rawContent.split(',').map(s => s.trim()).filter(s => s.length > 0);
+                        } else {
+                            scenarios = [rawContent.trim()];
+                        }
+                    }
+                }
+                
+                // Create the HTML content
+                var scenarioHtml = '<div class="detail-section"><h4>Scenarios (' + scenarios.length + ')</h4>';
+                
+                if (scenarios.length === 1) {
+                    // Single scenario - display as a list item
+                    scenarioHtml += '<ul style="margin-top: 10px; padding-left: 20px;"><li style="margin-bottom: 10px; font-family: monospace; background: #f9f9f9; padding: 10px; border-radius: 3px; word-break: break-word;">' + scenarios[0] + '</li></ul>';
+                } else {
+                    // Multiple scenarios - display in list
+                    scenarioHtml += '<ul style="margin-top: 10px; padding-left: 20px;">';
+                    scenarios.forEach(function(scenario, index) {
+                        scenarioHtml += '<li style="margin-bottom: 10px; font-family: monospace; background: #f9f9f9; padding: 8px; border-radius: 3px; word-break: break-word;">' + scenario + '</li>';
+                    });
+                    scenarioHtml += '</ul>';
+                }
+                
+                scenarioHtml += '</div>';
+                
+                modalBody.innerHTML = scenarioHtml;
+            }
+            
+            modal.style.display = "block";
+        }
+    });
+    
+    // Close modal
+    span.onclick = function() {
+        modal.style.display = "none";
+    }
+    
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+    
+    // Handle test name link clicks
+    document.addEventListener('click', function(event) {
+        if (event.target.classList.contains('test-name-link')) {
+            event.preventDefault();
+            var testName = event.target.getAttribute('data-test-name');
+            var testResultLink = event.target.getAttribute('data-test-result-link');
+            
+            if (testResultLink && testResultLink.trim() !== '') {
+                window.open(testResultLink, '_blank');
+            } else {
+                console.log('Test name clicked:', testName);
+                alert('Test result link not available for: ' + testName);
+            }
+        }
+    });
+    
+    // Handle note ID link clicks
+    document.addEventListener('click', function(event) {
+        if (event.target.classList.contains('note-id-link')) {
+            event.preventDefault();
+            var noteId = event.target.getAttribute('data-note-id');
+            
+            if (noteId && noteId !== 'N/A' && noteId.trim() !== '') {
+                // Create Rally URL format: https://rally1.rallydev.com/#/search/?keywords=DExxxxxx
+                var rallyUrl = 'https://rally1.rallydev.com/#/search/?keywords=' + noteId;
+                window.open(rallyUrl, '_blank');
+            } else {
+                console.log('Invalid note ID:', noteId);
+                alert('Invalid note ID: ' + noteId);
+            }
+        }
+    });
+}); 
+    </script>
+</body>
+</html> 

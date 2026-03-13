@@ -1,0 +1,151 @@
+# QA Defects Service Configuration
+# Configuration for the QA Defects & Feature Risk Analysis System
+#
+# Design Reference: docs/0_OVERALL_DESIGN.md Section 9
+
+qa_defects:
+  # LLM Model Configuration
+  # See model selection criteria in 0_1_IMPLEMENTATION_PLAN.md
+  intent:
+    model: "gpt-5.2" # Low cost, high speed for gating
+
+  summarize:
+    model:
+      pr: "claude-3.5-haiku" # Cost-effective for PR analysis
+      issue: "gpt-5.2" # Higher reasoning for issue analysis
+      default: "gpt-4o" # Fallback model
+
+  categorize:
+    model: "gpt-4o" # Fast categorization
+
+  synthesize:
+    model: "gpt-5.2" # Higher reasoning for final report generation
+
+  # Batch Processing Configuration
+  batch:
+    categorize_threshold: 5 # Trigger upfront categorization when >= 10 defects
+    batch_size: 10 # Issues per batch for parallel processing
+    max_concurrent_batches: 5 # Max concurrent batch operations
+
+  # Jira Constraints
+  jira:
+    max_issues: 500# Hard cap for JQL results (Scenario 3)
+    allowed_domains: # SSRF prevention - only these domains are allowed
+      - "strategyagile.atlassian.net"
+
+    # JQL Validation thresholds for validate_jql_tool
+    # Used to reject user-provided JQL that would return too many results
+    validation:
+      max_results_threshold: 100 # Reject if JQL would return more than this
+      max_query_length: 2000 # Max JQL string length
+
+  # GitHub Constraints
+  github:
+    max_prs_per_issue: 5 # Cap PR fan-out per issue
+
+    # File changes fetching configuration
+    file_changes:
+      fetch_file_changes: true # Whether to fetch file change details
+      include_patch: true # Whether to include patch content
+      max_preview_lines: 20 # Max lines to show in file preview
+      max_files_per_item: 50 # Max files to fetch per PR
+      max_commits_per_pr: 50 # Max commits to fetch per PR
+
+      # Add this new section to exclude specific file types
+      exclude_patterns:
+        - "*.lock"
+        - "package-lock.json"
+        - "yarn.lock"
+        - "*.min.js"
+        - "*.min.css"
+        - "*.map"
+      skip_details_patterns:
+        - "*.md"
+        - "*.txt"
+        - "*.yaml"
+        - "*.css"
+        - "*.html"
+        - "*.json"
+        - "*.xml"
+        - "*.yml"
+      # Authors to exclude from detailed file/commit fetching
+      # These are typically QA automation/infrastructure accounts
+      exclude_authors:
+        - "pchen_mstr"
+        - "bxu_mstr"
+        - "shuanwang_mstr"
+        - "yihu_mstr"
+        - "lizhu_mstr"
+        - "xuezhang_mstr"
+        - "sxiong_mstr"
+        - "yaolli_mstr"
+        - "jying_mstr"
+        - "yatong_mstr"
+
+    # Raw data handling configuration (NEW)
+    # Controls how raw PR data is processed for LLM consumption
+    raw_data:
+      # Whether to include pr_data reference in GitHubPRItem
+      # (provides access to GitHubPRData.to_text() for raw content)
+      include_pr_data: true
+
+      # Whether to compute token counts for raw data
+      compute_token_count: true
+
+      # Whether to auto-chunk large PRs
+      auto_chunk: true
+
+      # Maximum tokens per chunk (default: 8000 for GPT-4 context)
+      max_chunk_tokens: 8000
+
+      # Overlap tokens between chunks for context continuity
+      chunk_overlap_tokens: 200
+
+      # Strategy for handling single lines that exceed max_chunk_tokens
+      # (e.g., minified JS/CSS files)
+      # Options:
+      #   - "truncate": Keep first/last N chars, truncate middle (default)
+      #   - "force_split": Split line into multiple chunks (preserves all content)
+      #   - "placeholder": Replace with "[Content too long: X tokens]"
+      oversized_line_strategy: force_split
+
+      # Characters to preserve at start/end when using truncate strategy
+      oversized_line_context_chars: 500
+
+  # Orchestration Configuration
+  # Controls phase-specific behavior like classification thresholds
+  orchestration:
+    # Phase 4: Classification (Optional)
+    schema_sample_threshold: 200 # Max titles before sampling for schema generation
+    classification_batch_size: 100 # Max items per classification batch
+    classify_max_concurrency: 5 # Max concurrent LLM requests for batch assignment
+
+    # Phase 3.5: Per-defect analysis
+    analyze_max_concurrency: 10 # Max parallel LLM calls for defect analysis
+    analyze_timeout_seconds: 30 # Timeout per defect analysis
+
+    # Phase 5: Synthesis
+    synthesis_chunk_size: 10 # Chunk size for map-reduce synthesis
+    synthesis_max_chunks: 20 # Max parallel chunks for synthesis
+    synthesis_max_categories_parallel: 5 # v1.1: Max categories to synthesize in parallel
+
+    # Phase 3.5: LLM Input Truncation Limits
+    # Controls how much context is sent to the LLM during defect analysis
+    analyze_max_description_chars: 2000 # Max chars from issue description
+    analyze_max_comments: 10 # Max comments to include per issue
+    analyze_max_pr_files: 20 # Max changed file details per PR
+
+  # Unified Context Configuration
+  unified_context:
+    include_prs: true # Whether to fetch and join PR data by default
+
+  # Report Configuration
+  report:
+    output_format: "markdown" # Output format (markdown, html, csv - future)
+    output_directory: "~/Downloads" # Directory for report output
+    include_risk_emoji: true # Include emoji in risk levels
+    include_risk_matrix_table: true # Include QA Risk & Exploration Matrix table
+    include_grouped_recommendations: true # Group recommendations by risk area
+    max_defects_in_flat_view: 15 # Max defects before switching to categorized view
+    filename_prefix: "qa_risk_report" # Prefix for generated report filenames
+    include_timestamp_in_filename: true # Include timestamp in filename

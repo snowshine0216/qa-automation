@@ -1,0 +1,170 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Jira Link Defects{% endblock %}
+
+{% block extra_css %}
+{% load webpack_assets %}
+{% webpack_css 'aws_ui/dashboard' %}
+<meta name="csrf-token" content="{{ csrf_token }}">
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <!-- Main Content -->
+        <div class="col-md-8">
+            <div class="header-section">
+                <h1><i class="fas fa-link"></i> Jira Link Defects</h1>
+                <p class="lead">Link all defects under a feature to a story with "relates to" relationship</p>
+            </div>
+
+            <!-- Operation Form -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5><i class="fas fa-cog"></i> Link Configuration</h5>
+                </div>
+                <div class="card-body">
+                    <form id="linkForm">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="storyKey" class="form-label">Story Key</label>
+                                    <input type="text" class="form-control" id="storyKey" placeholder="e.g., STORY-123" required>
+                                    <small class="form-text text-muted">The story key to link defects to</small>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="featureKey" class="form-label">Feature Key</label>
+                                    <input type="text" class="form-control" id="featureKey" placeholder="e.g., EPIC-456" required>
+                                    <small class="form-text text-muted">The feature/epic key to search defects under</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary operation-btn" data-operation="link">
+                                <i class="fas fa-link"></i> Start Linking Defects
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Progress Section -->
+            <div class="card mb-4" id="progressCard" style="display: none;">
+                <div class="card-header">
+                    <h5><i class="fas fa-tasks"></i> Operation Progress</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span id="progressText">Preparing...</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                        <div class="progress">
+                            <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                                 id="progressBar" role="progressbar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="row text-center">
+                        <div class="col-4">
+                            <div class="border rounded p-2">
+                                <div class="h5 mb-0 text-primary" id="totalDefects">0</div>
+                                <small class="text-muted">Total Defects</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="border rounded p-2">
+                                <div class="h5 mb-0 text-success" id="successfulLinks">0</div>
+                                <small class="text-muted">Successful</small>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="border rounded p-2">
+                                <div class="h5 mb-0 text-danger" id="failedLinks">0</div>
+                                <small class="text-muted">Failed</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div class="card mb-4" id="resultsCard" style="display: none;">
+                <div class="card-header">
+                    <h5><i class="fas fa-chart-line"></i> Operation Results</h5>
+                </div>
+                <div class="card-body">
+                    <div id="resultsContent">
+                        <!-- Results will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="col-md-4">
+            <!-- Status Console -->
+            <div class="card">
+                <div class="card-header">
+                    <h6><i class="fas fa-terminal"></i> Status Console</h6>
+                </div>
+                <div class="card-body p-0">
+                    <div id="console" class="console">
+                        <div class="console-line">
+                            <span class="console-timestamp">[System]</span>
+                            <span class="console-message">Ready to link defects...</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History -->
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h6><i class="fas fa-history"></i> Recent Operations</h6>
+                </div>
+                <div class="card-body">
+                    <div id="historyList" class="history-list">
+                        <div class="text-muted text-center">No recent operations</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Help -->
+            <div class="card mt-3">
+                <div class="card-header">
+                    <h6><i class="fas fa-info-circle"></i> Help & Tips</h6>
+                </div>
+                <div class="card-body">
+                    <div class="small">
+                        <p><strong>How it works:</strong></p>
+                        <ul class="ps-3">
+                            <li>Searches for all defects (Bug issue type) under the specified feature</li>
+                            <li>Creates "relates to" links between the story and each defect</li>
+                            <li>Processes in parallel batches for better performance</li>
+                            <li>Provides real-time progress updates</li>
+                        </ul>
+                        <p><strong>JQL Used:</strong><br>
+                        <code class="small">issuetype = Defect AND ("Epic Link" = "FEATURE-KEY" OR parent = "FEATURE-KEY" OR "Feature" ~ "FEATURE-KEY")</code></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% load webpack_assets %}
+{% webpack_js 'aws_ui/dashboard' %}
+<script>
+// Initialize Link Defects Manager when page loads
+document.addEventListener('DOMContentLoaded', function() {
+    if (typeof LinkDefectsManager !== 'undefined') {
+        window.linkDefectsManager = new LinkDefectsManager();
+    }
+});
+</script>
+{% endblock %}

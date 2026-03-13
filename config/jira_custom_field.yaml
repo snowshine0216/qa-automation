@@ -1,0 +1,128 @@
+# Jira Custom Field Configuration
+# This configuration file contains Jira custom field mappings
+# used across the application for field extraction and updates.
+
+# Parent Issue Key Field Configuration
+# Used for fetching and updating the parent issue key field
+parent_issue_key:
+  field_id: "customfield_10014"
+  display_name: "Parent Issue Key[Text Field]"
+  field_type: "text"
+  uses_adf: false
+
+# Sprint Field Configuration
+# Used for fetching and updating the Sprint field
+# to retrieve the sprint of a defect, you need to access by fields.customfield_10020[0].name
+sprint:
+  field_id: "customfield_10020"
+  display_name: "Sprint"
+  field_type: "text"
+  uses_adf: false
+
+# Regression Field Configuration
+# Used for fetching and updating the Regression field
+# to retrieve the regression status of a defect, you need to access by fields.customfield_10040.value
+regression:
+  field_id: "customfield_10040"
+  display_name: "Regression"
+  field_type: "text"
+  uses_adf: false
+
+# Issue Category
+# to retrieve the issue category of a defect, you need to access by fields.customfield_10043.value
+issue_category:
+  field_id: "customfield_10043"
+  display_name: "Issue Category"
+  field_type: "text"
+  uses_adf: false
+
+# Build Number
+# to retrieve the build number of a defect, you need to access by fields.customfield_10044
+build_number:
+  field_id: "customfield_10044"
+  display_name: "Build Number"
+  field_type: "text"
+  uses_adf: false
+
+
+# Latest Status Field Configuration
+# Used for fetching and updating the Latest Status paragraph field
+latest_status:
+  # API field ID (custom field identifier)
+  field_id: "customfield_10050"
+  # Display name in Jira UI
+  display_name: "Latest Status[Paragraph]"
+  # Field type for validation
+  field_type: "paragraph"
+  # Whether this field uses ADF (Atlassian Document Format)
+  uses_adf: true
+
+# Finding Source
+# to retrieve the finding source of a defect, you need to access by fields.customfield_10052.value
+finding_source:
+  field_id: "customfield_10052"
+  display_name: "Finding Source"
+  field_type: "text"
+  uses_adf: false
+
+# Ready State
+# to retrieve the ready state of a defect, you need to access by fields.customfield_10091.value
+ready_state:
+  field_id: "customfield_10091"
+  display_name: "Ready State"
+  field_type: "text"
+  uses_adf: false
+
+# Triaged
+# 10190
+# to retrieve the triaged status of a defect, you need to access by fields.customfield_100126.value
+triaged:
+  field_id: "customfield_100126"
+  display_name: "Triaged"
+  field_type: "text"
+  uses_adf: false
+
+case_status:
+  field_id: "customfield_100128"
+  display_name: "Case Status"
+  field_type: "text"
+  uses_adf: false
+
+# Affected Customers Field Configuration
+# Used for tracking customer impact information
+affected_customers:
+  field_id: "customfield_10355"
+  display_name: "affected customers[paragraph]"
+  field_type: "doc"
+  uses_adf: true
+
+# Release Field Configuration
+# Used for version/release tracking (to retrieve the release of a defect, you need to access by fields.customfield_10422.name)
+release:
+  field_id: "customfield_10422"
+  display_name: "Release[Version Picker (single version)]"
+  field_type: "version_picker"
+  uses_adf: false
+
+servicenow_case:
+  field_id: "customfield_10454"
+  display_name: "ServiceNow Case"
+  field_type: "doc"
+  uses_adf: true
+
+# Created Date Field Configuration
+# Custom field for creation date queries
+created_date:
+  field_id: "cf[10422]"
+  display_name: "Created"
+  field_type: "date"
+  uses_adf: false
+
+# Additional Custom Fields
+# Add new custom field mappings here as needed
+# Example:
+# my_custom_field:
+#   field_id: "customfield_XXXXX"
+#   display_name: "My Custom Field"
+#   field_type: "text"
+#   uses_adf: false

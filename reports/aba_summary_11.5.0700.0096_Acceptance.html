@@ -1,0 +1,4512 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Summary Report - 11.5.0700.0096</title>
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    background-color: #f5f5f5;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+.header {
+    background-color: #1e88e5;
+    padding: 20px;
+    border-radius: 5px;
+    margin-bottom: 20px;
+    color: white;
+}
+
+.metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.metric-card {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 12px;
+    flex: 1;
+    min-width: 180px;
+    max-width: calc(20% - 12px); /* Optimize for 5 cards with gap */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.metric-card h3 {
+    font-size: 14px;
+    margin: 0 0 8px 0;
+    font-weight: 600;
+    color: #333;
+}
+
+.metric-card-placeholder {
+    visibility: hidden;
+}
+
+/* Responsive adjustments for metric cards */
+@media (max-width: 1200px) {
+    .metric-card {
+        max-width: calc(25% - 11.25px); /* 4 cards on smaller screens */
+        min-width: 160px;
+    }
+}
+
+@media (max-width: 992px) {
+    .metric-card {
+        max-width: calc(33.333% - 10px); /* 3 cards on tablets */
+        min-width: 140px;
+    }
+}
+
+@media (max-width: 768px) {
+    .metric-card {
+        max-width: calc(50% - 7.5px); /* 2 cards on mobile */
+        min-width: 120px;
+        padding: 10px;
+    }
+    
+    .metric-card h3 {
+        font-size: 13px;
+    }
+}
+
+@media (max-width: 480px) {
+    .metric-card {
+        max-width: 100%; /* 1 card on very small screens */
+        min-width: unset;
+    }
+}
+
+.metric-value {
+    font-size: 24px;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.success {
+    color: #4caf50;
+}
+
+.warning {
+    color: #ff9800;
+}
+
+.danger {
+    color: #f44336;
+}
+
+.section {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.section-title {
+    margin-top: 0;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    color: #1e88e5;
+}
+
+.subsection {
+    margin-top: 20px;
+}
+
+.chart {
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 5px;
+    margin-top: 15px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    table-layout: fixed;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-wrap: break-word;
+}
+
+th {
+    background-color: #e3f2fd;
+    font-weight: bold;
+    color: #0d47a1;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+/* Table container for proper scrolling with sticky headers */
+.table-container {
+    max-height: 80vh;
+    min-height: 400px;
+    overflow-y: auto;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    scroll-behavior: smooth;
+}
+
+.table-container table {
+    margin-top: 0;
+}
+
+/* Responsive table heights */
+@media (max-height: 600px) {
+    .table-container {
+        max-height: 70vh;
+        min-height: 300px;
+    }
+}
+
+@media (min-height: 900px) {
+    .table-container {
+        max-height: 85vh;
+        min-height: 500px;
+    }
+}
+
+@media (min-height: 1200px) {
+    .table-container {
+        max-height: 90vh;
+        min-height: 600px;
+    }
+}
+
+/* Mobile and tablet responsive adjustments */
+@media (max-width: 768px) {
+    .table-container {
+        max-height: 75vh;
+        min-height: 250px;
+    }
+    
+    /* Adjust table layout for smaller screens */
+    table {
+        font-size: 14px;
+    }
+    
+    th, td {
+        padding: 8px 10px;
+    }
+}
+
+@media (max-width: 480px) {
+    .table-container {
+        max-height: 70vh;
+        min-height: 200px;
+    }
+    
+    table {
+        font-size: 12px;
+    }
+    
+    th, td {
+        padding: 6px 8px;
+    }
+}
+
+tr:hover {
+    background-color: #f9f9f9;
+}
+
+.highlight {
+    color: #f44336;
+}
+
+.insights {
+    background-color: #e3f2fd;
+    padding: 15px;
+    border-radius: 5px;
+    margin-top: 15px;
+    border-left: 4px solid #1e88e5;
+}
+
+.actions {
+    list-style-type: decimal;
+    padding-left: 20px;
+}
+
+.actions li {
+    margin-bottom: 10px;
+}
+
+.failures-by-category {
+    margin-top: 20px;
+}
+
+.category-title {
+    font-size: 18px;
+    margin: 15px 0 10px 0;
+    padding-bottom: 5px;
+    border-bottom: 1px solid #eee;
+    color: #1e88e5;
+}
+
+.note {
+    background-color: #fff8e1;
+    padding: 8px;
+    border-radius: 3px;
+    margin-top: 5px;
+    font-size: 0.9em;
+    border-left: 3px solid #ffc107;
+}
+
+/* Collapsible styles */
+.collapsible {
+    background-color: #e3f2fd;
+    cursor: pointer;
+    padding: 12px;
+    width: 100%;
+    border: none;
+    text-align: left;
+    outline: none;
+    font-size: 16px;
+    border-radius: 5px;
+    margin-bottom: 5px;
+    position: relative;
+    font-weight: bold;
+    color: #1e88e5;
+    border-left: 4px solid #1e88e5;
+}
+
+.collapsible:after {
+    content: '\002B';
+    color: #1e88e5;
+    font-weight: bold;
+    float: right;
+}
+
+.active:after {
+    content: "\2212";
+}
+
+.content {
+    padding: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.2s ease-out;
+    background-color: white;
+    border-radius: 0 0 5px 5px;
+}
+
+.content-inner {
+    padding: 15px;
+}
+
+/* Expandable cell content styles */
+.expandable-cell {
+    position: relative;
+}
+
+.cell-content {
+    max-height: 60px;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.cell-content.expanded {
+    max-height: 500px;
+}
+
+.expand-btn {
+    background: none;
+    border: none;
+    color: #007bff;
+    cursor: pointer;
+    font-size: 12px;
+    text-decoration: underline;
+    padding: 0;
+    margin-top: 5px;
+    display: inline;
+}
+
+.expand-btn:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+/* Button styling to match screenshot */
+.btn {
+    background-color: #1e88e5;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn:hover {
+    background-color: #1565c0;
+}
+
+/* Small button style */
+.btn-small {
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+/* Details button for long content */
+.details-btn {
+    background: none;
+    border: none;
+    color: #007bff;
+    cursor: pointer;
+    font-size: 12px;
+    text-decoration: underline;
+    padding: 0;
+    margin-left: 5px;
+}
+
+.details-btn:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+/* Pass rate percentage styling */
+.percentage-high {
+    color: #4caf50;
+}
+
+.percentage-medium {
+    color: #ff9800;
+}
+
+.percentage-low {
+    color: #f44336;
+}
+
+/* Info message styling */
+.info-message {
+    background-color: #e3f2fd;
+    border-left: 4px solid #1e88e5;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 0 5px 5px 0;
+}
+
+.info-message i {
+    color: #1e88e5;
+    margin-right: 10px;
+}
+
+/* Additional tooltip styling for better visibility */
+.owner-cell {
+    position: relative;
+    cursor: pointer;
+}
+
+.owner-cell:hover::after {
+    content: attr(data-email);
+    position: absolute;
+    left: 0;
+    top: 100%;
+    background: #333;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 3px;
+    z-index: 10;
+    white-space: nowrap;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    font-size: 14px;
+}
+
+/* Modal styles */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0,0,0,0.4);
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 1000px;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+/* Enhanced modal body for long content */
+.modal-body-scrollable {
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+    font-family: 'Courier New', monospace;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    margin-top: 10px;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    right: 15px;
+    top: 10px;
+}
+
+.close:hover,
+.close:focus {
+    color: #000;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.modal-title {
+    color: #1e88e5;
+    border-bottom: 2px solid #e3f2fd;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+}
+
+.detail-section {
+    margin-bottom: 20px;
+    padding: 15px;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+    border-left: 4px solid #1e88e5;
+}
+
+.detail-section h4 {
+    margin-top: 0;
+    color: #1e88e5;
+}
+
+.detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.detail-item {
+    background-color: white;
+    padding: 10px;
+    border-radius: 4px;
+    border: 1px solid #e0e0e0;
+}
+
+.detail-item strong {
+    color: #1e88e5;
+}
+
+/* New styles for clickable links */
+.test-name-link {
+    color: #1e88e5;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.test-name-link:hover {
+    text-decoration: underline;
+    color: #0d47a1;
+}
+
+.note-id-link {
+    color: #1e88e5;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.note-id-link:hover {
+    text-decoration: underline;
+    color: #0d47a1;
+}
+
+.build-link {
+    color: #1e88e5;
+    text-decoration: none;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.build-link:hover {
+    text-decoration: underline;
+    color: #0d47a1;
+}
+
+.clickable-text {
+    color: #1e88e5;
+    cursor: pointer;
+}
+
+.clickable-text:hover {
+    text-decoration: underline;
+}
+
+/* Collapsible Section Styles */
+.collapsible-section {
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.section-header {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 15px 20px;
+    cursor: pointer;
+    border: none;
+    width: 100%;
+    text-align: left;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: inherit;
+    transition: background-color 0.3s ease;
+}
+
+.section-header:hover {
+    background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+}
+
+.section-header h2 {
+    margin: 0;
+    color: #1e88e5;
+    font-size: 1.5em;
+    font-weight: 600;
+}
+
+.section-arrow {
+    font-size: 1.2em;
+    color: #1e88e5;
+    transition: transform 0.3s ease;
+    font-weight: bold;
+}
+
+.section-header.collapsed .section-arrow {
+    transform: rotate(-90deg);
+}
+
+.section-content {
+    padding: 20px;
+    background: white;
+    max-height: none;
+    overflow: visible;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+}
+
+.section-content.collapsed {
+    max-height: 0;
+    padding: 0 20px;
+    overflow: hidden;
+}
+
+/* Go to Top Button Styles */
+.go-to-top-container {
+    text-align: right;
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid #e0e0e0;
+}
+
+.go-to-top-btn {
+    background: linear-gradient(135deg, #1e88e5 0%, #1976d2 100%);
+    color: white;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 3px rgba(30, 136, 229, 0.3);
+}
+
+.go-to-top-btn:hover {
+    background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(30, 136, 229, 0.4);
+}
+
+.go-to-top-btn:active {
+    transform: translateY(0);
+}
+
+/* Text truncation styles */
+.truncated-text {
+    display: inline;
+}
+
+.truncated-content {
+    max-width: 150px;
+    display: inline-block;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    vertical-align: top;
+}
+
+/* Failure Type Cell Styles */
+.failure-type-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.failure-type-name {
+    font-weight: normal;
+    color: #333;
+}
+
+.similarity-percentage {
+    font-size: 12px;
+    color: #666;
+    font-style: italic;
+}
+
+.log-comparison-btn {
+    background-color: transparent;
+    color: #2196f3;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    cursor: pointer;
+    margin-top: 3px;
+    align-self: flex-start;
+}
+
+.log-comparison-btn:hover {
+    background-color: #f5f5f5;
+    color: #1976d2;
+}
+
+/* Log Comparison Modal Styles */
+.log-comparison-container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.log-comparison-columns {
+    display: flex;
+    gap: 20px;
+    height: 500px;
+}
+
+.log-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.log-column h4 {
+    background-color: #f5f5f5;
+    margin: 0;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+    font-size: 14px;
+    color: #333;
+}
+
+.log-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+    background-color: #fafafa;
+}
+
+.log-content pre {
+    margin: 0;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 1.4;
+    color: #333;
+}
+
+/* Responsive adjustments for log comparison */
+@media (max-width: 768px) {
+    .log-comparison-columns {
+        flex-direction: column;
+        height: 600px;
+    }
+    
+    .log-column {
+        height: 280px;
+    }
+    
+    .log-content pre {
+        font-size: 11px;
+    }
+}
+
+/* Filter Controls Styles */
+.filter-container {
+    background: #f8f9fa;
+    padding: 15px 20px;
+    margin: 20px 0;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-label {
+    font-weight: 600;
+    color: #495057;
+    font-size: 14px;
+}
+
+.filter-select {
+    padding: 6px 12px;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    background-color: white;
+    font-size: 14px;
+    color: #495057;
+    min-width: 150px;
+    cursor: pointer;
+}
+
+.filter-select:focus {
+    border-color: #1e88e5;
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(30, 136, 229, 0.2);
+}
+
+.filter-clear-btn {
+    background: none;
+    border: 1px solid #6c757d;
+    color: #6c757d;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: all 0.2s ease;
+}
+
+.filter-clear-btn:hover {
+    background-color: #6c757d;
+    color: white;
+}
+
+@media (max-width: 768px) {
+    .filter-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    
+    .filter-group {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+    }
+    
+    .filter-select {
+        min-width: auto;
+        width: 100%;
+    }
+}
+
+/* New failure highlighting styles */
+.new-failure-highlight {
+    background-color: #fff3cd !important;
+    animation: highlightFade 3s ease-out;
+}
+
+.new-failure-highlight:hover {
+    background-color: #ffeaa7 !important;
+}
+
+/* Exclude specific cells from highlighting when not all rows are new */
+.new-failure-highlight .exclude-from-highlight {
+    background-color: transparent !important;
+    animation: none !important;
+    box-shadow: none !important;
+}
+
+.new-failure-highlight:hover .exclude-from-highlight {
+    background-color: transparent !important;
+}
+
+/* Additional override for test name and owner cells in mixed groups */
+.exclude-from-highlight {
+    background-color: transparent !important;
+    animation: none !important;
+    box-shadow: none !important;
+}
+
+.exclude-from-highlight:hover {
+    background-color: transparent !important;
+}
+
+/* Subtle fade animation for new failure highlights */
+@keyframes highlightFade {
+    0% {
+        background-color: #ffeb3b;
+        box-shadow: 0 0 10px rgba(255, 193, 7, 0.5);
+    }
+    100% {
+        background-color: #fff3cd;
+        box-shadow: none;
+    }
+}
+
+/* Alternative highlighting for high contrast mode */
+@media (prefers-contrast: high) {
+    .new-failure-highlight {
+        background-color: #fff !important;
+        border-left: 6px solid #ff5722 !important;
+        box-shadow: inset 0 0 0 2px #ff5722;
+    }
+}
+
+/* Enhanced Bootstrap Column Merge Styles - Addition Only */
+
+/* Consistent table cell border styling for all ABA report tables */
+table[id$="-table"] td {
+    /* Ensure consistent vertical spacing while removing visual column separators */
+    border-left: none;
+    border-right: none;
+}
+
+/* OS and Stats cell styling with merge support - Consistent borders for all cells */
+.os-cell, .stats-cell,
+.os-cell-individual, .stats-cell-individual {
+    position: relative;
+    vertical-align: middle;
+    border-collapse: separate;
+    /* Remove left and right borders for consistent appearance with merged cells */
+    border-left: none !important;
+    border-right: none !important;
+    /* Keep only top and bottom borders for row separation */
+    border-top: 1px solid #dee2e6;
+    border-bottom: 1px solid #dee2e6;
+    padding: 0.5rem;
+}
+
+/* Individual cells (no rowspan) styling - consistent with merged cells */
+.os-cell-individual, .stats-cell-individual {
+    background-color: inherit;
+    /* Inherit border styling from parent selector above */
+}
+
+.os-cell-hidden, .stats-cell-hidden {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+/* Column merge restoration during filtering - consistent border styling */
+.filtering-active .os-cell-hidden,
+.filtering-active .stats-cell-hidden {
+    display: table-cell !important;
+    visibility: visible !important;
+    padding: 0.5rem;
+    /* Use consistent border styling */
+    border-left: none !important;
+    border-right: none !important;
+    border-top: 1px solid #dee2e6;
+    border-bottom: 1px solid #dee2e6;
+    vertical-align: middle;
+    background-color: inherit;
+}
+
+/* Merge group visual consistency */
+[data-merge-group] {
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+/* Row group indicators for Bootstrap compatibility */
+[data-os-stats-merge-key] {
+    position: relative;
+}
+
+/* Smooth transitions for dynamic content changes */
+.os-cell, .stats-cell,
+.os-cell-individual, .stats-cell-individual,
+.os-cell-hidden, .stats-cell-hidden {
+    transition: all 0.3s ease;
+}
+
+/* Bootstrap table integration - consistent border styling */
+.table .os-cell,
+.table .stats-cell,
+.table .os-cell-individual,
+.table .stats-cell-individual {
+    border-top: 1px solid var(--bs-table-border-color, #dee2e6);
+    border-bottom: 1px solid var(--bs-table-border-color, #dee2e6);
+    /* Ensure no left/right borders in Bootstrap tables */
+    border-left: none !important;
+    border-right: none !important;
+}
+
+/* Responsive column merging */
+@media (max-width: 768px) {
+    .filtering-active .os-cell-hidden,
+    .filtering-active .stats-cell-hidden,
+    .os-cell-individual, .stats-cell-individual,
+    .os-cell, .stats-cell {
+        font-size: 0.875rem;
+        padding: 0.25rem;
+    }
+}
+
+/* High contrast support for accessibility */
+@media (prefers-contrast: high) {
+    .filtering-active .os-cell-hidden,
+    .filtering-active .stats-cell-hidden,
+    .os-cell-individual, .stats-cell-individual,
+    .os-cell, .stats-cell {
+        /* Use consistent border styling even in high contrast mode */
+        border-left: none !important;
+        border-right: none !important;
+        border-top: 2px solid #000;
+        border-bottom: 2px solid #000;
+        background-color: #fff;
+    }
+} 
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>ABA Test Summary Report - Acceptance</h1>
+            <p>Build: <strong>11.5.0700.0096</strong> | Level: <strong>Acceptance (3)</strong> | Consolidate Status: <strong>consolidated</strong> | Generated: 2025-07-03 09:46:00</p>
+        </div>
+        
+        <!-- Metrics Section -->
+<div class="metrics">
+    <div class="metric-card">
+        <h3>Planned Tests</h3>
+        <div class="metric-value">150</div>
+    </div>
+    <div class="metric-card">
+        <h3>Completed Tests</h3>
+        <div class="metric-value">150</div>
+    </div>
+    <div class="metric-card">
+        <h3>Pass Rate</h3>
+        <div class="metric-value success">99.50%</div>
+    </div>
+    <div class="metric-card">
+        <h3>Fail Rate</h3>
+        <div class="metric-value warning">0.50%</div>
+    </div>
+</div>
+
+<div class="metrics">
+    <div class="metric-card">
+        <h3>Total Failures</h3>
+        <div class="metric-value">10</div>
+    </div>
+    <div class="metric-card">
+        <h3>New</h3>
+        <div class="metric-value">2</div>
+    </div>
+    <div class="metric-card">
+        <h3>Similar</h3>
+        <div class="metric-value">3</div>
+    </div>
+    <div class="metric-card">
+        <h3>Repeat</h3>
+        <div class="metric-value">4</div>
+    </div>
+    <div class="metric-card">
+        <h3>Not Executed</h3>
+        <div class="metric-value">1</div>
+    </div>
+</div> 
+        
+        <!-- Filter Controls -->
+        <div class="filter-container">
+            <div class="filter-group">
+                <label for="owner-filter" class="filter-label">Filter by Owner:</label>
+                <select id="owner-filter" class="filter-select">
+                    <option value="all">All Owners</option>
+                    
+                    
+                    <option value="Chen,Peipei">Chen,Peipei</option>
+                    
+                    <option value="Hu, Yi (Yvonne)">Hu, Yi (Yvonne)</option>
+                    
+                    <option value="Huang, Jiaqi">Huang, Jiaqi</option>
+                    
+                    <option value="Lin, Ruru">Lin, Ruru</option>
+                    
+                    <option value="Lu, Shuchen">Lu, Shuchen</option>
+                    
+                    <option value="Lu, Xiao">Lu, Xiao</option>
+                    
+                    <option value="Nagri, Puneet">Nagri, Puneet</option>
+                    
+                    <option value="Yin, Ting">Yin, Ting</option>
+                    
+                    <option value="Zhou,Jian">Zhou,Jian</option>
+                    
+                </select>
+            </div>
+            <button onclick="clearOwnerFilter()" class="filter-clear-btn">Clear Filter</button>
+        </div>
+        
+        <!-- New Failures Section -->
+        
+        
+<!-- Simplified Failure Table for Django Template with OS Row Merging -->
+<div class="collapsible-section" id="new-failures-section">
+    <button class="section-header" type="button">
+        <h2>New (2)</h2>
+        <span class="section-arrow">▼</span>
+    </button>
+    <div class="section-content">
+        
+        <div class="table-container">
+            <table id="new-failures-table">
+                <thead>
+                    <tr>
+                        <th style="width: 12%;">Test Name</th>
+                        <th style="width: 8%;">Owner</th>
+                        <th style="width: 6%;">OS</th>
+                        <th style="width: 8%;">Total:Pass/Fail</th>
+                        <th style="width: 14%;">Scenario</th>
+                        <th style="width: 8%;">Failure Type</th>
+                        <th style="width: 16%;">Reference Note</th>
+                        <th style="width: 8%;">Note Category</th>
+                        <th style="width: 12%;">Note Build</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                        
+
+<tr data-test-name="T4701.CUVP01_Demo_AE14" 
+    data-owner="Nagri, Puneet" 
+    data-original-os="MCI" 
+    data-original-stats="12:10/2"
+    data-group-id="new-failures-section-2374663"
+    data-os-stats-merge-key="MCI-12:10/2">
+    
+    <td id="new-failures-section-2374663" style="word-break: break-word;" rowspan="1">
+        T4701.CUVP01_Demo_AE14
+    </td>
+    <td class="owner-cell" data-email="pnagri@microstrategy.com" rowspan="1">
+        Nagri, Puneet
+    </td>
+    
+    
+    
+    
+    
+    
+        
+        <td class="os-cell-individual" 
+            data-os-value="MCI"
+            data-merge-group="MCI-12:10/2"
+            data-cell-type="individual">
+            <a href="#" class="test-name-link" data-test-name="T4701.CUVP01_Demo_AE14" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0700.0096/Acceptance/T4701/MCI/output.html">MCI</a>
+        </td>
+        <td class="stats-cell-individual" 
+            data-stats-value="12:10/2"
+            data-merge-group="MCI-12:10/2"
+            data-cell-type="individual">
+            12:10/2
+        </td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">CUVP01_Demo_07_ReportGraph, CUVP01_Demo…</div>
+        <button class="expand-btn" data-type="scenario" data-content="CUVP01_Demo_07_ReportGraph
+CUVP01_Demo_01_ReportGrid1">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        <div class="failure-type-cell">
+            <div class="failure-type-name">
+                New
+            </div>
+            
+                
+                
+                
+                
+            
+        </div>
+    </td>
+    
+    <td>
+        
+        
+        
+        Failure Location: <strong>Yearly Category Sell-through</strong> with log: 
+        <span class="truncated-content">sql failed.
+++++++++a11.YEAR_ID++++++++  YEAR_ID,…</span>
+        <button class="details-btn" data-type="log" data-content="sql failed.
+++++++++a11.YEAR_ID++++++++  YEAR_ID,
+	
+--------`a11`.`YEAR_ID`--------  `YEAR_ID`,
+	
+++++++++a11.CATEGORY_ID++++++++  CATEGORY_ID,
+	
+--------`a11`.`CATEGORY_ID`--------  `CATEGORY_ID`,
+	
+++++++++a11.TOT_UNIT_SALES++++++++  WJXBFS1
+	
+--------`a11`.`TOT_UNIT_SALES`--------  `WJXBFS1`
+	
+++++++++distinct a11.PBTNAME++++++++  PBTNAME
+	
+--------distinct `a11`.`PBTNAME`--------  `PBTNAME`
+	
+++++++++a14.YEAR_ID++++++++  YEAR_ID,
+	
+--------`a14`.`YEAR_ID`--------  `YEAR_ID`,
+	
+++++++++a11.MONTH_ID++++++++  MONTH_ID,
+	
+--------`a11`.`MONTH_ID`--------  `MONTH_ID`,
+	
+++++++++a13.CATEGORY_ID++++++++  CATEGORY_ID,
+	
+--------`a13`.`CATEGORY_ID`--------  `CATEGORY_ID`,
+	
+++++++++sum(a11.EOH_QTY)++++++++  WJXBFS1
+	
+--------sum(`a11`.`EOH_QTY`)--------  `WJXBFS1`
+	
+(++++++++a11.ITEM_ID = a12.ITEM_ID++++++++)
+	
+(--------`a11`.`ITEM_ID` = `a12`.`ITEM_ID`--------)
+	
+(++++++++a12.SUBCAT_ID = a13.SUBCAT_ID++++++++)
+	
+(--------`a12`.`SUBCAT_ID` = `a13`.`SUBCAT_ID`--------)
+	
+(++++++++a11.MONTH_ID = a14.MONTH_ID++++++++)
+	
+(--------`a11`.`MONTH_ID` = `a14`.`MONTH_ID`--------)
+	
+++++++++a14.YEAR_ID++++++++,
+	
+--------`a14`.`YEAR_ID`--------,
+	
+++++++++a11.MONTH_ID++++++++,
+	
+--------`a11`.`MONTH_ID`--------,
+	
+++++++++a13.CATEGORY_ID++++++++
+	
+--------`a13`.`CATEGORY_ID`--------
+	
+++++++++a14.YEAR_ID++++++++  YEAR_ID,
+	
+--------`a14`.`YEAR_ID`--------  `YEAR_ID`,
+	
+++++++++a11.MONTH_ID++++++++  MONTH_ID,
+	
+--------`a11`.`MONTH_ID`--------  `MONTH_ID`,
+	
+++++++++a13.CATEGORY_ID++++++++  CATEGORY_ID,
+	
+--------`a13`.`CATEGORY_ID`--------  `CATEGORY_ID`,
+	
+++++++++sum(a11.EOH_QTY)++++++++  WJXBFS1
+	
+--------sum(`a11`.`EOH_QTY`)--------  `WJXBFS1`
+	
+(++++++++a11.ITEM_ID = a12.ITEM_ID++++++++)
+	
+(--------`a11`.`ITEM_ID` = `a12`.`ITEM_ID`--------)
+	
+(++++++++a12.SUBCAT_ID = a13.SUBCAT_ID++++++++)
+	
+(--------`a12`.`SUBCAT_ID` = `a13`.`SUBCAT_ID`--------)
+	
+(++++++++a11.MONTH_ID = a14.MONTH_ID++++++++)
+	
+(--------`a11`.`MONTH_ID` = `a14`.`MONTH_ID`--------)
+	
+++++++++a14.YEAR_ID++++++++,
+	
+--------`a14`.`YEAR_ID`--------,
+	
+++++++++a11.MONTH_ID++++++++,
+	
+--------`a11`.`MONTH_ID`--------,
+	
+++++++++a13.CATEGORY_ID++++++++
+	
+--------`a13`.`CATEGORY_ID`--------
+	
+++++++++a14.YEAR_ID++++++++  YEAR_ID,
+	
+--------`a14`.`YEAR_ID`--------  `YEAR_ID`,
+	
+++++++++a11.MONTH_ID++++++++  MONTH_ID,
+	
+--------`a11`.`MONTH_ID`--------  `MONTH_ID`,
+	
+++++++++a13.CATEGORY_ID++++++++  CATEGORY_ID,
+	
+--------`a13`.`CATEGORY_ID`--------  `CATEGORY_ID`,
+	
+++++++++sum(a11.EOH_QTY)++++++++  WJXBFS1
+	
+--------sum(`a11`.`EOH_QTY`)--------  `WJXBFS1`
+	
+(++++++++a11.ITEM_ID = a12.ITEM_ID++++++++)
+	
+(--------`a11`.`ITEM_ID` = `a12`.`ITEM_ID`--------)
+	
+(++++++++a12.SUBCAT_ID = a13.SUBCAT_ID++++++++)
+	
+(--------`a12`.`SUBCAT_ID` = `a13`.`SUBCAT_ID`--------)
+	
+(++++++++a11.MONTH_ID = a14.MONTH_ID++++++++)
+	
+(--------`a11`.`MONTH_ID` = `a14`.`MONTH_ID`--------)
+	
+++++++++a14.YEAR_ID++++++++,
+	
+--------`a14`.`YEAR_ID`--------,
+	
+++++++++a11.MONTH_ID++++++++,
+	
+--------`a11`.`MONTH_ID`--------,
+	
+++++++++a13.CATEGORY_ID++++++++
+	
+--------`a13`.`CATEGORY_ID`--------
+	
+++++++++a14.YEAR_ID++++++++  YEAR_ID,
+	
+--------`a14`.`YEAR_ID`--------  `YEAR_ID`,
+	
+++++++++a11.MONTH_ID++++++++  MONTH_ID,
+	
+--------`a11`.`MONTH_ID`--------  `MONTH_ID`,
+	
+++++++++a13.CATEGORY_ID++++++++  CATEGORY_ID,
+	
+--------`a13`.`CATEGORY_ID`--------  `CATEGORY_ID`,
+	
+++++++++sum(a11.EOH_QTY)++++++++  WJXBFS1
+	
+--------sum(`a11`.`EOH_QTY`)--------  `WJXBFS1`
+	
+(++++++++a11.ITEM_ID = a12.ITEM_ID++++++++)
+	
+(--------`a11`.`ITEM_ID` = `a12`.`ITEM_ID`--------)
+	
+(++++++++a12.SUBCAT_ID = a13.SUBCAT_ID++++++++)
+	
+(--------`a12`.`SUBCAT_ID` = `a13`.`SUBCAT_ID`--------)
+	
+(++++++++a11.MONTH_ID = a14.MONTH_ID++++++++)
+	
+(--------`a11`.`MONTH_ID` = `a14`.`MONTH_ID`--------)
+	
+++++++++a14.YEAR_ID++++++++,
+	
+--------`a14`.`YEAR_ID`--------,
+	
+++++++++a11.MONTH_ID++++++++,
+	
+--------`a11`.`MONTH_ID`--------,
+	
+++++++++a13.CATEGORY_ID++++++++
+	
+--------`a13`.`CATEGORY_ID`--------
+	
+++++++++a14.YEAR_ID++++++++  YEAR_ID,
+	
+--------`a14`.`YEAR_ID`--------  `YEAR_ID`,
+	
+++++++++a11.MONTH_ID++++++++  MONTH_ID,
+	
+--------`a11`.`MONTH_ID`--------  `MONTH_ID`,
+	
+++++++++a13.CATEGORY_ID++++++++  CATEGORY_ID,
+	
+--------`a13`.`CATEGORY_ID`--------  `CATEGORY_ID`,
+	
+++++++++sum(a11.EOH_QTY)++++++++  WJXBFS1
+	
+--------sum(`a11`.`EOH_QTY`)--------  `WJXBFS1`
+	
+(++++++++a11.ITEM_ID = a12.ITEM_ID++++++++)
+	
+(--------`a11`.`ITEM_ID` = `a12`.`ITEM_ID`--------)
+	
+(++++++++a12.SUBCAT_ID = a13.SUBCAT_ID++++++++)
+	
+(--------`a12`.`SUBCAT_ID` = `a13`.`SUBCAT_ID`--------)
+	
+(++++++++a11.MONTH_ID = a14.MONTH_ID++++++++)
+	
+(--------`a11`.`MONTH_ID` = `a14`.`MONTH_ID`--------)
+	
+++++++++a14.YEAR_ID++++++++,
+	
+--------`a14`.`YEAR_ID`--------,
+	
+++++++++a11.MONTH_ID++++++++,
+	
+--------`a11`.`MONTH_ID`--------,
+	
+++++++++a13.CATEGORY_ID++++++++
+	
+--------`a13`.`CATEGORY_ID`--------
+	
+++++++++a14.YEAR_ID++++++++  YEAR_ID,
+	
+--------`a14`.`YEAR_ID`--------  `YEAR_ID`,
+	
+++++++++a11.MONTH_ID++++++++  MONTH_ID,
+	
+--------`a11`.`MONTH_ID`--------  `MONTH_ID`,
+	
+++++++++a13.CATEGORY_ID++++++++  CATEGORY_ID,
+	
+--------`a13`.`CATEGORY_ID`--------  `CATEGORY_ID`,
+	
+++++++++sum(a11.EOH_QTY)++++++++  WJXBFS1
+	
+--------sum(`a11`.`EOH_QTY`)--------  `WJXBFS1`
+	
+(++++++++a11.ITEM_ID = a12.ITEM_ID++++++++)
+	
+(--------`a11`.`ITEM_ID` = `a12`.`ITEM_ID`--------)
+	
+(++++++++a12.SUBCAT_ID = a13.SUBCAT_ID++++++++)
+	
+(--------`a12`.`SUBCAT_ID` = `a13`.`SUBCAT_ID`--------)
+	
+(++++++++a11.MONTH_ID = a14.MONTH_ID++++++++)
+	
+(--------`a11`.`MONTH_ID` = `a14`.`MONTH_ID`--------)
+	
+++++++++a14.YEAR_ID++++++++,
+	
+--------`a14`.`YEAR_ID`--------,
+	
+++++++++a11.MONTH_ID++++++++,
+	
+--------`a11`.`MONTH_ID`--------,
+	
+++++++++a13.CATEGORY_ID++++++++
+	
+--------`a13`.`CATEGORY_ID`--------
+	
+++++++++a14.YEAR_ID++++++++  YEAR_ID,
+	
+--------`a14`.`YEAR_ID`--------  `YEAR_ID`,
+	
+++++++++a11.MONTH_ID++++++++  MONTH_ID,
+	
+--------`a11`.`MONTH_ID`--------  `MONTH_ID`,
+	
+++++++++a13.CATEGORY_ID++++++++  CATEGORY_ID,
+	
+--------`a13`.`CATEGORY_ID`--------  `CATEGORY_ID`,
+	
+++++++++sum(a11.EOH_QTY)++++++++  WJXBFS1
+	
+--------sum(`a11`.`EOH_QTY`)--------  `WJXBFS1`
+	
+(++++++++a11.ITEM_ID = a12.ITEM_ID++++++++)
+	
+(--------`a11`.`ITEM_ID` = `a12`.`ITEM_ID`--------)
+	
+(++++++++a12.SUBCAT_ID = a13.SUBCAT_ID++++++++)
+	
+(--------`a12`.`SUBCAT_ID` = `a13`.`SUBCAT_ID`--------)
+	
+(++++++++a11.MONTH_ID = a14.MONTH_ID++++++++)
+	
+(--------`a11`.`MONTH_ID` = `a14`.`MONTH_ID`--------)
+	
+++++++++a14.YEAR_ID++++++++,
+	
+--------`a14`.`YEAR_ID`--------,
+	
+++++++++a11.MONTH_ID++++++++,
+	
+--------`a11`.`MONTH_ID`--------,
+	
+++++++++a13.CATEGORY_ID++++++++
+	
+--------`a13`.`CATEGORY_ID`--------
+	
+++++++++a14.YEAR_ID++++++++  YEAR_ID,
+	
+--------`a14`.`YEAR_ID`--------  `YEAR_ID`,
+	
+++++++++a11.MONTH_ID++++++++  MONTH_ID,
+	
+--------`a11`.`MONTH_ID`--------  `MONTH_ID`,
+	
+++++++++a13.CATEGORY_ID++++++++  CATEGORY_ID,
+	
+--------`a13`.`CATEGORY_ID`--------  `CATEGORY_ID`,
+	
+++++++++sum(a11.EOH_QTY)++++++++  WJXBFS1
+	
+--------sum(`a11`.`EOH_QTY`)--------  `WJXBFS1`
+	
+(++++++++a11.ITEM_ID = a12.ITEM_ID++++++++)
+	
+(--------`a11`.`ITEM_ID` = `a12`.`ITEM_ID`--------)
+	
+(++++++++a12.SUBCAT_ID = a13.SUBCAT_ID++++++++)
+	
+(--------`a12`.`SUBCAT_ID` = `a13`.`SUBCAT_ID`--------)
+	
+(++++++++a11.MONTH_ID = a14.MONTH_ID++++++++)
+	
+(--------`a11`.`MONTH_ID` = `a14`.`MONTH_ID`--------)
+	
+++++++++a14.YEAR_ID++++++++,
+	
+--------`a14`.`YEAR_ID`--------,
+	
+++++++++a11.MONTH_ID++++++++,
+	
+--------`a11`.`MONTH_ID`--------,
+	
+++++++++a13.CATEGORY_ID++++++++
+	
+--------`a13`.`CATEGORY_ID`--------
+	
+++++++++a14.YEAR_ID++++++++  YEAR_ID,
+	
+--------`a14`.`YEAR_ID`--------  `YEAR_ID`,
+	
+++++++++a11.MONTH_ID++++++++  MONTH_ID,
+	
+--------`a11`.`MONTH_ID`--------  `MONTH_ID`,
+	
+++++++++a13.CATEGORY_ID++++++++  CATEGORY_ID,
+	
+--------`a13`.`CATEGORY_ID`--------  `CATEGORY_ID`,
+	
+++++++++sum(a11.EOH_QTY)++++++++  WJXBFS1
+	
+--------sum(`a11`.`EOH_QTY`)--------  `WJXBFS1`
+	
+(++++++++a11.ITEM_ID = a12.ITEM_ID++++++++)
+	
+(--------`a11`.`ITEM_ID` = `a12`.`ITEM_ID`--------)
+	
+(++++++++a12.SUBCAT_ID = a13.SUBCAT_ID++++++++)
+	
+(--------`a12`.`SUBCAT_ID` = `a13`.`SUBCAT_ID`--------)
+	
+(++++++++a11.MONTH_ID = a14.MONTH_ID++++++++)
+	
+(--------`a11`.`MONTH_ID` = `a14`.`MONTH_ID`--------)
+	
+++++++++a14.YEAR_ID++++++++,
+	
+--------`a14`.`YEAR_ID`--------,
+	
+++++++++a11.MONTH_ID++++++++,
+	
+--------`a11`.`MONTH_ID`--------,
+	
+++++++++a13.CATEGORY_ID++++++++
+	
+--------`a13`.`CATEGORY_ID`--------
+	
+++++++++a14.YEAR_ID++++++++  YEAR_ID,
+	
+--------`a14`.`YEAR_ID`--------  `YEAR_ID`,
+	
+++++++++a11.MONTH_ID++++++++  MONTH_ID,
+	
+--------`a11`.`MONTH_ID`--------  `MONTH_ID`,
+	
+++++++++a13.CATEGORY_ID++++++++  CATEGORY_ID,
+	
+--------`a13`.`CATEGORY_ID`--------  `CATEGORY_ID`,
+	
+++++++++sum(a11.EOH_QTY)++++++++  WJXBFS1
+	
+--------sum(`a11`.`EOH_QTY`)--------  `WJXBFS1`
+	
+(++++++++a11.ITEM_ID = a12.ITEM_ID++++++++)
+	
+(--------`a11`.`ITEM_ID` = `a12`.`ITEM_ID`--------)
+	
+(++++++++a12.SUBCAT_ID = a13.SUBCAT_ID++++++++)
+	
+(--------`a12`.`SUBCAT_ID` = `a13`.`SUBCAT_ID`--------)
+	
+(++++++++a11.MONTH_ID = a14.MONTH_ID++++++++)
+	
+(--------`a11`.`MONTH_ID` = `a14`.`MONTH_ID`--------)
+	
+++++++++a14.YEAR_ID++++++++,
+	
+--------`a14`.`YEAR_ID`--------,
+	
+++++++++a11.MONTH_ID++++++++,
+	
+--------`a11`.`MONTH_ID`--------,
+	
+++++++++a13.CATEGORY_ID++++++++
+	
+--------`a13`.`CATEGORY_ID`--------
+	
+++++++++a14.YEAR_ID++++++++  YEAR_ID,
+	
+--------`a14`.`YEAR_ID`--------  `YEAR_ID`,
+	
+++++++++a11.MONTH_ID++++++++  MONTH_ID,
+	
+--------`a11`.`MONTH_ID`--------  `MONTH_ID`,
+	
+++++++++a13.CATEGORY_ID++++++++  CATEGORY_ID,
+	
+--------`a13`.`CATEGORY_ID`--------  `CATEGORY_ID`,
+	
+++++++++sum(a11.EOH_QTY)++++++++  WJXBFS1
+	
+--------sum(`a11`.`EOH_QTY`)--------  `WJXBFS1`
+	
+(++++++++a11.ITEM_ID = a12.ITEM_ID++++++++)
+	
+(--------`a11`.`ITEM_ID` = `a12`.`ITEM_ID`--------)
+	
+(++++++++a12.SUBCAT_ID = a13.SUBCAT_ID++++++++)
+	
+(--------`a12`.`SUBCAT_ID` = `a13`.`SUBCAT_ID`--------)
+	
+(++++++++a11.MONTH_ID = a14.MONTH_ID++++++++)
+	
+(--------`a11`.`MONTH_ID` = `a14`.`MONTH_ID`--------)
+	
+++++++++a14.YEAR_ID++++++++,
+	
+--------`a14`.`YEAR_ID`--------,
+	
+++++++++a11.MONTH_ID++++++++,
+	
+--------`a11`.`MONTH_ID`--------,
+	
+++++++++a13.CATEGORY_ID++++++++
+	
+--------`a13`.`CATEGORY_ID`--------
+	
+++++++++a14.YEAR_ID++++++++  YEAR_ID,
+	
+--------`a14`.`YEAR_ID`--------  `YEAR_ID`,
+	
+++++++++a11.MONTH_ID++++++++  MONTH_ID,
+	
+--------`a11`.`MONTH_ID`--------  `MONTH_ID`,
+	
+++++++++a13.CATEGORY_ID++++++++  CATEGORY_ID,
+	
+--------`a13`.`CATEGORY_ID`--------  `CATEGORY_ID`,
+	
+++++++++sum(a11.EOH_QTY)++++++++  WJXBFS1
+	
+--------sum(`a11`.`EOH_QTY`)--------  `WJXBFS1`
+	
+(++++++++a11.ITEM_ID = a12.ITEM_ID++++++++)
+	
+(--------`a11`.`ITEM_ID` = `a12`.`ITEM_ID`--------)
+	
+(++++++++a12.SUBCAT_ID = a13.SUBCAT_ID++++++++)
+	
+(--------`a12`.`SUBCAT_ID` = `a13`.`SUBCAT_ID`--------)
+	
+(++++++++a11.MONTH_ID = a14.MONTH_ID++++++++)
+	
+(--------`a11`.`MONTH_ID` = `a14`.`MONTH_ID`--------)
+	
+++++++++a14.YEAR_ID++++++++,
+	
+--------`a14`.`YEAR_ID`--------,
+	
+++++++++a11.MONTH_ID++++++++,
+	
+--------`a11`.`MONTH_ID`--------,
+	
+++++++++a13.CATEGORY_ID++++++++
+	
+--------`a13`.`CATEGORY_ID`--------
+	
+++++++++a13.CATEGORY_DESC++++++++  CATEGORY_DESC0,
+	
+--------`a13`.`CATEGORY_DESC`--------  `CATEGORY_DESC0`,
+	
+(++++++++pa11.CATEGORY_ID = a13.CATEGORY_ID++++++++)
+	
+(--------`pa11`.`CATEGORY_ID` = `a13`.`CATEGORY_ID`--------)
+	" data-title="Full Log for Yearly Category Sell-through">Details</button>
+        
+        
+        
+    </td>
+    
+    <td>
+        Need Manual Check
+    </td>
+    
+    <td>
+        
+        N/A
+        
+    </td>
+</tr>
+ 
+                    
+                        
+
+<tr data-test-name="T1234.DS_ProjectDuplication" 
+    data-owner="Lu, Xiao" 
+    data-original-os="MCI" 
+    data-original-stats="5:4/1"
+    data-group-id="new-failures-section-2374761"
+    data-os-stats-merge-key="MCI-5:4/1">
+    
+    <td id="new-failures-section-2374761" style="word-break: break-word;" rowspan="1">
+        T1234.DS_ProjectDuplication
+    </td>
+    <td class="owner-cell" data-email="xiaolu@microstrategy.com" rowspan="1">
+        Lu, Xiao
+    </td>
+    
+    
+    
+    
+    
+    
+        
+        <td class="os-cell-individual" 
+            data-os-value="MCI"
+            data-merge-group="MCI-5:4/1"
+            data-cell-type="individual">
+            <a href="#" class="test-name-link" data-test-name="T1234.DS_ProjectDuplication" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0700.0096/Acceptance/T1234/MCI/output.html">MCI</a>
+        </td>
+        <td class="stats-cell-individual" 
+            data-stats-value="5:4/1"
+            data-merge-group="MCI-5:4/1"
+            data-cell-type="individual">
+            5:4/1
+        </td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">ISRest_ProjectDuplication_1000_Sanity</div>
+        
+        
+    </td>
+    
+    <td>
+        <div class="failure-type-cell">
+            <div class="failure-type-name">
+                New
+            </div>
+            
+                
+                
+                
+                
+            
+        </div>
+    </td>
+    
+    <td>
+        
+        
+        
+        Failure Location: <strong>get_subscriptions</strong> with log: 
+        <span class="truncated-content">data failed.
+A0EC1B634FEA76F8142B8E9D6E042D5E
+24E…</span>
+        <button class="details-btn" data-type="log" data-content="data failed.
+A0EC1B634FEA76F8142B8E9D6E042D5E
+24E0A046824321BC2BC25C9CA961E0E0
+(MicroStrategy Tutorial_Copy_1750997937)
+9D0CFAEB4EBE34A674F4D5BDB100406D
+75D76BADBE4EC406B325679847DF88D0
+(MicroStrategy Tutorial_Copy_1750997937)
+8BAFB7BD431E18B2A6E733AE96E846A5
+B8B523122E4D94BB61F149BA46BFAA72
+(MicroStrategy Tutorial_Copy_1750997937)
+E31D8C6647050D83AEE2A8A35742BB9D
+66B2B72204469BA828AEA2B601D7D610
+(MicroStrategy Tutorial_Copy_1750997937)
+39626D3340652A517E0E41B5A9EA305F
+8BFC3E561343CC5AA84F949972A017D0
+(MicroStrategy Tutorial_Copy_1750997937)
+A0EC1B634FEA76F8142B8E9D6E042D5E
+24E0A046824321BC2BC25C9CA961E0E0
+(MicroStrategy Tutorial_Copy_1750997937)
+A0EC1B634FEA76F8142B8E9D6E042D5E
+24E0A046824321BC2BC25C9CA961E0E0
+(MicroStrategy Tutorial_Copy_1750997937)" data-title="Full Log for get_subscriptions">Details</button>
+        
+        
+        
+    </td>
+    
+    <td>
+        Need Manual Check
+    </td>
+    
+    <td>
+        
+        N/A
+        
+    </td>
+</tr>
+ 
+                    
+                </tbody>
+            </table>
+        </div>
+        
+        
+        <div class="go-to-top-container">
+            <button class="go-to-top-btn" data-section="new-failures-section">
+                ↑ Top
+            </button>
+        </div>
+    </div>
+</div> 
+        
+
+        <!-- Similar Failures Section -->
+        
+        
+<!-- Simplified Failure Table for Django Template with OS Row Merging -->
+<div class="collapsible-section" id="similar-recurring-failures-section">
+    <button class="section-header" type="button">
+        <h2>Similar (3)</h2>
+        <span class="section-arrow">▼</span>
+    </button>
+    <div class="section-content">
+        
+        <div class="table-container">
+            <table id="similar-recurring-failures-table">
+                <thead>
+                    <tr>
+                        <th style="width: 12%;">Test Name</th>
+                        <th style="width: 8%;">Owner</th>
+                        <th style="width: 6%;">OS</th>
+                        <th style="width: 8%;">Total:Pass/Fail</th>
+                        <th style="width: 14%;">Scenario</th>
+                        <th style="width: 8%;">Failure Type</th>
+                        <th style="width: 16%;">Reference Note</th>
+                        <th style="width: 8%;">Note Category</th>
+                        <th style="width: 12%;">Note Build</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                        
+
+<tr data-test-name="T896.MDLiveUpdate" 
+    data-owner="Yin, Ting" 
+    data-original-os="MCI" 
+    data-original-stats="70:66/4"
+    data-group-id="similar-recurring-failures-section-2374639"
+    data-os-stats-merge-key="MCI-70:66/4">
+    
+    <td id="similar-recurring-failures-section-2374639" style="word-break: break-word;" rowspan="3">
+        T896.MDLiveUpdate
+    </td>
+    <td class="owner-cell" data-email="tyin@microstrategy.com" rowspan="3">
+        Yin, Ting
+    </td>
+    
+    
+    
+    
+    
+    
+        
+        <td class="os-cell-individual" 
+            data-os-value="MCI"
+            data-merge-group="MCI-70:66/4"
+            data-cell-type="individual">
+            <a href="#" class="test-name-link" data-test-name="T896.MDLiveUpdate" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0700.0096/Acceptance/T896/MCI/output.html">MCI</a>
+        </td>
+        <td class="stats-cell-individual" 
+            data-stats-value="70:66/4"
+            data-merge-group="MCI-70:66/4"
+            data-cell-type="individual">
+            70:66/4
+        </td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">US384160_TC77048_check_update_objects_t…</div>
+        <button class="expand-btn" data-type="scenario" data-content="US384160_TC77048_check_update_objects_through_sql">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        <div class="failure-type-cell">
+            <div class="failure-type-name">
+                Repeat
+            </div>
+            
+                
+                
+                <div class="similarity-percentage">
+                    Similarity: 1.00
+                </div>
+                
+                
+                
+                    
+                    <button class="details-btn log-comparison-btn" 
+                            data-type="log-comparison" 
+                            data-actual-log="the two strings are not equal to each other."
+                            data-compared-log="the two strings are not equal to each other."
+                            data-title="Log Comparison">
+                        Details
+                    </button>
+                    
+                
+            
+        </div>
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=US623779" target="_blank" class="note-id-link" data-note-id="US623779">US623779</a>:Iteration 23| Stabilize automation script in YES framework
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="US623779" data-note-title="Iteration 23| Stabilize automation script in YES framework" data-reason="Note title mentions &#x27;Stabilize automation script&#x27;, indicating an Automation Defect." data-source="last_failed_history_data">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0700.0088/Acceptance/T896/Win64/output.html" target="_blank" class="build-link">11.5.0700.0088</a>
+        
+    </td>
+</tr>
+
+<tr data-test-name="T896.MDLiveUpdate" 
+    data-owner="Yin, Ting" 
+    data-original-os="MCI" 
+    data-original-stats="70:66/4"
+    data-group-id="similar-recurring-failures-section-2374639"
+    data-os-stats-merge-key="MCI-70:66/4">
+    
+    
+    
+    
+    
+    
+        
+        <td class="os-cell-individual" 
+            data-os-value="MCI"
+            data-merge-group="MCI-70:66/4"
+            data-cell-type="individual">
+            <a href="#" class="test-name-link" data-test-name="T896.MDLiveUpdate" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0700.0096/Acceptance/T896/MCI/output.html">MCI</a>
+        </td>
+        <td class="stats-cell-individual" 
+            data-stats-value="70:66/4"
+            data-merge-group="MCI-70:66/4"
+            data-cell-type="individual">
+            70:66/4
+        </td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">US384160_TC77048_check_update_objects_t…</div>
+        <button class="expand-btn" data-type="scenario" data-content="US384160_TC77048_check_update_objects_through_sql">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        <div class="failure-type-cell">
+            <div class="failure-type-name">
+                Similar
+            </div>
+            
+                
+                
+                <div class="similarity-percentage">
+                    Similarity: 0.95
+                </div>
+                
+                
+                
+                    
+                    <button class="details-btn log-comparison-btn" 
+                            data-type="log-comparison" 
+                            data-actual-log="the two strings are not equal to each other."
+                            data-compared-log="the two strings are not equal to each other."
+                            data-title="Log Comparison">
+                        Details
+                    </button>
+                    
+                
+            
+        </div>
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=US623779" target="_blank" class="note-id-link" data-note-id="US623779">US623779</a>:Iteration 23| Stabilize automation script in YES framework
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="US623779" data-note-title="Iteration 23| Stabilize automation script in YES framework" data-reason="Note title mentions &#x27;Stabilize automation script&#x27;, indicating an Automation Defect." data-source="chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0700.0088/Acceptance/T896/Win64/output.html" target="_blank" class="build-link">11.5.0700.0088</a>
+        
+    </td>
+</tr>
+
+<tr data-test-name="T896.MDLiveUpdate" 
+    data-owner="Yin, Ting" 
+    data-original-os="MCI" 
+    data-original-stats="70:66/4"
+    data-group-id="similar-recurring-failures-section-2374639"
+    data-os-stats-merge-key="MCI-70:66/4">
+    
+    
+    
+    
+    
+    
+        
+        <td class="os-cell-individual" 
+            data-os-value="MCI"
+            data-merge-group="MCI-70:66/4"
+            data-cell-type="individual">
+            <a href="#" class="test-name-link" data-test-name="T896.MDLiveUpdate" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0700.0096/Acceptance/T896/MCI/output.html">MCI</a>
+        </td>
+        <td class="stats-cell-individual" 
+            data-stats-value="70:66/4"
+            data-merge-group="MCI-70:66/4"
+            data-cell-type="individual">
+            70:66/4
+        </td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">US384160_TC77048_project_update</div>
+        
+        
+    </td>
+    
+    <td>
+        <div class="failure-type-cell">
+            <div class="failure-type-name">
+                Repeat
+            </div>
+            
+                
+                
+                <div class="similarity-percentage">
+                    Similarity: 1.00
+                </div>
+                
+                
+                
+                    
+                    <button class="details-btn log-comparison-btn" 
+                            data-type="log-comparison" 
+                            data-actual-log="the two strings are not equal to each other."
+                            data-compared-log="the two strings are not equal to each other."
+                            data-title="Log Comparison">
+                        Details
+                    </button>
+                    
+                
+            
+        </div>
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=US623779" target="_blank" class="note-id-link" data-note-id="US623779">US623779</a>:Iteration 23| Stabilize automation script in YES framework
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="US623779" data-note-title="Iteration 23| Stabilize automation script in YES framework" data-reason="Note title mentions &#x27;Stabilize automation script&#x27;, indicating an Automation Defect." data-source="last_failed_history_data">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0700.0088/Acceptance/T896/Linux/output.html" target="_blank" class="build-link">11.5.0700.0088</a>
+        
+    </td>
+</tr>
+ 
+                    
+                        
+
+<tr data-test-name="T614.DocumentServiceKernel_GUID" 
+    data-owner="Huang, Jiaqi" 
+    data-original-os="MCI" 
+    data-original-stats="95:93/2"
+    data-group-id="similar-recurring-failures-section-2374638"
+    data-os-stats-merge-key="MCI-95:93/2">
+    
+    <td id="similar-recurring-failures-section-2374638" style="word-break: break-word;" rowspan="3">
+        T614.DocumentServiceKernel_GUID
+    </td>
+    <td class="owner-cell" data-email="jiahuang@microstrategy.com" rowspan="3">
+        Huang, Jiaqi
+    </td>
+    
+    
+    
+    
+    
+    
+        
+        <td class="os-cell-individual" 
+            data-os-value="MCI"
+            data-merge-group="MCI-95:93/2"
+            data-cell-type="individual">
+            <a href="#" class="test-name-link" data-test-name="T614.DocumentServiceKernel_GUID" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0700.0096/Acceptance/T614/MCI/output.html">MCI</a>
+        </td>
+        <td class="stats-cell-individual" 
+            data-stats-value="95:93/2"
+            data-merge-group="MCI-95:93/2"
+            data-cell-type="individual">
+            95:93/2
+        </td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">TS2007.UndoRedoRefresh_NewFeature</div>
+        
+        
+    </td>
+    
+    <td>
+        <div class="failure-type-cell">
+            <div class="failure-type-name">
+                Similar
+            </div>
+            
+                
+                
+                <div class="similarity-percentage">
+                    Similarity: 0.95
+                </div>
+                
+                
+                
+                    
+                    <button class="details-btn log-comparison-btn" 
+                            data-type="log-comparison" 
+                            data-actual-log="com.google.gson.jsonsyntaxexception: com.google.gson.stream.malformedjsonexception: unterminated object at line 1 column 64523 path $.execution_statistics.ndext.wd27d07f9073d43468b68d02f4ee0a7bd_y[d]y_
+	at com.google.gson.internal.streams.parse(streams.java:60)_y[d]y_
+	at com.google.gson.jsonparser.parsereader(jsonparser.java:99)_y[d]y_
+	at com.google.gson.jsonparser.parsereader(jsonparser.java:68)_y[d]y_
+	at com.google.gson.jsonparser.parsestring(jsonparser.java:50)_y[d]y_
+	at com.google.gson.jsonparser.parse(jsonparser.java:112)_y[d]y_
+	at com.microstrategy.yatiactions.web.beans.common.checkserverjson.preparedata(checkserverjson.java:298)_y[d]y_
+	at com.microstrategy.yatiactions.web.beans.common.checkserverjson.match(checkserverjson.java:176)_y[d]y_
+	at com.microstrategy.yati.actioncontext.match(actioncontext.java:49)_y[d]y_
+	at com.microstrategy.yatilibrary.xmllogging.logger.match(logger.java:120)_y[d]y_
+	at com.microstrategy.yati.actioncontext.match(actioncontext.java:49)_y[d]y_
+	at com.microstrategy.yatilibrary.monitors.simple.match(simple.java:81)_y[d]y_
+	at com.microstrategy.yati.actioncontext.match(actioncontext.java:49)_y[d]y_
+	at com.microstrategy.yati.xmlreplayiterator.run(xmlreplayiterator.java:95)_y[d]y_
+	at java.base/java.lang.thread.run(thread.java:840)_y[d]y_
+caused by: com.google.gson.stream.malformedjsonexception: unterminated object at line 1 column 64523 path $.execution_statistics.ndext.wd27d07f9073d43468b68d02f4ee0a7bd_y[d]y_
+	at com.google.gson.stream.jsonreader.syntaxerror(jsonreader.java:1607)_y[d]y_
+	at com.google.gson.stream.jsonreader.dopeek(jsonreader.java:501)_y[d]y_
+	at com.google.gson.stream.jsonreader.hasnext(jsonreader.java:424)_y[d]y_
+	at com.google.gson.internal.bind.typeadapters$28.read(typeadapters.java:752)_y[d]y_
+	at com.google.gson.internal.bind.typeadapters$28.read(typeadapters.java:698)_y[d]y_
+	at com.google.gson.internal.streams.parse(streams.java:48)_y[d]y_
+	... 13 more_y[d]y_"
+                            data-compared-log="com.google.gson.jsonsyntaxexception: com.google.gson.stream.malformedjsonexception: unterminated object at line 1 column 37348 path $.execution_statistics.ndext.w34a02a9db9a1472e9b2476fcbbe13c63_y[d]y_
+	at com.google.gson.internal.streams.parse(streams.java:60)_y[d]y_
+	at com.google.gson.jsonparser.parsereader(jsonparser.java:99)_y[d]y_
+	at com.google.gson.jsonparser.parsereader(jsonparser.java:68)_y[d]y_
+	at com.google.gson.jsonparser.parsestring(jsonparser.java:50)_y[d]y_
+	at com.google.gson.jsonparser.parse(jsonparser.java:112)_y[d]y_
+	at com.microstrategy.yatiactions.web.beans.common.checkserverjson.preparedata(checkserverjson.java:298)_y[d]y_
+	at com.microstrategy.yatiactions.web.beans.common.checkserverjson.match(checkserverjson.java:176)_y[d]y_
+	at com.microstrategy.yati.actioncontext.match(actioncontext.java:49)_y[d]y_
+	at com.microstrategy.yatilibrary.xmllogging.logger.match(logger.java:120)_y[d]y_
+	at com.microstrategy.yati.actioncontext.match(actioncontext.java:49)_y[d]y_
+	at com.microstrategy.yatilibrary.monitors.simple.match(simple.java:81)_y[d]y_
+	at com.microstrategy.yati.actioncontext.match(actioncontext.java:49)_y[d]y_
+	at com.microstrategy.yati.xmlreplayiterator.run(xmlreplayiterator.java:95)_y[d]y_
+	at java.base/java.lang.thread.run(thread.java:840)_y[d]y_
+caused by: com.google.gson.stream.malformedjsonexception: unterminated object at line 1 column 37348 path $.execution_statistics.ndext.w34a02a9db9a1472e9b2476fcbbe13c63_y[d]y_
+	at com.google.gson.stream.jsonreader.syntaxerror(jsonreader.java:1607)_y[d]y_
+	at com.google.gson.stream.jsonreader.dopeek(jsonreader.java:501)_y[d]y_
+	at com.google.gson.stream.jsonreader.hasnext(jsonreader.java:424)_y[d]y_
+	at com.google.gson.internal.bind.typeadapters$28.read(typeadapters.java:752)_y[d]y_
+	at com.google.gson.internal.bind.typeadapters$28.read(typeadapters.java:698)_y[d]y_
+	at com.google.gson.internal.streams.parse(streams.java:48)_y[d]y_
+	... 13 more_y[d]y_"
+                            data-title="Log Comparison">
+                        Details
+                    </button>
+                    
+                
+            
+        </div>
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=US624804" target="_blank" class="note-id-link" data-note-id="US624804">US624804</a>:Iteration 24| Stabilize automation script in YES framework
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="US624804" data-note-title="Iteration 24| Stabilize automation script in YES framework" data-reason="Title indicates stabilization of automation script, which is an automation defect." data-source="chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0700.0100/Regression/T614/Win64/output.html" target="_blank" class="build-link">11.5.0700.0100</a>
+        
+    </td>
+</tr>
+
+<tr data-test-name="T614.DocumentServiceKernel_GUID" 
+    data-owner="Huang, Jiaqi" 
+    data-original-os="MCI" 
+    data-original-stats="95:93/2"
+    data-group-id="similar-recurring-failures-section-2374638"
+    data-os-stats-merge-key="MCI-95:93/2">
+    
+    
+    
+    
+    
+    
+        
+        <td class="os-cell-individual" 
+            data-os-value="MCI"
+            data-merge-group="MCI-95:93/2"
+            data-cell-type="individual">
+            <a href="#" class="test-name-link" data-test-name="T614.DocumentServiceKernel_GUID" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0700.0096/Acceptance/T614/MCI/output.html">MCI</a>
+        </td>
+        <td class="stats-cell-individual" 
+            data-stats-value="95:93/2"
+            data-merge-group="MCI-95:93/2"
+            data-cell-type="individual">
+            95:93/2
+        </td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">TA1014.NoAccessToAttributeMetric_NoRead</div>
+        
+        
+    </td>
+    
+    <td>
+        <div class="failure-type-cell">
+            <div class="failure-type-name">
+                Similar
+            </div>
+            
+                
+                
+                <div class="similarity-percentage">
+                    Similarity: 0.95
+                </div>
+                
+                
+                
+                    
+                    <button class="details-btn log-comparison-btn" 
+                            data-type="log-comparison" 
+                            data-actual-log="com.google.gson.jsonsyntaxexception: com.google.gson.stream.malformedjsonexception: unterminated object at line 1 column 32392 path $.execution_statistics.ndext.k52_y[d]y_
+	at com.google.gson.internal.streams.parse(streams.java:60)_y[d]y_
+	at com.google.gson.jsonparser.parsereader(jsonparser.java:99)_y[d]y_
+	at com.google.gson.jsonparser.parsereader(jsonparser.java:68)_y[d]y_
+	at com.google.gson.jsonparser.parsestring(jsonparser.java:50)_y[d]y_
+	at com.google.gson.jsonparser.parse(jsonparser.java:112)_y[d]y_
+	at com.microstrategy.yatiactions.web.beans.common.checkserverjson.preparedata(checkserverjson.java:298)_y[d]y_
+	at com.microstrategy.yatiactions.web.beans.common.checkserverjson.match(checkserverjson.java:176)_y[d]y_
+	at com.microstrategy.yati.actioncontext.match(actioncontext.java:49)_y[d]y_
+	at com.microstrategy.yatilibrary.xmllogging.logger.match(logger.java:120)_y[d]y_
+	at com.microstrategy.yati.actioncontext.match(actioncontext.java:49)_y[d]y_
+	at com.microstrategy.yatilibrary.monitors.simple.match(simple.java:81)_y[d]y_
+	at com.microstrategy.yati.actioncontext.match(actioncontext.java:49)_y[d]y_
+	at com.microstrategy.yati.xmlreplayiterator.run(xmlreplayiterator.java:95)_y[d]y_
+	at java.base/java.lang.thread.run(thread.java:840)_y[d]y_
+caused by: com.google.gson.stream.malformedjsonexception: unterminated object at line 1 column 32392 path $.execution_statistics.ndext.k52_y[d]y_
+	at com.google.gson.stream.jsonreader.syntaxerror(jsonreader.java:1607)_y[d]y_
+	at com.google.gson.stream.jsonreader.dopeek(jsonreader.java:501)_y[d]y_
+	at com.google.gson.stream.jsonreader.hasnext(jsonreader.java:424)_y[d]y_
+	at com.google.gson.internal.bind.typeadapters$28.read(typeadapters.java:752)_y[d]y_
+	at com.google.gson.internal.bind.typeadapters$28.read(typeadapters.java:698)_y[d]y_
+	at com.google.gson.internal.streams.parse(streams.java:48)_y[d]y_
+	... 13 more_y[d]y_"
+                            data-compared-log="com.google.gson.jsonsyntaxexception: com.google.gson.stream.malformedjsonexception: unterminated object at line 1 column 32275 path $.execution_statistics.ndext.k52_y[d]y_
+	at com.google.gson.internal.streams.parse(streams.java:60)_y[d]y_
+	at com.google.gson.jsonparser.parsereader(jsonparser.java:99)_y[d]y_
+	at com.google.gson.jsonparser.parsereader(jsonparser.java:68)_y[d]y_
+	at com.google.gson.jsonparser.parsestring(jsonparser.java:50)_y[d]y_
+	at com.google.gson.jsonparser.parse(jsonparser.java:112)_y[d]y_
+	at com.microstrategy.yatiactions.web.beans.common.checkserverjson.preparedata(checkserverjson.java:298)_y[d]y_
+	at com.microstrategy.yatiactions.web.beans.common.checkserverjson.match(checkserverjson.java:176)_y[d]y_
+	at com.microstrategy.yati.actioncontext.match(actioncontext.java:49)_y[d]y_
+	at com.microstrategy.yatilibrary.xmllogging.logger.match(logger.java:120)_y[d]y_
+	at com.microstrategy.yati.actioncontext.match(actioncontext.java:49)_y[d]y_
+	at com.microstrategy.yatilibrary.monitors.simple.match(simple.java:81)_y[d]y_
+	at com.microstrategy.yati.actioncontext.match(actioncontext.java:49)_y[d]y_
+	at com.microstrategy.yati.xmlreplayiterator.run(xmlreplayiterator.java:95)_y[d]y_
+	at java.base/java.lang.thread.run(thread.java:840)_y[d]y_
+caused by: com.google.gson.stream.malformedjsonexception: unterminated object at line 1 column 32275 path $.execution_statistics.ndext.k52_y[d]y_
+	at com.google.gson.stream.jsonreader.syntaxerror(jsonreader.java:1607)_y[d]y_
+	at com.google.gson.stream.jsonreader.dopeek(jsonreader.java:501)_y[d]y_
+	at com.google.gson.stream.jsonreader.hasnext(jsonreader.java:424)_y[d]y_
+	at com.google.gson.internal.bind.typeadapters$28.read(typeadapters.java:752)_y[d]y_
+	at com.google.gson.internal.bind.typeadapters$28.read(typeadapters.java:698)_y[d]y_
+	at com.google.gson.internal.streams.parse(streams.java:48)_y[d]y_
+	... 13 more_y[d]y_"
+                            data-title="Log Comparison">
+                        Details
+                    </button>
+                    
+                
+            
+        </div>
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=US624804" target="_blank" class="note-id-link" data-note-id="US624804">US624804</a>:Iteration 24| Stabilize automation script in YES framework
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="US624804" data-note-title="Iteration 24| Stabilize automation script in YES framework" data-reason="Title indicates stabilization of automation script, which is an automation defect." data-source="chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0700.0102/Regression/T614/MCI/output.html" target="_blank" class="build-link">11.5.0700.0102</a>
+        
+    </td>
+</tr>
+
+<tr data-test-name="T614.DocumentServiceKernel_GUID" 
+    data-owner="Huang, Jiaqi" 
+    data-original-os="MCI" 
+    data-original-stats="95:93/2"
+    data-group-id="similar-recurring-failures-section-2374638"
+    data-os-stats-merge-key="MCI-95:93/2">
+    
+    
+    
+    
+    
+    
+        
+        <td class="os-cell-individual" 
+            data-os-value="MCI"
+            data-merge-group="MCI-95:93/2"
+            data-cell-type="individual">
+            <a href="#" class="test-name-link" data-test-name="T614.DocumentServiceKernel_GUID" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0700.0096/Acceptance/T614/MCI/output.html">MCI</a>
+        </td>
+        <td class="stats-cell-individual" 
+            data-stats-value="95:93/2"
+            data-merge-group="MCI-95:93/2"
+            data-cell-type="individual">
+            95:93/2
+        </td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">TA1014.NoAccessToAttributeMetric_NoRead</div>
+        
+        
+    </td>
+    
+    <td>
+        <div class="failure-type-cell">
+            <div class="failure-type-name">
+                Repeat
+            </div>
+            
+                
+                
+                <div class="similarity-percentage">
+                    Similarity: 1.00
+                </div>
+                
+                
+                
+                    
+                    <button class="details-btn log-comparison-btn" 
+                            data-type="log-comparison" 
+                            data-actual-log="com.google.gson.jsonsyntaxexception: com.google.gson.stream.malformedjsonexception: unterminated object at line 1 column 38853 path $.execution_statistics.ndext.w34a02a9db9a1472e9b2476fcbbe13c63_y[d]y_
+	at com.google.gson.internal.streams.parse(streams.java:60)_y[d]y_
+	at com.google.gson.jsonparser.parsereader(jsonparser.java:99)_y[d]y_
+	at com.google.gson.jsonparser.parsereader(jsonparser.java:68)_y[d]y_
+	at com.google.gson.jsonparser.parsestring(jsonparser.java:50)_y[d]y_
+	at com.google.gson.jsonparser.parse(jsonparser.java:112)_y[d]y_
+	at com.microstrategy.yatiactions.web.beans.common.checkserverjson.preparedata(checkserverjson.java:298)_y[d]y_
+	at com.microstrategy.yatiactions.web.beans.common.checkserverjson.match(checkserverjson.java:176)_y[d]y_
+	at com.microstrategy.yati.actioncontext.match(actioncontext.java:49)_y[d]y_
+	at com.microstrategy.yatilibrary.xmllogging.logger.match(logger.java:120)_y[d]y_
+	at com.microstrategy.yati.actioncontext.match(actioncontext.java:49)_y[d]y_
+	at com.microstrategy.yatilibrary.monitors.simple.match(simple.java:81)_y[d]y_
+	at com.microstrategy.yati.actioncontext.match(actioncontext.java:49)_y[d]y_
+	at com.microstrategy.yati.xmlreplayiterator.run(xmlreplayiterator.java:95)_y[d]y_
+	at java.base/java.lang.thread.run(thread.java:840)_y[d]y_
+caused by: com.google.gson.stream.malformedjsonexception: unterminated object at line 1 column 38853 path $.execution_statistics.ndext.w34a02a9db9a1472e9b2476fcbbe13c63_y[d]y_
+	at com.google.gson.stream.jsonreader.syntaxerror(jsonreader.java:1607)_y[d]y_
+	at com.google.gson.stream.jsonreader.dopeek(jsonreader.java:501)_y[d]y_
+	at com.google.gson.stream.jsonreader.hasnext(jsonreader.java:424)_y[d]y_
+	at com.google.gson.internal.bind.typeadapters$28.read(typeadapters.java:752)_y[d]y_
+	at com.google.gson.internal.bind.typeadapters$28.read(typeadapters.java:698)_y[d]y_
+	at com.google.gson.internal.streams.parse(streams.java:48)_y[d]y_
+	... 13 more_y[d]y_"
+                            data-compared-log="com.google.gson.jsonsyntaxexception: com.google.gson.stream.malformedjsonexception: unterminated object at line 1 column 38854 path $.execution_statistics.ndext.w34a02a9db9a1472e9b2476fcbbe13c63_y[d]y_
+	at com.google.gson.internal.streams.parse(streams.java:60)_y[d]y_
+	at com.google.gson.jsonparser.parsereader(jsonparser.java:99)_y[d]y_
+	at com.google.gson.jsonparser.parsereader(jsonparser.java:68)_y[d]y_
+	at com.google.gson.jsonparser.parsestring(jsonparser.java:50)_y[d]y_
+	at com.google.gson.jsonparser.parse(jsonparser.java:112)_y[d]y_
+	at com.microstrategy.yatiactions.web.beans.common.checkserverjson.preparedata(checkserverjson.java:298)_y[d]y_
+	at com.microstrategy.yatiactions.web.beans.common.checkserverjson.match(checkserverjson.java:170)_y[d]y_
+	at com.microstrategy.yati.actioncontext.match(actioncontext.java:49)_y[d]y_
+	at com.microstrategy.yatilibrary.xmllogging.logger.match(logger.java:120)_y[d]y_
+	at com.microstrategy.yati.actioncontext.match(actioncontext.java:49)_y[d]y_
+	at com.microstrategy.yatilibrary.monitors.simple.match(simple.java:81)_y[d]y_
+	at com.microstrategy.yati.actioncontext.match(actioncontext.java:49)_y[d]y_
+	at com.microstrategy.yati.xmlreplayiterator.run(xmlreplayiterator.java:95)_y[d]y_
+	at java.base/java.lang.thread.run(thread.java:840)_y[d]y_
+caused by: com.google.gson.stream.malformedjsonexception: unterminated object at line 1 column 38854 path $.execution_statistics.ndext.w34a02a9db9a1472e9b2476fcbbe13c63_y[d]y_
+	at com.google.gson.stream.jsonreader.syntaxerror(jsonreader.java:1607)_y[d]y_
+	at com.google.gson.stream.jsonreader.dopeek(jsonreader.java:501)_y[d]y_
+	at com.google.gson.stream.jsonreader.hasnext(jsonreader.java:424)_y[d]y_
+	at com.google.gson.internal.bind.typeadapters$28.read(typeadapters.java:752)_y[d]y_
+	at com.google.gson.internal.bind.typeadapters$28.read(typeadapters.java:698)_y[d]y_
+	at com.google.gson.internal.streams.parse(streams.java:48)_y[d]y_
+	... 13 more_y[d]y_"
+                            data-title="Log Comparison">
+                        Details
+                    </button>
+                    
+                
+            
+        </div>
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=US624804" target="_blank" class="note-id-link" data-note-id="US624804">US624804</a>:Iteration 24| Stabilize automation script in YES framework
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="US624804" data-note-title="Iteration 24| Stabilize automation script in YES framework" data-reason="Title indicates stabilization of automation script, which is an automation defect." data-source="last_failed_history_data">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0700.0100/Regression/T614/Win64/output.html" target="_blank" class="build-link">11.5.0700.0100</a>
+        
+    </td>
+</tr>
+ 
+                    
+                        
+
+<tr data-test-name="T1059.ExportToImage" 
+    data-owner="Hu, Yi (Yvonne)" 
+    data-original-os="MCI" 
+    data-original-stats="72:67/5"
+    data-group-id="similar-recurring-failures-section-2374681"
+    data-os-stats-merge-key="MCI-72:67/5">
+    
+    <td id="similar-recurring-failures-section-2374681" style="word-break: break-word;" rowspan="1">
+        T1059.ExportToImage
+    </td>
+    <td class="owner-cell" data-email="yihu@microstrategy.com" rowspan="1">
+        Hu, Yi (Yvonne)
+    </td>
+    
+    
+    
+    
+    
+    
+        
+        <td class="os-cell-individual" 
+            data-os-value="MCI"
+            data-merge-group="MCI-72:67/5"
+            data-cell-type="individual">
+            <a href="#" class="test-name-link" data-test-name="T1059.ExportToImage" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0700.0096/Acceptance/T1059/MCI/output.html">MCI</a>
+        </td>
+        <td class="stats-cell-individual" 
+            data-stats-value="72:67/5"
+            data-merge-group="MCI-72:67/5"
+            data-cell-type="individual">
+            72:67/5
+        </td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">0004.PanelStack_selector, 0004.PanelSta…</div>
+        <button class="expand-btn" data-type="scenario" data-content="0004.PanelStack_selector
+0004.PanelStack_auto
+1105.OnDemand_NotCurrentPage_800_600
+0004.PanelStack_inGroup
+0004.PanelStack_freeform">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        <div class="failure-type-cell">
+            <div class="failure-type-name">
+                Similar
+            </div>
+            
+                
+                
+                <div class="similarity-percentage">
+                    Similarity: 0.92
+                </div>
+                
+                
+                
+                    
+                    <button class="details-btn log-comparison-btn" 
+                            data-type="log-comparison" 
+                            data-actual-log="image is not matched, the difference percentage is: 5.64% (tolerance: 1%)."
+                            data-compared-log="image is not matched, the difference percentage is: 1.49% (tolerance: 1%)."
+                            data-title="Log Comparison">
+                        Details
+                    </button>
+                    
+                
+            
+        </div>
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=US607300" target="_blank" class="note-id-link" data-note-id="US607300">US607300</a>: I7 - Test Automation maintenance | AC-Content 
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="US607300" data-note-title=" I7 - Test Automation maintenance | AC-Content " data-reason="The note title mentions &#x27;Test Automation maintenance&#x27;, indicating an automation defect." data-source="chroma_db_similar">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0300.0189/Acceptance/T1059/MCI/output.html" target="_blank" class="build-link">11.5.0300.0189</a>
+        
+    </td>
+</tr>
+ 
+                    
+                </tbody>
+            </table>
+        </div>
+        
+        
+        <div class="go-to-top-container">
+            <button class="go-to-top-btn" data-section="similar-recurring-failures-section">
+                ↑ Top
+            </button>
+        </div>
+    </div>
+</div> 
+        
+
+        <!-- Repeat Failures Section -->
+        
+        
+<!-- Simplified Failure Table for Django Template with OS Row Merging -->
+<div class="collapsible-section" id="recurring-failures-section">
+    <button class="section-header" type="button">
+        <h2>Repeat (4)</h2>
+        <span class="section-arrow">▼</span>
+    </button>
+    <div class="section-content">
+        
+        <div class="table-container">
+            <table id="recurring-failures-table">
+                <thead>
+                    <tr>
+                        <th style="width: 12%;">Test Name</th>
+                        <th style="width: 8%;">Owner</th>
+                        <th style="width: 6%;">OS</th>
+                        <th style="width: 8%;">Total:Pass/Fail</th>
+                        <th style="width: 14%;">Scenario</th>
+                        <th style="width: 8%;">Failure Type</th>
+                        <th style="width: 16%;">Reference Note</th>
+                        <th style="width: 8%;">Note Category</th>
+                        <th style="width: 12%;">Note Build</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                        
+
+<tr data-test-name="T897.GatewayTest_MongoDB_Linux" 
+    data-owner="Lin, Ruru" 
+    data-original-os="MCI" 
+    data-original-stats="32:30/2"
+    data-group-id="recurring-failures-section-2374682"
+    data-os-stats-merge-key="MCI-32:30/2">
+    
+    <td id="recurring-failures-section-2374682" style="word-break: break-word;" rowspan="1">
+        T897.GatewayTest_MongoDB_Linux
+    </td>
+    <td class="owner-cell" data-email="rulin@microstrategy.com" rowspan="1">
+        Lin, Ruru
+    </td>
+    
+    
+    
+    
+    
+    
+        
+        <td class="os-cell-individual" 
+            data-os-value="MCI"
+            data-merge-group="MCI-32:30/2"
+            data-cell-type="individual">
+            <a href="#" class="test-name-link" data-test-name="T897.GatewayTest_MongoDB_Linux" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0700.0096/Acceptance/T897/MCI/output.html">MCI</a>
+        </td>
+        <td class="stats-cell-individual" 
+            data-stats-value="32:30/2"
+            data-merge-group="MCI-32:30/2"
+            data-cell-type="individual">
+            32:30/2
+        </td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">2.VLDB, MissingBaseline</div>
+        
+        
+    </td>
+    
+    <td>
+        <div class="failure-type-cell">
+            <div class="failure-type-name">
+                Repeat
+            </div>
+            
+                
+                
+                <div class="similarity-percentage">
+                    Similarity: 1.00
+                </div>
+                
+                
+                
+                    
+                    <button class="details-btn log-comparison-btn" 
+                            data-type="log-comparison" 
+                            data-actual-log="execution failed(pass,fail)
+new object failed with the following error:com.microstrategy.ctc.automation.ert2.design.iserver.ertiserverexectionexcpetion: error while executing a report. error = queryengine encountered error: execute query failed. 
+error type: odbc error. odbc operation attempted: sqlexecdirect. [25000:-3706: on sqlhandle] [microstrategy][odbc mongodb driver][mongodb]invalid transaction state: read-only sql-transaction. queryengine encountered error: report [vldb|vldb create|intermediate table type|4|temporary view]: drop table error: dbinstance = tpchsql statement: drop view t17t4mmcssp000. error in process method of component: queryengineserver, project tpch, job 188, error code= -2147212544.)
+call stack:
+com.microstrategy.web.objects.webobjectsexception: queryengine encountered error: execute query failed. 
+error type: odbc error. odbc operation attempted: sqlexecdirect. [25000:-3706: on sqlhandle] [microstrategy][odbc mongodb driver][mongodb]invalid transaction state: read-only sql-transaction. queryengine encountered error: report [vldb|vldb create|intermediate table type|4|temporary view]: drop table error: dbinstance = tpchsql statement: drop view t17t4mmcssp000. error in process method of component: queryengineserver, project tpch, job 188, error code= -2147212544.)
+	at com.microstrategy.web.objects.webreportinstanceimpl$streamresultwrapper.pollforresults(unknown source)
+	at com.microstrategy.web.objects.webreportinstanceimpl.populatefromserver(unknown source)
+	at com.microstrategy.web.objects.webreportinstanceimpl.populate(unknown source)
+	at com.microstrategy.web.objects.webreportinstanceimpl.pollstatus(unknown source)
+	at com.microstrategy.ctc.automation.ert2.impl.iserver.iserverwebbridge.getreport(iserverwebbridge.java:466)
+	at com.microstrategy.ctc.automation.ert2.impl.runner.runotherobjectthread.run(runotherobjectthread.java:109)
+caused by: com.microstrategy.webapi.mstrwebapiexception: (queryengine encountered error: execute query failed. 
+error type: odbc error. odbc operation attempted: sqlexecdirect. [25000:-3706: on sqlhandle] [microstrategy][odbc mongodb driver][mongodb]invalid transaction state: read-only sql-transaction. queryengine encountered error: report [vldb|vldb create|intermediate table type|4|temporary view]: drop table error: dbinstance = tpchsql statement: drop view t17t4mmcssp000. error in process method of component: queryengineserver, project tpch, job 188, error code= -2147212544.)
+	at com.microstrategy.webapi.cdssxmlreportserver.getexecutionresultsasstream(unknown source)
+	... 6 more
+
+	at com.microstrategy.ctc.automation.ert2.impl.iserver.iserverwebbridge.getreport(iserverwebbridge.java:472)
+	at com.microstrategy.ctc.automation.ert2.impl.runner.runotherobjectthread.run(runotherobjectthread.java:109)"
+                            data-compared-log="execution failed(pass,fail)
+new object failed with the following error:com.microstrategy.ctc.automation.ert2.design.iserver.ertiserverexectionexcpetion: error while executing a report. error = queryengine encountered error: execute query failed. 
+error type: odbc error. odbc operation attempted: sqlexecdirect. [25000:-3706: on sqlhandle] [microstrategy][odbc mongodb driver][mongodb]invalid transaction state: read-only sql-transaction. queryengine encountered error: report [vldb|vldb create|intermediate table type|4|temporary view]: drop table error: dbinstance = tpchsql statement: drop view tw7383oxnsp000. error in process method of component: queryengineserver, project tpch, job 187, error code= -2147212544.)
+call stack:
+com.microstrategy.web.objects.webobjectsexception: queryengine encountered error: execute query failed. 
+error type: odbc error. odbc operation attempted: sqlexecdirect. [25000:-3706: on sqlhandle] [microstrategy][odbc mongodb driver][mongodb]invalid transaction state: read-only sql-transaction. queryengine encountered error: report [vldb|vldb create|intermediate table type|4|temporary view]: drop table error: dbinstance = tpchsql statement: drop view tw7383oxnsp000. error in process method of component: queryengineserver, project tpch, job 187, error code= -2147212544.)
+	at com.microstrategy.web.objects.webreportinstanceimpl$streamresultwrapper.pollforresults(unknown source)
+	at com.microstrategy.web.objects.webreportinstanceimpl.populatefromserver(unknown source)
+	at com.microstrategy.web.objects.webreportinstanceimpl.populate(unknown source)
+	at com.microstrategy.web.objects.webreportinstanceimpl.pollstatus(unknown source)
+	at com.microstrategy.ctc.automation.ert2.impl.iserver.iserverwebbridge.getreport(iserverwebbridge.java:466)
+	at com.microstrategy.ctc.automation.ert2.impl.runner.runotherobjectthread.run(runotherobjectthread.java:109)
+caused by: com.microstrategy.webapi.mstrwebapiexception: (queryengine encountered error: execute query failed. 
+error type: odbc error. odbc operation attempted: sqlexecdirect. [25000:-3706: on sqlhandle] [microstrategy][odbc mongodb driver][mongodb]invalid transaction state: read-only sql-transaction. queryengine encountered error: report [vldb|vldb create|intermediate table type|4|temporary view]: drop table error: dbinstance = tpchsql statement: drop view tw7383oxnsp000. error in process method of component: queryengineserver, project tpch, job 187, error code= -2147212544.)
+	at com.microstrategy.webapi.cdssxmlreportserver.getexecutionresultsasstream(unknown source)
+	... 6 more
+
+	at com.microstrategy.ctc.automation.ert2.impl.iserver.iserverwebbridge.getreport(iserverwebbridge.java:472)
+	at com.microstrategy.ctc.automation.ert2.impl.runner.runotherobjectthread.run(runotherobjectthread.java:109)"
+                            data-title="Log Comparison">
+                        Details
+                    </button>
+                    
+                
+            
+        </div>
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=DE317958" target="_blank" class="note-id-link" data-note-id="DE317958">DE317958</a>: Major ABA failed on build 11.5.0300.0197 due to DFC engine error message change
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="DE317958" data-note-title=" Major ABA failed on build 11.5.0300.0197 due to DFC engine error message change" data-reason="The note title mentions a failure due to a DFC engine error message change, indicating a product defect." data-source="last_failed_history_data">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Product Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0300.0220/Acceptance/T897/MCI/output.html" target="_blank" class="build-link">11.5.0300.0220</a>
+        
+    </td>
+</tr>
+ 
+                    
+                        
+
+<tr data-test-name="T659.Dossier_Linking" 
+    data-owner="Lu, Shuchen" 
+    data-original-os="MCI" 
+    data-original-stats="42:40/2"
+    data-group-id="recurring-failures-section-2374642"
+    data-os-stats-merge-key="MCI-42:40/2">
+    
+    <td id="recurring-failures-section-2374642" style="word-break: break-word;" rowspan="1">
+        T659.Dossier_Linking
+    </td>
+    <td class="owner-cell" data-email="slu@microstrategy.com" rowspan="1">
+        Lu, Shuchen
+    </td>
+    
+    
+    
+    
+    
+    
+        
+        <td class="os-cell-individual" 
+            data-os-value="MCI"
+            data-merge-group="MCI-42:40/2"
+            data-cell-type="individual">
+            <a href="#" class="test-name-link" data-test-name="T659.Dossier_Linking" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0700.0096/Acceptance/T659/MCI/output.html">MCI</a>
+        </td>
+        <td class="stats-cell-individual" 
+            data-stats-value="42:40/2"
+            data-merge-group="MCI-42:40/2"
+            data-cell-type="individual">
+            42:40/2
+        </td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">dossierlinking TextImage, dossierlinkin…</div>
+        <button class="expand-btn" data-type="scenario" data-content="dossierlinking TextImage
+dossierlinking TextImageDuplicate">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        <div class="failure-type-cell">
+            <div class="failure-type-name">
+                Repeat
+            </div>
+            
+                
+                
+                <div class="similarity-percentage">
+                    Similarity: 1.00
+                </div>
+                
+                
+                
+                    
+                    <button class="details-btn log-comparison-btn" 
+                            data-type="log-comparison" 
+                            data-actual-log="baseline: month (6 selected)
+may 2010:5/1/2010 12:00:00 am
+may 2011:5/1/2011 12:00:00 am
+may 2012:5/1/2012 12:00:00 am
+jun 2010:6/1/2010 12:00:00 am
+jun 2011:6/1/2011 12:00:00 am
+mar 2010:3/1/2010 12:00:00 am
+search month
+actual: month (6 selected)
+may 2010:5/1/2010 12:00:00 am
+may 2011:5/1/2011 12:00:00 am
+may 2012:5/1/2012 12:00:00 am
+jun 2010:6/1/2010 12:00:00 am
+jun 2011:6/1/2011 12:00:00 am
+mar 2010:3/1/2010 12:00:00 am
+8.3.8.1.5.1.  assertionerror"
+                            data-compared-log="baseline: month (6 selected)
+may 2010:5/1/2010 12:00:00 am
+may 2011:5/1/2011 12:00:00 am
+may 2012:5/1/2012 12:00:00 am
+jun 2010:6/1/2010 12:00:00 am
+jun 2011:6/1/2011 12:00:00 am
+mar 2010:3/1/2010 12:00:00 am
+search month
+actual: month (6 selected)
+may 2010:5/1/2010 12:00:00 am
+may 2011:5/1/2011 12:00:00 am
+may 2012:5/1/2012 12:00:00 am
+jun 2010:6/1/2010 12:00:00 am
+jun 2011:6/1/2011 12:00:00 am
+mar 2010:3/1/2010 12:00:00 am
+8.3.8.1.5.1.  assertionerror"
+                            data-title="Log Comparison">
+                        Details
+                    </button>
+                    
+                
+            
+        </div>
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=US621857" target="_blank" class="note-id-link" data-note-id="US621857">US621857</a>:Stability and ABA Automation Maintenance in I-24
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="US621857" data-note-title="Stability and ABA Automation Maintenance in I-24" data-reason="Title mentions automation maintenance, indicating an automation defect." data-source="last_failed_history_data">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0700.0111/Acceptance/T659/Linux/output.html" target="_blank" class="build-link">11.5.0700.0111</a>
+        
+    </td>
+</tr>
+ 
+                    
+                        
+
+<tr data-test-name="T2345.RichContent" 
+    data-owner="Zhou,Jian" 
+    data-original-os="MCI" 
+    data-original-stats="7:5/2"
+    data-group-id="recurring-failures-section-2374721"
+    data-os-stats-merge-key="MCI-7:5/2">
+    
+    <td id="recurring-failures-section-2374721" style="word-break: break-word;" rowspan="1">
+        T2345.RichContent
+    </td>
+    <td class="owner-cell" data-email="jzhou@microstrategy.com" rowspan="1">
+        Zhou,Jian
+    </td>
+    
+    
+    
+    
+    
+    
+        
+        <td class="os-cell-individual" 
+            data-os-value="MCI"
+            data-merge-group="MCI-7:5/2"
+            data-cell-type="individual">
+            <a href="#" class="test-name-link" data-test-name="T2345.RichContent" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0700.0096/Acceptance/T2345/MCI/output.html">MCI</a>
+        </td>
+        <td class="stats-cell-individual" 
+            data-stats-value="7:5/2"
+            data-merge-group="MCI-7:5/2"
+            data-cell-type="individual">
+            7:5/2
+        </td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">RestfulAPI_RichContent_1001_BackwardCom…</div>
+        <button class="expand-btn" data-type="scenario" data-content="RestfulAPI_RichContent_1001_BackwardCompatibility
+RestfulAPI_RichContent_1002_RichText">Show More</button>
+        
+        
+    </td>
+    
+    <td>
+        <div class="failure-type-cell">
+            <div class="failure-type-name">
+                Repeat
+            </div>
+            
+                
+                
+                <div class="similarity-percentage">
+                    Similarity: 1.00
+                </div>
+                
+                
+                
+                    
+                    <button class="details-btn log-comparison-btn" 
+                            data-type="log-comparison" 
+                            data-actual-log="data failed.
+&#x27;$418,967\\n$575,268\\n$434,199\\n$358,542\\n$591,776\\n$418,415\\n$377,583\\n$474,239\\n$329,888\\n$389,888\\n$391,809\\n$556,149\\n$486,737\\n$513,751\\n$316,786\\n$514,833\\n$420,931\\n$421,036\\n$541,361&#x27;,
+ &#x27;$418,967\\n$575,268\\n$434,199\\n$358,542\\n$591,776\\n$418,415\\n$377,583\\n$474,239\\n$329,888\\n$389,888\\n$391,809\\n$556,149\\n$486,737\\n$513,751\\n$316,786\\n$514,833\\n$420,931\\n$421,036\\n$541,361&#x27;, "
+                            data-compared-log="data failed.
+&#x27;$418,967\\n$575,268\\n$434,199\\n$358,542\\n$591,776\\n$418,415\\n$377,583\\n$474,239\\n$329,888\\n$389,888\\n$391,809\\n$556,149\\n$486,737\\n$513,751\\n$316,786\\n$514,833\\n$420,931\\n$421,036\\n$541,361&#x27;,
+ &#x27;$418,967\\n$575,268\\n$434,199\\n$358,542\\n$591,776\\n$418,415\\n$377,583\\n$474,239\\n$329,888\\n$389,888\\n$391,809\\n$556,149\\n$486,737\\n$513,751\\n$316,786\\n$514,833\\n$420,931\\n$421,036\\n$541,361&#x27;, "
+                            data-title="Log Comparison">
+                        Details
+                    </button>
+                    
+                
+            
+        </div>
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=TS104424" target="_blank" class="note-id-link" data-note-id="TS104424">TS104424</a>:25.07 | CF | DS  | Win2019+Redhat8.6+MCI |[ABA][Regression]ABA functionality test to validate Clustering,Distribution Service
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="TS104424" data-note-title="25.07 | CF | DS  | Win2019+Redhat8.6+MCI |[ABA][Regression]ABA functionality test to validate Clustering,Distribution Service" data-reason="Note ID starts with TS, indicating an Automation Defect." data-source="last_failed_history_data">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0700.0100/Regression/T2345/Linux/output.html" target="_blank" class="build-link">11.5.0700.0100</a>
+        
+    </td>
+</tr>
+ 
+                    
+                        
+
+<tr data-test-name="T1058.DossierTheme_Library" 
+    data-owner="Chen,Peipei" 
+    data-original-os="MCI" 
+    data-original-stats="5:2/3"
+    data-group-id="recurring-failures-section-2374627"
+    data-os-stats-merge-key="MCI-5:2/3">
+    
+    <td id="recurring-failures-section-2374627" style="word-break: break-word;" rowspan="2">
+        T1058.DossierTheme_Library
+    </td>
+    <td class="owner-cell" data-email="pchen@microstrategy.com" rowspan="2">
+        Chen,Peipei
+    </td>
+    
+    
+    
+    
+    
+    
+        
+        <td class="os-cell-individual" 
+            data-os-value="MCI"
+            data-merge-group="MCI-5:2/3"
+            data-cell-type="individual">
+            <a href="#" class="test-name-link" data-test-name="T1058.DossierTheme_Library" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0700.0096/Acceptance/T1058/MCI/output.html">MCI</a>
+        </td>
+        <td class="stats-cell-individual" 
+            data-stats-value="5:2/3"
+            data-merge-group="MCI-5:2/3"
+            data-cell-type="individual">
+            5:2/3
+        </td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">Theme.T003_ApplyTheme</div>
+        
+        
+    </td>
+    
+    <td>
+        <div class="failure-type-cell">
+            <div class="failure-type-name">
+                Repeat
+            </div>
+            
+                
+                
+                <div class="similarity-percentage">
+                    Similarity: 1.00
+                </div>
+                
+                
+                
+                    
+                    <button class="details-btn log-comparison-btn" 
+                            data-type="log-comparison" 
+                            data-actual-log="[mismatch]theme.t003_applytheme01_gm\031_check panel stack 1.png"
+                            data-compared-log="[mismatch]theme.t003_applytheme01_gm\031_check panel stack 1.png"
+                            data-title="Log Comparison">
+                        Details
+                    </button>
+                    
+                
+            
+        </div>
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=US624792" target="_blank" class="note-id-link" data-note-id="US624792">US624792</a>:Fix the automation failures from PerBuild Test related to GUI Allocation Change_I24
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="US624792" data-note-title="Fix the automation failures from PerBuild Test related to GUI Allocation Change_I24" data-reason="Title mentions fixing automation failures, indicating an automation defect." data-source="last_failed_history_data">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0700.0100/Regression/T1058/Win64/output.html" target="_blank" class="build-link">11.5.0700.0100</a>
+        
+    </td>
+</tr>
+
+<tr data-test-name="T1058.DossierTheme_Library" 
+    data-owner="Chen,Peipei" 
+    data-original-os="MCI" 
+    data-original-stats="5:2/3"
+    data-group-id="recurring-failures-section-2374627"
+    data-os-stats-merge-key="MCI-5:2/3">
+    
+    
+    
+    
+    
+    
+        
+        <td class="os-cell-individual" 
+            data-os-value="MCI"
+            data-merge-group="MCI-5:2/3"
+            data-cell-type="individual">
+            <a href="#" class="test-name-link" data-test-name="T1058.DossierTheme_Library" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0700.0096/Acceptance/T1058/MCI/output.html">MCI</a>
+        </td>
+        <td class="stats-cell-individual" 
+            data-stats-value="5:2/3"
+            data-merge-group="MCI-5:2/3"
+            data-cell-type="individual">
+            5:2/3
+        </td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">Theme.T001_Common</div>
+        
+        
+    </td>
+    
+    <td>
+        <div class="failure-type-cell">
+            <div class="failure-type-name">
+                Repeat
+            </div>
+            
+                
+                
+                <div class="similarity-percentage">
+                    Similarity: 1.00
+                </div>
+                
+                
+                
+                    
+                    <button class="details-btn log-comparison-btn" 
+                            data-type="log-comparison" 
+                            data-actual-log="[mismatch]theme.t001_common01_themepanel\003_open theme panel by select theme.png"
+                            data-compared-log="[mismatch]theme.t001_common01_themepanel\003_open theme panel by select theme.png"
+                            data-title="Log Comparison">
+                        Details
+                    </button>
+                    
+                
+            
+        </div>
+    </td>
+    
+    <td>
+        
+        <a href="https://rally1.rallydev.com/#/search/?keywords=US607300" target="_blank" class="note-id-link" data-note-id="US607300">US607300</a>: I7 - Test Automation maintenance | AC-Content 
+        
+        <br><button class="expand-btn" data-type="note" data-note-id="US607300" data-note-title=" I7 - Test Automation maintenance | AC-Content " data-reason="The note title mentions &#x27;Test Automation maintenance&#x27;, indicating an automation defect." data-source="last_failed_history_data">Details</button>
+        
+        
+    </td>
+    
+    <td>
+        Automation Defect
+        
+    </td>
+    
+    <td>
+        
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0300.0178/Regression/T1058/Win64/output.html" target="_blank" class="build-link">11.5.0300.0178</a>
+        
+    </td>
+</tr>
+ 
+                    
+                </tbody>
+            </table>
+        </div>
+        
+        
+        <div class="go-to-top-container">
+            <button class="go-to-top-btn" data-section="recurring-failures-section">
+                ↑ Top
+            </button>
+        </div>
+    </div>
+</div> 
+        
+
+        
+        <!-- Not Executed Failures Section -->
+        
+        
+<!-- Simplified Failure Table for Django Template with OS Row Merging -->
+<div class="collapsible-section" id="history-recurring-failures-section">
+    <button class="section-header" type="button">
+        <h2>Not Executed (1)</h2>
+        <span class="section-arrow">▼</span>
+    </button>
+    <div class="section-content">
+        
+        <div class="table-container">
+            <table id="history-recurring-failures-table">
+                <thead>
+                    <tr>
+                        <th style="width: 12%;">Test Name</th>
+                        <th style="width: 8%;">Owner</th>
+                        <th style="width: 6%;">OS</th>
+                        <th style="width: 8%;">Total:Pass/Fail</th>
+                        <th style="width: 14%;">Scenario</th>
+                        <th style="width: 8%;">Failure Type</th>
+                        <th style="width: 16%;">Reference Note</th>
+                        <th style="width: 8%;">Note Category</th>
+                        <th style="width: 12%;">Note Build</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                        
+
+<tr data-test-name="T1006.GatewayTest_StarburstHive" 
+    data-owner="Lin, Ruru" 
+    data-original-os="MCI" 
+    data-original-stats="5:0/5"
+    data-group-id="history-recurring-failures-section-2374634"
+    data-os-stats-merge-key="MCI-5:0/5">
+    
+    <td id="history-recurring-failures-section-2374634" style="word-break: break-word;" rowspan="1">
+        T1006.GatewayTest_StarburstHive
+    </td>
+    <td class="owner-cell" data-email="rulin@microstrategy.com" rowspan="1">
+        Lin, Ruru
+    </td>
+    
+    
+    
+    
+    
+    
+        
+        <td class="os-cell-individual" 
+            data-os-value="MCI"
+            data-merge-group="MCI-5:0/5"
+            data-cell-type="individual">
+            <a href="#" class="test-name-link" data-test-name="T1006.GatewayTest_StarburstHive" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0700.0096/Acceptance/T1006/MCI/output.html">MCI</a>
+        </td>
+        <td class="stats-cell-individual" 
+            data-stats-value="5:0/5"
+            data-merge-group="MCI-5:0/5"
+            data-cell-type="individual">
+            5:0/5
+        </td>
+    
+    
+    <td class="expandable-cell">
+        
+        
+        <div class="cell-content">N/A</div>
+        
+        
+    </td>
+    
+    <td>
+        <div class="failure-type-cell">
+            <div class="failure-type-name">
+                Not Executed
+            </div>
+            
+                
+                
+                
+                
+            
+        </div>
+    </td>
+    
+    <td>
+        
+        
+        
+        Failure Location: <strong>N/A</strong>
+        
+        
+        
+    </td>
+    
+    <td>
+        Need Manual Check
+    </td>
+    
+    <td>
+        
+        N/A
+        
+    </td>
+</tr>
+ 
+                    
+                </tbody>
+            </table>
+        </div>
+        
+        
+        <div class="go-to-top-container">
+            <button class="go-to-top-btn" data-section="history-recurring-failures-section">
+                ↑ Top
+            </button>
+        </div>
+    </div>
+</div> 
+        
+        
+    </div>
+    
+    <!-- Modal for expanded content -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+    // Function to escape HTML/XML content for safe display
+    function escapeHtml(text) {
+        if (!text) return text;
+        var div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+    
+    // Collapsible sections functionality
+    var sectionHeaders = document.getElementsByClassName("section-header");
+    for (var i = 0; i < sectionHeaders.length; i++) {
+        sectionHeaders[i].addEventListener("click", function() {
+            this.classList.toggle("collapsed");
+            var content = this.nextElementSibling;
+            content.classList.toggle("collapsed");
+        });
+    }
+    
+    // Owner filter functionality
+    function initializeOwnerFilter() {
+        var ownerFilter = document.getElementById('owner-filter');
+        if (!ownerFilter) return;
+        
+        ownerFilter.addEventListener('change', function() {
+            var selectedOwner = this.value;
+            filterTablesByOwner(selectedOwner);
+        });
+    }
+    
+    function filterTablesByOwner(selectedOwner) {
+        // If showing all owners, use the same logic as clear filter button (page reload)
+        if (selectedOwner === 'all') {
+            console.log('All owners selected - reloading page to restore original state...');
+            try {
+                window.location.reload();
+                return;
+            } catch (error) {
+                console.error('Error during page reload:', error);
+                // Fallback to restore original structure
+                restoreOriginalStructure();
+                updateFilterMessage(selectedOwner);
+                return;
+            }
+        }
+        
+        // Get all tables in the report
+        var tables = document.querySelectorAll('table[id$="-table"]');
+        
+        tables.forEach(function(table) {
+            // Add filtering-active class for Bootstrap style preservation
+            table.classList.add('filtering-active');
+            
+            var tbody = table.querySelector('tbody');
+            if (!tbody) return;
+            
+            var rows = Array.from(tbody.querySelectorAll('tr'));
+            var visibleCount = 0;
+            
+            // Group rows by test name (based on first column with rowspan)
+            var testGroups = [];
+            var currentGroup = [];
+            
+            rows.forEach(function(row, index) {
+                var testNameCell = row.querySelector('td[id]'); // First column with ID
+                if (testNameCell) {
+                    // This is the start of a new test group
+                    if (currentGroup.length > 0) {
+                        testGroups.push(currentGroup);
+                    }
+                    currentGroup = [row];
+                } else {
+                    // This row belongs to the current test group
+                    currentGroup.push(row);
+                }
+            });
+            
+            // Add the last group
+            if (currentGroup.length > 0) {
+                testGroups.push(currentGroup);
+            }
+            
+            // Filter each test group
+            testGroups.forEach(function(group) {
+                if (group.length === 0) return;
+                
+                var firstRow = group[0];
+                var ownerCell = firstRow.querySelector('.owner-cell');
+                if (!ownerCell) return;
+                
+                var ownerName = ownerCell.textContent.trim();
+                var shouldShowGroup = (selectedOwner === 'all' || ownerName === selectedOwner);
+                
+                if (shouldShowGroup) {
+                    // Show all rows in this group
+                    group.forEach(function(row) {
+                        row.style.display = '';
+                    });
+                    
+                    // Update rowspan for test name and owner columns
+                    var testNameCell = firstRow.querySelector('td[id]');
+                    var ownerCell = firstRow.querySelector('.owner-cell');
+                    if (testNameCell) testNameCell.setAttribute('rowspan', group.length);
+                    if (ownerCell) ownerCell.setAttribute('rowspan', group.length);
+                    
+                    // Count visible rows
+                    visibleCount += group.length;
+                    
+                    // First ensure all rows have OS/Stats data, then apply merging
+                    console.log('=== Processing test group with', group.length, 'rows ===');
+                    ensureAllRowsHaveOsData(group);
+                    updateOsStatsRowspan(group);
+                    
+                    // Highlight rows with "New" failure type
+                    highlightNewFailures(group);
+                } else {
+                    // Hide all rows in this group
+                    group.forEach(function(row) {
+                        row.style.display = 'none';
+                    });
+                }
+            });
+            
+            // Get the section containing this table
+            var sectionId = table.id.replace('-table', '-section');
+            var section = document.getElementById(sectionId);
+            
+            if (section) {
+                // Update section count and visibility
+                var header = section.querySelector('.section-header h2');
+                if (header) {
+                    var headerText = header.textContent;
+                    var baseTitle = headerText.split(' (')[0];
+                    header.textContent = baseTitle + ' (' + visibleCount + ')';
+                }
+                
+                // Hide/show entire section based on whether it has visible data
+                if (visibleCount === 0) {
+                    section.style.display = 'none';
+                } else {
+                    section.style.display = '';
+                    
+                    // If section was previously collapsed, keep it collapsed
+                    // If it was expanded, keep it expanded
+                    var sectionHeader = section.querySelector('.section-header');
+                    var sectionContent = section.querySelector('.section-content');
+                    
+                    if (sectionHeader && sectionContent) {
+                        // Maintain current collapsed/expanded state
+                        if (sectionHeader.classList.contains('collapsed')) {
+                            sectionContent.classList.add('collapsed');
+                        } else {
+                            sectionContent.classList.remove('collapsed');
+                        }
+                    }
+                }
+            }
+        });
+        
+        // Update overall page state message
+        updateFilterMessage(selectedOwner);
+    }
+    
+    function ensureAllRowsHaveOsData(groupRows) {
+        if (groupRows.length === 0) return;
+
+        console.log(`=== ensureAllRowsHaveOsData: Processing ${groupRows.length} rows ===`);
+        
+        // Simplified approach since OS/Stats columns are now always present in template
+        // We just need to manage rowspan for proper merging during filtering
+        
+        const visibleRows = groupRows.filter(row => row.style.display !== 'none');
+        console.log(`Found ${visibleRows.length} visible rows`);
+        
+        if (visibleRows.length === 0) return;
+        
+        // Group visible rows by OS/Stats combination for proper merging
+        const mergeGroups = new Map();
+        
+        visibleRows.forEach((row, index) => {
+            const osValue = row.getAttribute('data-original-os') || 'N/A';
+            const statsValue = row.getAttribute('data-original-stats') || 'N/A';
+            const mergeKey = `${osValue}-${statsValue}`;
+            
+            if (!mergeGroups.has(mergeKey)) {
+                mergeGroups.set(mergeKey, []);
+            }
+            mergeGroups.get(mergeKey).push(row);
+            
+            console.log(`Row ${index}: OS="${osValue}", Stats="${statsValue}", Merge key="${mergeKey}"`);
+        });
+        
+        console.log(`Created ${mergeGroups.size} merge groups for column management`);
+        
+        // Process each merge group to set proper rowspan and visibility
+        mergeGroups.forEach((rowsInGroup, mergeKey) => {
+            console.log(`Processing merge group "${mergeKey}" with ${rowsInGroup.length} rows`);
+            
+            rowsInGroup.forEach((row, rowIndex) => {
+                updateRowOsStatsDisplay(row, rowIndex, rowsInGroup.length, mergeKey);
+            });
+        });
+        
+        console.log('=== Column management completed ===');
+    }
+    
+    function updateRowOsStatsDisplay(row, rowIndex, groupSize, mergeKey) {
+        console.log(`Updating row ${rowIndex} in group of ${groupSize}`);
+        
+        // Find existing OS and Stats cells
+        const osCells = row.querySelectorAll('.os-cell, .os-cell-individual');
+        const statsCells = row.querySelectorAll('.stats-cell, .stats-cell-individual');
+        
+        // Update OS cells
+        osCells.forEach(osCell => {
+            if (rowIndex === 0) {
+                // First row in group: set rowspan and make visible
+                osCell.setAttribute('rowspan', groupSize);
+                osCell.setAttribute('data-original-rowspan', groupSize);
+                osCell.style.display = '';
+                osCell.className = 'os-cell'; // Ensure proper class
+                console.log(`Set OS rowspan to ${groupSize} for first row`);
+            } else {
+                // Subsequent rows: hide OS cell (merged with first row)
+                osCell.style.display = 'none';
+                osCell.removeAttribute('rowspan');
+                console.log(`Hid OS cell for row ${rowIndex}`);
+            }
+        });
+        
+        // Update Stats cells
+        statsCells.forEach(statsCell => {
+            if (rowIndex === 0) {
+                // First row in group: set rowspan and make visible
+                statsCell.setAttribute('rowspan', groupSize);
+                statsCell.setAttribute('data-original-rowspan', groupSize);
+                statsCell.style.display = '';
+                statsCell.className = 'stats-cell'; // Ensure proper class
+                console.log(`Set Stats rowspan to ${groupSize} for first row`);
+            } else {
+                // Subsequent rows: hide Stats cell (merged with first row)
+                statsCell.style.display = 'none';
+                statsCell.removeAttribute('rowspan');
+                console.log(`Hid Stats cell for row ${rowIndex}`);
+            }
+        });
+    }
+
+    function highlightNewFailures(groupRows) {
+        if (groupRows.length === 0) return;
+        
+        // First, identify which rows have "New" failure type
+        var newFailureRows = [];
+        var allVisibleRows = groupRows.filter(function(row) {
+            return row.style.display !== 'none';
+        });
+        
+        allVisibleRows.forEach(function(row) {
+            // Look for failure type cell - typically contains "New", "Automation Defect", "Similar", etc.
+            var cells = row.querySelectorAll('td');
+            var hasNewFailure = false;
+            
+            for (var i = 0; i < cells.length; i++) {
+                var cellText = cells[i].textContent.trim();
+                
+                // More precise check: ONLY exact "New" matches for failure type
+                // Exclude other types like "Similar", "Repeat", "Automation Defect", etc.
+                if (cellText === 'New' || cellText === 'new') {
+                    hasNewFailure = true;
+                    console.log('Found exact "New" failure type in cell:', cellText);
+                    break;
+                }
+            }
+            
+            if (hasNewFailure) {
+                newFailureRows.push(row);
+            }
+        });
+        
+        // Check if ALL visible rows in the group have "New" failure type
+        var allRowsAreNew = newFailureRows.length === allVisibleRows.length && allVisibleRows.length > 0;
+        var hasAnyNewFailures = newFailureRows.length > 0;
+        
+        console.log('Group analysis - Total rows:', allVisibleRows.length, 'New rows:', newFailureRows.length, 'All new:', allRowsAreNew, 'Has any new:', hasAnyNewFailures);
+        
+        // Apply highlighting to individual rows
+        allVisibleRows.forEach(function(row) {
+            var isNewFailure = newFailureRows.indexOf(row) !== -1;
+            
+            // First, clear all previous highlighting classes from the entire row
+            row.classList.remove('new-failure-highlight');
+            var allCells = row.querySelectorAll('td');
+            allCells.forEach(function(cell) {
+                cell.classList.remove('new-failure-highlight');
+                cell.classList.remove('exclude-from-highlight');
+                // Also clear any forced inline styles
+                cell.style.backgroundColor = '';
+                cell.style.borderLeft = '';
+            });
+            
+            var testNameCell = row.querySelector('td[id]');
+            var ownerCell = row.querySelector('.owner-cell');
+            
+            if (isNewFailure) {
+                // For "New" failures, highlight only specific columns instead of entire row
+                // Find and highlight: Scenario, Failure Type, Reference Note, Note Category, Note Build
+                var cells = row.querySelectorAll('td');
+                
+                // Based on typical table structure, identify columns by content or position
+                cells.forEach(function(cell, cellIndex) {
+                    var cellText = cell.textContent.trim();
+                    var cellClasses = cell.className;
+                    
+                    // Identify columns to highlight:
+                    // 1. Scenario column (usually has expandable content or Show More)
+                    // 2. Failure Type column (contains "New", "Similar", etc.)
+                    // 3. Reference Note column (often contains defect IDs or failure descriptions)
+                    // 4. Note Category column (contains categories like "Need Manual Check", "Product Defect", etc.)
+                    // 5. Note Build column (contains build numbers or N/A)
+                    
+                    var shouldHighlight = false;
+                    
+                    // Check if this is the Scenario column
+                    if (cell.classList.contains('expandable-cell') || 
+                        cell.querySelector('.expand-btn') ||
+                        cellText.includes('Show More')) {
+                        shouldHighlight = true;
+                        console.log('Highlighting Scenario column');
+                    }
+                    // Check if this is the Failure Type column
+                    else if (cellText === 'New' || cellText === 'Similar' || cellText === 'Repeat' || 
+                             cellText.includes('Automation Defect') || cellText.includes('Similarity:')) {
+                        shouldHighlight = true;
+                        console.log('Highlighting Failure Type column');
+                    }
+                    // Check if this is Reference Note column (typically contains defect IDs or descriptions)
+                    else if (cellText.match(/^(DE|US)\d+/) || 
+                             cellText.includes('Failure Location:') ||
+                             cellText.includes('Details')) {
+                        shouldHighlight = true;
+                        console.log('Highlighting Reference Note column');
+                    }
+                    // Check if this is Note Category column
+                    else if (cellText.includes('Manual Check') || cellText.includes('Product Defect') || 
+                             cellText.includes('Automation') || cellText === 'Others' || cellText === 'Need Manual Check') {
+                        shouldHighlight = true;
+                        console.log('Highlighting Note Category column');
+                    }
+                    // Check if this is Note Build column (last column, often contains build numbers or N/A)
+                    else if (cellIndex === cells.length - 1 || 
+                             cellText.match(/^\d+\.\d+\.\d+/) || cellText === 'N/A') {
+                        shouldHighlight = true;
+                        console.log('Highlighting Note Build column');
+                    }
+                    
+                    if (shouldHighlight) {
+                        cell.classList.add('new-failure-highlight');
+                    }
+                });
+                
+                console.log('Applied selective highlighting to "New" failure row columns');
+            }
+        });
+        
+        // No special mixed group handling needed since we only highlight specific columns
+        console.log('Completed selective column highlighting for test group');
+        
+        // Special handling for test groups with NO new failures at all
+        // Ensure no highlighting is applied to any cells
+        if (!hasAnyNewFailures) {
+            allVisibleRows.forEach(function(row) {
+                var allCells = row.querySelectorAll('td');
+                allCells.forEach(function(cell) {
+                    cell.classList.remove('new-failure-highlight');
+                    cell.classList.remove('exclude-from-highlight');
+                });
+            });
+            console.log('Removed all column highlighting from test group with no new failures');
+        }
+    }
+
+    function updateFilterMessage(selectedOwner) {
+        // Check if any sections are visible
+        var sections = document.querySelectorAll('.collapsible-section');
+        var visibleSections = 0;
+        var totalResults = 0;
+        
+        sections.forEach(function(section) {
+            if (section.style.display !== 'none') {
+                visibleSections++;
+                var header = section.querySelector('.section-header h2');
+                if (header) {
+                    var countMatch = header.textContent.match(/\((\d+)\)/);
+                    if (countMatch) {
+                        totalResults += parseInt(countMatch[1]);
+                    }
+                }
+            }
+        });
+        
+        // Remove any existing filter message
+        var existingMessage = document.querySelector('.filter-message');
+        if (existingMessage) {
+            existingMessage.remove();
+        }
+        
+        // Add filter status message if needed
+        if (selectedOwner !== 'all') {
+            var filterContainer = document.querySelector('.filter-container');
+            if (filterContainer) {
+                var messageDiv = document.createElement('div');
+                messageDiv.className = 'filter-message';
+                
+                if (visibleSections === 0) {
+                    messageDiv.innerHTML = '<strong>No results found for owner "' + selectedOwner + '"</strong>';
+                    messageDiv.style.color = '#f44336';
+                } else {
+                    messageDiv.innerHTML = 'Showing ' + totalResults + ' result(s) across ' + visibleSections + ' section(s) for owner "' + selectedOwner + '"';
+                    messageDiv.style.color = '#1e88e5';
+                }
+                
+                messageDiv.style.marginTop = '10px';
+                messageDiv.style.fontSize = '14px';
+                messageDiv.style.fontWeight = '500';
+                
+                filterContainer.appendChild(messageDiv);
+            }
+        }
+    }
+    
+    function updateOsStatsRowspan(groupRows) {
+        // Enhanced function to work with new always-present cell structure
+        console.log(`=== updateOsStatsRowspan: Processing ${groupRows.length} rows ===`);
+        
+        const visibleRows = groupRows.filter(row => row.style.display !== 'none');
+        if (visibleRows.length === 0) return;
+        
+        console.log(`Found ${visibleRows.length} visible rows for merging`);
+        
+        // Reset all OS/Stats cells first using new selectors
+        visibleRows.forEach(row => {
+            const osCells = row.querySelectorAll('.os-cell, .os-cell-individual');
+            const statsCells = row.querySelectorAll('.stats-cell, .stats-cell-individual');
+            
+            osCells.forEach(cell => {
+                cell.style.display = '';
+                cell.removeAttribute('rowspan');
+            });
+            statsCells.forEach(cell => {
+                cell.style.display = '';
+                cell.removeAttribute('rowspan');
+            });
+        });
+        
+        // Group consecutive rows by OS/Stats values using data attributes
+        let mergeGroups = [];
+        let currentGroup = [];
+        let currentOs = null;
+        let currentStats = null;
+        
+        visibleRows.forEach((row, idx) => {
+            const osValue = row.getAttribute('data-original-os') || 'N/A';
+            const statsValue = row.getAttribute('data-original-stats') || 'N/A';
+            
+            if (currentGroup.length > 0 && osValue === currentOs && statsValue === currentStats) {
+                currentGroup.push(row);
+            } else {
+                if (currentGroup.length > 0) mergeGroups.push(currentGroup);
+                currentGroup = [row];
+                currentOs = osValue;
+                currentStats = statsValue;
+            }
+        });
+        if (currentGroup.length > 0) mergeGroups.push(currentGroup);
+        
+        console.log(`Created ${mergeGroups.length} merge groups`);
+        
+        // Apply merging using new cell selectors
+        mergeGroups.forEach(group => {
+            if (group.length > 1) {
+                console.log(`Merging group with ${group.length} rows`);
+                
+                const firstRow = group[0];
+                const osCell = firstRow.querySelector('.os-cell, .os-cell-individual');
+                const statsCell = firstRow.querySelector('.stats-cell, .stats-cell-individual');
+                
+                if (osCell) {
+                    osCell.setAttribute('rowspan', group.length);
+                    osCell.className = 'os-cell'; // Ensure proper merged class
+                }
+                if (statsCell) {
+                    statsCell.setAttribute('rowspan', group.length);
+                    statsCell.className = 'stats-cell'; // Ensure proper merged class
+                }
+                
+                // Hide OS/Stats cells in subsequent rows
+                for (let i = 1; i < group.length; i++) {
+                    const row = group[i];
+                    const osCell = row.querySelector('.os-cell, .os-cell-individual');
+                    const statsCell = row.querySelector('.stats-cell, .stats-cell-individual');
+                    
+                    if (osCell) osCell.style.display = 'none';
+                    if (statsCell) statsCell.style.display = 'none';
+                }
+            }
+        });
+        
+        console.log('=== updateOsStatsRowspan completed ===');
+    }
+    
+    function restoreOriginalStructure() {
+        // Get all tables and restore their original structure
+        var tables = document.querySelectorAll('table[id$="-table"]');
+        
+        tables.forEach(function(table) {
+            var tbody = table.querySelector('tbody');
+            if (!tbody) return;
+            
+            var rows = Array.from(tbody.querySelectorAll('tr'));
+            
+            // Show all rows first
+            rows.forEach(function(row) {
+                row.style.display = '';
+                
+                // Show all cells that might have been hidden
+                var allCells = row.querySelectorAll('td');
+                allCells.forEach(function(cell) {
+                    cell.style.display = '';
+                });
+            });
+            
+            // Group rows by test name (using the original grouping logic)
+            var testGroups = [];
+            var currentGroup = [];
+            
+            rows.forEach(function(row, index) {
+                var testNameCell = row.querySelector('td[id]'); // First column with ID
+                if (testNameCell) {
+                    // This is the start of a new test group
+                    if (currentGroup.length > 0) {
+                        testGroups.push(currentGroup);
+                    }
+                    currentGroup = [row];
+                } else {
+                    // This row belongs to the current test group
+                    currentGroup.push(row);
+                }
+            });
+            
+            // Add the last group
+            if (currentGroup.length > 0) {
+                testGroups.push(currentGroup);
+            }
+            
+            // Restore rowspans for each test group
+            testGroups.forEach(function(group) {
+                if (group.length === 0) return;
+                
+                var firstRow = group[0];
+                
+                // Restore test name and owner rowspans
+                var testNameCell = firstRow.querySelector('td[id]');
+                var ownerCell = firstRow.querySelector('.owner-cell');
+                if (testNameCell) testNameCell.setAttribute('rowspan', group.length);
+                if (ownerCell) ownerCell.setAttribute('rowspan', group.length);
+                
+                // Restore original OS/Stats structure within the group
+                restoreOsStatsRowspanAdvanced(group);
+                
+                // Apply highlighting for new failures
+                highlightNewFailures(group);
+            });
+        });
+        
+        // Restore original section counts
+        var sections = document.querySelectorAll('.collapsible-section');
+        sections.forEach(function(section) {
+            var table = section.querySelector('table[id$="-table"]');
+            if (!table) return;
+            
+            var tbody = table.querySelector('tbody');
+            if (!tbody) return;
+            
+            var totalRows = tbody.querySelectorAll('tr').length;
+            var header = section.querySelector('.section-header h2');
+            if (header) {
+                var headerText = header.textContent;
+                var baseTitle = headerText.split(' (')[0];
+                header.textContent = baseTitle + ' (' + totalRows + ')';
+            }
+        });
+    }
+    
+    function restoreOsStatsRowspan(groupRows) {
+        // First, restore all OS/Stats cells to visible and single rowspan
+        groupRows.forEach(function(row) {
+            var osCells = row.querySelectorAll('td:nth-child(3)'); // OS column
+            var statsCells = row.querySelectorAll('td:nth-child(4)'); // Stats column
+            osCells.forEach(function(cell) {
+                cell.style.display = '';
+                cell.setAttribute('rowspan', '1');
+            });
+            statsCells.forEach(function(cell) {
+                cell.style.display = '';
+                cell.setAttribute('rowspan', '1');
+            });
+        });
+        
+        // Build OS/Stats groups based on consecutive identical values
+        var osStatsGroups = [];
+        var currentGroup = [];
+        var currentOs = null;
+        var currentStats = null;
+        
+        groupRows.forEach(function(row, index) {
+            var osCell = row.querySelector('td:nth-child(3)');
+            var statsCell = row.querySelector('td:nth-child(4)');
+            
+            if (osCell && statsCell && osCell.style.display !== 'none') {
+                var osText = osCell.textContent.trim();
+                var statsText = statsCell.textContent.trim();
+                
+                if (osText === currentOs && statsText === currentStats && currentGroup.length > 0) {
+                    // Same OS/Stats as previous row
+                    currentGroup.push(row);
+                } else {
+                    // Different OS/Stats, start new group
+                    if (currentGroup.length > 0) {
+                        osStatsGroups.push(currentGroup);
+                    }
+                    currentGroup = [row];
+                    currentOs = osText;
+                    currentStats = statsText;
+                }
+            }
+        });
+        
+        // Add the last group
+        if (currentGroup.length > 0) {
+            osStatsGroups.push(currentGroup);
+        }
+        
+        // Apply original rowspans and hide duplicate cells
+        osStatsGroups.forEach(function(group) {
+            if (group.length > 1) {
+                var firstRow = group[0];
+                var firstOsCell = firstRow.querySelector('td:nth-child(3)');
+                var firstStatsCell = firstRow.querySelector('td:nth-child(4)');
+                
+                if (firstOsCell) firstOsCell.setAttribute('rowspan', group.length);
+                if (firstStatsCell) firstStatsCell.setAttribute('rowspan', group.length);
+                
+                // Hide OS/Stats cells in subsequent rows
+                for (var i = 1; i < group.length; i++) {
+                    var row = group[i];
+                    var osCell = row.querySelector('td:nth-child(3)');
+                    var statsCell = row.querySelector('td:nth-child(4)');
+                    if (osCell) osCell.style.display = 'none';
+                    if (statsCell) statsCell.style.display = 'none';
+                }
+            }
+        });
+    }
+    
+    function restoreOsStatsRowspanAdvanced(groupRows) {
+        // First, ensure all rows have the right number of cells (9 columns total)
+        groupRows.forEach(function(row) {
+            var cells = row.querySelectorAll('td');
+            var cellCount = cells.length;
+            
+            // If a row has fewer cells than expected, we need to reconstruct missing OS/Stats cells
+            if (cellCount < 9) {
+                // Find the position where OS/Stats cells should be inserted (after owner, before scenario)
+                var ownerCell = row.querySelector('.owner-cell');
+                var scenarioCell = row.querySelector('.expandable-cell');
+                
+                if (!ownerCell && scenarioCell) {
+                    // This row doesn't have owner cell (not first in group), insert OS/Stats before scenario
+                    var osCell = document.createElement('td');
+                    var statsCell = document.createElement('td');
+                    
+                    // Get OS/Stats values from first row in group that has them
+                    var firstRowInGroup = groupRows[0];
+                    var firstOsCell = firstRowInGroup.querySelector('td:nth-child(3)');
+                    var firstStatsCell = firstRowInGroup.querySelector('td:nth-child(4)');
+                    
+                    if (firstOsCell && firstStatsCell) {
+                        osCell.innerHTML = firstOsCell.innerHTML;
+                        statsCell.innerHTML = firstStatsCell.innerHTML;
+                    } else {
+                        osCell.innerHTML = 'N/A';
+                        statsCell.innerHTML = 'N/A';
+                    }
+                    
+                    // Insert before scenario cell
+                    scenarioCell.parentNode.insertBefore(osCell, scenarioCell);
+                    scenarioCell.parentNode.insertBefore(statsCell, scenarioCell);
+                }
+            }
+            
+            // Make all OS/Stats cells visible and reset rowspan
+            var osCells = row.querySelectorAll('td:nth-child(3)');
+            var statsCells = row.querySelectorAll('td:nth-child(4)');
+            osCells.forEach(function(cell) {
+                cell.style.display = '';
+                cell.setAttribute('rowspan', '1');
+            });
+            statsCells.forEach(function(cell) {
+                cell.style.display = '';
+                cell.setAttribute('rowspan', '1');
+            });
+        });
+        
+        // Now apply the original rowspan logic
+        var osStatsGroups = [];
+        var currentGroup = [];
+        var currentOs = null;
+        var currentStats = null;
+        
+        groupRows.forEach(function(row, index) {
+            var osCell = row.querySelector('td:nth-child(3)');
+            var statsCell = row.querySelector('td:nth-child(4)');
+            
+            if (osCell && statsCell) {
+                var osText = osCell.textContent.trim();
+                var statsText = statsCell.textContent.trim();
+                
+                if (osText === currentOs && statsText === currentStats && currentGroup.length > 0) {
+                    // Same OS/Stats as previous row
+                    currentGroup.push(row);
+                } else {
+                    // Different OS/Stats, start new group
+                    if (currentGroup.length > 0) {
+                        osStatsGroups.push(currentGroup);
+                    }
+                    currentGroup = [row];
+                    currentOs = osText;
+                    currentStats = statsText;
+                }
+            }
+        });
+        
+        // Add the last group
+        if (currentGroup.length > 0) {
+            osStatsGroups.push(currentGroup);
+        }
+        
+        // Apply original rowspans and hide duplicate cells
+        osStatsGroups.forEach(function(group) {
+            if (group.length > 1) {
+                var firstRow = group[0];
+                var firstOsCell = firstRow.querySelector('td:nth-child(3)');
+                var firstStatsCell = firstRow.querySelector('td:nth-child(4)');
+                
+                if (firstOsCell) firstOsCell.setAttribute('rowspan', group.length);
+                if (firstStatsCell) firstStatsCell.setAttribute('rowspan', group.length);
+                
+                // Hide OS/Stats cells in subsequent rows
+                for (var i = 1; i < group.length; i++) {
+                    var row = group[i];
+                    var osCell = row.querySelector('td:nth-child(3)');
+                    var statsCell = row.querySelector('td:nth-child(4)');
+                    if (osCell) osCell.style.display = 'none';
+                    if (statsCell) statsCell.style.display = 'none';
+                }
+            }
+        });
+    }
+
+    function initializeNewFailureHighlighting() {
+        // Get all tables and apply highlighting on initial load
+        var tables = document.querySelectorAll('table[id$="-table"]');
+        
+        tables.forEach(function(table) {
+            var tbody = table.querySelector('tbody');
+            if (!tbody) return;
+            
+            var rows = Array.from(tbody.querySelectorAll('tr'));
+            
+            // Group rows by test name and apply highlighting
+            var testGroups = [];
+            var currentGroup = [];
+            
+            rows.forEach(function(row, index) {
+                var testNameCell = row.querySelector('td[id]'); // First column with ID
+                if (testNameCell) {
+                    // This is the start of a new test group
+                    if (currentGroup.length > 0) {
+                        testGroups.push(currentGroup);
+                    }
+                    currentGroup = [row];
+                } else {
+                    // This row belongs to the current test group
+                    currentGroup.push(row);
+                }
+            });
+            
+            // Add the last group
+            if (currentGroup.length > 0) {
+                testGroups.push(currentGroup);
+            }
+            
+            // Apply highlighting to each test group
+            testGroups.forEach(function(group) {
+                highlightNewFailures(group);
+            });
+        });
+    }
+
+    function initializeOsStatsColumnMerging() {
+        console.log('=== Initializing OS/Stats Column Merging on Page Load ===');
+        
+        // Get all tables and apply merging logic
+        var tables = document.querySelectorAll('table[id$="-table"]');
+        
+        tables.forEach(function(table) {
+            var tbody = table.querySelector('tbody');
+            if (!tbody) return;
+            
+            var rows = Array.from(tbody.querySelectorAll('tr'));
+            console.log(`Processing table ${table.id} with ${rows.length} rows`);
+            
+            // Group rows by test name (based on first column with rowspan)
+            var testGroups = [];
+            var currentGroup = [];
+            
+            rows.forEach(function(row, index) {
+                var testNameCell = row.querySelector('td[id]'); // First column with ID
+                if (testNameCell) {
+                    // This is the start of a new test group
+                    if (currentGroup.length > 0) {
+                        testGroups.push(currentGroup);
+                    }
+                    currentGroup = [row];
+                } else {
+                    // This row belongs to the current test group
+                    currentGroup.push(row);
+                }
+            });
+            
+            // Add the last group
+            if (currentGroup.length > 0) {
+                testGroups.push(currentGroup);
+            }
+            
+            console.log(`Found ${testGroups.length} test groups in table ${table.id}`);
+            
+            // Apply OS/Stats merging to each test group
+            testGroups.forEach(function(group, groupIndex) {
+                if (group.length === 0) return;
+                
+                console.log(`Processing test group ${groupIndex + 1} with ${group.length} rows`);
+                updateOsStatsRowspan(group);
+            });
+        });
+        
+        console.log('=== OS/Stats Column Merging Initialization Complete ===');
+    }
+
+    function clearOwnerFilter() {
+        // Add console logging for debugging
+        console.log('Clear filter button clicked - reloading page...');
+        
+        try {
+            // Primary approach: Simply reload the page to restore original state
+            // This is the most reliable way to ensure everything is back to the original state
+            window.location.reload();
+        } catch (error) {
+            console.error('Error during page reload:', error);
+            try {
+                // Fallback 1: redirect to current page
+                window.location.href = window.location.href;
+            } catch (error2) {
+                console.error('Error during page redirect:', error2);
+                // Fallback 2: Manual reset (less reliable but better than broken state)
+                console.log('Using manual reset as final fallback...');
+                var ownerFilter = document.getElementById('owner-filter');
+                if (ownerFilter) {
+                    ownerFilter.value = 'all';
+                    filterTablesByOwner('all');
+                }
+            }
+        }
+    }
+    
+    // Initialize owner filter when DOM is loaded
+    initializeOwnerFilter();
+    
+    // Initialize highlighting for new failures on page load
+    initializeNewFailureHighlighting();
+    
+    // Initialize OS/Stats column merging on page load
+    initializeOsStatsColumnMerging();
+    
+    // Make clearOwnerFilter available globally
+    window.clearOwnerFilter = clearOwnerFilter;
+    
+    // Go to top functionality
+    var goToTopBtns = document.getElementsByClassName("go-to-top-btn");
+    for (var i = 0; i < goToTopBtns.length; i++) {
+        goToTopBtns[i].addEventListener("click", function() {
+            var sectionId = this.getAttribute("data-section");
+            var targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    }
+    
+    // Modal functionality for expandable content
+    var modal = document.getElementById("detailModal");
+    var modalTitle = document.getElementById("modalTitle");
+    var modalBody = document.getElementById("modalBody");
+    var span = document.getElementsByClassName("close")[0];
+    
+    // Show more buttons (expand-btn)
+    var expandBtns = document.getElementsByClassName("expand-btn");
+    for (var i = 0; i < expandBtns.length; i++) {
+        expandBtns[i].addEventListener("click", function() {
+            var type = this.getAttribute("data-type");
+            var content = this.getAttribute("data-content");
+            
+            if (type === "note") {
+                var noteId = this.getAttribute("data-note-id");
+                var noteTitle = this.getAttribute("data-note-title");
+                var reason = this.getAttribute("data-reason");
+                var source = this.getAttribute("data-source");
+                
+                modalTitle.textContent = "Note Details";
+                modalBody.innerHTML = `
+                    <div class="detail-section">
+                        <h4>Note Information</h4>
+                        <div class="detail-grid">
+                            <div class="detail-item">
+                                <strong>Note ID:</strong><br>
+                                <a href="#" class="note-id-link" data-note-id="${noteId}">${noteId || "N/A"}</a>
+                            </div>
+                            <div class="detail-item">
+                                <strong>Note Title:</strong><br>
+                                ${noteTitle || "N/A"}
+                            </div>
+                            <div class="detail-item">
+                                <strong>Reason:</strong><br>
+                                ${reason || "N/A"}
+                            </div>
+                            <div class="detail-item">
+                                <strong>Source:</strong><br>
+                                ${source || "N/A"}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (type === "scenario") {
+                modalTitle.textContent = "Scenario Details";
+                
+                // Debug: log the content to console
+                console.log("Raw scenario content:", content);
+                
+                // Parse scenario content and display
+                var scenarios = [];
+                var rawContent = content || "";
+                
+                if (!rawContent || rawContent.trim() === "") {
+                    scenarios = ["No scenario data available"];
+                } else {
+                    // Split by newlines first (from our Python filter)
+                    var lines = rawContent.split('\n').map(s => s.trim()).filter(s => s.length > 0);
+                    
+                    if (lines.length > 0) {
+                        scenarios = lines;
+                    } else {
+                        // Fallback: try other delimiters
+                        if (rawContent.includes(',')) {
+                            scenarios = rawContent.split(',').map(s => s.trim()).filter(s => s.length > 0);
+                        } else {
+                            scenarios = [rawContent.trim()];
+                        }
+                    }
+                }
+                
+                // Create the HTML content
+                var scenarioHtml = '<div class="detail-section"><h4>Scenarios (' + scenarios.length + ')</h4>';
+                
+                if (scenarios.length === 1) {
+                    // Single scenario - display as a list item
+                    scenarioHtml += '<ul style="margin-top: 10px; padding-left: 20px;"><li style="margin-bottom: 10px; font-family: monospace; background: #f9f9f9; padding: 10px; border-radius: 3px; word-break: break-word;">' + scenarios[0] + '</li></ul>';
+                } else {
+                    // Multiple scenarios - display in list
+                    scenarioHtml += '<ul style="margin-top: 10px; padding-left: 20px;">';
+                    scenarios.forEach(function(scenario, index) {
+                        scenarioHtml += '<li style="margin-bottom: 10px; font-family: monospace; background: #f9f9f9; padding: 8px; border-radius: 3px; word-break: break-word;">' + scenario + '</li>';
+                    });
+                    scenarioHtml += '</ul>';
+                }
+                
+                scenarioHtml += '</div>';
+                
+                modalBody.innerHTML = scenarioHtml;
+            } else if (type === "log") {
+                var title = this.getAttribute("data-title") || "Log Details";
+                modalTitle.textContent = title;
+                
+                // Create scrollable content for log with proper escaping
+                var escapedContent = escapeHtml(content) || "No log content available";
+                modalBody.innerHTML = '<div class="modal-body-scrollable"><pre>' + escapedContent + '</pre></div>';
+            }
+            
+            modal.style.display = "block";
+        });
+    }
+    
+    // Use event delegation for details buttons to handle dynamically loaded content
+    document.addEventListener('click', function(event) {
+        if (event.target.classList.contains('details-btn')) {
+            event.preventDefault();
+            var type = event.target.getAttribute("data-type");
+            var content = event.target.getAttribute("data-content");
+            var title = event.target.getAttribute("data-title") || "Details";
+            
+            modalTitle.textContent = title;
+            
+            if (type === "log") {
+                // Create scrollable content for log with proper escaping
+                var escapedContent = escapeHtml(content) || "No log content available";
+                modalBody.innerHTML = '<div class="modal-body-scrollable"><pre>' + escapedContent + '</pre></div>';
+            } else if (type === "log-comparison") {
+                // Handle log comparison modal with two columns
+                var actualLog = event.target.getAttribute("data-actual-log");
+                var comparedLog = event.target.getAttribute("data-compared-log");
+                
+                // Escape the XML/HTML content to prevent it from being interpreted as HTML tags
+                var escapedActualLog = escapeHtml(actualLog) || "No actual log available";
+                var escapedComparedLog = escapeHtml(comparedLog) || "No compared log available";
+                
+                modalBody.innerHTML = `
+                    <div class="log-comparison-container">
+                        <div class="log-comparison-columns">
+                            <div class="log-column">
+                                <h4>Actual Log</h4>
+                                <div class="log-content">
+                                    <pre>${escapedActualLog}</pre>
+                                </div>
+                            </div>
+                            <div class="log-column">
+                                <h4>Compared Log</h4>
+                                <div class="log-content">
+                                    <pre>${escapedComparedLog}</pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else if (type === "action-only") {
+                // Handle action-only details
+                var action = event.target.getAttribute("data-action");
+                
+                modalBody.innerHTML = `
+                    <div class="detail-section">
+                        <h4>Action Details</h4>
+                        <div class="detail-item">
+                            <strong>Action:</strong><br>
+                            ${action || "No action data available"}
+                        </div>
+                    </div>
+                `;
+            } else if (type === "scenario") {
+                // Parse scenario content and display
+                var scenarios = [];
+                var rawContent = content || "";
+                
+                if (!rawContent || rawContent.trim() === "") {
+                    scenarios = ["No scenario data available"];
+                } else {
+                    // Split by newlines first (from our Python filter)
+                    var lines = rawContent.split('\n').map(s => s.trim()).filter(s => s.length > 0);
+                    
+                    if (lines.length > 0) {
+                        scenarios = lines;
+                    } else {
+                        // Fallback: try other delimiters
+                        if (rawContent.includes(',')) {
+                            scenarios = rawContent.split(',').map(s => s.trim()).filter(s => s.length > 0);
+                        } else {
+                            scenarios = [rawContent.trim()];
+                        }
+                    }
+                }
+                
+                // Create the HTML content
+                var scenarioHtml = '<div class="detail-section"><h4>Scenarios (' + scenarios.length + ')</h4>';
+                
+                if (scenarios.length === 1) {
+                    // Single scenario - display as a list item
+                    scenarioHtml += '<ul style="margin-top: 10px; padding-left: 20px;"><li style="margin-bottom: 10px; font-family: monospace; background: #f9f9f9; padding: 10px; border-radius: 3px; word-break: break-word;">' + scenarios[0] + '</li></ul>';
+                } else {
+                    // Multiple scenarios - display in list
+                    scenarioHtml += '<ul style="margin-top: 10px; padding-left: 20px;">';
+                    scenarios.forEach(function(scenario, index) {
+                        scenarioHtml += '<li style="margin-bottom: 10px; font-family: monospace; background: #f9f9f9; padding: 8px; border-radius: 3px; word-break: break-word;">' + scenario + '</li>';
+                    });
+                    scenarioHtml += '</ul>';
+                }
+                
+                scenarioHtml += '</div>';
+                
+                modalBody.innerHTML = scenarioHtml;
+            }
+            
+            modal.style.display = "block";
+        }
+    });
+    
+    // Close modal
+    span.onclick = function() {
+        modal.style.display = "none";
+    }
+    
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
+    
+    // Handle test name link clicks
+    document.addEventListener('click', function(event) {
+        if (event.target.classList.contains('test-name-link')) {
+            event.preventDefault();
+            var testName = event.target.getAttribute('data-test-name');
+            var testResultLink = event.target.getAttribute('data-test-result-link');
+            
+            if (testResultLink && testResultLink.trim() !== '') {
+                window.open(testResultLink, '_blank');
+            } else {
+                console.log('Test name clicked:', testName);
+                alert('Test result link not available for: ' + testName);
+            }
+        }
+    });
+    
+    // Handle note ID link clicks
+    document.addEventListener('click', function(event) {
+        if (event.target.classList.contains('note-id-link')) {
+            event.preventDefault();
+            var noteId = event.target.getAttribute('data-note-id');
+            
+            if (noteId && noteId !== 'N/A' && noteId.trim() !== '') {
+                // Create Rally URL format: https://rally1.rallydev.com/#/search/?keywords=DExxxxxx
+                var rallyUrl = 'https://rally1.rallydev.com/#/search/?keywords=' + noteId;
+                window.open(rallyUrl, '_blank');
+            } else {
+                console.log('Invalid note ID:', noteId);
+                alert('Invalid note ID: ' + noteId);
+            }
+        }
+    });
+}); 
+    </script>
+</body>
+</html> 

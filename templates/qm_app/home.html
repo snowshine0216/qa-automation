@@ -1,0 +1,232 @@
+{% extends 'base.html' %}
+
+{% block title %}Quality Management Platform{% endblock %}
+
+{% block extra_css %}
+<style>
+/* Ensure navbar styles from base.html are not overridden */
+.navbar .nav-link {
+    color: rgba(255, 255, 255, 0.8) !important;
+    transition: all 0.3s ease !important;
+    border-radius: 4px !important;
+    margin: 0 2px !important;
+    padding: 8px 12px !important;
+}
+.navbar .nav-link:hover {
+    color: rgba(255, 255, 255, 1) !important;
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+.navbar .nav-link.active {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.25) !important;
+    font-weight: 600 !important;
+    border-bottom: 2px solid #ffffff !important;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="hero-section bg-gradient-primary text-white py-5 mb-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-8">
+                <h1 class="display-4 fw-bold mb-3">Quality Management Platform</h1>
+                <p class="lead mb-4">
+                    Streamline your software quality processes with our comprehensive suite of tools for 
+                    automated build analysis, test reporting, and code migration.
+                </p>
+                <div class="d-flex gap-3">
+                    <a href="{% url 'aba_test_analysis' %}" class="btn btn-light btn-lg">
+                        <i class="fas fa-flask me-2"></i> Get Started
+                    </a>
+                    <a href="#features" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-info-circle me-2"></i> Learn More
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-4 text-center">
+                <i class="fas fa-chart-line display-1 opacity-50"></i>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container" id="features">
+    <!-- Main Features Section -->
+    <div class="row mb-5">
+        <div class="col-12 text-center mb-5">
+            <h2 class="fw-bold">Choose Your Tool</h2>
+            <p class="text-muted">Select from our three main quality management capabilities</p>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <!-- ABA Analysis Card -->
+        <div class="col-lg-4">
+            <div class="card feature-card h-100 border-0 shadow-sm">
+                <div class="card-body p-4 text-center">
+                    <div class="feature-icon mb-4">
+                        <i class="fas fa-flask text-primary"></i>
+                    </div>
+                    <h4 class="card-title mb-3">ABA Analysis</h4>
+                    <p class="card-text text-muted mb-4">
+                        Automated Build Analysis system for processing test results, analyzing build data, 
+                        and tracking build status over time.
+                    </p>
+                    <ul class="list-unstyled text-start mb-4">
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Sync test results from ABA database</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Process and analyze build data</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Run comprehensive analysis workflows</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Track build status over time</li>
+                    </ul>
+                    <a href="{% url 'aba_test_analysis' %}" class="btn btn-primary btn-lg w-100">
+                        <i class="fas fa-flask me-2"></i> Start Analysis
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABA Reports Card -->
+        <div class="col-lg-4">
+            <div class="card feature-card h-100 border-0 shadow-sm">
+                <div class="card-body p-4 text-center">
+                    <div class="feature-icon mb-4">
+                        <i class="fas fa-chart-bar text-success"></i>
+                    </div>
+                    <h4 class="card-title mb-3">ABA Reports</h4>
+                    <p class="card-text text-muted mb-4">
+                        View and manage comprehensive test summary reports generated from your build analysis. 
+                        Access historical data and track progress.
+                    </p>
+                    <ul class="list-unstyled text-start mb-4">
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Browse all available reports</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i> View detailed test summaries</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Access failure analysis data</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Export and share reports</li>
+                    </ul>
+                    <a href="{% url 'aba_view_report' %}" class="btn btn-success btn-lg w-100">
+                        <i class="fas fa-chart-bar me-2"></i> View Reports
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Code Migration Card -->
+        <div class="col-lg-4">
+            <div class="card feature-card h-100 border-0 shadow-sm">
+                <div class="card-body p-4 text-center">
+                    <div class="feature-icon mb-4">
+                        <i class="fas fa-code-branch text-warning"></i>
+                    </div>
+                    <h4 class="card-title mb-3">Code Migration</h4>
+                    <p class="card-text text-muted mb-4">
+                        Automated tools for migrating test code between different frameworks, including 
+                        Cucumber to WebDriverIO transformations.
+                    </p>
+                    <ul class="list-unstyled text-start mb-4">
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Cucumber to WebDriverIO migration</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Automated code transformation</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Framework compatibility checks</li>
+                        <li class="mb-2"><i class="fas fa-check text-success me-2"></i> Migration validation tools</li>
+                    </ul>
+                    <a href="{% url 'code_migration_home' %}" class="btn btn-warning btn-lg w-100">
+                        <i class="fas fa-code-branch me-2"></i> Start Migration
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Start Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <div class="card bg-light border-0">
+                <div class="card-body p-5">
+                    <div class="row align-items-center">
+                        <div class="col-lg-8">
+                            <h3 class="fw-bold mb-3">Quick Start Guide</h3>
+                            <p class="text-muted mb-3">
+                                New to our platform? Follow these steps to get started with your quality management workflow:
+                            </p>
+                            <ol class="text-muted">
+                                <li class="mb-2"><strong>Start with ABA Analysis</strong> - Set up your build analysis and sync test data</li>
+                                <li class="mb-2"><strong>Generate Reports</strong> - Create comprehensive test summary reports from your analysis</li>
+                                <li class="mb-2"><strong>Migrate Code</strong> - Use our tools to modernize your test framework when needed</li>
+                            </ol>
+                        </div>
+                        <div class="col-lg-4 text-center">
+                            <i class="fas fa-rocket display-4 text-primary opacity-75"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Activity Section -->
+    {% if reports %}
+    <div class="row mb-5">
+        <div class="col-12">
+            <h3 class="fw-bold mb-4">Recent Activity</h3>
+            <div class="card border-0 shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0">Latest ABA Reports</h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        {% for report in reports %}
+                        <div class="col-md-6 col-lg-4 mb-3">
+                            <a href="{% url 'aba_view_report' %}?path={{ report.path|urlencode }}" 
+                               class="text-decoration-none">
+                                <div class="border rounded p-3 h-100 hover-shadow">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <i class="fas fa-file-alt text-primary me-2"></i>
+                                        <strong class="text-dark">{{ report.build }}</strong>
+                                    </div>
+                                    <small class="text-muted">{{ report.name }}</small>
+                                </div>
+                            </a>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    <div class="text-center mt-3">
+                        <a href="{% url 'aba_view_report' %}" class="btn btn-outline-primary">
+                            <i class="fas fa-eye me-2"></i> View All Reports
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Cache Status -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body py-3">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-database text-info me-2"></i>
+                                <span class="text-muted">System Status: Data is cached for improved performance</span>
+                            </div>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            {% if cache_available %}
+                            <span class="badge bg-success px-3 py-2">
+                                <i class="fas fa-check me-1"></i> Redis Cache Active
+                            </span>
+                            {% else %}
+                            <span class="badge bg-warning px-3 py-2">
+                                <i class="fas fa-exclamation-triangle me-1"></i> Cache Unavailable
+                            </span>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %} 

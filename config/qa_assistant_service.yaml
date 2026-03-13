@@ -1,0 +1,108 @@
+# QA Assistant Service Configuration
+# Configuration for RCA Categorization & Evaluation Workflow
+#
+# Design Reference: docs/4_RCA_CATEGORIZATION_TDD_PLAN.md
+
+qa_assistant:
+  # Jira Configuration
+  jira:
+    # JQL template with placeholders for resolved date range
+    # Placeholders: {resolved_start}, {resolved_end}
+    jql_template: |
+      status = Done
+      AND type = Defect
+      AND "affected customers[paragraph]" IS NOT EMPTY
+      AND resolution = Done
+      AND resolved >= "{resolved_start}" AND resolved <= "{resolved_end}"
+      AND ("Latest Status[Paragraph]" IS NOT EMPTY)
+      AND project IN (
+          "BI-Framework CTC",
+          "BI-Engine CTC",
+          "BI-Modeling Editors CTC",
+          "BI-Dashboards CTC",
+          "BI-Visualizations CTC",
+          "BI-Integrations CTC"
+      )
+    
+    # Custom field ID for "Latest Status[Paragraph]"
+    latest_status_field_id: "customfield_10050"
+    
+    # Maximum issues to analyze in a single run
+    max_issues_to_analyze: 50
+    
+    # Default date range offsets (relative to today)
+    # -1 = yesterday, 0 = today
+    default_resolved_start_offset_days: -1
+    default_resolved_end_offset_days: 0
+
+  # Batch Processing Configuration
+  batch:
+    # Maximum defects per LLM batch call
+    batch_size: 30
+    
+    # Maximum concurrent batch operations
+    max_concurrent_batches: 5
+    
+    # Timeout per batch in minutes
+    batch_timeout_minutes: 10
+    
+    # Maximum retries for a failed batch (retry only the failed batch)
+    max_retries_per_batch: 3
+
+  # LLM Model Configuration
+  llm:
+    # Model for categorization workflow
+    categorization_model: "azure/5.1"
+    
+    # Model for LLM-as-Judge evaluation
+    evaluation_model: "azure/5.1"
+
+  # RAG Search Configuration
+  rag_search:
+    # Cache TTL for search results (seconds)
+    # Set to 0 to disable caching
+    cache_ttl_seconds: 300
+    
+    # Enable evaluation metrics when DEBUG=True
+    enable_evaluation_on_debug: true
+    
+    # Typed search configurations
+    subtypes:
+      - type: rca_rag_search
+        collection_name: RCAReports
+        # Default hybrid alpha: 0 = pure keyword, 1 = pure vector
+        default_alpha: 0.7
+        # Default number of results to return
+        default_limit: 2
+        # Fusion algorithm for hybrid search
+        fusion_type: "relative_score"
+
+  # Output Configuration (Updated - Breaking Change)
+  output:
+    # Directory for generated MD reports (relative to project root)
+    output_directory: "outputs"
+    
+    # Typed output configurations
+    subtypes:
+      - type: rca_analysis
+        # Filename prefix for RCA analysis reports
+        # Final format: {prefix}_{timestamp}.md
+        filename_prefix: "qa_assistant_analysis"
+        # Weaviate collection name for storing categorized results
+        weaviate_collection_name: "RCAReports"
+        
+      - type: rca_rag_search
+        # Filename prefix for RAG search evaluation reports
+        # Final format: {prefix}_{timestamp}.md
+        filename_prefix: "rca_rag_search"
+
+  # Observability Configuration
+  observability:
+    # Enable Langfuse tracing when Django DEBUG=True
+    enable_langfuse_on_debug: true
+
+  # Evaluation Configuration
+  evaluation:
+    # Enable/disable LLM-as-Judge evaluation workflow
+    # Set to false to skip evaluation and save time
+    enable_evaluation: true

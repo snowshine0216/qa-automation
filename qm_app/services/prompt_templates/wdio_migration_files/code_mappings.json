@@ -1,0 +1,4 @@
+[
+    {"feature_step": "When I open dossier by its ID", "wdio_action": "await libraryPage.editDossierByUrl({});"}
+
+]

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Customer Defects JS</title>
+</head>
+<body>
+    <h1>JavaScript Test Page</h1>
+    <div id="consoleOutput" style="border: 1px solid #ccc; padding: 10px; height: 300px; overflow-y: auto;"></div>
+    
+    <!-- Test loading order -->
+    <script>
+        console.log('=== HTML inline script executed ===');
+        console.log('Document ready state:', document.readyState);
+    </script>
+    
+    <!-- Runtime first (no defer) -->
+    <script src="/static/dist/js/runtime.js"></script>
+    
+    <!-- Utilities (with defer) -->
+    <script defer src="/static/dist/js/utils/modal-manager.js"></script>
+    <script defer src="/static/dist/js/utils/console-logger.js"></script>
+    <script defer src="/static/dist/js/utils/api-client.js"></script>
+    <script defer src="/static/dist/js/utils/error-handler.js"></script>
+    
+    <!-- Main app (with defer) -->
+    <script defer src="/static/dist/js/jira/customer-defects/main.js"></script>
+    
+    <script>
+        console.log('=== End of HTML, checking if scripts loaded ===');
+        setTimeout(() => {
+            console.log('After 2 seconds - Window object keys:', Object.keys(window));
+        }, 2000);
+    </script>
+</body>
+</html>
+

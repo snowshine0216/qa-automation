@@ -1,0 +1,19 @@
+LOAD DATABASE
+    FROM mysql://mysqladmin:mstr123@10.27.70.22:3306/tutorial_wh
+    INTO pgsql://xuyin1757040408:abcd1234@ts-pgsql15.labs.microstrategy.com:5432/xuyin1757040408
+
+EXCLUDING TABLE NAMES MATCHING 'ygu_python'
+
+WITH include drop, create tables, create indexes, reset sequences, foreign keys,
+     on error resume next
+
+SET MySQL PARAMETERS
+  net_read_timeout = '9000000000000',
+  net_write_timeout = '180000000000000'
+
+CAST type datetime to timestamptz drop default drop not null using zero-dates-to-null,
+     type date to date drop default drop not null using zero-dates-to-null,
+     type tinyint to boolean using tinyint-to-boolean
+
+BEFORE LOAD DO
+$$ create schema if not exists public; $$;

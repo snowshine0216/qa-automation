@@ -1,0 +1,487 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Visual Diff Analysis{% endblock %}
+
+{% block extra_css %}
+{% load webpack_assets %}
+{% webpack_css 'visual-diff/analysis' %}
+{% endblock %}
+
+{% block content %}
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Main Content -->
+            <div class="col-md-8">
+                <div class="header-section">
+                    <h1 class="visual-diff-main-title mb-0 text-primary"><i class="fas fa-images"></i> Visual Diff Analysis</h1>
+                    <p class="lead">Analyze Jenkins CI visual test failures with AI-powered insights</p>
+                </div>
+
+                <!-- Analysis Configuration -->
+                <div class="card mb-4">
+                    <div class="card-header">
+                        <h5 class="visual-diff-section-title mb-0 text-primary"><i class="fas fa-cog"></i> Analysis Configuration</h5>
+                    </div>
+                    <div class="card-body">
+                        <form id="analysisForm">
+                            <!-- REQUIRED SETTINGS SECTION -->
+                            <div class="required-settings mb-4">
+                                <h6 class="text-muted mb-3">
+                                    <i class="fas fa-asterisk text-danger"></i> Required Settings
+                                </h6>
+                                
+                                <!-- Jenkins URL (Full Width) -->
+                                <div class="mb-3">
+                                    <label for="jenkinsUrl" class="form-label">
+                                        Jenkins Job/View URL <span class="text-danger">*</span>
+                                    </label>
+                                    <input type="url" class="form-control" id="jenkinsUrl" 
+                                           name="jenkins_url" required
+                                           placeholder="Enter a Jenkins view URL or specific job URL">
+                                    <small class="form-text text-muted">
+                                        Enter a Jenkins view URL or specific job URL
+                                    </small>
+                                </div>
+                                
+                                <!-- Vision Model & Analysis Mode (Side by Side) -->
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="visionModel" class="form-label">
+                                            Vision Model <span class="text-danger">*</span>
+                                        </label>
+                                        <select class="form-select" id="visionModel" name="vision_model" required>
+                                            {% for model in vision_models %}
+                                            <option value="{{ model.name }}" 
+                                                    {% if model.name == default_vision_model %}selected{% endif %}>
+                                                {{ model.name }} (${{ model.price }})
+                                            </option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="col-md-6 mb-3">
+                                        <label for="analysisMode" class="form-label">
+                                            Analysis Mode <span class="text-danger">*</span>
+                                        </label>
+                                        <select class="form-select" id="analysisMode" name="analysis_mode">
+                                            <option value="standard" selected>Standard Analysis</option>
+                                            <option value="regression">Regression Testing</option>
+                                            <option value="feature_change">Feature Change</option>
+                                            <option value="debug">Debug Mode</option>
+                                        </select>
+                                        <small class="form-text text-muted" id="analysisModeHelp">
+                                            Normal visual diff analysis with threshold tolerance
+                                        </small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- FEATURE CHANGE SECTION (Hidden by Default) -->
+                            <div id="featureChangeSection" class="feature-change-section mb-4" style="display: none;">
+                                <h6 class="text-muted mb-3">
+                                    <i class="fas fa-pencil-alt"></i> Feature Change Details
+                                </h6>
+                                
+                                <div class="card bg-light">
+                                    <div class="card-body">
+                                        <!-- Change Description -->
+                                        <div class="mb-3">
+                                            <label for="changeDescription" class="form-label">
+                                                Expected Changes Description <span class="text-danger">*</span>
+                                            </label>
+                                            <textarea class="form-control" id="changeDescription" 
+                                                      name="change_description" rows="4"
+                                                      placeholder="Describe the expected visual changes...&#10;e.g., &quot;Header color changed from blue to green, new login button added to top-right corner&quot;"></textarea>
+                                            <small class="form-text text-muted">
+                                                Describe expected changes so the AI knows what differences are intentional
+                                            </small>
+                                        </div>
+                                        
+                                        <!-- Reference Image Upload -->
+                                        <div class="mb-3">
+                                            <label class="form-label">
+                                                Reference Images <span class="text-muted">(optional)</span>
+                                            </label>
+                                            
+                                            <!-- Drop Zone -->
+                                            <div class="reference-image-dropzone" id="referenceDropzone">
+                                                <div class="dropzone-content">
+                                                    <i class="fas fa-cloud-upload-alt fa-3x text-muted mb-2"></i>
+                                                    <p class="mb-1">Drop files here or click to upload</p>
+                                                    <small class="text-muted">
+                                                        Supports: PNG, JPG, GIF (max 5MB each, up to 5 files)
+                                                    </small>
+                                                </div>
+                                                <input type="file" id="referenceFileInput" 
+                                                       accept="image/png,image/jpeg,image/gif" 
+                                                       multiple hidden>
+                                            </div>
+                                            
+                                            <!-- Preview Container -->
+                                            <div class="reference-image-previews mt-3" id="referenceImagePreviews">
+                                                <!-- Populated by JavaScript -->
+                                            </div>
+                                            
+                                            <!-- Hidden input for uploaded image data URIs -->
+                                            <input type="hidden" id="referenceImageUrls" name="reference_image_urls" value="[]">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- DEBUG MODE SECTION (Hidden by Default) -->
+                            <div id="debugModeSection" class="mode-section" style="display: none;">
+                                <div class="alert alert-info mb-3">
+                                    <i class="fas fa-bug me-2"></i>
+                                    <strong>Debug Mode:</strong> Enter image URLs directly for analysis without Jenkins URL.
+                                </div>
+                                
+                                <!-- Image URLs -->
+                                <div class="card mb-3">
+                                    <div class="card-header">
+                                        <h6 class="mb-0"><i class="fas fa-link me-2"></i>Image URLs</h6>
+                                        <small class="text-muted">Enter image URLs for analysis</small>
+                                    </div>
+                                    <div class="card-body">
+                                        <!-- Baseline URL -->
+                                        <div class="mb-3">
+                                            <label for="debugBaselineUrl" class="form-label">
+                                                Baseline Image URL
+                                            </label>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><i class="fas fa-image"></i></span>
+                                                <input type="url" class="form-control" id="debugBaselineUrl" 
+                                                       placeholder="https://jenkins.example.com/baseline.png">
+                                                <span id="debugBaselineUrlStatus" class="input-group-text"></span>
+                                            </div>
+                                            <small class="form-text text-muted">URL to the baseline/expected image</small>
+                                        </div>
+                                        
+                                        <!-- Actual URL -->
+                                        <div class="mb-3">
+                                            <label for="debugActualUrl" class="form-label">
+                                                Actual Image URL
+                                            </label>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><i class="fas fa-image"></i></span>
+                                                <input type="url" class="form-control" id="debugActualUrl" 
+                                                       placeholder="https://jenkins.example.com/actual.png">
+                                                <span id="debugActualUrlStatus" class="input-group-text"></span>
+                                            </div>
+                                            <small class="form-text text-muted">URL to the actual/current image</small>
+                                        </div>
+                                        
+                                        <!-- Mismatch URL -->
+                                        <div class="mb-3">
+                                            <label for="debugMismatchUrl" class="form-label">
+                                                Mismatch Image URL
+                                            </label>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><i class="fas fa-not-equal"></i></span>
+                                                <input type="url" class="form-control" id="debugMismatchUrl" 
+                                                       placeholder="https://jenkins.example.com/diff.png">
+                                                <span id="debugMismatchUrlStatus" class="input-group-text"></span>
+                                            </div>
+                                            <small class="form-text text-muted">URL to the difference/mismatch image</small>
+                                        </div>
+                                        
+                                        <!-- Validation Message -->
+                                        <div id="debugValidationMessage" class="alert alert-warning mt-3" style="display: none;">
+                                            <i class="fas fa-exclamation-triangle me-2"></i>
+                                            Please provide either (baseline + actual) URLs or mismatch URL
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Optional: Feature Context -->
+                                <div class="card mb-3">
+                                    <div class="card-header">
+                                        <h6 class="mb-0"><i class="fas fa-cog me-2"></i>Optional: Feature Context</h6>
+                                        <small class="text-muted">Additional context for analysis</small>
+                                    </div>
+                                    <div class="card-body">
+                                        <!-- Reference Images Section with Label (Hidden for now - component rendering issue) -->
+                                        <div class="mb-3" style="display: none;">
+                                            <label class="form-label">
+                                                <i class="fas fa-images me-1"></i>Reference Images (Optional)
+                                            </label>
+                                            <small class="form-text text-muted d-block mb-2">
+                                                Add URLs to reference images for additional context
+                                            </small>
+                                            <!-- Reference Images - Reusable Component -->
+                                            {% include 'components/reference-images-url.html' with 
+                                                container_id='debugReferenceUrlsContainer'
+                                                add_btn_id='debugAddReferenceUrlBtn'
+                                                input_class='debug-reference-url'
+                                            %}
+                                        </div>
+                                        
+                                        <!-- Test Name -->
+                                        <div class="mb-3">
+                                            <label for="debugTestName" class="form-label">Test Name</label>
+                                            <input type="text" class="form-control" id="debugTestName" 
+                                                   placeholder="Debug Analysis" value="Debug Analysis">
+                                        </div>
+                                        
+                                        <!-- Description -->
+                                        <div class="mb-3">
+                                            <label for="debugDescription" class="form-label">Expected Changes Description</label>
+                                            <textarea class="form-control" id="debugDescription" rows="3"
+                                                      placeholder="Describe any expected differences (optional)..."></textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Vision Model Selection -->
+                                <div class="card mb-3">
+                                    <div class="card-body">
+                                        <label for="debugVisionModel" class="form-label">Vision Model</label>
+                                        <select class="form-select" id="debugVisionModel">
+                                            {% for model in vision_models %}
+                                            <option value="{{ model.name }}" 
+                                                    {% if model.name == default_vision_model %}selected{% endif %}>
+                                                {{ model.name }} (${{ model.price }})
+                                            </option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                            
+                            <!-- OPTIONAL SETTINGS SECTION (Collapsible) -->
+                            <div class="optional-settings mb-4">
+                                <div class="d-flex align-items-center mb-2">
+                                    <a class="text-decoration-none" data-bs-toggle="collapse" 
+                                       href="#optionalSettingsCollapse" role="button" 
+                                       aria-expanded="false" aria-controls="optionalSettingsCollapse">
+                                        <h6 class="text-muted mb-0">
+                                            <i class="fas fa-chevron-right collapse-icon"></i>
+                                            Optional Settings
+                                        </h6>
+                                    </a>
+                                </div>
+                                
+                                <div class="collapse" id="optionalSettingsCollapse">
+                                    <div class="card bg-light">
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="username" class="form-label">
+                                                        Jenkins Username
+                                                    </label>
+                                                    <input type="text" class="form-control" id="username" 
+                                                           name="username"
+                                                           placeholder="Leave blank for anonymous access">
+                                                </div>
+                                                
+                                                <div class="col-md-6 mb-3">
+                                                    <label for="apiToken" class="form-label">
+                                                        Jenkins API Token
+                                                    </label>
+                                                    <input type="password" class="form-control" id="apiToken" 
+                                                           name="api_token"
+                                                           placeholder="API token for authentication">
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="mb-3">
+                                                <label for="maxJobs" class="form-label">
+                                                    Max Jobs to Analyze
+                                                </label>
+                                                <input type="number" class="form-control" id="maxJobs" 
+                                                       name="max_jobs" min="1"
+                                                       placeholder="Leave blank for all jobs">
+                                                <small class="form-text text-muted">
+                                                    Limit the number of jobs to process (useful for testing)
+                                                </small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- CACHE TOGGLE -->
+                            <div class="form-check form-switch mb-4">
+                                <input class="form-check-input" type="checkbox" id="cacheEnabled" 
+                                       name="cache_enabled" value="true" checked>
+                                <label class="form-check-label" for="cacheEnabled">
+                                    <strong>Use Cache</strong> - Use cached results from previous analyses (faster)
+                                </label>
+                                <small class="form-text text-muted d-block mt-1">
+                                    Uncheck to force fresh analysis of all images and ignore cached results.
+                                </small>
+                            </div>
+                            
+                            <!-- SUBMIT BUTTON -->
+                            <button type="button" class="btn btn-primary btn-lg w-100" id="startAnalysisBtn">
+                                <i class="fas fa-play"></i> Start Analysis
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Console Panel -->
+            <div class="col-md-4">
+                {% include 'components/console-panel.html' with title='Console' %}
+            </div>
+        </div>
+
+        <!-- Analysis Report Section -->
+        <div class="row mt-4" id="reportSection" style="display: none;">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header d-flex justify-content-between align-items-center">
+                        <h5 class="visual-diff-section-title mb-0 text-success"><i class="fas fa-chart-bar"></i> Analysis Report</h5>
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-sm btn-outline-primary" onclick="expandAllSections()">
+                                <i class="fas fa-expand-alt"></i> Expand All
+                            </button>
+                            <button type="button" class="btn btn-sm btn-outline-primary" onclick="collapseAllSections()">
+                                <i class="fas fa-compress-alt"></i> Collapse All
+                            </button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <!-- Summary Statistics -->
+                        <div class="row mb-4">
+                            <div class="col-md-3">
+                                <div class="stat-card">
+                                    <div class="stat-icon text-primary"><i class="fas fa-vial"></i></div>
+                                    <div class="stat-value" id="totalTests">0</div>
+                                    <div class="stat-label">Total Tests</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="stat-card">
+                                    <div class="stat-icon text-danger"><i class="fas fa-times-circle"></i></div>
+                                    <div class="stat-value" id="failedTests">0</div>
+                                    <div class="stat-label">Failed Tests</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="stat-card">
+                                    <div class="stat-icon text-success"><i class="fas fa-check-circle"></i></div>
+                                    <div class="stat-value" id="passedTests">0</div>
+                                    <div class="stat-label">Likely Passed</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="stat-card">
+                                    <div class="stat-icon text-info"><i class="fas fa-exclamation-triangle"></i></div>
+                                    <div class="stat-value" id="totalDifferences">0</div>
+                                    <div class="stat-label">Total Differences</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cost Metrics Display (All Analysis Modes) -->
+                        <div id="reportCostMetrics" class="mb-4"></div>
+
+                        <!-- Test Group Filter -->
+                        <div class="row mb-3">
+                            <div class="col-md-12">
+                                <div class="filter-section">
+                                    <label for="testGroupFilter" class="form-label"><i class="fas fa-filter"></i> Filter by Test Group:</label>
+                                    <select id="testGroupFilter" class="form-select">
+                                        <option value="all" selected>All Test Groups</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- All Tests Table -->
+                        <div class="mb-4 collapsible-section">
+                            <div class="section-header-bar" onclick="toggleSection('allTestsSection')">
+                                <h6 class="group-header" style="color: #2196f3; cursor: pointer; margin-bottom: 0;">
+                                    <i class="fas fa-chevron-down section-toggle-icon" id="allTestsSectionIcon"></i>
+                                    <i class="fas fa-table"></i> All Test Results
+                                </h6>
+                            </div>
+                            <div id="allTestsSection" class="collapsible-content">
+                                <div class="table-responsive table-scroll-container">
+                                    <table class="table table-striped table-hover" id="allTestsTable">
+                                        <thead class="sticky-header">
+                                            <tr>
+                                                <th>#</th>
+                                                <th>Test ID</th>
+                                                <th>Scenario Name</th>
+                                                <th>Group</th>
+                                                <th>Status</th>
+                                                <th>Differences</th>
+                                                <th>Categories</th>
+                                                <th>Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="allTestsTableBody">
+                                            <tr>
+                                                <td colspan="8" class="text-center text-muted py-4">No test results available</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Likely Failed Tests -->
+                        <div class="test-group-section mb-4 collapsible-section">
+                            <div class="section-header-bar" onclick="toggleSection('failedTestsSection')">
+                                <h6 class="group-header text-danger" style="cursor: pointer; margin-bottom: 0;">
+                                    <i class="fas fa-chevron-down section-toggle-icon" id="failedTestsSectionIcon"></i>
+                                    <i class="fas fa-times-circle"></i> Likely Failed Tests
+                                    <span class="badge bg-danger" id="failedCount">0</span>
+                                </h6>
+                            </div>
+                            <div id="failedTestsSection" class="collapsible-content">
+                                <div id="failedTestsContainer" class="test-container">
+                                    <p class="text-muted text-center py-4">No failed tests to display</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Needs Human Review Tests -->
+                        <div class="test-group-section mb-4 collapsible-section">
+                            <div class="section-header-bar" onclick="toggleSection('needsReviewTestsSection')">
+                                <h6 class="group-header text-warning" style="cursor: pointer; margin-bottom: 0;">
+                                    <i class="fas fa-chevron-down section-toggle-icon" id="needsReviewTestsSectionIcon"></i>
+                                    <i class="fas fa-user-check"></i> Needs Human Review
+                                    <span class="badge bg-warning" id="needsReviewCount">0</span>
+                                </h6>
+                            </div>
+                            <div id="needsReviewTestsSection" class="collapsible-content">
+                                <div id="needsReviewTestsContainer" class="test-container">
+                                    <p class="text-muted text-center py-4">No tests requiring review</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Likely Passed Tests -->
+                        <div class="test-group-section collapsible-section">
+                            <div class="section-header-bar" onclick="toggleSection('passedTestsSection')">
+                                <h6 class="group-header text-success" style="cursor: pointer; margin-bottom: 0;">
+                                    <i class="fas fa-chevron-down section-toggle-icon" id="passedTestsSectionIcon"></i>
+                                    <i class="fas fa-check-circle"></i> Likely Passed Tests
+                                    <span class="badge bg-success" id="passedCount">0</span>
+                                </h6>
+                            </div>
+                            <div id="passedTestsSection" class="collapsible-content">
+                                <div id="passedTestsContainer" class="test-container">
+                                    <p class="text-muted text-center py-4">No passed tests to display</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+{% block extra_js %}
+{% load webpack_assets %}
+<!-- Visual Diff Analysis Module (Webpack bundled with cache busting) -->
+{% webpack_js 'visual-diff/main' False %}
+{% endblock %}

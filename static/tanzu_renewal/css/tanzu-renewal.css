@@ -1,0 +1,529 @@
+/**
+ * Tanzu Auto-Renewal Styles
+ * Feature-specific styles following BEM naming convention
+ */
+
+/* ==========================================================================
+   Variables (extends global variables)
+   ========================================================================== */
+:root {
+    --tanzu-header-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --tanzu-card-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --tanzu-card-hover-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+    --tanzu-border-radius: 0.5rem;
+    --tanzu-transition: all 0.2s ease;
+}
+
+/* ==========================================================================
+   Page Header
+   ========================================================================== */
+.tanzu-page-header {
+    margin-bottom: 1.5rem;
+}
+
+.tanzu-page-header h1 {
+    color: #2d3748;
+    font-weight: 600;
+}
+
+.tanzu-page-header .text-primary {
+    color: #667eea !important;
+}
+
+/* ==========================================================================
+   Registration Card
+   ========================================================================== */
+.tanzu-registration-card {
+    border: none;
+    border-radius: var(--tanzu-border-radius);
+    box-shadow: var(--tanzu-card-shadow);
+    margin-bottom: 1.5rem;
+    transition: var(--tanzu-transition);
+}
+
+.tanzu-registration-card:hover {
+    box-shadow: var(--tanzu-card-hover-shadow);
+}
+
+.tanzu-registration-card .card-header {
+    background: var(--tanzu-header-bg);
+    color: white;
+    border-radius: var(--tanzu-border-radius) var(--tanzu-border-radius) 0 0;
+    padding: 1rem 1.25rem;
+}
+
+.tanzu-registration-card .card-header .card-title {
+    font-weight: 600;
+}
+
+.tanzu-registration-card .card-body {
+    padding: 1.5rem;
+}
+
+.tanzu-registration-form .input-group-text {
+    background-color: #f7fafc;
+    border-color: #e2e8f0;
+    font-family: 'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, monospace;
+    font-size: 0.875rem;
+    color: #718096;
+}
+
+.tanzu-registration-form .form-control {
+    border-color: #e2e8f0;
+    transition: var(--tanzu-transition);
+}
+
+.tanzu-registration-form .form-control:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+}
+
+.tanzu-registration-form .form-control.is-invalid {
+    border-color: #fc8181;
+    box-shadow: 0 0 0 3px rgba(252, 129, 129, 0.15);
+}
+
+.tanzu-registration-form .form-text {
+    color: #718096;
+    font-size: 0.8125rem;
+}
+
+.tanzu-registration-form .form-text code {
+    background-color: #edf2f7;
+    padding: 0.125rem 0.375rem;
+    border-radius: 0.25rem;
+    font-size: 0.8125rem;
+    color: #667eea;
+}
+
+/* ==========================================================================
+   Registrations Card
+   ========================================================================== */
+.tanzu-registrations-card {
+    border: none;
+    border-radius: var(--tanzu-border-radius);
+    box-shadow: var(--tanzu-card-shadow);
+}
+
+.tanzu-registrations-card .card-header {
+    background-color: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 1rem 1.25rem;
+}
+
+.tanzu-registrations-card .card-header .card-title {
+    font-weight: 600;
+    color: #2d3748;
+}
+
+.tanzu-registrations-card .card-body {
+    padding: 1.25rem;
+}
+
+/* ==========================================================================
+   Filters
+   ========================================================================== */
+.tanzu-filters {
+    margin-bottom: 1rem;
+}
+
+.tanzu-filters .input-group-text {
+    background-color: #f7fafc;
+    border-color: #e2e8f0;
+    color: #a0aec0;
+}
+
+.tanzu-filters .form-control,
+.tanzu-filters .form-select {
+    border-color: #e2e8f0;
+}
+
+.tanzu-filters .form-control:focus,
+.tanzu-filters .form-select:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15);
+}
+
+/* ==========================================================================
+   Registrations Table
+   ========================================================================== */
+.tanzu-table {
+    margin-bottom: 0;
+}
+
+.tanzu-table thead {
+    background-color: #f8fafc;
+}
+
+.tanzu-table th {
+    font-weight: 600;
+    font-size: 0.8125rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #4a5568;
+    border-bottom: 2px solid #e2e8f0;
+    padding: 0.875rem 1rem;
+    white-space: nowrap;
+}
+
+.tanzu-table th[data-sort] {
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    padding-right: 1.5rem;
+}
+
+.tanzu-table th[data-sort]::after {
+    content: '⇅';
+    position: absolute;
+    right: 0.5rem;
+    opacity: 0.3;
+    font-size: 0.75rem;
+}
+
+.tanzu-table th[data-sort]:hover {
+    background-color: #edf2f7;
+}
+
+.tanzu-table th[data-sort].sort-asc::after {
+    content: '↑';
+    opacity: 1;
+    color: #667eea;
+}
+
+.tanzu-table th[data-sort].sort-desc::after {
+    content: '↓';
+    opacity: 1;
+    color: #667eea;
+}
+
+.tanzu-table td {
+    vertical-align: middle;
+    padding: 0.875rem 1rem;
+    border-bottom: 1px solid #edf2f7;
+    font-size: 0.875rem;
+}
+
+.tanzu-table tbody tr {
+    transition: var(--tanzu-transition);
+}
+
+.tanzu-table tbody tr:hover {
+    background-color: #f8fafc;
+}
+
+.tanzu-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Status badges */
+.tanzu-table .badge {
+    font-weight: 500;
+    padding: 0.375em 0.75em;
+    font-size: 0.75rem;
+    letter-spacing: 0.25px;
+}
+
+/* Days left warning colors with animation */
+.tanzu-table .text-danger.fw-bold {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+}
+
+/* ==========================================================================
+   Action Buttons
+   ========================================================================== */
+.action-remove {
+    transition: var(--tanzu-transition);
+    border-radius: 0.375rem;
+}
+
+.action-remove:hover {
+    transform: scale(1.05);
+    background-color: #fed7d7;
+    border-color: #fc8181;
+    color: #c53030;
+}
+
+.action-remove:disabled {
+    opacity: 0.6;
+    transform: none;
+}
+
+.tanzu-table .btn-outline-primary {
+    border-color: #667eea;
+    color: #667eea;
+}
+
+.tanzu-table .btn-outline-primary:hover {
+    background-color: #667eea;
+    border-color: #667eea;
+    color: white;
+}
+
+/* ==========================================================================
+   Empty & Loading States
+   ========================================================================== */
+#emptyState,
+#loadingState {
+    background-color: #f8fafc;
+    border-radius: var(--tanzu-border-radius);
+    padding: 3rem 1.5rem;
+}
+
+#emptyState i,
+#loadingState .spinner-border {
+    color: #a0aec0;
+}
+
+#emptyState p {
+    color: #718096;
+    margin-bottom: 0.5rem;
+}
+
+#emptyState p:last-child {
+    margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Count Badge
+   ========================================================================== */
+#registrationCount {
+    font-size: 0.75rem;
+    padding: 0.25em 0.625em;
+    font-weight: 600;
+    background-color: #667eea !important;
+}
+
+/* ==========================================================================
+   History Modal
+   ========================================================================== */
+#historyModal .modal-header {
+    background: var(--tanzu-header-bg);
+    color: white;
+    border-radius: var(--tanzu-border-radius) var(--tanzu-border-radius) 0 0;
+}
+
+#historyModal .modal-title {
+    font-weight: 600;
+}
+
+#historyModal .btn-close {
+    filter: brightness(0) invert(1);
+    opacity: 0.8;
+}
+
+#historyModal .btn-close:hover {
+    opacity: 1;
+}
+
+#historyModal .modal-body {
+    padding: 1.5rem;
+    max-height: 60vh;
+    overflow-y: auto;
+}
+
+#historyModal .table {
+    font-size: 0.875rem;
+}
+
+#historyModal .table th {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: #4a5568;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+#historyModal .badge {
+    font-size: 0.6875rem;
+}
+
+#historyModal a {
+    color: #667eea;
+    text-decoration: none;
+}
+
+#historyModal a:hover {
+    text-decoration: underline;
+}
+
+#historyLoading {
+    padding: 2rem;
+}
+
+/* ==========================================================================
+   Button Styles
+   ========================================================================== */
+.btn-primary {
+    background: var(--tanzu-header-bg);
+    border: none;
+    font-weight: 500;
+    padding: 0.5rem 1.25rem;
+    transition: var(--tanzu-transition);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #5a67d8 0%, #6b46c1 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.35);
+}
+
+.btn-primary:disabled {
+    background: linear-gradient(135deg, #a0aec0 0%, #718096 100%);
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-outline-secondary {
+    border-color: #e2e8f0;
+    color: #4a5568;
+}
+
+.btn-outline-secondary:hover {
+    background-color: #edf2f7;
+    border-color: #cbd5e0;
+    color: #2d3748;
+}
+
+.btn-outline-info {
+    border-color: #667eea;
+    color: #667eea;
+}
+
+.btn-outline-info:hover {
+    background-color: #667eea;
+    border-color: #667eea;
+    color: white;
+}
+
+/* ==========================================================================
+   Responsive Adjustments
+   ========================================================================== */
+@media (max-width: 991px) {
+    .tanzu-registrations-card .card-header {
+        flex-direction: column;
+        align-items: flex-start !important;
+        gap: 0.75rem;
+    }
+    
+    .tanzu-registrations-card .card-header .btn-group {
+        width: 100%;
+    }
+    
+    .tanzu-registrations-card .card-header .btn-group .btn {
+        flex: 1;
+    }
+}
+
+@media (max-width: 767px) {
+    .tanzu-registration-card .card-body,
+    .tanzu-registrations-card .card-body {
+        padding: 1rem;
+    }
+    
+    .tanzu-table {
+        font-size: 0.8125rem;
+    }
+    
+    .tanzu-table th,
+    .tanzu-table td {
+        padding: 0.625rem 0.5rem;
+    }
+    
+    .tanzu-table .badge {
+        font-size: 0.6875rem;
+        padding: 0.25em 0.5em;
+    }
+    
+    /* Hide less important columns on mobile */
+    .tanzu-table th:nth-child(3),
+    .tanzu-table td:nth-child(3),
+    .tanzu-table th:nth-child(7),
+    .tanzu-table td:nth-child(7) {
+        display: none;
+    }
+    
+    .tanzu-filters .row > div {
+        margin-bottom: 0.5rem;
+    }
+    
+    .tanzu-filters .row > div:last-child {
+        margin-bottom: 0;
+    }
+    
+    /* Stack filter controls */
+    .tanzu-filters .col-md-6,
+    .tanzu-filters .col-md-3 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+    
+    /* Larger touch targets */
+    .action-remove {
+        padding: 0.5rem 0.625rem;
+        min-height: 38px;
+        min-width: 38px;
+    }
+}
+
+@media (max-width: 575px) {
+    .tanzu-page-header h1 {
+        font-size: 1.5rem;
+    }
+    
+    /* Hide even more columns on very small screens */
+    .tanzu-table th:nth-child(2),
+    .tanzu-table td:nth-child(2) {
+        display: none;
+    }
+    
+    #historyModal .modal-dialog {
+        margin: 0.5rem;
+    }
+    
+    #historyModal .modal-body {
+        padding: 1rem;
+    }
+    
+    #historyModal .table {
+        font-size: 0.75rem;
+    }
+}
+
+/* ==========================================================================
+   Dark Mode Support (optional)
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+    /* Add dark mode styles if needed */
+}
+
+/* ==========================================================================
+   Print Styles
+   ========================================================================== */
+@media print {
+    .tanzu-registration-card,
+    .btn,
+    .action-remove,
+    #historyBtn,
+    #refreshBtn {
+        display: none !important;
+    }
+    
+    .tanzu-registrations-card {
+        box-shadow: none;
+        border: 1px solid #000;
+    }
+    
+    .tanzu-table th:nth-child(3),
+    .tanzu-table td:nth-child(3),
+    .tanzu-table th:nth-child(7),
+    .tanzu-table td:nth-child(7) {
+        display: table-cell;
+    }
+}

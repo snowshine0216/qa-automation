@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load webpack_assets %}
+
+{% block title %}Jira Link Defects{% endblock %}
+
+{% block extra_css %}
+{% webpack_css 'jira/styles' %}
+{% webpack_css 'jira/link_defects' %}
+<meta name="csrf-token" content="{{ csrf_token }}" />
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+    <div class="col-12">
+      <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+          <h1 class="h3 mb-0 text-primary">
+            <i class="fas fa-link me-2"></i>Jira Link Defects
+          </h1>
+          <p class="text-muted mb-0">
+            Link all defects under a feature to a story with "relates to"
+            relationship
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-md-8">
+      <!-- Link Defects Form -->
+      <div class="card mb-4">
+        <div class="card-header">
+          <h5 class="mb-0">
+            <i class="fas fa-edit me-2"></i>Link Configuration
+          </h5>
+        </div>
+        <div class="card-body link-defects-form">
+          <form id="linkForm">
+            <div class="row">
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="storyKey" class="form-label">Story Key</label>
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="storyKey"
+                    placeholder="e.g., BCIN-3712"
+                    required
+                  />
+                  <div class="form-text">The story key to link defects to</div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <div class="mb-3">
+                  <label for="featureKey" class="form-label"
+                    >Feature/Epic Key</label
+                  >
+                  <input
+                    type="text"
+                    class="form-control"
+                    id="featureKey"
+                    placeholder="e.g., BCIN-149"
+                    required
+                  />
+                  <div class="form-text">
+                    The feature/epic key to search defects under
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="d-grid">
+              <button type="submit" class="btn btn-primary" disabled>
+                <i class="fas fa-link me-2"></i>Start Linking Defects
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Recent Operations -->
+      <div class="card recent-operations mb-4">
+        <div class="card-header">
+          <h6 class="mb-0">
+            <i class="fas fa-history me-2"></i>Recent Operations
+          </h6>
+        </div>
+        <div class="card-body">
+          <div id="historyList">
+            <div class="text-muted text-center">No recent operations</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Section -->
+      <div class="card mb-4" id="progressCard" style="display: none">
+        <div class="card-header">
+          <h5 class="mb-0">
+            <i class="fas fa-tasks me-2"></i>Operation Progress
+          </h5>
+        </div>
+        <div class="card-body progress-section">
+          <div class="mb-3">
+            <div class="d-flex justify-content-between mb-1">
+              <span class="text-muted" id="progressText">Initializing...</span>
+              <span class="text-muted" id="progressPercent">0%</span>
+            </div>
+            <div class="progress">
+              <div
+                class="progress-bar"
+                id="progressBar"
+                role="progressbar"
+                style="width: 0%"
+              ></div>
+            </div>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-number" id="totalDefects">0</div>
+              <div class="stat-label">Total Defects</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" id="successfulLinks">0</div>
+              <div class="stat-label">Successful</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-number" id="failedLinks">0</div>
+              <div class="stat-label">Failed</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Results Section -->
+      <div class="card mb-4" id="resultsCard" style="display: none">
+        <div class="card-header">
+          <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Results</h5>
+        </div>
+        <div class="card-body" id="resultsContent">
+          <!-- Results will be populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <!-- Help & Tips -->
+      <div class="card help-tips">
+        <div class="card-header">
+          <h6 class="mb-0">
+            <i class="fas fa-info-circle me-2"></i>Help & Tips
+          </h6>
+        </div>
+        <div class="card-body">
+          <h6>How it works:</h6>
+          <ul>
+            <li>
+              Searches for all defects (Bug issue type) under the specified
+              feature
+            </li>
+            <li>
+              Creates "relates to" links between the story and each defect
+            </li>
+            <li>Processes in parallel batches for better performance</li>
+            <li>Provides real-time progress updates</li>
+          </ul>
+
+          <h6>JQL Used:</h6>
+          <div class="jql-code">
+            issuetype = Defect AND ("Epic Link" = "FEATURE-KEY" OR parent =
+            "FEATURE-KEY")
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% webpack_js 'jira/link-defects/main' %}
+{% endblock %}

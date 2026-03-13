@@ -1,0 +1,34 @@
+english_cook_book:
+  # Chunking Strategy Configuration
+  chunking:
+    max_chunk_tokens: 2000 # Maximum tokens per chunk
+    chunk_overlap_tokens: 0 # Overlap tokens between chunks (0 for no overlap)
+    min_chunk_tokens: 500 # Minimum chunk size (merge if smaller)
+    default_strategy: "sentence" # Options: "sentence", "token", "markdown"
+
+  # LLM Service Configuration
+  llm:
+    cache_enabled: true
+    cache_ttl_seconds: 86400 # 24 hours in seconds
+    cache_key_prefix: "cookbook"
+
+  # Document Aggregation Configuration
+  # Groups chunked nodes into batches for efficient LLM processing
+  aggregation:
+    max_tokens_per_batch: 2000 # Maximum tokens per batch sent to LLM
+    batch_order: "sequential" # Options: "sequential" (maintain order), "by_score" (sort by relevance)
+
+  # Processing Configuration
+  processing:
+    max_concurrent_chunks: 3 # Parallel chunk processing limit
+
+  # Output Configuration
+  output:
+    default_format: "excel" # Options: "excel", "csv"
+    output_directory: "qm_app/services/text_transformation/output/"
+    include_stats_sheet: true # Add statistics sheet in Excel output
+
+  # Token Counting
+  tokenizer:
+    encoding: "cl100k_base" # tiktoken encoding for GPT-4/Claude compatibility
+    safety_margin: 1.2 # Multiply token count by this for safety buffer

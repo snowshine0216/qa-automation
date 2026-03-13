@@ -1,0 +1,253 @@
+/* ABA Analysis Page Styles */
+
+.card {
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.card-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #ddd;
+    font-weight: 600;
+    transition: background-color 0.2s ease;
+}
+
+.card-header:hover {
+    background-color: #e9ecef;
+}
+
+.card-header h3, .card-header h4 {
+    color: #1e88e5;
+    margin-bottom: 0;
+    font-size: 1.25rem; /* Smaller than default h3 size (1.75rem) */
+    font-weight: 600;
+}
+
+.form-group {
+    margin-bottom: 1rem;
+}
+
+.form-control {
+    border-radius: 4px;
+    border: 1px solid #ced4da;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.form-control:focus {
+    border-color: #1e88e5;
+    box-shadow: 0 0 0 0.2rem rgba(30, 136, 229, 0.25);
+}
+
+.btn-outline-info {
+    color: #17a2b8;
+    border-color: #17a2b8;
+}
+
+.btn-outline-info:hover {
+    color: #fff;
+    background-color: #17a2b8;
+    border-color: #17a2b8;
+}
+
+.btn-outline-success {
+    color: #28a745;
+    border-color: #28a745;
+}
+
+.btn-outline-success:hover {
+    color: #fff;
+    background-color: #28a745;
+    border-color: #28a745;
+}
+
+.btn-outline-primary {
+    color: #1e88e5;
+    border-color: #1e88e5;
+}
+
+.btn-outline-primary:hover {
+    color: #fff;
+    background-color: #1e88e5;
+    border-color: #1e88e5;
+}
+
+.alert {
+    border-radius: 4px;
+    padding: 0.75rem 1.25rem;
+    margin-bottom: 1rem;
+    border: 1px solid transparent;
+}
+
+.alert-success {
+    color: #155724;
+    background-color: #d4edda;
+    border-color: #c3e6cb;
+}
+
+.alert-danger {
+    color: #721c24;
+    background-color: #f8d7da;
+    border-color: #f5c6cb;
+}
+
+.alert-warning {
+    color: #856404;
+    background-color: #fff3cd;
+    border-color: #ffeaa7;
+}
+
+.list-group-item {
+    border: 1px solid rgba(0,0,0,.125);
+    padding: 0.75rem 1.25rem;
+    margin-bottom: -1px;
+    background-color: #fff;
+    transition: background-color 0.15s ease-in-out;
+}
+
+.list-group-item:hover {
+    background-color: #f8f9fa;
+}
+
+.list-group-item-action {
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+}
+
+.list-group-item-action:hover {
+    color: #1e88e5;
+    text-decoration: none;
+    background-color: #f8f9fa;
+}
+
+.badge {
+    display: inline-block;
+    padding: 0.25em 0.4em;
+    font-size: 75%;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    vertical-align: baseline;
+    border-radius: 0.25rem;
+}
+
+.badge.success {
+    background-color: #28a745;
+    color: #fff;
+}
+
+.bg-secondary {
+    background-color: #6c757d !important;
+}
+
+.bg-primary {
+    background-color: #1e88e5 !important;
+}
+
+.text-muted {
+    color: #6c757d !important;
+}
+
+.form-check {
+    position: relative;
+    display: block;
+    padding-left: 1.25rem;
+}
+
+.form-check-input {
+    position: absolute;
+    margin-top: 0.3rem;
+    margin-left: -1.25rem;
+}
+
+.form-check-label {
+    margin-bottom: 0;
+}
+
+/* Spinner for loading modal */
+.spinner-border {
+    display: inline-block;
+    width: 2rem;
+    height: 2rem;
+    vertical-align: text-bottom;
+    border: 0.25em solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: spinner-border 0.75s linear infinite;
+}
+
+@keyframes spinner-border {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.text-primary {
+    color: #1e88e5 !important;
+}
+
+/* Removed all custom modal styles - let Bootstrap handle modal positioning and styling completely */
+
+/* Collapse animation improvements */
+.collapse {
+    visibility: hidden;
+}
+
+.collapse.show {
+    visibility: visible;
+}
+
+.collapsing {
+    position: relative;
+    height: 0;
+    overflow: hidden;
+    transition: height 0.35s ease;
+}
+
+/* Icon transitions */
+.fas {
+    transition: transform 0.2s ease;
+}
+
+/* Custom spacing for sections */
+.section-spacing {
+    margin-top: 2rem;
+}
+
+.subsection-spacing {
+    margin-top: 1.5rem;
+}
+
+/* Console Panel Styles */
+/* Base styles are defined in components.css */
+/* Feature-specific overrides */
+.console-output {
+    color: #ffffff; /* White text override */
+    max-height: 500px; /* Prevent growing */
+    border: 1px solid #dee2e6;
+}
+
+/* Responsive improvements */
+@media (max-width: 768px) {
+    .modal-dialog {
+        margin: 1rem;
+    }
+    
+    .card-body .row {
+        margin-left: 0;
+        margin-right: 0;
+    }
+    
+    .card-body .col-md-6,
+    .card-body .col-md-4 {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+    
+    .console-output {
+        max-height: 300px;
+    }
+} 

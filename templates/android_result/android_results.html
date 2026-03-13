@@ -1,0 +1,165 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Android Test Results{% endblock %}
+
+{% block extra_css %}
+{% load webpack_assets %}
+{% webpack_css 'android_result/styles' %}
+{% endblock %}
+
+{% block content %}
+<div class="android-results-container">
+    <div class="header-section">
+        <h1>Android Test Results Management</h1>
+        <div class="actions-toolbar">
+            <form method="post" class="sync-form" id="sync-form">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="sync">
+                <button type="submit" class="btn btn-primary sync-btn" id="sync-btn">
+                    <i class="fas fa-sync-alt"></i> Sync Results
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Summary Counts Section -->
+    <div class="summary-section">
+        <div class="summary-cards">
+            <div class="summary-card total-suites">
+                <div class="summary-label">Total Suites</div>
+                <div class="summary-value">{{ total_suites }}</div>
+            </div>
+            <div class="summary-card mismatch-count">
+                <div class="summary-label">Mismatch Count</div>
+                <div class="summary-value">{{ total_mismatch_count }}</div>
+            </div>
+            <div class="summary-card crash-count">
+                <div class="summary-label">Crash Count</div>
+                <div class="summary-value">{{ total_crash_count }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="results-section">
+        <form method="post" id="bulk-action-form">
+            {% csrf_token %}
+            <div class="bulk-actions">
+                <div class="selection-info">
+                    <span id="selected-count">0</span> suites selected
+                </div>
+                <div class="action-buttons">
+                    <button type="button" class="btn btn-success" id="update-baseline-btn" disabled>
+                        <i class="fas fa-image"></i> Update Baseline
+                    </button>
+                    <button type="button" class="btn btn-warning" id="update-defects-btn" disabled>
+                        <i class="fas fa-bug"></i> Update Defects
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>
+                                <input type="checkbox" id="select-all">
+                            </th>
+                            <th>Test ID</th>
+                            <th>Suite Name</th>
+                            <th>Mismatch Count</th>
+                            <th>Crash Count</th>
+                            <th>Test Time</th>
+                            <th>Baseline Updated</th>
+                            <th>Defects</th>
+                            <th>Errors</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for result in results %}
+                        <tr class="result-row" data-suite="{{ result.test_suite }}" data-test-id="{{ result.id }}">
+                            <td>
+                                <input type="checkbox" class="suite-checkbox" name="test_ids" value="{{ result.id }}">
+                            </td>
+                            <td class="test-id">{{ result.id }}</td>
+                            <td class="suite-name">{{ result.test_suite }}</td>
+                            <td class="mismatch-count">{{ result.mismatch_cnt }}</td>
+                            <td class="crash-count">{{ result.crash_cnt }}</td>
+                            <td class="test-time">{{ result.test_timestamp|date:"Y-m-d H:i:s" }}</td>
+                            <td class="baseline-status">
+                                {% if result.baseline_update %}
+                                    <span class="status-badge success">Updated</span>
+                                {% else %}
+                                    <span class="status-badge pending">Pending</span>
+                                {% endif %}
+                            </td>
+                            <td class="defects">
+                                {% if result.defects %}
+                                    <div class="defects-list">
+                                        {% for defect in result.defects %}
+                                            <span class="defect-tag">{{ defect }}</span>
+                                        {% endfor %}
+                                    </div>
+                                {% else %}
+                                    <span class="no-defects">None</span>
+                                {% endif %}
+                            </td>
+                            <td class="errors">
+                                {% if result.errors %}
+                                    <div class="errors-list">
+                                        {% for error in result.errors %}
+                                            <span class="error-tag">{{ error }}</span>
+                                        {% endfor %}
+                                    </div>
+                                {% else %}
+                                    <span class="no-errors">None</span>
+                                {% endif %}
+                            </td>
+                            <td class="status">
+                                <span class="status-badge {{ result.status|lower }}">{{ result.status }}</span>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="10" class="no-results">No Android test results found. Click "Sync Results" to fetch data.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </form>
+    </div>
+
+    <!-- Loading overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Processing...</p>
+        </div>
+    </div>
+
+    <!-- Defects Update Modal -->
+    <div class="modal" id="defects-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Update Defects</h3>
+                <span class="close" id="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Enter defects (one per line):</p>
+                <textarea id="defects-input" rows="10" placeholder="Image comparison failed&#10;Test timeout&#10;Element not found"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancel-defects">Cancel</button>
+                <button type="button" class="btn btn-warning" id="confirm-defects">Update Defects</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% load webpack_assets %}
+{% webpack_js 'android_result/main' %}
+{% endblock %} 

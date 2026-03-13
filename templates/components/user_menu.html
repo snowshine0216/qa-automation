@@ -1,0 +1,51 @@
+<!-- User Menu Component -->
+<ul class="navbar-nav ms-auto">
+    {% if user.is_authenticated %}
+    <li class="nav-item">
+        <a class="nav-link" href="#" title="Notifications">
+            <i class="fas fa-bell"></i>
+        </a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="#" title="Help">
+            <i class="fas fa-question-circle"></i>
+        </a>
+    </li>
+    <li class="nav-item dropdown">
+        <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            <div class="avatar-circle">
+                <span>{{ request.user.username|first|upper }}</span>
+            </div>
+        </a>
+        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+            <li><a class="dropdown-item" href="#"><i class="fas fa-user me-2"></i>Profile</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><h6 class="dropdown-header">ABA Related</h6></li>
+            {% if user_can_access_aba_analysis %}
+            <li><a class="dropdown-item" href="{% url 'aba_test_analysis' %}"><i class="fas fa-flask me-2"></i>ABA Analysis</a></li>
+            {% endif %}
+            <li><a class="dropdown-item" href="{% url 'aba_view_report' %}"><i class="fas fa-chart-bar me-2"></i>ABA Reports</a></li>
+            <li><a class="dropdown-item" href="{% url 'aba_review_home' %}"><i class="fas fa-search-plus me-2"></i>ABA Review</a></li>
+            <li><a class="dropdown-item" href="{% url 'aba_consolidation_home' %}"><i class="fas fa-chart-line me-2"></i>ABA Consolidation</a></li>
+            <li><a class="dropdown-item" href="{% url 'aba_user_analytics_dashboard' %}"><i class="fas fa-users me-2"></i>User Analytics</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="{% url 'code_migration_home' %}"><i class="fas fa-code-branch me-2"></i>Code Migration</a></li>
+            {% if user.is_staff %}
+            <li><a class="dropdown-item" href="{% url 'android:android_main' %}"><i class="fas fa-mobile-alt me-2"></i>Android Tests</a></li>
+            {% endif %}
+            {% if user.profile.can_manage_users %}
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="{% url 'settings' %}"><i class="fas fa-cog me-2"></i>Settings</a></li>
+            {% endif %}
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="{% url 'logout' %}"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+        </ul>
+    </li>
+    {% else %}
+    <li class="nav-item">
+        <a class="nav-link btn btn-outline-light px-3" href="{% url 'login' %}">
+            <i class="fas fa-sign-in-alt me-1"></i> Login
+        </a>
+    </li>
+    {% endif %}
+</ul>

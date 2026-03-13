@@ -1,0 +1,55 @@
+{% extends "aba/base_report.html" %}
+{% load aba_filters %}
+
+{% block title %}Test Summary Report - {{ build_number }}{% endblock %}
+
+{% block header_title %}ABA Test Summary Report - {{ level_name }}{% endblock %}
+
+{% block header_subtitle %}
+Build: <strong>{{ build_number }}</strong> | Level: <strong>{{ level_name }} ({{ level_id }})</strong> | Consolidate Status: <strong>{{ consolidate_status }}</strong> | Generated: {{ report_time }}
+{% endblock %}
+
+{% block metrics %}
+{% include 'aba/partials/metrics.html' %}
+{% endblock %}
+
+{% block filters %}
+<!-- Filter Controls -->
+<div class="filter-container">
+    <div class="filter-group">
+        <label for="owner-filter" class="filter-label">Filter by Owner:</label>
+        <select id="owner-filter" class="filter-select">
+            <option value="all">All Owners</option>
+            {% get_all_unique_owners new_failures similar_recurring_failures recurring_failures history_recurring_failures as unique_owners %}
+            {% for owner in unique_owners %}
+            <option value="{{ owner }}">{{ owner }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button onclick="clearOwnerFilter()" class="filter-clear-btn">Clear Filter</button>
+</div>
+{% endblock %}
+
+{% block content %}
+    <!-- New Failures Section -->
+    {% with failures=new_failures section_id="new-failures-section" section_title="New" section_count=newly_occurred_failures table_id="new-failures-table" %}
+    {% include 'aba/partials/failure_table_simple.html' %}
+    {% endwith %}
+
+    <!-- Similar Failures Section -->
+    {% with failures=similar_recurring_failures section_id="similar-recurring-failures-section" section_title="Similar" section_count=similar_recurring_failures_num table_id="similar-recurring-failures-table" %}
+    {% include 'aba/partials/failure_table_simple.html' %}
+    {% endwith %}
+
+    <!-- Repeat Failures Section -->
+    {% with failures=recurring_failures section_id="recurring-failures-section" section_title="Repeat" section_count=recurring_failures_num table_id="recurring-failures-table" %}
+    {% include 'aba/partials/failure_table_simple.html' %}
+    {% endwith %}
+
+    {% if history_recurring_failures_num > 0 %}
+    <!-- Not Executed Failures Section -->
+    {% with failures=history_recurring_failures section_id="history-recurring-failures-section" section_title="Not Executed" section_count=history_recurring_failures_num table_id="history-recurring-failures-table" %}
+    {% include 'aba/partials/failure_table_simple.html' %}
+    {% endwith %}
+    {% endif %}
+{% endblock %} 

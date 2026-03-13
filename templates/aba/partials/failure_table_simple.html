@@ -1,0 +1,42 @@
+{% load aba_filters %}
+<!-- Simplified Failure Table for Django Template with OS Row Merging -->
+<div class="collapsible-section" id="{{ section_id }}">
+    <button class="section-header" type="button">
+        <h2>{{ section_title }}{% if section_count is not None %} ({{ section_count }}){% endif %}</h2>
+        <span class="section-arrow">▼</span>
+    </button>
+    <div class="section-content">
+        {% if failures %}
+        <div class="table-container">
+            <table id="{{ table_id }}">
+                <thead>
+                    <tr>
+                        <th style="width: 12%;">Test Name</th>
+                        <th style="width: 8%;">Owner</th>
+                        <th style="width: 6%;">OS</th>
+                        <th style="width: 8%;">Total:Pass/Fail</th>
+                        <th style="width: 14%;">Scenario</th>
+                        <th style="width: 8%;">Failure Type</th>
+                        <th style="width: 16%;">Reference Note</th>
+                        <th style="width: 8%;">Note Category</th>
+                        <th style="width: 12%;">Note Build</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for failure_group in failures %}
+                        {% render_failure_row failure_group section_id %}
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <p>No {{ section_title|lower }} found</p>
+        {% endif %}
+        
+        <div class="go-to-top-container">
+            <button class="go-to-top-btn" data-section="{{ section_id }}">
+                ↑ Top
+            </button>
+        </div>
+    </div>
+</div> 

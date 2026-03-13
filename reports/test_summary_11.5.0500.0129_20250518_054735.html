@@ -1,0 +1,1148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Summary Report - 11.5.0500.0129</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            background-color: #1e88e5;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            color: white;
+        }
+        .metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .metric-card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            flex: 1;
+            min-width: 200px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .metric-value {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .success {
+            color: #4caf50;
+        }
+        .warning {
+            color: #ff9800;
+        }
+        .danger {
+            color: #f44336;
+        }
+        .section {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .section-title {
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            color: #1e88e5;
+        }
+        .subsection {
+            margin-top: 20px;
+        }
+        .chart {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            table-layout: fixed;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            word-wrap: break-word;
+        }
+        th {
+            background-color: #e3f2fd;
+            font-weight: bold;
+            color: #0d47a1;
+        }
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        .highlight {
+            color: #f44336;
+        }
+        .insights {
+            background-color: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            border-left: 4px solid #1e88e5;
+        }
+        .actions {
+            list-style-type: decimal;
+            padding-left: 20px;
+        }
+        .actions li {
+            margin-bottom: 10px;
+        }
+        .os-distribution {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .os-item {
+            background-color: #e3f2fd;
+            border-radius: 5px;
+            padding: 10px;
+            flex: 1;
+            min-width: 150px;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .os-count {
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 5px;
+            color: #1e88e5;
+        }
+        .failures-by-category {
+            margin-top: 20px;
+        }
+        .category-title {
+            font-size: 18px;
+            margin: 15px 0 10px 0;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #eee;
+            color: #1e88e5;
+        }
+        .note {
+            background-color: #fff8e1;
+            padding: 8px;
+            border-radius: 3px;
+            margin-top: 5px;
+            font-size: 0.9em;
+            border-left: 3px solid #ffc107;
+        }
+        
+        /* Collapsible styles */
+        .collapsible {
+            background-color: #e3f2fd;
+            cursor: pointer;
+            padding: 12px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 16px;
+            border-radius: 5px;
+            margin-bottom: 5px;
+            position: relative;
+            font-weight: bold;
+            color: #1e88e5;
+            border-left: 4px solid #1e88e5;
+        }
+        
+        .collapsible:after {
+            content: '\002B';
+            color: #1e88e5;
+            font-weight: bold;
+            float: right;
+        }
+        
+        .active:after {
+            content: "\2212";
+        }
+        
+        .content {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.2s ease-out;
+            background-color: white;
+            border-radius: 0 0 5px 5px;
+        }
+        
+        .content-inner {
+            padding: 15px;
+        }
+        
+        /* Button styling to match screenshot */
+        .btn {
+            background-color: #1e88e5;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            background-color: #1565c0;
+        }
+        
+        /* Small button style */
+        .btn-small {
+            padding: 4px 8px;
+            font-size: 12px;
+        }
+        
+        /* Pass rate percentage styling */
+        .percentage-high {
+            color: #4caf50;
+        }
+        
+        .percentage-medium {
+            color: #ff9800;
+        }
+        
+        .percentage-low {
+            color: #f44336;
+        }
+        
+        /* Info message styling */
+        .info-message {
+            background-color: #e3f2fd;
+            border-left: 4px solid #1e88e5;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .info-message i {
+            color: #1e88e5;
+            margin-right: 10px;
+        }
+        
+        /* Additional tooltip styling for better visibility */
+        .owner-cell {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .owner-cell:hover::after {
+            content: attr(data-email);
+            position: absolute;
+            left: 0;
+            top: 100%;
+            background: #333;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            z-index: 10;
+            white-space: nowrap;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            font-size: 14px;
+        }
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var coll = document.getElementsByClassName("collapsible");
+            for (var i = 0; i < coll.length; i++) {
+                coll[i].addEventListener("click", function() {
+                    this.classList.toggle("active");
+                    var content = this.nextElementSibling;
+                    if (content.style.maxHeight) {
+                        content.style.maxHeight = null;
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + "px";
+                    }
+                });
+            }
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>ABA Test Summary Report</h1>
+            <p>Build: <strong>11.5.0500.0129</strong> | Generated: 2025-05-18 05:46:14</p>
+        </div>
+        <div class="metrics">
+            <div class="metric-card">
+                <h3>Planned Tests</h3>
+                <div class="metric-value">346</div>
+            </div>
+            <div class="metric-card">
+                <h3>Completed Tests</h3>
+                <div class="metric-value">346</div>
+            </div>
+            <div class="metric-card">
+                <h3>Pass Rate</h3>
+                <div class="metric-value success">97.49%</div>
+            </div>
+            <div class="metric-card">
+                <h3>Fail Rate</h3>
+                <div class="metric-value warning">2.50%</div>
+            </div>
+        </div>
+        
+        <div class="metrics">
+            <div class="metric-card">
+                <h3>Total Failures</h3>
+                <div class="metric-value">32</div>
+            </div>
+            <div class="metric-card">
+                <h3>New Failures</h3>
+                <div class="metric-value">12</div>
+            </div>
+            <div class="metric-card">
+                <h3>Recurring Failures</h3>
+                <div class="metric-value">20</div>
+            </div>
+        </div>
+        
+        <!-- New Failures Section -->
+        <div class="section">
+            <h2 class="section-title">New Failures</h2>
+            
+            <div class="insights">
+                <h3>Key Insights</h3>
+                <p>Most failures are categorized as 'Others' due to insufficient information or non-product related issues. Product defects are primarily related to memory leaks and crashes.</p>
+                
+                <h3>Recommended Actions</h3>
+                <ul class="actions">
+                    
+                    <li>Investigate memory leaks and crashes in the Auto model workflow to identify root causes and implement fixes.</li>
+                    
+                    <li>Enhance logging and note-taking practices to improve information availability for future failure analysis.</li>
+                    
+                    <li>Review and update automation scripts to address identified automation defects.</li>
+                    
+                </ul>
+            </div>
+            
+            <div class="subsection">
+                <h3>OS Distribution</h3>
+                <div class="os-distribution">
+                    
+                    <div class="os-item">
+                        <div>Windows 64-bit</div>
+                        <div class="os-count">9</div>
+                    </div>
+                    
+                    <div class="os-item">
+                        <div>Linux</div>
+                        <div class="os-count">3</div>
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="failures-by-category">
+                
+                <div class="subsection">
+                    <button class="collapsible">Product Defect (3)</button>
+                    <div class="content">
+                        <div class="content-inner">
+                            
+                            <table id="new-failures-product-defect">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 15%;">Test Name</th>
+                                        <th style="width: 15%;">Owner</th>
+                                        <th style="width: 35%;">Note Info</th>
+                                        <th style="width: 20%;">Reason</th>
+                                        <th style="width: 15%;">Statistics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T4988.AutoDataModel_LibraryRequest</td>
+                                        <td class="owner-cell" data-email="royu@microstrategy.com">Yu,Rong(Grace)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE311153<br>
+                                            <strong>Title:</strong> [11.4.1200.1382] Auto model workflow: MSTRSvr2_64 Crash in mstr_rapidjson::Writer,mstr_rapidjson::CrtAllocator>,mstr_rapidjson::UTF8,mstr_rapidjson::UTF8,mstr_rapidjson::CrtAllocator,0>::WriteString
+                                            
+                                        </td>
+                                        <td>The note title indicates a crash in the Auto model workflow, suggesting a product-related issue.</td>
+                                        <td>
+                                            <strong>Total:</strong> 105<br>
+                                            <strong>Passed:</strong> 71<br>
+                                            <strong>Failed:</strong> 34
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T5018.GTA_AutoModel</td>
+                                        <td class="owner-cell" data-email="jincai@microstrategy.com">Cai, Jinlei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US606698<br>
+                                            <strong>Title:</strong> Auto Model | Investigate T411 failures after invalid 1:M is treated as M:M instead of unrelated; Auto Join enabled OOTB
+                                            
+                                        </td>
+                                        <td>The note title indicates a memory leak, suggesting a product-related issue.</td>
+                                        <td>
+                                            <strong>Total:</strong> 25<br>
+                                            <strong>Passed:</strong> 20<br>
+                                            <strong>Failed:</strong> 5
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T5018.GTA_AutoModel</td>
+                                        <td class="owner-cell" data-email="jincai@microstrategy.com">Cai, Jinlei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE309099<br>
+                                            <strong>Title:</strong> [GAS][T2664] Leak   (/opt/teradata/client/20.00/lib64/libcliv2.so+0x12aca3)
+
+                                            
+                                        </td>
+                                        <td>The note title indicates a memory leak, suggesting a product-related issue.</td>
+                                        <td>
+                                            <strong>Total:</strong> 26<br>
+                                            <strong>Passed:</strong> 23<br>
+                                            <strong>Failed:</strong> 3
+                                        </td>
+                                    </tr>
+                                    
+                                </tbody>
+                            </table>
+                            
+                            <div style="text-align: right; margin-top: 15px;">
+                                <a href="#" onclick="this.closest('.subsection').scrollIntoView({behavior: 'smooth'}); return false;" class="btn btn-small">Go to Top</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <button class="collapsible">Automation Defect (1)</button>
+                    <div class="content">
+                        <div class="content-inner">
+                            
+                            <table id="new-failures-automation-defect">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 15%;">Test Name</th>
+                                        <th style="width: 15%;">Owner</th>
+                                        <th style="width: 35%;">Note Info</th>
+                                        <th style="width: 20%;">Reason</th>
+                                        <th style="width: 15%;">Statistics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T957.JobTelemetry</td>
+                                        <td class="owner-cell" data-email="wqi@microstrategy.com">Qi, Weili</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> TS103147<br>
+                                            <strong>Title:</strong> [25.04][GA] ABA investigation and Stability Test for BI service team
+                                            
+                                        </td>
+                                        <td>The note title '[25.04][GA] ABA investigation and Stability Test for BI service team' suggests an automation-related issue.</td>
+                                        <td>
+                                            <strong>Total:</strong> 18<br>
+                                            <strong>Passed:</strong> 17<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                </tbody>
+                            </table>
+                            
+                            <div style="text-align: right; margin-top: 15px;">
+                                <a href="#" onclick="this.closest('.subsection').scrollIntoView({behavior: 'smooth'}); return false;" class="btn btn-small">Go to Top</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <button class="collapsible">Others (8)</button>
+                    <div class="content">
+                        <div class="content-inner">
+                            
+                            <table id="new-failures-others">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 15%;">Test Name</th>
+                                        <th style="width: 15%;">Owner</th>
+                                        <th style="width: 35%;">Note Info</th>
+                                        <th style="width: 20%;">Reason</th>
+                                        <th style="width: 15%;">Statistics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T1010.New_Data_Import</td>
+                                        <td class="owner-cell" data-email="royu@microstrategy.com">Yu,Rong(Grace)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE320512<br>
+                                            <strong>Title:</strong> NonProductIssue | T4989 | T4978| GBQ/Google Drive/Google Analytics sign in failed as Google sign in workflow change
+                                            
+                                        </td>
+                                        <td>The note title 'NonProductIssue' indicates a non-product related issue.</td>
+                                        <td>
+                                            <strong>Total:</strong> 32<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> 32
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T4973.GTA_NewDI</td>
+                                        <td class="owner-cell" data-email="yahuang@microstrategy.com">Huang, Yang</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE321514<br>
+                                            <strong>Title:</strong> [T4973] T4973.GTA_NewDI does not run
+                                            
+                                        </td>
+                                        <td>The note title '[T4973] T4973.GTA_NewDI does not run' lacks sufficient information to determine a specific defect type.</td>
+                                        <td>
+                                            <strong>Total:</strong> 55<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> 55
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T4989.AutoDataModel_OAuth</td>
+                                        <td class="owner-cell" data-email="yuwyang@microstrategy.com">Yang, Yuwei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE320498<br>
+                                            <strong>Title:</strong> T4989 | 11.5.0400.0087 | Mosaic Model publish failed with >10000 rows file in Dropbox/Google Drive/Local File...
+                                            
+                                        </td>
+                                        <td>The note title contains 'NonProductIssue', indicating a non-product related issue.</td>
+                                        <td>
+                                            <strong>Total:</strong> 14<br>
+                                            <strong>Passed:</strong> 13<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T4989.AutoDataModel_OAuth</td>
+                                        <td class="owner-cell" data-email="yuwyang@microstrategy.com">Yang, Yuwei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE322521<br>
+                                            <strong>Title:</strong> NonProductIssue| T1010 | aba_cc_installer_windows failed, dataworld password expired. Dropbox sign in failed
+                                            
+                                        </td>
+                                        <td>The note title contains 'NonProductIssue', indicating a non-product related issue.</td>
+                                        <td>
+                                            <strong>Total:</strong> 20<br>
+                                            <strong>Passed:</strong> 16<br>
+                                            <strong>Failed:</strong> 4
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T4990.AutoDataModel_Library_Selenium</td>
+                                        <td class="owner-cell" data-email="royu@microstrategy.com">Yu,Rong(Grace)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE322521<br>
+                                            <strong>Title:</strong> NonProductIssue| T1010 | aba_cc_installer_windows failed, dataworld password expired. Dropbox sign in failed
+                                            
+                                        </td>
+                                        <td>The note title contains 'NonProductIssue', indicating a non-product related issue.</td>
+                                        <td>
+                                            <strong>Total:</strong> 72<br>
+                                            <strong>Passed:</strong> 68<br>
+                                            <strong>Failed:</strong> 4
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T750.VizLibrary</td>
+                                        <td class="owner-cell" data-email="pchen@microstrategy.com">Chen,Peipei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US608720<br>
+                                            <strong>Title:</strong> I13 - Test Automation maintenance | BI Visualiation and Export
+                                            
+                                        </td>
+                                        <td>The note title does not provide enough information to categorize the failure.</td>
+                                        <td>
+                                            <strong>Total:</strong> 6<br>
+                                            <strong>Passed:</strong> 5<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T790.SessionRecovery</td>
+                                        <td class="owner-cell" data-email="linxu@microstrategy.com">Xu, Li (Linatra)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE318341<br>
+                                            <strong>Title:</strong> None
+                                            
+                                        </td>
+                                        <td>The note title is missing, providing insufficient information for categorization.</td>
+                                        <td>
+                                            <strong>Total:</strong> 9<br>
+                                            <strong>Passed:</strong> 8<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T791.DataAssets_Workstation</td>
+                                        <td class="owner-cell" data-email="yuwyang@microstrategy.com">Yang, Yuwei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE321514<br>
+                                            <strong>Title:</strong> [T4973] T4973.GTA_NewDI does not run
+                                            
+                                        </td>
+                                        <td>The note title '[T4973] T4973.GTA_NewDI does not run' lacks sufficient information to determine a specific defect type.</td>
+                                        <td>
+                                            <strong>Total:</strong> 34<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> 34
+                                        </td>
+                                    </tr>
+                                    
+                                </tbody>
+                            </table>
+                            
+                            <div style="text-align: right; margin-top: 15px;">
+                                <a href="#" onclick="this.closest('.subsection').scrollIntoView({behavior: 'smooth'}); return false;" class="btn btn-small">Go to Top</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Recurring Failures Section -->
+        <div class="section">
+            <h2 class="section-title">Recurring Failures</h2>
+            
+            <div class="insights">
+                <h3>Key Insights</h3>
+                <p>Most failures are related to product defects, particularly baseline mismatches and crashes. Automation defects are primarily related to script stabilization and migration issues. Non-product issues often involve failed sign-ins and server connection problems.</p>
+                
+                <h3>Recommended Actions</h3>
+                <ul class="actions">
+                    
+                    <li>Prioritize fixing product defects related to baseline mismatches and crashes.</li>
+                    
+                    <li>Enhance automation scripts to reduce defects related to stabilization and migration.</li>
+                    
+                    <li>Investigate recurring non-product issues such as failed sign-ins and server connection failures.</li>
+                    
+                </ul>
+            </div>
+            
+            <div class="subsection">
+                <h3>OS Distribution</h3>
+                <div class="os-distribution">
+                    
+                    <div class="os-item">
+                        <div>Windows 64-bit</div>
+                        <div class="os-count">13</div>
+                    </div>
+                    
+                    <div class="os-item">
+                        <div>Linux</div>
+                        <div class="os-count">7</div>
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <div class="failures-by-category">
+                
+                <div class="subsection">
+                    <button class="collapsible">Product Defect (8)</button>
+                    <div class="content">
+                        <div class="content-inner">
+                            
+                            <table id="recurring-failures-product-defect">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 15%;">Test Name</th>
+                                        <th style="width: 12%;">Owner</th>
+                                        <th style="width: 33%;">Note Info</th>
+                                        <th style="width: 15%;">Reason</th>
+                                        <th style="width: 10%;">Last Failed Build</th>
+                                        <th style="width: 15%;">Statistics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T1085.SemanticSearch</td>
+                                        <td class="owner-cell" data-email="linxu@microstrategy.com">Xu, Li (Linatra)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE319805<br>
+                                            <strong>Title:</strong> [ABA][T1085][11.5.0400.0055]Baseline mismtach for scenario ISRest_SemanticSearch_1000_Sanity
+                                            
+                                        </td>
+                                        <td>The note title indicates a baseline mismatch, suggesting a product issue.</td>
+                                        <td>11.5.0500.0126</td>
+                                        <td>
+                                            <strong>Total:</strong> N/A<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> N/A
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T27.ServerAdmin_FT</td>
+                                        <td class="owner-cell" data-email="wqi@microstrategy.com">Qi, Weili</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE323864<br>
+                                            <strong>Title:</strong> [T679][T1065][T794] Memory leaks  jsoncpp_64.dll!Json::StyledWriter::writeWithIndent
+                                            
+                                        </td>
+                                        <td>The note title indicates memory leaks, suggesting a product issue.</td>
+                                        <td>11.5.0500.0126</td>
+                                        <td>
+                                            <strong>Total:</strong> N/A<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> N/A
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T4988.AutoDataModel_LibraryRequest</td>
+                                        <td class="owner-cell" data-email="royu@microstrategy.com">Yu,Rong(Grace)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE311153<br>
+                                            <strong>Title:</strong> [11.4.1200.1382] Auto model workflow: MSTRSvr2_64 Crash in mstr_rapidjson::Writer,mstr_rapidjson::CrtAllocator>,mstr_rapidjson::UTF8,mstr_rapidjson::UTF8,mstr_rapidjson::CrtAllocator,0>::WriteString
+                                            
+                                        </td>
+                                        <td>The note title suggests a crash in a product component, indicating a product issue.</td>
+                                        <td>11.5.0500.0126</td>
+                                        <td>
+                                            <strong>Total:</strong> N/A<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> N/A
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T5018.GTA_AutoModel</td>
+                                        <td class="owner-cell" data-email="jincai@microstrategy.com">Cai, Jinlei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE309099<br>
+                                            <strong>Title:</strong> [GAS][T2664] Leak   (/opt/teradata/client/20.00/lib64/libcliv2.so+0x12aca3)
+
+                                            
+                                        </td>
+                                        <td>The note title suggests a product-related issue with auto model failures.</td>
+                                        <td>11.5.0500.0126</td>
+                                        <td>
+                                            <strong>Total:</strong> N/A<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> N/A
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T5018.GTA_AutoModel</td>
+                                        <td class="owner-cell" data-email="jincai@microstrategy.com">Cai, Jinlei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US606698<br>
+                                            <strong>Title:</strong> Auto Model | Investigate T411 failures after invalid 1:M is treated as M:M instead of unrelated; Auto Join enabled OOTB
+                                            
+                                        </td>
+                                        <td>The note title suggests a product-related issue with auto model failures.</td>
+                                        <td>11.5.0500.0126</td>
+                                        <td>
+                                            <strong>Total:</strong> N/A<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> N/A
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T632.MessagingServices</td>
+                                        <td class="owner-cell" data-email="linxu@microstrategy.com">Xu, Li (Linatra)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE324355<br>
+                                            <strong>Title:</strong>   [ABA][11.5.0600.0021][T632]Baseline mismatch for KpiWatcher
+                                            
+                                        </td>
+                                        <td>The note title indicates a baseline mismatch, suggesting a product issue.</td>
+                                        <td>11.5.0500.0126</td>
+                                        <td>
+                                            <strong>Total:</strong> N/A<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> N/A
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T632.MessagingServices</td>
+                                        <td class="owner-cell" data-email="linxu@microstrategy.com">Xu, Li (Linatra)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE324355<br>
+                                            <strong>Title:</strong>   [ABA][11.5.0600.0021][T632]Baseline mismatch for KpiWatcher
+                                            
+                                        </td>
+                                        <td>The note title indicates a baseline mismatch, suggesting a product issue.</td>
+                                        <td>11.5.0500.0126</td>
+                                        <td>
+                                            <strong>Total:</strong> N/A<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> N/A
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T893.GTAPTF_MySQL</td>
+                                        <td class="owner-cell" data-email="rulin@microstrategy.com">Lin, Ruru</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE312810<br>
+                                            <strong>Title:</strong> [ABA][T1007]Cannot get "iServerVersion" by "/api/status" when using mstrio in Python3.6.6
+                                            
+                                        </td>
+                                        <td>The note title indicates a product issue with API status retrieval.</td>
+                                        <td>11.5.0500.0126</td>
+                                        <td>
+                                            <strong>Total:</strong> N/A<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> N/A
+                                        </td>
+                                    </tr>
+                                    
+                                </tbody>
+                            </table>
+                            
+                            <div style="text-align: right; margin-top: 15px;">
+                                <a href="#" onclick="this.closest('.subsection').scrollIntoView({behavior: 'smooth'}); return false;" class="btn btn-small">Go to Top</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <button class="collapsible">Automation Defect (4)</button>
+                    <div class="content">
+                        <div class="content-inner">
+                            
+                            <table id="recurring-failures-automation-defect">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 15%;">Test Name</th>
+                                        <th style="width: 12%;">Owner</th>
+                                        <th style="width: 33%;">Note Info</th>
+                                        <th style="width: 15%;">Reason</th>
+                                        <th style="width: 10%;">Last Failed Build</th>
+                                        <th style="width: 15%;">Statistics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T669.DataAssets_SDK_Request</td>
+                                        <td class="owner-cell" data-email="royu@microstrategy.com">Yu,Rong(Grace)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US572225<br>
+                                            <strong>Title:</strong> Iteration 24| Stabilize automation script in YES framework
+                                            
+                                        </td>
+                                        <td>The note title suggests an automation-related issue with script stabilization.</td>
+                                        <td>11.5.0500.0126</td>
+                                        <td>
+                                            <strong>Total:</strong> N/A<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> N/A
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T679.CrashReporter</td>
+                                        <td class="owner-cell" data-email="wqi@microstrategy.com">Qi, Weili</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US607622<br>
+                                            <strong>Title:</strong> I-13 | Test Automation maintenance
+                                            
+                                        </td>
+                                        <td>The note ID starting with 'TS' suggests an automation defect.</td>
+                                        <td>11.5.0500.0126</td>
+                                        <td>
+                                            <strong>Total:</strong> N/A<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> N/A
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T679.CrashReporter</td>
+                                        <td class="owner-cell" data-email="wqi@microstrategy.com">Qi, Weili</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE323864, TS103208<br>
+                                            <strong>Title:</strong> None
+                                            
+                                        </td>
+                                        <td>The note ID starting with 'TS' suggests an automation defect.</td>
+                                        <td>11.5.0500.0126</td>
+                                        <td>
+                                            <strong>Total:</strong> N/A<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> N/A
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T688.EmbeddedSDK</td>
+                                        <td class="owner-cell" data-email="zhe@microstrategy.com">He, Ziyu</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US617481<br>
+                                            <strong>Title:</strong> AG Grid Automation migration
+                                            
+                                        </td>
+                                        <td>The note title indicates an automation migration issue.</td>
+                                        <td>11.5.0500.0126</td>
+                                        <td>
+                                            <strong>Total:</strong> N/A<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> N/A
+                                        </td>
+                                    </tr>
+                                    
+                                </tbody>
+                            </table>
+                            
+                            <div style="text-align: right; margin-top: 15px;">
+                                <a href="#" onclick="this.closest('.subsection').scrollIntoView({behavior: 'smooth'}); return false;" class="btn btn-small">Go to Top</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <button class="collapsible">Others (8)</button>
+                    <div class="content">
+                        <div class="content-inner">
+                            
+                            <table id="recurring-failures-others">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 15%;">Test Name</th>
+                                        <th style="width: 12%;">Owner</th>
+                                        <th style="width: 33%;">Note Info</th>
+                                        <th style="width: 15%;">Reason</th>
+                                        <th style="width: 10%;">Last Failed Build</th>
+                                        <th style="width: 15%;">Statistics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T185.VIManipulation_NewofPolaris</td>
+                                        <td class="owner-cell" data-email="yamao@microstrategy.com">Mao, Yan</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE310693<br>
+                                            <strong>Title:</strong> [I-Server] Shorten the error messages for partial failure due to non-executable objects
+                                            
+                                        </td>
+                                        <td>The note title suggests a non-executable object issue, which is not clearly a product or automation defect.</td>
+                                        <td>11.5.0500.0126</td>
+                                        <td>
+                                            <strong>Total:</strong> N/A<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> N/A
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T185.VIManipulation_NewofPolaris</td>
+                                        <td class="owner-cell" data-email="yamao@microstrategy.com">Mao, Yan</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE310693<br>
+                                            <strong>Title:</strong> [I-Server] Shorten the error messages for partial failure due to non-executable objects
+                                            
+                                        </td>
+                                        <td>The note title suggests a non-executable object issue, which is not clearly a product or automation defect.</td>
+                                        <td>11.5.0500.0126</td>
+                                        <td>
+                                            <strong>Total:</strong> N/A<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> N/A
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T4990.AutoDataModel_Library_Selenium</td>
+                                        <td class="owner-cell" data-email="royu@microstrategy.com">Yu,Rong(Grace)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE322521<br>
+                                            <strong>Title:</strong> NonProductIssue| T1010 | aba_cc_installer_windows failed, dataworld password expired. Dropbox sign in failed
+                                            
+                                        </td>
+                                        <td>The note title indicates a non-product issue related to expired passwords and failed sign-ins.</td>
+                                        <td>11.5.0500.0126</td>
+                                        <td>
+                                            <strong>Total:</strong> N/A<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> N/A
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T678.DataAssets_Proxy</td>
+                                        <td class="owner-cell" data-email="yuwyang@microstrategy.com">Yang, Yuwei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE317688<br>
+                                            <strong>Title:</strong> NonProductIssue | T4978 | Workstation Dropbox Sign in failed.
+                                            
+                                        </td>
+                                        <td>The note title indicates a non-product issue related to failed sign-ins.</td>
+                                        <td>11.5.0500.0126</td>
+                                        <td>
+                                            <strong>Total:</strong> N/A<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> N/A
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T787.GatewayTest_MySQL</td>
+                                        <td class="owner-cell" data-email="rulin@microstrategy.com">Lin, Ruru</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US580356<br>
+                                            <strong>Title:</strong> Set up the environment for MySQL 9
+                                            
+                                        </td>
+                                        <td>The note title suggests an engineering code change, not clearly a product or automation defect.</td>
+                                        <td>11.5.0500.0126</td>
+                                        <td>
+                                            <strong>Total:</strong> N/A<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> N/A
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T787.GatewayTest_MySQL</td>
+                                        <td class="owner-cell" data-email="rulin@microstrategy.com">Lin, Ruru</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US617894<br>
+                                            <strong>Title:</strong> 3. Engineering code change
+                                            
+                                        </td>
+                                        <td>The note title suggests an engineering code change, not clearly a product or automation defect.</td>
+                                        <td>11.5.0500.0126</td>
+                                        <td>
+                                            <strong>Total:</strong> N/A<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> N/A
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T794.JobMonitoringAPI</td>
+                                        <td class="owner-cell" data-email="wqi@microstrategy.com">Qi, Weili</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE317780<br>
+                                            <strong>Title:</strong> [T794] Random failure for job monitor due to timing when check the jobs
+                                            
+                                        </td>
+                                        <td>The note title indicates a random failure due to timing, not clearly a product or automation defect.</td>
+                                        <td>11.5.0500.0126</td>
+                                        <td>
+                                            <strong>Total:</strong> N/A<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> N/A
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T905.DataAssets_CC_SDK_Library</td>
+                                        <td class="owner-cell" data-email="royu@microstrategy.com">Yu,Rong(Grace)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE313260<br>
+                                            <strong>Title:</strong> NonProductIssue|Elastic Search failed due to cannot connect to server
+                                            
+                                        </td>
+                                        <td>The note title indicates a non-product issue related to server connection failure.</td>
+                                        <td>11.5.0500.0126</td>
+                                        <td>
+                                            <strong>Total:</strong> N/A<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> N/A
+                                        </td>
+                                    </tr>
+                                    
+                                </tbody>
+                            </table>
+                            
+                            <div style="text-align: right; margin-top: 15px;">
+                                <a href="#" onclick="this.closest('.subsection').scrollIntoView({behavior: 'smooth'}); return false;" class="btn btn-small">Go to Top</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+            

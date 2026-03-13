@@ -1,0 +1,18 @@
+the cast of characters: 角色阵容
+frontier model: 前沿模型
+keep a thick skin: 厚脸皮
+winded: 冗长的
+preamble: A preamble is a discussion that provides detailed information about the background, purpose, justification, and technological feasibility of a proposed or final rule. 
+weigh in:
+on par with: I believe it's either on par with or even outperforms the 405 billion version of the llama model from before llama 3.1
+glue code: 
+grab:
+shove: grab some relevant data to the question and shove it in the prompt.
+legit: 正当的. a very ligit good answer.
+beefier: 更深入的. beefier chat.
+pg latin: 
+nifity: 实用的
+cunning: 巧妙的, cunning piece of logic in there that plucks out the right function. 
+plucks: 提取
+glorified: 美化的
+consensus: 开创

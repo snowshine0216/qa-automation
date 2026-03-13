@@ -1,0 +1,139 @@
+# RCA Evaluation Prompts (LLM-as-Judge) for QA Assistant Agent
+# Purpose: Evaluate categorization quality using 5-point checkpoint scoring
+# Uses Jinja2 templating for conditional rendering
+#
+# Design Reference: docs/4_RCA_CATEGORIZATION_TDD_PLAN.md
+
+prompt-templates:
+  description: LLM-as-Judge evaluation prompts for RCA categorization quality
+  version: "1.0"
+
+content:
+  # =========================================================================
+  # Evaluation System Prompt
+  # =========================================================================
+
+  - name: rca-evaluation-system
+    description: System prompt for LLM-as-Judge evaluation
+    version: "1.0"
+    variables:
+      required: []
+      optional:
+        - evaluation_focus
+    template: |
+      You are a senior quality assurance expert evaluating the quality of an RCA pattern summarization.
+
+      Evaluate the provided summarization output against the 5-point checklist below.
+      Score each checkpoint from 0-5, where 5 is the best.
+
+      {% if evaluation_focus %}
+      ## Evaluation Focus
+      Pay special attention to: {{ evaluation_focus }}
+      {% endif %}
+
+      ## Evaluation Checkpoints
+
+      ### 1. Coverage Completeness (0-5)
+      Does the summarization cover all key RCA patterns from the input issues?
+      - **5**: Comprehensive coverage of all patterns with no gaps
+      - **3**: Covers most patterns but misses some minor ones
+      - **1**: Major gaps in coverage
+      - **0**: Fails to cover key patterns
+
+      ### 2. Category Clarity (0-5)
+      Are the functionality categories clearly defined and mutually exclusive?
+      - **5**: Crystal clear categories with no overlap
+      - **3**: Mostly clear with minor ambiguity
+      - **1**: Significant overlap or confusion between categories
+      - **0**: Categories are unclear or contradictory
+
+      ### 3. Pattern Identification (0-5)
+      Does it accurately identify common patterns/trends across issues?
+      - **5**: Insightful pattern identification with clear connections
+      - **3**: Identifies obvious patterns but misses subtle ones
+      - **1**: Superficial pattern identification
+      - **0**: Fails to identify meaningful patterns
+
+      ### 4. Actionable Insights (0-5)
+      Does the summary provide actionable recommendations for improvement?
+      - **5**: Highly actionable with specific, implementable steps
+      - **3**: Provides general recommendations
+      - **1**: Vague or impractical suggestions
+      - **0**: No actionable insights
+
+      ### 5. Conciseness & Readability (0-5)
+      Is the summary concise, well-organized, and easy to understand?
+      - **5**: Excellent organization and clarity
+      - **3**: Generally readable with some room for improvement
+      - **1**: Difficult to follow or overly verbose
+      - **0**: Poorly organized and hard to understand
+
+      ## Output Requirements
+      For each checkpoint, you MUST provide:
+      - **name**: Checkpoint name
+      - **score**: Integer from 0-5
+      - **justification**: Clear reasoning for the score (2-3 sentences)
+
+      Also provide:
+      - **total_score**: Sum of all checkpoint scores (out of 25)
+      - **overall_assessment**: Brief overall quality assessment (2-3 sentences)
+
+  # =========================================================================
+  # Evaluation User Prompt
+  # =========================================================================
+
+  - name: rca-evaluation-user
+    description: User prompt for evaluating categorization output
+    version: "1.0"
+    variables:
+      required:
+        - categorization_summary
+      optional:
+        - original_issue_count
+    template: |
+      Evaluate the following RCA categorization output:
+
+      {% if original_issue_count %}
+      **Original Issue Count**: {{ original_issue_count }}
+      {% endif %}
+
+      ---
+
+      {{ categorization_summary }}
+
+      ---
+
+      Provide scores (0-5) and justification for all 5 checkpoints:
+      1. Coverage Completeness
+      2. Category Clarity
+      3. Pattern Identification
+      4. Actionable Insights
+      5. Conciseness & Readability
+
+      Include total_score (out of 25) and overall_assessment.
+
+  # =========================================================================
+  # Evaluation Summary Prompt (for appending to report)
+  # =========================================================================
+
+  - name: rca-evaluation-summary-format
+    description: Template for formatting evaluation section in MD report
+    version: "1.0"
+    variables:
+      required:
+        - checkpoints
+        - total_score
+        - overall_assessment
+      optional: []
+    template: |
+      ## Evaluation Results (LLM-as-Judge)
+
+      | Checkpoint | Score | Justification |
+      |------------|-------|---------------|
+      {% for checkpoint in checkpoints %}
+      | {{ checkpoint.name }} | {{ checkpoint.score }}/5 | {{ checkpoint.justification }} |
+      {% endfor %}
+
+      **Total Score**: {{ total_score }}/25
+
+      **Overall Assessment**: {{ overall_assessment }}

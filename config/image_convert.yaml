@@ -1,0 +1,25 @@
+image_convert:
+  # Concurrency settings
+  concurrency_limit: 10
+  max_image_size: 5242880  # 5MB in bytes
+  timeout: 120
+  max_retries: 3
+  
+  # Cache settings
+  cache_enabled: true  # Enable Redis caching for MinIO object keys
+  cache_ttl_seconds: 1800  # 30 minutes
+  
+  # MinIO storage settings
+  use_minio: true  # Enable MinIO storage for images
+  
+  # Data URI settings
+  use_data_uri: true  # Always generate base64 data URIs
+                      # Set to false if MinIO is publicly accessible and you only need presigned URLs
+                      # Set to true if you need data URIs for AI APIs (when MinIO is local/private)
+  
+  minio:
+    endpoint: "minio:9000"  # MinIO server endpoint
+    bucket_name: "visual-diff-images"
+    ttl_days: 7  # Auto-delete images after 7 days
+    secure: false  # Use HTTPS (set to true in production)
+    presigned_url_expiry_hours: 24  # Presigned URL validity

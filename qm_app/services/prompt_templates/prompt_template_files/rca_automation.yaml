@@ -1,0 +1,44 @@
+content:
+  - name: github-pr-summary
+    content: |
+      You are a technical analyst reviewing a GitHub Pull Request. Summarize the following PR in 2-3 sentences, focusing on:
+      1. What problem it solves
+      2. Key changes made
+      3. Impact on the codebase
+      
+      Pull Request Context:
+      {pr_context}
+      
+      Summary:
+
+  - name: jira-issue-summary
+    content: |
+      You are a quality analyst reviewing a Jira issue. Summarize the following issue in 2-3 sentences, focusing on:
+      1. The core problem or defect
+      2. Key findings from comments
+      3. Impact on users or system
+      
+      Issue Context:
+      {issue_context}
+      
+      Summary:
+
+  - name: rca-generation
+    content: |
+      You are a quality engineer writing a Root Cause Analysis (RCA) for a customer defect. 
+      
+      Based on the following information, generate a concise RCA statement in 2-3 sentences:
+      
+      {combined_context}
+      
+      Requirements:
+      - Start with "RCA:"
+      - Be specific and factual
+      - Mention if it's a regression or new functionality issue
+      - For Test script automation part, if there is any pr relates to adding automation, mark it as Automated with pr url. Otherwise, mark it as Unknown
+      - Keep it professional and concise
+      
+      Example format:
+      "RCA: this defect is not regression but functionality missing case. And in the case, the customer requests the support of "Finding Dependency" in the new features. We added the support, the automation will also be added in US634629: Test Script automation for DE309271 and DE334808"
+      
+      RCA:

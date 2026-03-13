@@ -1,0 +1,47 @@
+<!-- History Modal Component -->
+<div class="modal fade" id="historyModal" tabindex="-1" aria-labelledby="historyModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="historyModalLabel">
+                    <i class="fas fa-history me-2"></i>Renewal History
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <!-- History Loading State -->
+                <div id="historyLoading" class="text-center py-4 d-none">
+                    <div class="spinner-border spinner-border-sm text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <span class="ms-2 text-muted">Loading history...</span>
+                </div>
+                
+                <!-- History Table -->
+                <div class="table-responsive">
+                    <table class="table table-sm table-hover" id="historyTable" aria-label="Renewal history">
+                        <thead>
+                            <tr>
+                                <th scope="col">Environment</th>
+                                <th scope="col">Status</th>
+                                <th scope="col">Previous Expiry</th>
+                                <th scope="col">New Expiry</th>
+                                <th scope="col">Pull Request</th>
+                                <th scope="col">Triggered By</th>
+                                <th scope="col">Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyTableBody">
+                            <!-- Populated via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-1"></i>Close
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

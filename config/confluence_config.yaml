@@ -1,0 +1,63 @@
+# =============================================================================
+# Confluence Service - Consolidated Configuration
+# =============================================================================
+# This file contains ALL configuration for the Confluence Service.
+# NOTE: confluence_content_service.yaml is RETIRED - settings merged here.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Performance settings
+# -----------------------------------------------------------------------------
+performance:
+  request_timeout: 30 # Request timeout in seconds
+  max_concurrent: 10 # Maximum concurrent requests
+  max_concurrent_pages: 10 # Maximum concurrent page processing (from content service)
+  max_concurrent_images: 5 # Maximum concurrent image processing (from content service)
+  batch_size: 50 # Batch size for bulk operations
+  retry_attempts: 3 # Number of retry attempts
+
+# -----------------------------------------------------------------------------
+# Cache settings
+# -----------------------------------------------------------------------------
+cache:
+  enabled: true # Enable/disable caching
+  ttl: 3600 # Default cache TTL in seconds (1 hour)
+  enriched_content_ttl: 3600 # Enriched content cache TTL (1 hour)
+  image_analysis_ttl: 86400 # Image analysis cache TTL (24 hours)
+  content_analysis_ttl: 3600 # Content analysis cache TTL (1 hour)
+
+# -----------------------------------------------------------------------------
+# Content Extraction settings (NEW)
+# -----------------------------------------------------------------------------
+extraction:
+  # Feature toggles
+  extract_plain_text: false
+  extract_images: false
+  extract_urls: true
+  extract_tables: false
+
+  # URL extraction settings
+  url_case_insensitive_dedup: true
+
+  # Table extraction settings
+  table_format: "compact_json" # compact_json | pretty_json
+
+# -----------------------------------------------------------------------------
+# Retry settings
+# -----------------------------------------------------------------------------
+retry:
+  max_attempts: 3 # Maximum retry attempts
+  min_wait: 1 # Minimum wait time (seconds)
+  max_wait: 10 # Maximum wait time (seconds)
+
+# -----------------------------------------------------------------------------
+# Analysis settings (DEPRECATED - kept for backward compatibility)
+# -----------------------------------------------------------------------------
+# NOTE: LLM/Vision analysis features are deprecated. These settings are retained
+# for backward compatibility during migration but will be removed in future.
+analysis:
+  default_analyze_content: false # DEPRECATED: Disabled by default
+  default_analyze_images: false # DEPRECATED: Disabled by default
+  prompt_file: "confluence_content_analysis.yaml"
+  content_analysis_template: "page-content-analysis"
+  image_analysis_template: "image-description"

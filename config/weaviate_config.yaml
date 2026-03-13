@@ -1,0 +1,44 @@
+# Weaviate Service Configuration
+
+weaviate:
+  # Default collection settings
+  default_collection: "QADocuments"
+  
+  # Connection settings (host and port loaded from Django settings)
+  grpc_port: 50051
+  
+  # Collection schema for QADocuments
+  default_schema:
+    properties:
+      - name: "title"
+        data_type: "TEXT"
+        vectorize: true
+        description: "Document title for semantic search"
+      - name: "content"
+        data_type: "TEXT"
+        vectorize: true
+        description: "Main document content for semantic search"
+      - name: "source_type"
+        data_type: "TEXT"
+        vectorize: false
+        description: "Source type: RCA, QA_DOC, TEST_CASE, etc."
+      - name: "source_id"
+        data_type: "TEXT"
+        vectorize: false
+        description: "Unique identifier from source system"
+      - name: "metadata"
+        data_type: "TEXT"
+        vectorize: false
+        description: "Additional JSON metadata"
+  
+  # Batch operation settings
+  batch:
+    size: 100
+    max_errors: 10
+    retry_attempts: 3
+    timeout_seconds: 300
+  
+  # Embedding provider configuration
+  embedding:
+    provider: "azure_openai"
+    model_key: "AZURE_4O"  # Options: AZURE_41, AZURE_4O

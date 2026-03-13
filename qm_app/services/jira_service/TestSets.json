@@ -1,0 +1,65 @@
+{
+    "Filter": {
+        "Release": "25.09",
+        "Stage": [
+            "Code Freeze",
+			"Release Validation",
+	   		"GA Build Validation",
+            "Post GA Validation"
+        ],
+        "Project": [
+            "BI-Engine CTC",
+            "BI-Framework CTC",
+            "BI-Library CTC",
+			"BI-Dashboards CTC",
+            "BI-Embedding CTC",
+            "BI-Integrations CTC",
+			"BI-Visualizations CTC"
+        ],
+        "Keywords": [
+            "Acceptance",
+            "acceptance",
+            "Performance",
+            "performance",
+            "Certification",
+            "certification",
+	    	"Platform",
+	    	"platform",
+            "Regression",
+            "regression",
+            "manual",
+            "Manual",
+            "E2E",
+            "Validation",
+            "validation",
+            "Compatibility",
+            "Certify",
+            "certify",
+            "Stability",
+            "stability",
+            "UB",
+            "Benchmark",
+            "Post GA",
+            "GA",
+            "compatibility",
+            "Security",
+            "Smoke",
+            "Internationalization",
+            "Release Validation",
+            "GA Validation",
+            "RC Validation",
+            "Sanity",
+            "sanity",
+            "Release validation",
+            "ABA",
+            "CUVP",
+            "CI",
+            "Pre-Submission",
+            "Post-Submission",
+            "Bi-Weekly"
+        ]
+    },
+    "Release": "25.09",
+    "Iteration Map": "I-33-2025"
+    
+}

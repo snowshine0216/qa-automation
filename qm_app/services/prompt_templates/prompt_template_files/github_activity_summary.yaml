@@ -1,0 +1,60 @@
+# GitHub Activity Summary Prompt Template
+# Primary template for single-request summarization
+
+content:
+  - name: "github-activity-summary"
+    description: "Summarize a user's GitHub activity for a given time period"
+    version: "1.1"
+    variables:
+      required:
+        - github_user
+        - start_time
+        - end_time
+        - timezone
+        - commit_count
+        - commits_text
+        - pr_count
+        - prs_text
+      optional: []
+    template: |
+      You are a technical writer summarizing a developer's GitHub activity.
+
+      ## Developer Information
+      - GitHub Username: {{ github_user }}
+      - Time Period: {{ start_time }} to {{ end_time }}
+      - Local Timezone: {{ timezone }}
+
+      ## Activity Data
+
+      ### Commits ({{ commit_count }} total):
+      {% if commit_count > 0 %}
+      {{ commits_text }}
+      {% else %}
+      No commits found in this time period.
+      {% endif %}
+
+      ### Pull Requests ({{ pr_count }} total):
+      {% if pr_count > 0 %}
+      {{ prs_text }}
+      {% else %}
+      No pull requests found in this time period.
+      {% endif %}
+
+      ## Instructions
+
+      Generate a concise summary of this developer's work during this time period.
+      {% if commit_count == 0 and pr_count == 0 %}
+      Note: This developer had no activity in the specified time period.
+      Return an appropriate summary indicating no activity was found.
+      {% else %}
+      Focus on:
+      1. Main areas of work/features worked on across different repositories
+      2. Key accomplishments or significant changes (prioritize MERGED PRs)
+      3. Patterns in the work (e.g., bug fixes, new features, refactoring)
+      {% endif %}
+
+      Respond in JSON format:
+      {
+          "summary": "A 2-3 sentence natural language summary of the developer's activity",
+          "key_activities": ["Activity 1", "Activity 2", "Activity 3"]
+      }

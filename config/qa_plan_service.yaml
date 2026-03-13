@@ -1,0 +1,167 @@
+# QA Plan Service Configuration
+# Configuration for the QA Plan Generation Service
+#
+# Design Reference: docs/0_OVERALL_DESIGN.md
+# Implementation: Stage 0.2 - Configuration Service
+
+qa_plan:
+  # ===========================================================================
+  # MCP Server Configurations (Stage 1.1)
+  # ===========================================================================
+  # Configuration for MCP (Model Context Protocol) servers that enable
+  # OpenAI Agents to communicate with Atlassian and GitHub services.
+  mcp_servers:
+    atlassian:
+      command: "uvx"
+      args:
+        - "mcp-atlassian"
+        - "--enabled-tools"
+        - "confluence_search,confluence_get_page,confluence_create_page,confluence_update_page,jira_get_issue,jira_search,jira_update_issue"
+      env_keys:
+        - "JIRA_URL"
+        - "JIRA_USERNAME"
+        - "JIRA_API_TOKEN"
+        - "CONFLUENCE_URL"
+        - "CONFLUENCE_USERNAME"
+        - "CONFLUENCE_API_TOKEN"
+
+    github:
+      command: "github-mcp-server"
+      args:
+        - "stdio"
+      env_keys:
+        - "GITHUB_PERSONAL_ACCESS_TOKEN"
+        - "GITHUB_TOOLSETS"
+
+  # ===========================================================================
+  # Agent Model Configuration (Stage 1.1)
+  # ===========================================================================
+  # LLM model IDs for each agent role in the QA plan pipeline.
+  agent_models:
+    guardrail: "gpt-4o-mini"
+    draft: "claude-sonnet-4.5"
+    eval: "gpt-5.2"
+    refactor: "gpt-5.2"
+    publish: "gpt-4o"
+
+  # Session management
+  # NOTE: Database connection is derived from Django's settings.py (reuses existing qanalyst database)
+  # See quality_management/settings.py -> DATABASES for the PostgreSQL configuration
+  session:
+    # Use Django's database settings for the async connection URL
+    # The database_url is constructed at runtime from Django settings:
+    # postgresql+asyncpg://{DB_USER}:{DB_PASSWORD}@{DB_HOST}:{DB_PORT}/{DB_NAME}
+    max_history_messages: 50
+    session_timeout_hours: 24
+
+  # Intent classification
+  intent:
+    model: "gpt-5.2"
+
+  # URL validation (SSRF prevention)
+  url_validation:
+    whitelist:
+      - "*.atlassian.net" # Confluence, Jira
+      - "github.com"
+      - "figma.com"
+      - "*.figma.com"
+      - "*.microstrategy.com"
+
+  # Input limits (memory protection)
+  input_limits:
+    # Maximum user input size in bytes (default: 100KB)
+    # Prevents memory spikes from massive log pastes
+    max_user_input_bytes: 102400 # 100 * 1024
+    # Maximum URLs to extract/validate per request
+    # Prevents excessive processing time
+    max_url_count: 50
+
+  content_gathering:
+    max_depth: 2
+    max_urls_per_batch: 20
+    max_total_urls: 100
+    fetch_timeout_seconds: 30
+    total_timeout_seconds: 300
+
+    concurrency:
+      jira: 5
+      github: 5
+      confluence: 5
+
+    link_discovery:
+      discover_prs_from_jira: true
+      discover_urls_from_confluence: true
+      high_signal_types:
+        - github_pr
+        - jira_url
+        - confluence_url
+
+    resilience:
+      retry_max_attempts: 3
+      circuit_breaker_fail_max: 5
+      circuit_breaker_reset_timeout: 30
+
+  # Design docs fetching (REST API configuration)
+  design_docs:
+    figma:
+      api_base_url: "https://api.figma.com/v1"
+      # FIGMA_ACCESS_TOKEN is loaded from .env via Django settings
+      # See quality_management/config.py -> QAPlanServiceSettings
+      # And quality_management/settings.py -> FIGMA_ACCESS_TOKEN
+      timeout_seconds: 30
+    confluence:
+      service_config_path: "config/confluence_config.yaml"
+
+  # Web research (Tavily)
+  # TAVILY_API_KEY is loaded from .env via Django settings
+  # See quality_management/config.py -> QAPlanServiceSettings
+  # And quality_management/settings.py -> TAVILY_API_KEY
+  research:
+    model: "gpt-4o"
+    max_queries: 5
+    max_results_per_query: 3
+
+  # QA plan synthesis
+  synthesis:
+    model: "claude-sonnet-4.5"
+    streaming_enabled: true
+
+  # Plan refactoring
+  refactor:
+    model: "gpt-5.2"
+    max_iterations: 3
+
+  # Artifact storage configuration
+  artifact_storage:
+    mode: "local" # Options: "local" | "rag"
+
+    # Local file storage (MVP)
+    local:
+      base_path: "output/qa_plans"
+
+    # RAG storage (future, not implemented in MVP)
+    rag:
+      embedding_service: "openai"
+      vector_store: "chroma"
+      collection_name: "qa_plan_artifacts"
+      embedding_model: "text-embedding-3-small"
+      chunk_size: 1000
+      chunk_overlap: 200
+      metadata_fields:
+        - session_id
+        - stage
+        - document_type
+        - timestamp
+        - user_id
+        - topic
+
+  # Output configuration
+  output:
+    default_format: "markdown"
+    save_local: true
+    publish_to_confluence: false
+
+  # QA Defects Service integration (future)
+  defect_integration:
+    enabled: false
+    orchestrator_config: "config/qa_defects_service.yaml"

@@ -1,0 +1,142 @@
+{% load aba_filters %}
+{% for item in processed_failures %}
+<tr data-test-name="{{ item.failure.test_name|escape }}" 
+    data-owner="{{ item.failure.fullname|default:'N/A'|escape }}" 
+    data-original-os="{{ item.current_os|escape }}" 
+    data-original-stats="{{ item.current_stats|escape }}"
+    data-group-id="{{ section_id }}-{{ item.failure.test_result_id }}"
+    data-os-stats-merge-key="{{ item.current_os|escape }}-{{ item.current_stats|escape }}">
+    {% if item.is_first_in_group %}
+    <td id="{{ section_id }}-{{ item.failure.test_result_id }}" style="word-break: break-word;" rowspan="{{ failure_group_length }}">
+        {{ item.failure.test_name }}
+    </td>
+    <td class="owner-cell" data-email="{{ item.failure.email|default:'No email available' }}" rowspan="{{ failure_group_length }}">
+        {{ item.failure.fullname|default:"N/A" }}
+    </td>
+    {% endif %}
+    
+    {# OS and Stats columns - always render to prevent missing columns #}
+    
+    {# Use safe fallback approach - always render OS/Stats columns with conditional attributes #}
+    {% if item.show_os_stats is defined and item.show_os_stats %}
+        {# Visible OS/Stats cells with rowspan for merged rows #}
+        <td class="os-cell" 
+            rowspan="{{ item.rowspan|default:1 }}" 
+            data-original-rowspan="{{ item.rowspan|default:1 }}"
+            data-os-value="{{ item.current_os|default:'N/A'|escape }}"
+            data-merge-group="{{ item.current_os|default:'N/A'|escape }}-{{ item.current_stats|default:'N/A'|escape }}"
+            data-cell-type="visible">
+            <a href="#" class="test-name-link" data-test-name="{{ item.failure.test_name }}" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/{{ item.failure.result_link|default:'' }}">{{ item.current_os|default:'N/A' }}</a>
+        </td>
+        <td class="stats-cell" 
+            rowspan="{{ item.rowspan|default:1 }}" 
+            data-original-rowspan="{{ item.rowspan|default:1 }}"
+            data-stats-value="{{ item.current_stats|default:'N/A'|escape }}"
+            data-merge-group="{{ item.current_os|default:'N/A'|escape }}-{{ item.current_stats|default:'N/A'|escape }}"
+            data-cell-type="visible">
+            {{ item.current_stats|default:'N/A' }}
+        </td>
+    {% else %}
+        {# Individual OS/Stats cells for each row (no rowspan) - always visible #}
+        <td class="os-cell-individual" 
+            data-os-value="{{ item.current_os|default:'N/A'|escape }}"
+            data-merge-group="{{ item.current_os|default:'N/A'|escape }}-{{ item.current_stats|default:'N/A'|escape }}"
+            data-cell-type="individual">
+            <a href="#" class="test-name-link" data-test-name="{{ item.failure.test_name }}" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/{{ item.failure.result_link|default:'' }}">{{ item.current_os|default:'N/A' }}</a>
+        </td>
+        <td class="stats-cell-individual" 
+            data-stats-value="{{ item.current_stats|default:'N/A'|escape }}"
+            data-merge-group="{{ item.current_os|default:'N/A'|escape }}-{{ item.current_stats|default:'N/A'|escape }}"
+            data-cell-type="individual">
+            {{ item.current_stats|default:'N/A' }}
+        </td>
+    {% endif %}
+    
+    <td class="expandable-cell">
+        {% with scenario_text=item.failure.scenario|format_scenario %}
+        {% if scenario_text and scenario_text|length > 40 %}
+        <div class="cell-content">{{ scenario_text|truncatechars:40 }}</div>
+        <button class="expand-btn" data-type="scenario" data-content="{{ item.failure.scenario | format_scenario_for_modal }}">Show More</button>
+        {% else %}
+        <div class="cell-content">{{ scenario_text }}</div>
+        {% endif %}
+        {% endwith %}
+    </td>
+    
+    <td>
+        <div class="failure-type-cell">
+            <div class="failure-type-name">
+                {{ item.failure.failure_type | get_failure_type_name }}
+            </div>
+            {% with failure=item.failure %}
+                {% with show_similarity=failure|should_show_similarity %}
+                {% if show_similarity %}
+                <div class="similarity-percentage">
+                    Similarity: {{ failure|get_similarity_value }}
+                </div>
+                {% endif %}
+                {% endwith %}
+                {% if failure.failure_type == 2 or failure.failure_type == 3 %}
+                    {% if failure.chroma_entries and failure.chroma_log %}
+                    <button class="details-btn log-comparison-btn" 
+                            data-type="log-comparison" 
+                            data-actual-log="{{ failure.chroma_entries | escape }}"
+                            data-compared-log="{{ failure.chroma_log | escape }}"
+                            data-title="Log Comparison">
+                        Details
+                    </button>
+                    {% elif failure.action %}
+                    <button class="details-btn log-comparison-btn" 
+                            data-type="action-only" 
+                            data-action="{{ failure.action | escape }}"
+                            data-title="Action Details">
+                        Details
+                    </button>
+                    {% endif %}
+                {% endif %}
+            {% endwith %}
+        </div>
+    </td>
+    
+    <td>
+        {% if item.failure.note_id %}
+        {% if '-' in item.failure.note_id %}
+        <a href="https://strategyagile.atlassian.net/browse/{{ item.failure.note_id }}" target="_blank" class="note-id-link" data-note-id="{{ item.failure.note_id }}">{{ item.failure.note_id }}</a>:{{ item.failure.note_title|default:"Need Manual Check" }}
+        {% else %}
+        <a href="https://rally1.rallydev.com/#/search/?keywords={{ item.failure.note_id }}" target="_blank" class="note-id-link" data-note-id="{{ item.failure.note_id }}">{{ item.failure.note_id }}</a>:{{ item.failure.note_title|default:"Need Manual Check" }}
+        {% endif %}
+        {% if item.failure.note_title %}
+        <br><button class="expand-btn" data-type="note" data-note-id="{{ item.failure.note_id }}" data-note-title="{{ item.failure.note_title }}" data-reason="{{ item.failure.lu_reason|default:'N/A' }}" data-source="{{ item.failure.note_source|default:'N/A' }}">Details</button>
+        {% endif %}
+        {% else %}
+        {% with full_log=item.failure.chroma_entries|default:"" location=item.failure.action|default:"N/A" %}
+        {% if full_log and full_log != "N/A" and full_log|length > 100 %}
+        Failure Location: <strong>{{ location }}</strong> with log: 
+        <span class="truncated-content">{{ full_log|truncatechars:50 }}</span>
+        <button class="details-btn" data-type="log" data-content="{{ full_log }}" data-title="Full Log for {{ location }}">Details</button>
+        {% elif full_log and full_log != "N/A" %}
+        Failure Location: <strong>{{ location }}</strong> with log: <strong>{{ full_log }}</strong>
+        {% else %}
+        Failure Location: <strong>{{ location }}</strong>
+        {% endif %}
+        {% endwith %}
+        {% endif %}
+    </td>
+    
+    <td>
+        {% if item.failure.lu_category_id == 1 %}Product Defect
+        {% elif item.failure.lu_category_id == 2 %}Automation Defect
+        {% elif item.failure.lu_category_id == 3 %}Others
+        {% elif item.failure.lu_category_id == 4 %}Need Manual Check
+        {% else %}Need Manual Check{% endif %}
+    </td>
+    
+    <td>
+        {% if item.failure.note_result_link %}
+        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/{{ item.failure.note_result_link }}" target="_blank" class="build-link">{{ item.failure.note_build_number|default:"N/A" }}</a>
+        {% else %}
+        {{ item.failure.note_build_number|default:"N/A" }}
+        {% endif %}
+    </td>
+</tr>
+{% endfor %} 

@@ -1,0 +1,63 @@
+default: litellm-azure
+
+litellm:
+  provider: openrouter
+  base_url: https://openrouter.ai/api/v1
+  api_key_setting: OPENROUTER_API_KEY
+  default_model: meta-llama/llama-3.3-70b-instruct
+  include_usage: true
+  temperature: 0.0
+  models:
+    - draft: anthropic/claude-sonnet-4.5
+    - guardrail: meta-llama/llama-3.3-70b-instruct
+    - evaluation: openai/gpt-5.2
+    - refactor: openai/gpt-5.2
+    - publish: openai/gpt-4o
+litellm-azure:
+  - name: 4o
+    provider: azure
+    base_url: AZURE_4O_BASE_URL
+    api_key_setting: AZURE_4O_OPENAI_KEY
+    api_version: AZURE_4O_API_VERSION
+    default_model: gpt-4o
+    include_usage: true
+    temperature: 0.0
+  - name: "5.1"
+    provider: azure
+    base_url: AZURE_51_BASE_URL
+    api_key_setting: AZURE_51_OPENAI_KEY
+    api_version: AZURE_51_API_VERSION
+    default_model: gpt-5.1
+    include_usage: true
+    temperature: 0.0
+  - name: "4.1"
+    provider: azure
+    base_url: AZURE_41_BASE_URL
+    api_key_setting: AZURE_41_OPENAI_KEY
+    api_version: AZURE_41_API_VERSION
+    default_model: gpt-4.1
+    include_usage: true
+    temperature: 0.0
+  - name: small-embedding
+    provider: azure
+    base_url: AZURE_4O_BASE_URL
+    api_key_setting: AZURE_4O_OPENAI_KEY
+    api_version: AZURE_4O_API_VERSION
+    default_model: text-embedding-3-small
+    include_usage: true
+    temperature: 0.0
+  - name: large-embedding
+    provider: azure
+    base_url: AZURE_41_BASE_URL
+    api_key_setting: AZURE_41_OPENAI_KEY
+    api_version: AZURE_41_API_VERSION
+    default_model: sw-prod-text-embedding-3-large
+    include_usage: true
+    temperature: 0.0
+
+openai:
+  base_url: OPENAI_BASE_URL
+  api_key_setting: OPENAI_API_KEY
+  default_model: gpt-4o-mini
+  temperature: 0.0
+  override_default_setup: true

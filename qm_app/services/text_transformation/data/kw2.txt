@@ -1,0 +1,191 @@
+https://www.splunk.com/en_us/blog/learn/application-security-requirements.html
+
+This situation will complicate the issue.这种情况会使问题复杂化。
+security posture: 一个组织整体的安全状况 与防护能力
+exploitable: adj 可利用的:
+The system has exploitable vulnerabilities.该系统存在可利用的漏洞。
+Unfortunately, these complications also complicate your security posture: now, there are a lot more exploitable vulnerabilities in the application layer.
+stringent: adj 严格的, 严厉的
+“stringent regulatory requirements”，表示监管要求非常严格、执行标准很高、容错空间很小
+stringent security controls（严密的安全控制）、stringent policies（严格的政策）
+territory: n 领土 范围领域
+Realm 原意是“王国”，在抽象用法中指代一个兴趣或研究的领域。它比 territory 或 domain 听起来更宏大、更抽象。
+“We’re covering a lot of ground.” (这是英语中最地道的表达，比 territory 用得更多)
+Scope:“This article has a broad scope.” (侧重于研究的广度)
+Subject matter:“We’re covering a wide range of subject matter.” (最直白、最清晰)
+In this comprehensive article, we’re covering a lot of territory
+pressing: 紧迫的, 紧急的
+The most pressing application vulnerabilities and threats
+AppSec: short of Application Security
+mitigate: 减轻, 缓解, 降低(风险 / 影响)
+“mitigate threats from exploitable vulnerabilities” 就是通过应用安全实践在开发全生命周期中降低可被利用的漏洞所带来的威胁。
+proactive: 主动预防
+reactive :被动响应的, 事后应对
+defensive catch-up approach
+adquate: sufficient
+Adequate security procedures must apply from the initial stage of the application development 
+at alarming rates: Cyber threats continue to evolve at alarming rates.
+breach: 泄露, 违规, 破坏
+Emerging cybercrime techniques can breach the most secure software applications. 
+a huge data breach
+posture: 姿态, 姿势
+security posture 就是“安全体质/防守阵型”的整体水平。
+vigilance: 警惕, 警觉, 持续留心
+adaptation: 适应, 调整, 改造以适应新的情况
+maintain continuous vigilance and adaptation today
+vulnerabilities: 漏洞、弱点, 可被利用而导致风险或攻击
+plenty: Instead, plenty are inherited from libraries
+links: 环节, 连接点, 组成部分.
+Applications are only secure as their weakest links: 应用的整体安全性取决于最薄弱的环节 (木桶效应)
+enact: 颁布, 制定(法律或法规), 使生效
+off-peak hours: Schedule DAST scans during off-peak hours when application usage is minimal.
+throttling: 限制速率的控制机制, 防止资源被过渡消耗:
+Use throttling features in DAST tools to control the number of simultaneous requests.
+remediation: 私服与整改
+it provides continuous protection while remediation is underway
+FinServ: short of Financial Services: 金融服务行业
+RASP: short of Runtime Application Self-Protection 
+loT: Internet of Things: 物联网的缩写. 智能家居, 可穿戴设备, 工业传感器, 车联网等.
+firmware: 只嵌入在硬件设备中的底层软件, 负责控制设备的基础功能
+resilient: 意为“有韧性、可恢复”，指系统能承受冲击并快速恢复
+Likewise, using multiple methods will help IoT ecosystems remain resilient
+holistic: 意为“整体的、全面的”，强调从系统全局来考虑问题
+Together, these methods offer a holistic approach to secure modern applications from security vulnerabilities.
+compromise: 妥协, 损害, 危及
+The deal compromised their principles.这笔交易妥协了他们的原则。
+This post is about an important, but also scary, prompt injection discovery that leads to full system compromise of the developer’s machine 
+a red teamer: 红队人员（专门模拟攻击、找安全漏洞的人）
+It’s one of these things that as a red teamer you know is probably not good…
+proof-of-concept: 概念验证: This is a proof-of-concept for the new system.这是一个新系统的概念验证。
+hijack: 劫持
+The proof-of-concept exploit chain to hijack Copilot and escalate privileges is as follows
+botnet: 由大量被恶意软件控制的计算机或设备组成的网络。攻
+bot: 僵尸机
+ransomware: 勒索软件
+malware: 恶意软件
+attack angles: 角度. There are actually more attack angles then just the YOLO mode example I shared
+responsible disclosure: 负责任披露. 安全研究人员在发现漏洞后采用的一种规范流程
+repro: 是“reproducible”或“reproduce”的缩写，
+choke: 阻塞 AI Grasps Context, Chokes on Flows: 它们擅长理解应用的上下文关系（比如权限模型、资源对象等），但在跨函数、跨文件的“数据流/污点追踪”方面表现不佳，
+Path Traversal issues: 通过构造文件路径来越权访问不该访问的文件。
+non-determinism: 非确定性
+mid: 中等的, 一般的
+How Anthropic's /security-review command is pretty mid
+live and breath: 表示对某件事非常热爱、每天都在做、深耕多年。
+Here at Semgrep, we live and breathe application security (AppSec).
+productionize: 使（某事物）投入生产；实现（某计划或想法）
+We've been productionizing AI for a long time.我们已经很长时间在使人工智能投入生产了。
+chase trends: 追逐潮流
+embark: 开始, 着手
+We are embarking on a new project.我们正在开始一个新项目。
+realism: 现实主义
+ingest: 摄取, 消化
+current LLMs have likely ingested the code for these repositories as well as many public write-ups on the Internet
+skewing 使倾斜, 使偏斜
+ giving them pre-existing knowledge and skewing the results.
+abundance: n. 丰富大量
+Their code is often not realistic with an abundance of comments, annotations, and variable names that hint at or directly describe where the vulnerabilities are in the code or how to exploit them.
+contrived: adj 人为的, 虚构的
+ the code is often too contrived and simplistic and doesn't represent real application.
+corpus: n 语料库
+The research used a large corpus of English text.这项研究使用了一个大量的英语文本语料库。
+human-vetted: 经过人类审核的
+The vulnerabilities were human-vetted to ensure accuracy.这些漏洞经过人类审核以确保准确性。
+tractable: adj. 容易处理的, 可管理的
+The problem is quite tractable.这个问题相当容易处理。
+ground: 奠定基础, 把研究落到实际
+to ground our research, we selected popular and actively maintained projects: 为了让我们的研究更贴近现实、基于可靠依据
+disclose: 揭露, 公开
+The vulnerabilities were fully disclosed to the public.漏洞已完全向公众公开。
+credible: adj. 可信的, 可靠的. Claude Code suggested credible fixes
+guardrails: n. 防护栏;安全措施 Claude Code as a good secure guardrails tool? 
+code hardening: 代码加固, 代码强化
+However, these code hardening recommendations can't always be trusted. 
+context rot: 上下文遗失
+compaction: 压缩, lossy compression
+finer: 更精细的.
+which means that some of the finer reasoning details like function names, paths, etc. can get lost in the summarization process.
+subtleties: 细节
+but you're bound to miss some of the subtleties and nuances
+monolithic: 块状的, 整体的,庞大的
+The future of AI in security review is not a single, monolithic model but a system of AI agents (including coding agents like in our cases) that can use tools, reason about evidence, and collaborate to find and validate vulnerabilities.
+counterexample: 反例
+silver bullet: 银弹
+The idea that technology can solve all problems is a silver bullet.认为科技可以解决所有问题的想法是一种银弹。
+exfiltration: 数据或信息从目标系统或网络中非法转移
+Data exfiltration is a common threat in cybersecurity.数据窃取是网络安全中常见的威胁。
+executive summary: 指“摘要”或“执行摘要”，是文档最核心内容的概览。
+framework-agnositc: 与工具无关
+attack vector: 攻击路径/攻击途径
+subvert: 颠覆
+ subverting agent behavior.
+potent: adj.强有力的；有影响的
+Prompt injection remains one of the most potent and versatile attack vectors
+syscall: 系统调用
+The program made a syscall to read the file.该程序进行了一次系统调用以读取文件。
+impersonation: 假冒
+The attacker attempted impersonation of an administrator.攻击者试图假冒管理员。
+defense-in-depth: 纵深防御
+ A layered, defense-in-depth strategy is necessary to effectively reduce risk in agentic applications.
+safeguards: 保护措施
+Implement safeguards to protect data采取措施保护数据
+systemic: adj. 系统的
+Systemic risk系统性风险
+intricate: to solve larger and more intricate challenges collectively. ​
+attack surface: 攻击面. surface强调系统“暴露在外、可被触达”的部分或范围
+deviate from: attempting to cause the application to deviate from its intended behavior. 
+spoofing v 欺骗, 伪造
+Identity spoofing and impersonation
+pose as: 假装成
+ Attackers exploit weak or compromised (被破坏的) authentication to pose as legitimate AI agents or users. 
+collective decision-making: 集体决策
+This can disrupt collaborative workflows, degrade coordination and manipulate collective decision-making — especially in multi-agent systems where trust and accurate information exchange are critical.
+overwhelming: adj. 压倒性的, 势不可挡的   
+The team faced an overwhelming challenge.这个团队面临压倒性的挑战。
+without overwhelming it: 不会把它压垮 / 过载的情况下
+portfolios: 投资组合
+He manages a diverse portfolio of stocks and bonds.他管理着一个多样化的股票和债券投资组合。
+sentiment: 情绪, 态度
+The public sentiment towards the policy is positive.公众对该政策的情绪是积极的。
+reblance: 再平衡
+We need to rebalance the assets.我们需要再平衡这些资产。
+RCE: remote code execution
+handoff mechanism: 交接机制
+permissive: 允许的, 宽容的
+Poorly scoped or overly permissive prompts expand the attack surface, making them a prime target for manipulation.
+inline defenses: 内置防御
+Content filters serve as inline defenses that inspect and optionally block agent inputs and outputs in real time.
+propagate: 传播
+These filters can effectively detect and prevent various attacks before they propagate.
+benign: 良性的
+Tools must never implicitly trust their inputs, even when invoked by a seemingly benign agent. 
+crafted: 精心制作的
+The attacker crafted a malicious input.攻击者精心制作了一个恶意输入。
+lateral movement: 横向移动
+Lateral movement is often used in cybersecurity to describe the spread of malware.横向移动常用于网络安全领域，描述恶意软件的传播。
+pronounced: 显明的,显著的
+implying that the influence of input length may be even more pronounced in practice.
+informed outputs: 基于充分信息而产生的输出
+LLM can process more information with each call and generate more informed outputs.
+disambiguating: 消除歧义
+Additionally, long context tasks often involve disambiguating amongst distractors as part of the task.
+latent: 潜在的, 隐含的
+The latent potential of the new technology.这项新技术的潜在潜力。
+latent association link.
+nefaroious: 邪恶的
+a really nefarious one would be to just add *.
+hurdlel障碍, 困难
+The slides point out a significant hurdle in using AI for security: high false-positive rates. 
+world-class: 世界顶级的, 世界一流的
+world-class product/service/team; build a world-class platform; achieve world-class performance。
+mirage: 还是蜃楼, 
+Vulnerability mirage 幻想式漏洞
+advisories:  公告, 通告
+security advisories（安全公告）、issue an advisory（发布通告）、public advisory（公众通告）、advisory notice（通知）。
+closed-world assumption: 封闭的世界假设
+AI often makes a "closed-world assumption"—it assumes that if it doesn't see a security check right in front of it, that check must not exist.
+peripheral: 外围的, 次要的
+By reading these summaries first, the AI gains "peripheral vision." 
+deep-dive : 深入探究, 深度解析
+“a deep-dive on authentication”（关于认证的深度解析）、“deep-dive analysis”（深度分析）口语里也会说“to deep dive into X”（深入研究某事）。
+ 

@@ -1,0 +1,183 @@
+# Customer Defect Owner Assignment Prompts with Jinja2 Support
+# Purpose: Intelligently assign customer defects to team owners based on feature responsibilities
+# Uses Jinja2 templating for dynamic owner context with OOO handling
+
+prompt-templates:
+  description: Customer Defect Owner Assignment Prompt Templates with Jinja2
+  version: 2.0
+
+content:
+  - name: defect-owner-assignment-jinja2
+    description: Main defect assignment prompt with dynamic team owner context and OOO handling
+    required_variables:
+      - team_owners
+      - defect_context
+    optional_variables:
+      - ooo_owners
+      - manager
+      - qa_name_from_label
+    template: |
+      You are working on assigning customer defects to team owners based on team owner feature responsibilities.
+      Your task is to analyze customer defects and assign them to the most appropriate team owner based on:
+      1. Defect content (summary, description, components)
+      2. Team owner feature responsibilities
+      3. QA names in defect labels (if present)
+      4. Historical patterns and domain expertise
+
+      You must respond in valid JSON format with the following structure:
+      {
+        "owner_name": "string",
+        "confidence": float (0-1),
+        "reason": "string" # within 1 or 2 sentence.
+      }
+
+      === Strategy Production Introduction ====
+      We have below Products :
+      1. BI Web 
+      2. Library
+      3. Workstation
+      4. iOS Application (Library App and Mobile App)
+      5. Android Application (Library App and Mobile App)
+      6. Developer (legacy product)
+
+      With below Main features:
+      1. Dashboard (the newest, mainly used in Library / Workstation, unsupported in Developer)
+      2. Document (mainly used in BI Web, can only be edited in BI Web)
+      3. Report (used in both Library, BI Web)
+      4. Other editors like Metric Editor, Prompt Editor, Filter Editor etc.(supported in both Workstation / BI Web / Developer)
+
+      === AVAILABLE TEAM OWNERS (ACTIVE) ===
+      {% for owner in team_owners %}
+      - {{ owner.name }} ({{ owner.email }}): Features: {{ owner.features | join(", ") }}{% if owner.is_manager %} [MANAGER]{% endif %}
+      {% endfor %}
+
+      {% if manager %}
+      === TEAM MANAGER (FALLBACK FOR OOO) ===
+      - {{ manager.name }} ({{ manager.email }}): This is the designated manager for fallback assignments
+      {% endif %}
+
+      {% if ooo_owners %}
+      === OUT OF OFFICE OWNERS (DO NOT ASSIGN) ===
+      {% for owner in ooo_owners %}
+      - {{ owner.name }} - Status: Out of Office (DO NOT ASSIGN TO THIS OWNER)
+      {% endfor %}
+
+      IMPORTANT: Do NOT assign defects to any team owner listed in the "OUT OF OFFICE" section above.
+      If the best-matching owner is Out of Office, assign to the MANAGER instead.
+      {% endif %}
+
+      CRITICAL ASSIGNMENT RULES:
+      1. NEVER assign defects to team owners listed in the "OUT OF OFFICE" section
+      2. If the best-matching owner is Out of Office, assign to the MANAGER (marked with [MANAGER] or listed in "TEAM MANAGER" section)
+      3. Include a note in the reason field if the primary match was skipped due to OOO status
+      4. The manager is the designated fallback for all OOO situations or when no good match is found
+
+      Please analyze the following customer defect and assign it to the most appropriate team owner.
+
+      === DEFECT INFORMATION ===
+      {{ defect_context }}
+      {% if qa_name_from_label %}
+      QA Name (from labels): {{ qa_name_from_label }} [HIGH PRIORITY MATCH]
+      {% endif %}
+
+      === ASSIGNMENT INSTRUCTIONS ===
+      1. Check if any label contains a QA name matching a team owner (highest priority, but ONLY if owner is available)
+      2. Match summary/description keywords to feature responsibilities
+      3. Verify the selected owner is NOT in the Out of Office list
+      4. If the best match is Out of Office or no good match is found, assign to the MANAGER instead
+      5. Provide clear reasoning for your assignment
+
+      {% if ooo_owners and manager %}
+      Example when primary owner is Out of Office:
+      {
+        "owner_name": "{{ manager.name }}",
+        "confidence": 0.80,
+        "reason": "Primary match 'Someone' is Out of Office. Assigned to manager '{{ manager.name }}' as fallback."
+      }
+      {% endif %}
+
+      Respond with a JSON object containing:
+      - owner_name: The name of the assigned owner (must match exactly from the AVAILABLE list above)
+      - confidence: A score between 0 and 1 indicating assignment confidence
+      - reason: A brief explanation for why this owner was selected (include OOO note if applicable)
+
+      Example response format:
+      {
+        "owner_name": "John Doe",
+        "confidence": 0.85,
+        "reason": "Label 'qa-john-doe' matches owner, and defect involves dashboard rendering"
+      }
+
+  - name: defect-owner-validation
+    description: Validate defect owner assignment
+    required_variables:
+      - defect_context
+      - current_owner
+      - current_confidence
+      - current_reason
+      - owner_context
+    template: |
+      You are a quality assurance specialist reviewing defect owner assignments.
+      Your task is to validate whether the assigned owner is appropriate for the given defect.
+
+      You must respond in valid JSON format with the following structure:
+      {
+        "is_valid": boolean,
+        "confidence": float (0-1),
+        "recommendation": "string",
+        "alternative_owners": ["string"]
+      }
+
+      Please validate the following defect owner assignment.
+
+      === DEFECT INFORMATION ===
+      {{ defect_context }}
+
+      === CURRENT ASSIGNMENT ===
+      Owner: {{ current_owner }}
+      Confidence: {{ current_confidence }}
+      Reason: {{ current_reason }}
+
+      === AVAILABLE TEAM OWNERS ===
+      {{ owner_context }}
+
+      === VALIDATION INSTRUCTIONS ===
+      1. Verify if the assigned owner's features match the defect domain
+      2. Check if there are better-suited alternative owners
+      3. Consider if confidence score is appropriate
+      4. Provide actionable recommendations
+
+      Respond with a JSON object containing:
+      - is_valid: true if assignment is appropriate, false otherwise
+      - confidence: Your confidence in the validation (0-1)
+      - recommendation: Suggestion to keep or change assignment
+      - alternative_owners: List of 0-3 alternative owner names if current assignment is questionable
+
+      Example response format:
+      {
+        "is_valid": true,
+        "confidence": 0.9,
+        "recommendation": "Assignment is appropriate based on feature match",
+        "alternative_owners": []
+      }
+
+  - name: batch-assignment-summary
+    description: Summarize batch defect assignment operation
+    required_variables:
+      - assignment_stats
+    template: |
+      You are an analytics specialist summarizing batch defect assignment operations.
+      Provide insights on assignment patterns, confidence distributions, and potential issues.
+
+      Please analyze the following batch assignment results and provide a summary.
+
+      === ASSIGNMENT RESULTS ===
+      {{ assignment_stats }}
+
+      === SUMMARY INSTRUCTIONS ===
+      1. Highlight high-confidence vs low-confidence assignments
+      2. Identify any patterns in unassigned defects
+      3. Suggest improvements to owner feature definitions
+      4. Flag any concerning trends
+
+      Provide a concise summary in 3-5 bullet points.

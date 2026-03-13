@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Tanzu Auto-Renewal | Strategy{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'tanzu_renewal/css/tanzu-renewal.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Page Header -->
+    <div class="tanzu-page-header d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">
+            <i class="fas fa-sync-alt me-2 text-primary"></i>
+            Tanzu Auto-Renewal
+        </h1>
+    </div>
+    
+    <!-- Registration Form -->
+    {% include 'tanzu_renewal/components/registration_form.html' %}
+    
+    <!-- Registrations Table -->
+    {% include 'tanzu_renewal/components/registrations_table.html' %}
+    
+    <!-- History Modal -->
+    {% include 'tanzu_renewal/components/history_modal.html' %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script type="module" src="{% static 'tanzu_renewal/js/main.js' %}"></script>
+{% endblock %}

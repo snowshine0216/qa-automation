@@ -1,0 +1,66 @@
+# Customer Defect Automation Configuration
+# This configuration file controls the behavior of the customer defect
+# processing automation system.
+
+# Project Configuration
+# List of Jira project keys to monitor for customer defects
+project_keys:
+  - "BI-Framework CTC"
+  - "BI-Engine CTC"
+  - "BI-Modeling Editors CTC"
+  - "BI-Dashboards CTC"
+  - "BI-Visualizations CTC"
+  - "BI-Integrations CTC"
+
+# Release Configuration
+# Release values that identify different defect categories
+unscheduled_releases:
+  - "Unscheduled"
+  - "EMPTY"
+
+urgent_research_release: "Urgent Research"
+
+future_release_versions:
+  - "26 H1"
+  - "26 H2"
+
+# Date Thresholds
+# Number of days without updates to flag "stale" Urgent Research defects
+urgent_research_no_update_days: 14
+
+# Fixed start date for RCA tracking (YYYY-MM-DD format)
+rca_tracking_start_date: "2025-01-01"
+
+# How many months back to check for resolved defects requiring RCA
+rca_lookback_months: 3
+
+# Timezone for date calculations (UTC)
+timezone: "Asia/Shanghai"
+
+# Field Configuration
+# Jira custom field names and IDs
+affected_customers_field: "affected customers[paragraph]"
+latest_status_field: "Latest Status[Paragraph]"
+release_field: "Release[Version Picker (single version)]"
+created_field_id: "cf[10422]"
+updated_field: "updated"
+
+# Processing Rules
+# Number of issues to process in a single batch
+batch_size: 50
+
+# Maximum number of concurrent operations
+max_concurrent: 10
+
+# Cache Configuration
+# Enable/disable Redis caching
+enable_cache: true
+
+# Cache TTL for Jira search results (1 min = 60 seconds)
+search_cache_ttl: 60
+
+# Cache TTL for LLM assignment results (1 hour = 3600 seconds)
+assignment_cache_ttl: 3600
+
+# Cache TTL for team owner context (24 hours = 86400 seconds)
+owner_context_cache_ttl: 86400

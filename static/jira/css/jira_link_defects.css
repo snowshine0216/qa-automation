@@ -1,0 +1,295 @@
+/* Jira Link Defects Styles */
+
+/* Link Defects Form */
+.link-defects-form {
+    background: #f8f9fa;
+    padding: 2rem;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+}
+
+.link-defects-form .form-label {
+    font-weight: 600;
+    color: #495057;
+}
+
+.link-defects-form .form-control:focus {
+    border-color: #0066cc;
+    box-shadow: 0 0 5px rgba(0, 102, 204, 0.3);
+}
+
+/* Confirmation Modal Styles */
+#confirmationModal .modal-dialog {
+    max-width: 900px;
+}
+
+#confirmationModal .card {
+    border: 1px solid #dee2e6;
+    height: 100%;
+}
+
+#confirmationModal .card-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #dee2e6;
+    font-weight: 600;
+}
+
+#confirmationModal .badge {
+    font-size: 0.8rem;
+}
+
+#confirmationModal .text-muted {
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+#confirmationModal .alert-info {
+    border-left: 4px solid #0dcaf0;
+    background-color: #d1ecf1;
+}
+
+#confirmationModal .modal-footer {
+    border-top: 1px solid #dee2e6;
+    background-color: #f8f9fa;
+}
+
+/* Progress Section */
+.progress-section {
+    background: #f8f9fa;
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+}
+
+.progress-section .progress {
+    height: 8px;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+}
+
+.progress-section .progress-bar {
+    transition: width 0.3s ease;
+}
+
+.progress-section .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.progress-section .stat-card {
+    text-align: center;
+    padding: 1rem;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #dee2e6;
+}
+
+.progress-section .stat-number {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #495057;
+}
+
+.progress-section .stat-label {
+    font-size: 0.875rem;
+    color: #6c757d;
+    margin-top: 0.5rem;
+}
+
+/* Console Styles */
+/* Base styles are defined in components.css */
+/* Feature-specific overrides */
+.console-output {
+    height: 300px; /* Custom height for Jira link defects */
+    border-radius: 8px; /* Rounded corners */
+    border: 1px solid #dee2e6;
+}
+
+/* Recent Operations */
+.recent-operations {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    border: 1px solid #dee2e6;
+    margin-bottom: 1.5rem;
+}
+
+.recent-operations h5 {
+    margin-bottom: 1rem;
+    color: #495057;
+}
+
+.operation-item {
+    padding: 0.75rem;
+    margin-bottom: 0.75rem;
+    background: #f8f9fa;
+    border-radius: 8px;
+    border: 1px solid #e9ecef;
+    transition: box-shadow 0.2s ease;
+}
+
+.operation-item:hover {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.operation-item:last-child {
+    margin-bottom: 0;
+}
+
+.operation-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.operation-main {
+    flex: 1;
+}
+
+.operation-keys {
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 0.5rem;
+}
+
+.operation-stats {
+    margin-bottom: 0.5rem;
+}
+
+.operation-stats .badge {
+    margin-right: 0.5rem;
+    font-size: 0.75rem;
+}
+
+.operation-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.operation-details {
+    margin-top: 0.5rem;
+}
+
+.keys-list {
+    max-height: 100px;
+    overflow-y: auto;
+}
+
+.keys-list .badge {
+    font-size: 0.7rem;
+}
+
+.operation-time {
+    font-size: 0.875rem;
+    color: #6c757d;
+}
+
+.operation-status {
+    font-size: 0.75rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 12px;
+}
+
+.operation-status.running {
+    background: #d1ecf1;
+    color: #0c5460;
+}
+
+.operation-status.completed {
+    background: #d4edda;
+    color: #155724;
+}
+
+.operation-status.failed {
+    background: #f8d7da;
+    color: #721c24;
+}
+
+/* Help & Tips Section */
+.help-tips {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 10px;
+    border: 1px solid #dee2e6;
+}
+
+.help-tips h5 {
+    margin-bottom: 1rem;
+    color: #495057;
+}
+
+.help-tips ul {
+    margin-bottom: 1rem;
+}
+
+.help-tips li {
+    margin-bottom: 0.5rem;
+    color: #6c757d;
+}
+
+.jql-code {
+    background: #f8f9fa;
+    padding: 0.75rem;
+    border-radius: 6px;
+    border: 1px solid #e9ecef;
+    font-family: 'Monaco', 'Courier New', monospace;
+    font-size: 0.875rem;
+    color: #495057;
+    overflow-x: auto;
+}
+
+/* Button States */
+.btn.loading {
+    position: relative;
+    pointer-events: none;
+    opacity: 0.8;
+}
+
+.btn.loading .fa-spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .link-defects-form {
+        padding: 1rem;
+    }
+    
+    .console-output {
+        height: 200px;
+        font-size: 11px;
+    }
+    
+    #confirmationModal .modal-dialog {
+        max-width: 95%;
+        margin: 1rem auto;
+    }
+    
+    .progress-section .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .operation-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+}
+
+/* Utility Classes */
+.fade-in {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}

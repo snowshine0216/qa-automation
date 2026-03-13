@@ -1,0 +1,151 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load webpack_assets %}
+
+{% block title %}AWS Operations{% endblock %}
+
+{% block extra_css %}
+{% webpack_css 'aws_ui/styles' %}
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <!-- Main Content -->
+        <div class="col-md-8">
+            <div class="header-section">
+                <h1 class="aws-main-title mb-0 text-primary">
+                    <i class="fas fa-cloud"></i> AWS Environment Management
+                </h1>
+                <p class="lead text-muted">
+                    Update hosts, library server, and collaboration server with real-time monitoring
+                </p>
+            </div>
+
+            <!-- Environment Connection Form -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="aws-section-title mb-0 text-primary">
+                        <i class="fas fa-plug"></i> Environment Connection
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="envId" class="form-label">Environment ID</label>
+                                <input type="text" class="form-control" id="envId" placeholder="e.g., 12345">
+                            </div>
+                            <div class="mb-3">
+                                <label for="username" class="form-label">Username</label>
+                                <input type="text" class="form-control" id="username" value="mstr">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <input type="text" class="form-control" id="password" value="dZ3kV2aOTfVi">
+                            </div>
+                            <div class="mb-3">
+                                <label for="restApiKey" class="form-label">REST API Key (Optional)</label>
+                                <input type="password" class="form-control" id="restApiKey" placeholder="Leave blank for default">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AWS Operations Panel -->
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="aws-section-title mb-0 text-primary">
+                        <i class="fas fa-cogs"></i> AWS Operations
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <!-- Host Configuration -->
+                        <div class="col-md-12 mb-4">
+                            <h6 class="aws-subsection-title">
+                                <i class="fas fa-network-wired"></i> Host Configuration
+                            </h6>
+                            <div class="d-grid">
+                                <button class="btn btn-primary operation-btn" id="updateHostsBtn" data-operation="hosts">
+                                    <i class="fas fa-network-wired"></i> Update Hosts File
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Library Server Upgrades -->
+                        <div class="col-md-6">
+                            <h6 class="aws-subsection-title">
+                                <i class="fas fa-arrow-up"></i> Library Server Upgrade
+                            </h6>
+
+                            <!-- Library Branch Upgrade -->
+                            <div class="mb-3">
+                                <label class="form-label">Upgrade Library from Branch</label>
+                                <div class="input-group mb-2">
+                                    <input type="text" class="form-control" id="libraryBranch" value="m2021" placeholder="Branch name">
+                                    <button class="btn btn-success" id="libraryBranchBtn">
+                                        <i class="fas fa-code-branch"></i> Upgrade Library
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Library URL Upgrade -->
+                            <div class="mb-3">
+                                <label class="form-label">Upgrade Library from URL</label>
+                                <div class="input-group mb-2">
+                                    <input type="url" class="form-control" id="libraryUrl" placeholder="Library download URL">
+                                    <button class="btn btn-success" id="libraryUrlBtn">
+                                        <i class="fas fa-link"></i> Upgrade Library
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Collaboration Server Upgrades -->
+                        <div class="col-md-6">
+                            <h6 class="aws-subsection-title">
+                                <i class="fas fa-arrow-up"></i> Collaboration Server Upgrade
+                            </h6>
+
+                            <!-- Collaboration Branch Upgrade -->
+                            <div class="mb-3">
+                                <label class="form-label">Upgrade Collaboration from Branch</label>
+                                <div class="input-group mb-2">
+                                    <input type="text" class="form-control" id="collaborationBranch" value="m2021" placeholder="Branch name">
+                                    <button class="btn btn-success" id="collaborationBranchBtn">
+                                        <i class="fas fa-code-branch"></i> Upgrade Collaboration
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Collaboration URL Upgrade -->
+                            <div class="mb-3">
+                                <label class="form-label">Upgrade Collaboration from URL</label>
+                                <div class="input-group mb-2">
+                                    <input type="url" class="form-control" id="collaborationUrl" placeholder="Collaboration download URL">
+                                    <button class="btn btn-success" id="collaborationUrlBtn">
+                                        <i class="fas fa-link"></i> Upgrade Collaboration
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Console Panel -->
+        <div class="col-md-4">
+            {% include 'components/console-panel.html' with title='Console' %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% webpack_js 'aws_ui/main' %}
+{% endblock %}

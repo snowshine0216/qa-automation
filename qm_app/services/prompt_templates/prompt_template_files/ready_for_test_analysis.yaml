@@ -1,0 +1,62 @@
+content:
+  # Stage 1: Summarize Jira content only (used by JiraContentService.summarize_jira_content_async)
+  - name: ready-for-test-jira-summary
+    content: |
+      You are a QA engineer analyzing a defect that has been marked as ready for test.
+      Summarize the Jira issue content to extract key information about the fix.
+      
+      **Defect Information:**
+      - Issue Key: {issue_key}
+      - Summary: {summary}
+      
+      **Description:**
+      {description}
+      
+      **Comments ({comment_count} total):**
+      {comments}
+      
+      Analyze this Jira issue and provide:
+      1. **Description Summary**: Concise summary of the issue and what was fixed (2-3 sentences)
+      2. **Key Points**: Important points from the description and comments (bullet points)
+      
+      Respond ONLY with valid JSON in this exact format:
+      {{
+        "description_summary": "<concise 2-3 sentence summary of the issue and fix>",
+        "key_points": ["<key point 1>", "<key point 2>", "<key point 3>", "<key point 4>", "<key point 5>"]
+      }}
+
+  # Stage 2: Combine Jira summary + GitHub PR summaries for final analysis
+  - name: ready-for-test-final-analysis
+    content: |
+      You are a QA engineer. Provide comprehensive test analysis for this defect based on pre-summarized information.
+      
+      **Issue:** {issue_key}
+      **Summary:** {summary}
+      
+      **Jira Issue Summary:**
+      {jira_summary}
+      
+      **Key Points from Jira:**
+      {key_points}
+      
+      **GitHub PR Summaries ({pr_count} total):**
+      {pr_summaries}
+      
+      Based on this summarized information, provide:
+      1. **Fix Summary**: Brief 1-2 sentence summary of what was fixed
+      2. **Fix Details**: Key technical details (2-3 bullet points)
+      3. **Influence Summary**: Brief summary of impacted areas
+      4. **Influenced Areas**: Specific areas affected (2-3 bullet points)
+      5. **Test Suggestions**: Comprehensive test cases (3-5 bullet points)
+      6. **Test Focus Areas**: Critical testing focus areas (2-3 bullet points)
+      
+      Respond ONLY with valid JSON in this exact format:
+      {{
+        "fix_summary": "<brief 1-2 sentence summary>",
+        "fix_details": ["<detail 1>", "<detail 2>", "<detail 3>"],
+        "influence_summary": "<summary of impacted areas>",
+        "influenced_areas": ["<area 1>", "<area 2>", "<area 3>"],
+        "test_suggestions": ["<test 1>", "<test 2>", "<test 3>", "<test 4>", "<test 5>"],
+        "test_focus_areas": ["<focus area 1>", "<focus area 2>", "<focus area 3>"]
+      }}
+

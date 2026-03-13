@@ -1,0 +1,507 @@
+/* debug-mode.css - Debug Mode Styles */
+
+/* ============================================
+   Cost Metrics Section Styles (for Modal)
+   ============================================ */
+
+.cost-metrics-section {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    border-radius: 8px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.cost-metrics-section .section-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #495057;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.cost-metrics-section .section-title i {
+    color: #28a745;
+}
+
+/* Metrics Grid */
+.cost-metrics-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.metrics-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+@media (max-width: 768px) {
+    .metrics-row {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.metric-card {
+    background: white;
+    border: 1px solid #dee2e6;
+    border-radius: 6px;
+    padding: 12px;
+    text-align: center;
+}
+
+.metric-card .metric-label {
+    display: block;
+    font-size: 11px;
+    color: #6c757d;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+}
+
+.metric-card .metric-value {
+    display: block;
+    font-size: 18px;
+    font-weight: 600;
+    color: #212529;
+}
+
+/* Cost Summary */
+.cost-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(135deg, #1e3a5f 0%, #2c5282 100%);
+    color: white;
+    padding: 16px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.cost-amount {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cost-amount .cost-label {
+    font-size: 12px;
+    opacity: 0.85;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.cost-amount .cost-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #ffffff;  /* WHITE color for cost value */
+}
+
+.cost-model {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 4px;
+}
+
+.cost-model .model-label {
+    font-size: 11px;
+    opacity: 0.75;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.cost-model .model-value {
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.95);
+    background: rgba(255, 255, 255, 0.1);
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+
+/* Token Usage Bar */
+.token-usage-bar {
+    margin-top: 8px;
+}
+
+.token-usage-bar .usage-label {
+    font-size: 12px;
+    color: #6c757d;
+    margin-bottom: 6px;
+}
+
+.usage-bar-container {
+    height: 8px;
+    background: #e9ecef;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+}
+
+.usage-bar {
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+.usage-bar.prompt-bar {
+    background: #007bff;
+}
+
+.usage-bar.completion-bar {
+    background: #17a2b8;
+}
+
+.usage-legend {
+    display: flex;
+    gap: 16px;
+    margin-top: 6px;
+    font-size: 12px;
+    color: #6c757d;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.legend-item .legend-color {
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+}
+
+.legend-item.prompt .legend-color {
+    background: #007bff;
+}
+
+.legend-item.completion .legend-color {
+    background: #17a2b8;
+}
+
+/* ========================================
+   Cost Metrics Styles (for Report Detail Page)
+   ======================================== */
+
+.cost-metrics-card {
+    background: var(--card-bg);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-top: 1rem;
+    border: 1px solid var(--border-color);
+}
+
+.cost-metrics-card h5 {
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.metric-item {
+    background: var(--surface-bg);
+    padding: 0.75rem;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.metric-item.highlight {
+    background: linear-gradient(135deg, var(--success-light) 0%, var(--surface-bg) 100%);
+    border: 1px solid var(--success-color);
+}
+
+.metric-label {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+}
+
+.metric-value {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.metric-value.cost {
+    color: var(--success-color);
+}
+
+.metric-value.model-name {
+    font-size: 0.9rem;
+    font-family: monospace;
+}
+
+/* Token Usage Visualization */
+.token-usage {
+    margin-bottom: 1rem;
+}
+
+.token-usage h6 {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.token-bar {
+    height: 20px;
+    background: var(--surface-bg);
+    border-radius: 4px;
+    display: flex;
+    overflow: hidden;
+    margin: 0.5rem 0;
+}
+
+.token-segment {
+    transition: width 0.3s ease;
+}
+
+.token-segment.prompt {
+    background: var(--info-color);
+}
+
+.token-segment.completion {
+    background: var(--success-color);
+}
+
+.token-legend {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    flex-wrap: wrap;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.legend-item.prompt i {
+    color: var(--info-color);
+}
+
+.legend-item.completion i {
+    color: var(--success-color);
+}
+
+.legend-item.total {
+    margin-left: auto;
+}
+
+/* Cost Estimate Footer */
+.cost-estimate {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.5rem 0;
+    border-top: 1px solid var(--border-color);
+    margin-top: 0.5rem;
+}
+
+.cost-value {
+    font-weight: 600;
+    color: var(--success-color);
+}
+
+/* Report List Cost Column */
+.cost-column {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.cost-badge {
+    display: inline-block;
+    padding: 0.25rem 0.5rem;
+    background: var(--success-light);
+    color: var(--success-color);
+    border-radius: 4px;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.cost-column small {
+    display: block;
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+}
+
+/* ========================================
+   Debug Mode Section Styles
+   ======================================== */
+
+/* Debug Mode Alert */
+#debugModeSection .alert-info {
+    background: linear-gradient(135deg, var(--info-light) 0%, var(--surface-bg) 100%);
+    border: 1px solid var(--info-color);
+    border-left: 4px solid var(--info-color);
+}
+
+#debugModeSection .alert-info i.fa-bug {
+    color: var(--info-color);
+}
+
+/* URL Input Groups */
+#debugModeSection .input-group {
+    margin-bottom: 0.5rem;
+}
+
+#debugModeSection .input-group-text {
+    min-width: 40px;
+    justify-content: center;
+}
+
+/* URL Status Indicators */
+#debugModeSection .input-group-text:last-child {
+    min-width: 35px;
+    padding: 0.375rem 0.5rem;
+}
+
+#debugModeSection .input-group-text .fa-spinner {
+    color: var(--info-color);
+}
+
+#debugModeSection .input-group-text .fa-check-circle {
+    color: var(--success-color);
+}
+
+#debugModeSection .input-group-text .fa-times-circle {
+    color: var(--danger-color);
+}
+
+/* Validation Message */
+#debugValidationMessage {
+    border-left: 4px solid var(--warning-color);
+}
+
+/* Reference URL Container */
+#debugReferenceUrlsContainer .input-group {
+    position: relative;
+}
+
+#debugReferenceUrlsContainer .input-group:hover .btn-outline-danger {
+    display: inline-block !important;
+}
+
+#debugReferenceUrlsContainer .input-group .btn-outline-danger {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+}
+
+/* Vision Model Selector */
+#debugVisionModel {
+    font-family: monospace;
+}
+
+/* Report Cost Metrics Container (unified for all modes) */
+#reportCostMetrics .cost-summary {
+    background: #2196f3;
+    border: none;
+    border-radius: 8px;
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    padding: 0.875rem 1.25rem;
+}
+
+#reportCostMetrics .metrics-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+}
+
+#reportCostMetrics .metric-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    white-space: nowrap;
+    color: #ffffff;
+}
+
+#reportCostMetrics .metric-item {
+    background: rgba(255, 255, 255, 0.95);
+    color: #1565c0;
+    padding: 0.35rem 0.75rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+#reportCostMetrics .metric-item strong {
+    color: #0d47a1;
+    font-weight: 600;
+}
+
+/* Mode Section Cards */
+#debugModeSection .card {
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#debugModeSection .card-header {
+    background: var(--surface-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 0.75rem 1rem;
+}
+
+#debugModeSection .card-header h6 {
+    margin: 0;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+#debugModeSection .card-header small {
+    display: block;
+    margin-top: 0.25rem;
+}
+
+#debugModeSection .card-body {
+    padding: 1.25rem;
+}
+
+/* ========================================
+   CSS Variables (ensure these exist in main stylesheet)
+   ======================================== */
+
+:root {
+    /* Colors */
+    --primary-color: #007bff;
+    --primary-light: rgba(0, 123, 255, 0.1);
+    --success-color: #28a745;
+    --success-light: rgba(40, 167, 69, 0.1);
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --info-color: #17a2b8;
+    --info-light: rgba(23, 162, 184, 0.1);
+    
+    /* Backgrounds */
+    --card-bg: #ffffff;
+    --surface-bg: #f8f9fa;
+    --border-color: #dee2e6;
+    
+    /* Text */
+    --text-primary: #212529;
+    --text-secondary: #6c757d;
+}
+
+/* Dark mode overrides */
+[data-theme="dark"] {
+    --card-bg: #1e1e1e;
+    --surface-bg: #2d2d2d;
+    --border-color: #404040;
+    --text-primary: #e0e0e0;
+    --text-secondary: #a0a0a0;
+}

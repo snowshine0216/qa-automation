@@ -1,0 +1,4670 @@
+{
+  "name": "FormatPanel_Grid_5",
+  "description": "Grid Format Panel",
+  "scenarios": [
+    {
+      "id": "TC0000_4",
+      "name": "Sanity test for Show/Hide, Merge/Unmerge, Lock/Unlock for Row/Column Headers",
+      "steps": [
+        {
+          "featureStep": {
+            "rawText": "When I open dossier by its ID \"36713F2C11EAB000A8FE0080EFA517BB\"",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I open dossier by its ID \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "openDossierByID",
+                "methodArgs": [
+                  "objectID",
+                  "timeout"
+                ],
+                "methodBody": "{\n        if (browser.params.environment.webOrLibrary.trim() == 'web'){\n            let dossierURL = browser.params.environment.webServerUrl+\"?evt=3140&src=mstrWeb.3140&documentID=\"+objectID+\"&Server=\"+browser.params.environment.iServerHostname\n            +\"&Port=\"+browser.params.environment.iServerPortNumber+\"&Project=\"+browser.params.environment.mstrProject;\n            //  +\"&&uid=\"+browser.params.environment.mstrUsername+\"&pwd=\"+browser.params.environment.mstrPassword;\n            await webWorkflow.openPage(dossierURL);\n            await this.republishCube();\n            await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed(timeout);\n            await browser.sleep(2 * 1000);\n            \n        } else {\n            await libraryPage.openDossierByIDFromLibrary(objectID, timeout); \n            await libraryPage.switchToEditFromLibraryDossierPage(); \n        }  \n        // To dismiss the show tutorial popup \n        await browser.executeScript(`window.localStorage.setItem('dontShowTutorial', '{\"ts\":-1,\"data\":true}');`);\n    }"
+              }
+            ],
+            "parameters": [
+              "objectID"
+            ]
+          },
+          "parameters": [
+            "objectID"
+          ],
+          "pageObjects": [
+            {
+              "className": "DossierAuthoringPage",
+              "methods": [
+                {
+                  "methodName": "openDossierByID",
+                  "methodBody": "{\n        if (browser.params.environment.webOrLibrary.trim() == 'web'){\n            let dossierURL = browser.params.environment.webServerUrl+\"?evt=3140&src=mstrWeb.3140&documentID=\"+objectID+\"&Server=\"+browser.params.environment.iServerHostname\n            +\"&Port=\"+browser.params.environment.iServerPortNumber+\"&Project=\"+browser.params.environment.mstrProject;\n            //  +\"&&uid=\"+browser.params.environment.mstrUsername+\"&pwd=\"+browser.params.environment.mstrPassword;\n            await webWorkflow.openPage(dossierURL);\n            await this.republishCube();\n            await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed(timeout);\n            await browser.sleep(2 * 1000);\n            \n        } else {\n            await libraryPage.openDossierByIDFromLibrary(objectID, timeout); \n            await libraryPage.switchToEditFromLibraryDossierPage(); \n        }  \n        // To dismiss the show tutorial popup \n        await browser.executeScript(`window.localStorage.setItem('dontShowTutorial', '{\"ts\":-1,\"data\":true}');`);\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then The Dossier Editor is displayed",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The Dossier Editor is displayed$",
+            "methods": [],
+            "parameters": []
+          },
+          "parameters": [],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I switch to the Format Panel tab",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I switch to the Format Panel tab$",
+            "methods": [
+              {
+                "methodName": "switchToFormatPanelByClickingOnIcon",
+                "methodArgs": [],
+                "methodBody": "{\n        await this.clickOnElement(this.formatPanelTab)\n    }"
+              }
+            ],
+            "parameters": []
+          },
+          "parameters": [],
+          "pageObjects": [
+            {
+              "className": "BaseFormatPanel",
+              "methods": [
+                {
+                  "methodName": "switchToFormatPanelByClickingOnIcon",
+                  "methodBody": "{\n        await this.clickOnElement(this.formatPanelTab)\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I switch to Grid tab in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I switch to Grid tab in Format Panel$",
+            "methods": [
+              {
+                "methodName": "switchToTab",
+                "methodArgs": [
+                  "tabName"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(this.getFormatTab(tabName));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "grid"
+            ]
+          },
+          "parameters": [
+            "grid"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "switchToTab",
+                  "methodBody": "{\n        await this.clickOnElement(this.getFormatTab(tabName));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I expand \"Layout\" section",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I expand \"([^\"]*)\" section$",
+            "methods": [
+              {
+                "methodName": "clickSectionTitle",
+                "methodArgs": [
+                  "sectionName"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(await this.getSectionTitle(sectionName));\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName"
+            ]
+          },
+          "parameters": [
+            "sectionName"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "clickSectionTitle",
+                  "methodBody": "{\n        await this.clickOnElement(await this.getSectionTitle(sectionName));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then The option \"Merge repetitive cells\" in \"Row headers\" section is checked in Format Panel",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The option \"([^\"]*)\" in \"([^\"]*)\" section is checked in Format Panel",
+            "methods": [
+              {
+                "methodName": "getCheckedCheckbox",
+                "methodArgs": [
+                  "checkBoxName"
+                ],
+                "methodBody": "{\n        return element.all(by.xpath(`//p[text()='${checkBoxName}']/ancestor::div[contains(@class,'checkbox')]//span[contains(@class,'ant-checkbox') and contains(@class, 'ant-checkbox-checked')]`)).first();\n    }"
+              },
+              {
+                "methodName": "getCheckedCheckbox",
+                "methodArgs": [
+                  "sectionName",
+                  "option"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='true']//p[text()='${option}'])[1]`));\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "optionName"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "optionName"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getCheckedCheckbox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='true']//p[text()='${option}'])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The option \"Lock headers\" in \"Row headers\" section is unchecked in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The option \"([^\"]*)\" in \"([^\"]*)\" section is unchecked in Format Panel$",
+            "methods": [
+              {
+                "methodName": "getUncheckedCheckbox",
+                "methodArgs": [
+                  "checkBoxName"
+                ],
+                "methodBody": "{\n        return element.all(by.xpath(`//p[text()='${checkBoxName}']/ancestor::div[contains(@class,'checkbox')]//span[contains(@class,'ant-checkbox') and not(contains(@class, 'ant-checkbox-checked'))]`)).first();\n    }"
+              },
+              {
+                "methodName": "getUncheckedCheckbox",
+                "methodArgs": [
+                  "sectionName",
+                  "option"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='false']//p[text()='${option}'])[1]`));\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "optionName"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "optionName"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getUncheckedCheckbox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='false']//p[text()='${option}'])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The \"Row headers\" section is displayed in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The \"([^\"]*)\" section is displayed in Format Panel$",
+            "methods": [
+              {
+                "methodName": "getFirstCheckBox",
+                "methodArgs": [
+                  "sectionName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        //return element(by.xpath(`//div[@id='mstr387']//span[contains(@class,'mstrmojo-TreeNode-text attribute')][contains(text(),${attributeName})]`))\n        return element(by.xpath(`//div[@id='mstr387']//span[@class='mstrmojo-TreeNode-text attribute'][contains(text(),${attributeName})]`))\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "class",
+              "className",
+              "hidden"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "class",
+            "className",
+            "hidden"
+          ],
+          "pageObjects": [
+            {
+              "className": "ObjectPanelPage",
+              "methods": [
+                {
+                  "methodName": "getAttribute",
+                  "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+                }
+              ]
+            },
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getFirstCheckBox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then The option \"Merge repetitive cells\" in \"Column headers\" section is unchecked in Format Panel",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The option \"([^\"]*)\" in \"([^\"]*)\" section is unchecked in Format Panel$",
+            "methods": [
+              {
+                "methodName": "getUncheckedCheckbox",
+                "methodArgs": [
+                  "checkBoxName"
+                ],
+                "methodBody": "{\n        return element.all(by.xpath(`//p[text()='${checkBoxName}']/ancestor::div[contains(@class,'checkbox')]//span[contains(@class,'ant-checkbox') and not(contains(@class, 'ant-checkbox-checked'))]`)).first();\n    }"
+              },
+              {
+                "methodName": "getUncheckedCheckbox",
+                "methodArgs": [
+                  "sectionName",
+                  "option"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='false']//p[text()='${option}'])[1]`));\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "optionName"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "optionName"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getUncheckedCheckbox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='false']//p[text()='${option}'])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The option \"Lock headers\" in \"Column headers\" section is checked in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The option \"([^\"]*)\" in \"([^\"]*)\" section is checked in Format Panel",
+            "methods": [
+              {
+                "methodName": "getCheckedCheckbox",
+                "methodArgs": [
+                  "checkBoxName"
+                ],
+                "methodBody": "{\n        return element.all(by.xpath(`//p[text()='${checkBoxName}']/ancestor::div[contains(@class,'checkbox')]//span[contains(@class,'ant-checkbox') and contains(@class, 'ant-checkbox-checked')]`)).first();\n    }"
+              },
+              {
+                "methodName": "getCheckedCheckbox",
+                "methodArgs": [
+                  "sectionName",
+                  "option"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='true']//p[text()='${option}'])[1]`));\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "optionName"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "optionName"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getCheckedCheckbox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='true']//p[text()='${option}'])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The \"Column headers\" section is displayed in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The \"([^\"]*)\" section is displayed in Format Panel$",
+            "methods": [
+              {
+                "methodName": "getFirstCheckBox",
+                "methodArgs": [
+                  "sectionName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        //return element(by.xpath(`//div[@id='mstr387']//span[contains(@class,'mstrmojo-TreeNode-text attribute')][contains(text(),${attributeName})]`))\n        return element(by.xpath(`//div[@id='mstr387']//span[@class='mstrmojo-TreeNode-text attribute'][contains(text(),${attributeName})]`))\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "class",
+              "className",
+              "hidden"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "class",
+            "className",
+            "hidden"
+          ],
+          "pageObjects": [
+            {
+              "className": "ObjectPanelPage",
+              "methods": [
+                {
+                  "methodName": "getAttribute",
+                  "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+                }
+              ]
+            },
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getFirstCheckBox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I toggle Row Headers toggle button under Layout section",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I toggle Row Headers toggle button under Layout section$",
+            "methods": [
+              {
+                "methodName": "toggleButton",
+                "methodArgs": [
+                  "optionName"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(this.getToggleButton(optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "Row headers"
+            ]
+          },
+          "parameters": [
+            "Row headers"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "toggleButton",
+                  "methodBody": "{\n        await this.clickOnElement(this.getToggleButton(optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I toggle Column Headers toggle button under Layout section",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I toggle Column Headers toggle button under Layout section$",
+            "methods": [
+              {
+                "methodName": "toggleButton",
+                "methodArgs": [
+                  "optionName"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(this.getToggleButton(optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "Column headers"
+            ]
+          },
+          "parameters": [
+            "Column headers"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "toggleButton",
+                  "methodBody": "{\n        await this.clickOnElement(this.getToggleButton(optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The \"Row headers\" section is hidden in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The \"([^\"]*)\" section is hidden in Format Panel$",
+            "methods": [
+              {
+                "methodName": "getFirstCheckBox",
+                "methodArgs": [
+                  "sectionName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        //return element(by.xpath(`//div[@id='mstr387']//span[contains(@class,'mstrmojo-TreeNode-text attribute')][contains(text(),${attributeName})]`))\n        return element(by.xpath(`//div[@id='mstr387']//span[@class='mstrmojo-TreeNode-text attribute'][contains(text(),${attributeName})]`))\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "class",
+              "className",
+              "hidden"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "class",
+            "className",
+            "hidden"
+          ],
+          "pageObjects": [
+            {
+              "className": "ObjectPanelPage",
+              "methods": [
+                {
+                  "methodName": "getAttribute",
+                  "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+                }
+              ]
+            },
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getFirstCheckBox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The \"Column headers\" section is hidden in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The \"([^\"]*)\" section is hidden in Format Panel$",
+            "methods": [
+              {
+                "methodName": "getFirstCheckBox",
+                "methodArgs": [
+                  "sectionName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        //return element(by.xpath(`//div[@id='mstr387']//span[contains(@class,'mstrmojo-TreeNode-text attribute')][contains(text(),${attributeName})]`))\n        return element(by.xpath(`//div[@id='mstr387']//span[@class='mstrmojo-TreeNode-text attribute'][contains(text(),${attributeName})]`))\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "class",
+              "className",
+              "hidden"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "class",
+            "className",
+            "hidden"
+          ],
+          "pageObjects": [
+            {
+              "className": "ObjectPanelPage",
+              "methods": [
+                {
+                  "methodName": "getAttribute",
+                  "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+                }
+              ]
+            },
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getFirstCheckBox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Grid\" at \"1\", \"1\" has text \"$83,871\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has text \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "getGridCellTextByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        const el = this.getGridCellByPosition(row, col, visualizationName);\n        await this.scrollIntoView(el);\n        return el.getText();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "val",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "val",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I toggle Row Headers toggle button under Layout section",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I toggle Row Headers toggle button under Layout section$",
+            "methods": [
+              {
+                "methodName": "toggleButton",
+                "methodArgs": [
+                  "optionName"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(this.getToggleButton(optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "Row headers"
+            ]
+          },
+          "parameters": [
+            "Row headers"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "toggleButton",
+                  "methodBody": "{\n        await this.clickOnElement(this.getToggleButton(optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I toggle Column Headers toggle button under Layout section",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I toggle Column Headers toggle button under Layout section$",
+            "methods": [
+              {
+                "methodName": "toggleButton",
+                "methodArgs": [
+                  "optionName"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(this.getToggleButton(optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "Column headers"
+            ]
+          },
+          "parameters": [
+            "Column headers"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "toggleButton",
+                  "methodBody": "{\n        await this.clickOnElement(this.getToggleButton(optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The \"Row headers\" section is displayed in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The \"([^\"]*)\" section is displayed in Format Panel$",
+            "methods": [
+              {
+                "methodName": "getFirstCheckBox",
+                "methodArgs": [
+                  "sectionName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        //return element(by.xpath(`//div[@id='mstr387']//span[contains(@class,'mstrmojo-TreeNode-text attribute')][contains(text(),${attributeName})]`))\n        return element(by.xpath(`//div[@id='mstr387']//span[@class='mstrmojo-TreeNode-text attribute'][contains(text(),${attributeName})]`))\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "class",
+              "className",
+              "hidden"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "class",
+            "className",
+            "hidden"
+          ],
+          "pageObjects": [
+            {
+              "className": "ObjectPanelPage",
+              "methods": [
+                {
+                  "methodName": "getAttribute",
+                  "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+                }
+              ]
+            },
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getFirstCheckBox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The \"Column headers\" section is displayed in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The \"([^\"]*)\" section is displayed in Format Panel$",
+            "methods": [
+              {
+                "methodName": "getFirstCheckBox",
+                "methodArgs": [
+                  "sectionName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        //return element(by.xpath(`//div[@id='mstr387']//span[contains(@class,'mstrmojo-TreeNode-text attribute')][contains(text(),${attributeName})]`))\n        return element(by.xpath(`//div[@id='mstr387']//span[@class='mstrmojo-TreeNode-text attribute'][contains(text(),${attributeName})]`))\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "class",
+              "className",
+              "hidden"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "class",
+            "className",
+            "hidden"
+          ],
+          "pageObjects": [
+            {
+              "className": "ObjectPanelPage",
+              "methods": [
+                {
+                  "methodName": "getAttribute",
+                  "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+                }
+              ]
+            },
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getFirstCheckBox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Grid\" at \"1\", \"1\" has text \"City\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has text \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "getGridCellTextByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        const el = this.getGridCellByPosition(row, col, visualizationName);\n        await this.scrollIntoView(el);\n        return el.getText();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "val",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "val",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And the grid cell in visualization \"Grid\" at \"2\", \"1\" has text \"Item Category\"",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has text \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "getGridCellTextByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        const el = this.getGridCellByPosition(row, col, visualizationName);\n        await this.scrollIntoView(el);\n        return el.getText();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "val",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "val",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And the grid cell in visualization \"Grid\" at \"3\", \"1\" has text \"Annapolis\"",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has text \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "getGridCellTextByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        const el = this.getGridCellByPosition(row, col, visualizationName);\n        await this.scrollIntoView(el);\n        return el.getText();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "val",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "val",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And the grid cell in visualization \"Grid\" at \"3\", \"3\" has text \"$83,871\"",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has text \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "getGridCellTextByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        const el = this.getGridCellByPosition(row, col, visualizationName);\n        await this.scrollIntoView(el);\n        return el.getText();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "val",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "val",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I click Merge repetitive cells checkbox for Row Headers under Layout section",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I click Merge repetitive cells checkbox for Row Headers under Layout section$",
+            "methods": [
+              {
+                "methodName": "clickCheckBoxForOption",
+                "methodArgs": [
+                  "sectionName",
+                  "optionName"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "Row headers",
+              "Merge repetitive cells"
+            ]
+          },
+          "parameters": [
+            "Row headers",
+            "Merge repetitive cells"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "clickCheckBoxForOption",
+                  "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I click Merge repetitive cells checkbox for Column Headers under Layout section",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I click Merge repetitive cells checkbox for Column Headers under Layout section$",
+            "methods": [
+              {
+                "methodName": "clickCheckBoxForOption",
+                "methodArgs": [
+                  "sectionName",
+                  "optionName"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "Column headers",
+              "Merge repetitive cells"
+            ]
+          },
+          "parameters": [
+            "Column headers",
+            "Merge repetitive cells"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "clickCheckBoxForOption",
+                  "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then The option \"Merge repetitive cells\" in \"Row headers\" section is unchecked in Format Panel",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The option \"([^\"]*)\" in \"([^\"]*)\" section is unchecked in Format Panel$",
+            "methods": [
+              {
+                "methodName": "getUncheckedCheckbox",
+                "methodArgs": [
+                  "checkBoxName"
+                ],
+                "methodBody": "{\n        return element.all(by.xpath(`//p[text()='${checkBoxName}']/ancestor::div[contains(@class,'checkbox')]//span[contains(@class,'ant-checkbox') and not(contains(@class, 'ant-checkbox-checked'))]`)).first();\n    }"
+              },
+              {
+                "methodName": "getUncheckedCheckbox",
+                "methodArgs": [
+                  "sectionName",
+                  "option"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='false']//p[text()='${option}'])[1]`));\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "optionName"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "optionName"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getUncheckedCheckbox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='false']//p[text()='${option}'])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The option \"Merge repetitive cells\" in \"Column headers\" section is checked in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The option \"([^\"]*)\" in \"([^\"]*)\" section is checked in Format Panel",
+            "methods": [
+              {
+                "methodName": "getCheckedCheckbox",
+                "methodArgs": [
+                  "checkBoxName"
+                ],
+                "methodBody": "{\n        return element.all(by.xpath(`//p[text()='${checkBoxName}']/ancestor::div[contains(@class,'checkbox')]//span[contains(@class,'ant-checkbox') and contains(@class, 'ant-checkbox-checked')]`)).first();\n    }"
+              },
+              {
+                "methodName": "getCheckedCheckbox",
+                "methodArgs": [
+                  "sectionName",
+                  "option"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='true']//p[text()='${option}'])[1]`));\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "optionName"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "optionName"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getCheckedCheckbox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='true']//p[text()='${option}'])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Grid\" at \"5\", \"1\" has text \"Annapolis\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has text \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "getGridCellTextByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        const el = this.getGridCellByPosition(row, col, visualizationName);\n        await this.scrollIntoView(el);\n        return el.getText();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "val",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "val",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And the grid cell in visualization \"Grid\" at \"1\", \"4\" has text \"Feb\"",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has text \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "getGridCellTextByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        const el = this.getGridCellByPosition(row, col, visualizationName);\n        await this.scrollIntoView(el);\n        return el.getText();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "val",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "val",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I click Merge repetitive cells checkbox for Row Headers under Layout section",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I click Merge repetitive cells checkbox for Row Headers under Layout section$",
+            "methods": [
+              {
+                "methodName": "clickCheckBoxForOption",
+                "methodArgs": [
+                  "sectionName",
+                  "optionName"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "Row headers",
+              "Merge repetitive cells"
+            ]
+          },
+          "parameters": [
+            "Row headers",
+            "Merge repetitive cells"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "clickCheckBoxForOption",
+                  "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I click Merge repetitive cells checkbox for Column Headers under Layout section",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I click Merge repetitive cells checkbox for Column Headers under Layout section$",
+            "methods": [
+              {
+                "methodName": "clickCheckBoxForOption",
+                "methodArgs": [
+                  "sectionName",
+                  "optionName"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "Column headers",
+              "Merge repetitive cells"
+            ]
+          },
+          "parameters": [
+            "Column headers",
+            "Merge repetitive cells"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "clickCheckBoxForOption",
+                  "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then The option \"Merge repetitive cells\" in \"Row headers\" section is checked in Format Panel",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The option \"([^\"]*)\" in \"([^\"]*)\" section is checked in Format Panel",
+            "methods": [
+              {
+                "methodName": "getCheckedCheckbox",
+                "methodArgs": [
+                  "checkBoxName"
+                ],
+                "methodBody": "{\n        return element.all(by.xpath(`//p[text()='${checkBoxName}']/ancestor::div[contains(@class,'checkbox')]//span[contains(@class,'ant-checkbox') and contains(@class, 'ant-checkbox-checked')]`)).first();\n    }"
+              },
+              {
+                "methodName": "getCheckedCheckbox",
+                "methodArgs": [
+                  "sectionName",
+                  "option"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='true']//p[text()='${option}'])[1]`));\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "optionName"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "optionName"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getCheckedCheckbox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='true']//p[text()='${option}'])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The option \"Merge repetitive cells\" in \"Column headers\" section is unchecked in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The option \"([^\"]*)\" in \"([^\"]*)\" section is unchecked in Format Panel$",
+            "methods": [
+              {
+                "methodName": "getUncheckedCheckbox",
+                "methodArgs": [
+                  "checkBoxName"
+                ],
+                "methodBody": "{\n        return element.all(by.xpath(`//p[text()='${checkBoxName}']/ancestor::div[contains(@class,'checkbox')]//span[contains(@class,'ant-checkbox') and not(contains(@class, 'ant-checkbox-checked'))]`)).first();\n    }"
+              },
+              {
+                "methodName": "getUncheckedCheckbox",
+                "methodArgs": [
+                  "sectionName",
+                  "option"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='false']//p[text()='${option}'])[1]`));\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "optionName"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "optionName"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getUncheckedCheckbox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='false']//p[text()='${option}'])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Grid\" at \"5\", \"1\" has text \"Art & Architecture\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has text \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "getGridCellTextByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        const el = this.getGridCellByPosition(row, col, visualizationName);\n        await this.scrollIntoView(el);\n        return el.getText();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "val",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "val",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And the grid cell in visualization \"Grid\" at \"1\", \"4\" has text \"Jan\"",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has text \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "getGridCellTextByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        const el = this.getGridCellByPosition(row, col, visualizationName);\n        await this.scrollIntoView(el);\n        return el.getText();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "val",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "val",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I click Lock Row Headers checkbox under Layout section",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I click Lock Row Headers checkbox under Layout section$",
+            "methods": [
+              {
+                "methodName": "clickCheckBoxForOption",
+                "methodArgs": [
+                  "sectionName",
+                  "optionName"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "Row headers",
+              "Lock headers"
+            ]
+          },
+          "parameters": [
+            "Row headers",
+            "Lock headers"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "clickCheckBoxForOption",
+                  "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I click Lock Column Headers checkbox under Layout section",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I click Lock Column Headers checkbox under Layout section$",
+            "methods": [
+              {
+                "methodName": "clickCheckBoxForOption",
+                "methodArgs": [
+                  "sectionName",
+                  "optionName"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "Column headers",
+              "Lock headers"
+            ]
+          },
+          "parameters": [
+            "Column headers",
+            "Lock headers"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "clickCheckBoxForOption",
+                  "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then The option \"Lock headers\" in \"Row headers\" section is checked in Format Panel",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The option \"([^\"]*)\" in \"([^\"]*)\" section is checked in Format Panel",
+            "methods": [
+              {
+                "methodName": "getCheckedCheckbox",
+                "methodArgs": [
+                  "checkBoxName"
+                ],
+                "methodBody": "{\n        return element.all(by.xpath(`//p[text()='${checkBoxName}']/ancestor::div[contains(@class,'checkbox')]//span[contains(@class,'ant-checkbox') and contains(@class, 'ant-checkbox-checked')]`)).first();\n    }"
+              },
+              {
+                "methodName": "getCheckedCheckbox",
+                "methodArgs": [
+                  "sectionName",
+                  "option"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='true']//p[text()='${option}'])[1]`));\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "optionName"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "optionName"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getCheckedCheckbox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='true']//p[text()='${option}'])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The option \"Lock headers\" in \"Column headers\" section is unchecked in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The option \"([^\"]*)\" in \"([^\"]*)\" section is unchecked in Format Panel$",
+            "methods": [
+              {
+                "methodName": "getUncheckedCheckbox",
+                "methodArgs": [
+                  "checkBoxName"
+                ],
+                "methodBody": "{\n        return element.all(by.xpath(`//p[text()='${checkBoxName}']/ancestor::div[contains(@class,'checkbox')]//span[contains(@class,'ant-checkbox') and not(contains(@class, 'ant-checkbox-checked'))]`)).first();\n    }"
+              },
+              {
+                "methodName": "getUncheckedCheckbox",
+                "methodArgs": [
+                  "sectionName",
+                  "option"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='false']//p[text()='${option}'])[1]`));\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "optionName"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "optionName"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getUncheckedCheckbox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='false']//p[text()='${option}'])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I scroll grid visualization \"Grid\" 200 pixels to the \"right\"",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I scroll grid visualization \"([^\"]*)\" ([^\"]*) pixels to the \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "moveScrollBar",
+                "methodArgs": [
+                  "direction",
+                  "pixels",
+                  "vizName"
+                ],
+                "methodBody": "{\n        let orientation = direction === \"left\" || direction === \"right\" ? \"horizontal\" : \"vertical\",\n            scrollbar = await this.getGridScrollBar(orientation, vizName),\n            numOfPixels = direction === \"left\" || direction === \"top\" ? -pixels : pixels;\n\n        await this.dragAndDropByPixel(scrollbar, orientation === \"horizontal\" ? numOfPixels : 0, orientation === \"vertical\" ? numOfPixels : 0, true);\n    }"
+              }
+            ],
+            "parameters": [
+              "direction",
+              "pixels",
+              "vizName"
+            ]
+          },
+          "parameters": [
+            "direction",
+            "pixels",
+            "vizName"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I scroll grid visualization \"Grid\" 100 pixels to the \"bottom\"",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I scroll grid visualization \"([^\"]*)\" ([^\"]*) pixels to the \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "moveScrollBar",
+                "methodArgs": [
+                  "direction",
+                  "pixels",
+                  "vizName"
+                ],
+                "methodBody": "{\n        let orientation = direction === \"left\" || direction === \"right\" ? \"horizontal\" : \"vertical\",\n            scrollbar = await this.getGridScrollBar(orientation, vizName),\n            numOfPixels = direction === \"left\" || direction === \"top\" ? -pixels : pixels;\n\n        await this.dragAndDropByPixel(scrollbar, orientation === \"horizontal\" ? numOfPixels : 0, orientation === \"vertical\" ? numOfPixels : 0, true);\n    }"
+              }
+            ],
+            "parameters": [
+              "direction",
+              "pixels",
+              "vizName"
+            ]
+          },
+          "parameters": [
+            "direction",
+            "pixels",
+            "vizName"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then The dossier's screenshot \"TC24298_GridLockHeader1\" should match the baselines",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The dossier's screenshot \"([^\"]*)\" should match the baselines$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              }
+            ],
+            "parameters": []
+          },
+          "parameters": [],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I click Lock Row Headers checkbox under Layout section",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I click Lock Row Headers checkbox under Layout section$",
+            "methods": [
+              {
+                "methodName": "clickCheckBoxForOption",
+                "methodArgs": [
+                  "sectionName",
+                  "optionName"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "Row headers",
+              "Lock headers"
+            ]
+          },
+          "parameters": [
+            "Row headers",
+            "Lock headers"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "clickCheckBoxForOption",
+                  "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I click Lock Column Headers checkbox under Layout section",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I click Lock Column Headers checkbox under Layout section$",
+            "methods": [
+              {
+                "methodName": "clickCheckBoxForOption",
+                "methodArgs": [
+                  "sectionName",
+                  "optionName"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "Column headers",
+              "Lock headers"
+            ]
+          },
+          "parameters": [
+            "Column headers",
+            "Lock headers"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "clickCheckBoxForOption",
+                  "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then The option \"Merge repetitive cells\" in \"Row headers\" section is checked in Format Panel",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The option \"([^\"]*)\" in \"([^\"]*)\" section is checked in Format Panel",
+            "methods": [
+              {
+                "methodName": "getCheckedCheckbox",
+                "methodArgs": [
+                  "checkBoxName"
+                ],
+                "methodBody": "{\n        return element.all(by.xpath(`//p[text()='${checkBoxName}']/ancestor::div[contains(@class,'checkbox')]//span[contains(@class,'ant-checkbox') and contains(@class, 'ant-checkbox-checked')]`)).first();\n    }"
+              },
+              {
+                "methodName": "getCheckedCheckbox",
+                "methodArgs": [
+                  "sectionName",
+                  "option"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='true']//p[text()='${option}'])[1]`));\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "optionName"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "optionName"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getCheckedCheckbox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='true']//p[text()='${option}'])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The option \"Lock headers\" in \"Row headers\" section is unchecked in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The option \"([^\"]*)\" in \"([^\"]*)\" section is unchecked in Format Panel$",
+            "methods": [
+              {
+                "methodName": "getUncheckedCheckbox",
+                "methodArgs": [
+                  "checkBoxName"
+                ],
+                "methodBody": "{\n        return element.all(by.xpath(`//p[text()='${checkBoxName}']/ancestor::div[contains(@class,'checkbox')]//span[contains(@class,'ant-checkbox') and not(contains(@class, 'ant-checkbox-checked'))]`)).first();\n    }"
+              },
+              {
+                "methodName": "getUncheckedCheckbox",
+                "methodArgs": [
+                  "sectionName",
+                  "option"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='false']//p[text()='${option}'])[1]`));\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "optionName"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "optionName"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getUncheckedCheckbox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='false']//p[text()='${option}'])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The option \"Merge repetitive cells\" in \"Column headers\" section is unchecked in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The option \"([^\"]*)\" in \"([^\"]*)\" section is unchecked in Format Panel$",
+            "methods": [
+              {
+                "methodName": "getUncheckedCheckbox",
+                "methodArgs": [
+                  "checkBoxName"
+                ],
+                "methodBody": "{\n        return element.all(by.xpath(`//p[text()='${checkBoxName}']/ancestor::div[contains(@class,'checkbox')]//span[contains(@class,'ant-checkbox') and not(contains(@class, 'ant-checkbox-checked'))]`)).first();\n    }"
+              },
+              {
+                "methodName": "getUncheckedCheckbox",
+                "methodArgs": [
+                  "sectionName",
+                  "option"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='false']//p[text()='${option}'])[1]`));\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "optionName"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "optionName"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getUncheckedCheckbox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='false']//p[text()='${option}'])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The option \"Lock headers\" in \"Column headers\" section is checked in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The option \"([^\"]*)\" in \"([^\"]*)\" section is checked in Format Panel",
+            "methods": [
+              {
+                "methodName": "getCheckedCheckbox",
+                "methodArgs": [
+                  "checkBoxName"
+                ],
+                "methodBody": "{\n        return element.all(by.xpath(`//p[text()='${checkBoxName}']/ancestor::div[contains(@class,'checkbox')]//span[contains(@class,'ant-checkbox') and contains(@class, 'ant-checkbox-checked')]`)).first();\n    }"
+              },
+              {
+                "methodName": "getCheckedCheckbox",
+                "methodArgs": [
+                  "sectionName",
+                  "option"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='true']//p[text()='${option}'])[1]`));\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "optionName"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "optionName"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getCheckedCheckbox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='true']//p[text()='${option}'])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The \"Row headers\" section is displayed in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The \"([^\"]*)\" section is displayed in Format Panel$",
+            "methods": [
+              {
+                "methodName": "getFirstCheckBox",
+                "methodArgs": [
+                  "sectionName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        //return element(by.xpath(`//div[@id='mstr387']//span[contains(@class,'mstrmojo-TreeNode-text attribute')][contains(text(),${attributeName})]`))\n        return element(by.xpath(`//div[@id='mstr387']//span[@class='mstrmojo-TreeNode-text attribute'][contains(text(),${attributeName})]`))\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "class",
+              "className",
+              "hidden"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "class",
+            "className",
+            "hidden"
+          ],
+          "pageObjects": [
+            {
+              "className": "ObjectPanelPage",
+              "methods": [
+                {
+                  "methodName": "getAttribute",
+                  "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+                }
+              ]
+            },
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getFirstCheckBox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The \"Column headers\" section is displayed in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The \"([^\"]*)\" section is displayed in Format Panel$",
+            "methods": [
+              {
+                "methodName": "getFirstCheckBox",
+                "methodArgs": [
+                  "sectionName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        //return element(by.xpath(`//div[@id='mstr387']//span[contains(@class,'mstrmojo-TreeNode-text attribute')][contains(text(),${attributeName})]`))\n        return element(by.xpath(`//div[@id='mstr387']//span[@class='mstrmojo-TreeNode-text attribute'][contains(text(),${attributeName})]`))\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "class",
+              "className",
+              "hidden"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "class",
+            "className",
+            "hidden"
+          ],
+          "pageObjects": [
+            {
+              "className": "ObjectPanelPage",
+              "methods": [
+                {
+                  "methodName": "getAttribute",
+                  "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+                }
+              ]
+            },
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getFirstCheckBox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I scroll grid visualization \"Grid\" 200 pixels to the \"right\"",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I scroll grid visualization \"([^\"]*)\" ([^\"]*) pixels to the \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "moveScrollBar",
+                "methodArgs": [
+                  "direction",
+                  "pixels",
+                  "vizName"
+                ],
+                "methodBody": "{\n        let orientation = direction === \"left\" || direction === \"right\" ? \"horizontal\" : \"vertical\",\n            scrollbar = await this.getGridScrollBar(orientation, vizName),\n            numOfPixels = direction === \"left\" || direction === \"top\" ? -pixels : pixels;\n\n        await this.dragAndDropByPixel(scrollbar, orientation === \"horizontal\" ? numOfPixels : 0, orientation === \"vertical\" ? numOfPixels : 0, true);\n    }"
+              }
+            ],
+            "parameters": [
+              "direction",
+              "pixels",
+              "vizName"
+            ]
+          },
+          "parameters": [
+            "direction",
+            "pixels",
+            "vizName"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I scroll grid visualization \"Grid\" 100 pixels to the \"bottom\"",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I scroll grid visualization \"([^\"]*)\" ([^\"]*) pixels to the \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "moveScrollBar",
+                "methodArgs": [
+                  "direction",
+                  "pixels",
+                  "vizName"
+                ],
+                "methodBody": "{\n        let orientation = direction === \"left\" || direction === \"right\" ? \"horizontal\" : \"vertical\",\n            scrollbar = await this.getGridScrollBar(orientation, vizName),\n            numOfPixels = direction === \"left\" || direction === \"top\" ? -pixels : pixels;\n\n        await this.dragAndDropByPixel(scrollbar, orientation === \"horizontal\" ? numOfPixels : 0, orientation === \"vertical\" ? numOfPixels : 0, true);\n    }"
+              }
+            ],
+            "parameters": [
+              "direction",
+              "pixels",
+              "vizName"
+            ]
+          },
+          "parameters": [
+            "direction",
+            "pixels",
+            "vizName"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then The dossier's screenshot \"TC24298_GridLockHeader2\" should match the baselines",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The dossier's screenshot \"([^\"]*)\" should match the baselines$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              }
+            ],
+            "parameters": []
+          },
+          "parameters": [],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I click on container \"Compound Grid\" to select it",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I click on container \"([^\"]*)\" to select it$",
+            "methods": [
+              {
+                "methodName": "clickContainerByScript",
+                "methodArgs": [
+                  "containerName"
+                ],
+                "methodBody": "{\n        let element = await this.getContainer(containerName);\n        await this.scrollIntoView(element);\n        await browser.wait(EC.elementToBeClickable(element));\n        await this.clickOnElementByInjectingScript(element);\n    }"
+              }
+            ],
+            "parameters": [
+              "containerName"
+            ]
+          },
+          "parameters": [
+            "containerName"
+          ],
+          "pageObjects": [
+            {
+              "className": "BaseContainer",
+              "methods": [
+                {
+                  "methodName": "clickContainerByScript",
+                  "methodBody": "{\n        let element = await this.getContainer(containerName);\n        await this.scrollIntoView(element);\n        await browser.wait(EC.elementToBeClickable(element));\n        await this.clickOnElementByInjectingScript(element);\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I switch to the Format Panel tab",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I switch to the Format Panel tab$",
+            "methods": [
+              {
+                "methodName": "switchToFormatPanelByClickingOnIcon",
+                "methodArgs": [],
+                "methodBody": "{\n        await this.clickOnElement(this.formatPanelTab)\n    }"
+              }
+            ],
+            "parameters": []
+          },
+          "parameters": [],
+          "pageObjects": [
+            {
+              "className": "BaseFormatPanel",
+              "methods": [
+                {
+                  "methodName": "switchToFormatPanelByClickingOnIcon",
+                  "methodBody": "{\n        await this.clickOnElement(this.formatPanelTab)\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I switch to Grid tab in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I switch to Grid tab in Format Panel$",
+            "methods": [
+              {
+                "methodName": "switchToTab",
+                "methodArgs": [
+                  "tabName"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(this.getFormatTab(tabName));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "grid"
+            ]
+          },
+          "parameters": [
+            "grid"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "switchToTab",
+                  "methodBody": "{\n        await this.clickOnElement(this.getFormatTab(tabName));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I expand \"Layout\" section",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I expand \"([^\"]*)\" section$",
+            "methods": [
+              {
+                "methodName": "clickSectionTitle",
+                "methodArgs": [
+                  "sectionName"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(await this.getSectionTitle(sectionName));\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName"
+            ]
+          },
+          "parameters": [
+            "sectionName"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "clickSectionTitle",
+                  "methodBody": "{\n        await this.clickOnElement(await this.getSectionTitle(sectionName));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then The option \"Merge repetitive cells\" in \"Row headers\" section is checked in Format Panel",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The option \"([^\"]*)\" in \"([^\"]*)\" section is checked in Format Panel",
+            "methods": [
+              {
+                "methodName": "getCheckedCheckbox",
+                "methodArgs": [
+                  "checkBoxName"
+                ],
+                "methodBody": "{\n        return element.all(by.xpath(`//p[text()='${checkBoxName}']/ancestor::div[contains(@class,'checkbox')]//span[contains(@class,'ant-checkbox') and contains(@class, 'ant-checkbox-checked')]`)).first();\n    }"
+              },
+              {
+                "methodName": "getCheckedCheckbox",
+                "methodArgs": [
+                  "sectionName",
+                  "option"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='true']//p[text()='${option}'])[1]`));\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "optionName"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "optionName"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getCheckedCheckbox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='true']//p[text()='${option}'])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The option \"Lock headers\" in \"Row headers\" section is unchecked in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The option \"([^\"]*)\" in \"([^\"]*)\" section is unchecked in Format Panel$",
+            "methods": [
+              {
+                "methodName": "getUncheckedCheckbox",
+                "methodArgs": [
+                  "checkBoxName"
+                ],
+                "methodBody": "{\n        return element.all(by.xpath(`//p[text()='${checkBoxName}']/ancestor::div[contains(@class,'checkbox')]//span[contains(@class,'ant-checkbox') and not(contains(@class, 'ant-checkbox-checked'))]`)).first();\n    }"
+              },
+              {
+                "methodName": "getUncheckedCheckbox",
+                "methodArgs": [
+                  "sectionName",
+                  "option"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='false']//p[text()='${option}'])[1]`));\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "optionName"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "optionName"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getUncheckedCheckbox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='false']//p[text()='${option}'])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The \"Row headers\" section is displayed in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The \"([^\"]*)\" section is displayed in Format Panel$",
+            "methods": [
+              {
+                "methodName": "getFirstCheckBox",
+                "methodArgs": [
+                  "sectionName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        //return element(by.xpath(`//div[@id='mstr387']//span[contains(@class,'mstrmojo-TreeNode-text attribute')][contains(text(),${attributeName})]`))\n        return element(by.xpath(`//div[@id='mstr387']//span[@class='mstrmojo-TreeNode-text attribute'][contains(text(),${attributeName})]`))\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "class",
+              "className",
+              "hidden"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "class",
+            "className",
+            "hidden"
+          ],
+          "pageObjects": [
+            {
+              "className": "ObjectPanelPage",
+              "methods": [
+                {
+                  "methodName": "getAttribute",
+                  "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+                }
+              ]
+            },
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getFirstCheckBox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then The option \"Merge repetitive cells\" in \"Column headers\" section is unchecked in Format Panel",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The option \"([^\"]*)\" in \"([^\"]*)\" section is unchecked in Format Panel$",
+            "methods": [
+              {
+                "methodName": "getUncheckedCheckbox",
+                "methodArgs": [
+                  "checkBoxName"
+                ],
+                "methodBody": "{\n        return element.all(by.xpath(`//p[text()='${checkBoxName}']/ancestor::div[contains(@class,'checkbox')]//span[contains(@class,'ant-checkbox') and not(contains(@class, 'ant-checkbox-checked'))]`)).first();\n    }"
+              },
+              {
+                "methodName": "getUncheckedCheckbox",
+                "methodArgs": [
+                  "sectionName",
+                  "option"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='false']//p[text()='${option}'])[1]`));\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "optionName"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "optionName"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getUncheckedCheckbox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='false']//p[text()='${option}'])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The option \"Lock headers\" in \"Column headers\" section is checked in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The option \"([^\"]*)\" in \"([^\"]*)\" section is checked in Format Panel",
+            "methods": [
+              {
+                "methodName": "getCheckedCheckbox",
+                "methodArgs": [
+                  "checkBoxName"
+                ],
+                "methodBody": "{\n        return element.all(by.xpath(`//p[text()='${checkBoxName}']/ancestor::div[contains(@class,'checkbox')]//span[contains(@class,'ant-checkbox') and contains(@class, 'ant-checkbox-checked')]`)).first();\n    }"
+              },
+              {
+                "methodName": "getCheckedCheckbox",
+                "methodArgs": [
+                  "sectionName",
+                  "option"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='true']//p[text()='${option}'])[1]`));\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "optionName"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "optionName"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getCheckedCheckbox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='true']//p[text()='${option}'])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The \"Column headers\" section is displayed in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The \"([^\"]*)\" section is displayed in Format Panel$",
+            "methods": [
+              {
+                "methodName": "getFirstCheckBox",
+                "methodArgs": [
+                  "sectionName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        //return element(by.xpath(`//div[@id='mstr387']//span[contains(@class,'mstrmojo-TreeNode-text attribute')][contains(text(),${attributeName})]`))\n        return element(by.xpath(`//div[@id='mstr387']//span[@class='mstrmojo-TreeNode-text attribute'][contains(text(),${attributeName})]`))\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "class",
+              "className",
+              "hidden"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "class",
+            "className",
+            "hidden"
+          ],
+          "pageObjects": [
+            {
+              "className": "ObjectPanelPage",
+              "methods": [
+                {
+                  "methodName": "getAttribute",
+                  "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+                }
+              ]
+            },
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getFirstCheckBox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I toggle Row Headers toggle button under Layout section",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I toggle Row Headers toggle button under Layout section$",
+            "methods": [
+              {
+                "methodName": "toggleButton",
+                "methodArgs": [
+                  "optionName"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(this.getToggleButton(optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "Row headers"
+            ]
+          },
+          "parameters": [
+            "Row headers"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "toggleButton",
+                  "methodBody": "{\n        await this.clickOnElement(this.getToggleButton(optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I toggle Column Headers toggle button under Layout section",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I toggle Column Headers toggle button under Layout section$",
+            "methods": [
+              {
+                "methodName": "toggleButton",
+                "methodArgs": [
+                  "optionName"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(this.getToggleButton(optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "Column headers"
+            ]
+          },
+          "parameters": [
+            "Column headers"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "toggleButton",
+                  "methodBody": "{\n        await this.clickOnElement(this.getToggleButton(optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The \"Row headers\" section is hidden in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The \"([^\"]*)\" section is hidden in Format Panel$",
+            "methods": [
+              {
+                "methodName": "getFirstCheckBox",
+                "methodArgs": [
+                  "sectionName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        //return element(by.xpath(`//div[@id='mstr387']//span[contains(@class,'mstrmojo-TreeNode-text attribute')][contains(text(),${attributeName})]`))\n        return element(by.xpath(`//div[@id='mstr387']//span[@class='mstrmojo-TreeNode-text attribute'][contains(text(),${attributeName})]`))\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "class",
+              "className",
+              "hidden"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "class",
+            "className",
+            "hidden"
+          ],
+          "pageObjects": [
+            {
+              "className": "ObjectPanelPage",
+              "methods": [
+                {
+                  "methodName": "getAttribute",
+                  "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+                }
+              ]
+            },
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getFirstCheckBox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The \"Column headers\" section is hidden in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The \"([^\"]*)\" section is hidden in Format Panel$",
+            "methods": [
+              {
+                "methodName": "getFirstCheckBox",
+                "methodArgs": [
+                  "sectionName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        //return element(by.xpath(`//div[@id='mstr387']//span[contains(@class,'mstrmojo-TreeNode-text attribute')][contains(text(),${attributeName})]`))\n        return element(by.xpath(`//div[@id='mstr387']//span[@class='mstrmojo-TreeNode-text attribute'][contains(text(),${attributeName})]`))\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "class",
+              "className",
+              "hidden"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "class",
+            "className",
+            "hidden"
+          ],
+          "pageObjects": [
+            {
+              "className": "ObjectPanelPage",
+              "methods": [
+                {
+                  "methodName": "getAttribute",
+                  "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+                }
+              ]
+            },
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getFirstCheckBox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Compound Grid\" at \"1\", \"1\" has text \"$83,871\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has text \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "getGridCellTextByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        const el = this.getGridCellByPosition(row, col, visualizationName);\n        await this.scrollIntoView(el);\n        return el.getText();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "val",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "val",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I toggle Row Headers toggle button under Layout section",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I toggle Row Headers toggle button under Layout section$",
+            "methods": [
+              {
+                "methodName": "toggleButton",
+                "methodArgs": [
+                  "optionName"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(this.getToggleButton(optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "Row headers"
+            ]
+          },
+          "parameters": [
+            "Row headers"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "toggleButton",
+                  "methodBody": "{\n        await this.clickOnElement(this.getToggleButton(optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I toggle Column Headers toggle button under Layout section",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I toggle Column Headers toggle button under Layout section$",
+            "methods": [
+              {
+                "methodName": "toggleButton",
+                "methodArgs": [
+                  "optionName"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(this.getToggleButton(optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "Column headers"
+            ]
+          },
+          "parameters": [
+            "Column headers"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "toggleButton",
+                  "methodBody": "{\n        await this.clickOnElement(this.getToggleButton(optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The \"Row headers\" section is displayed in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The \"([^\"]*)\" section is displayed in Format Panel$",
+            "methods": [
+              {
+                "methodName": "getFirstCheckBox",
+                "methodArgs": [
+                  "sectionName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        //return element(by.xpath(`//div[@id='mstr387']//span[contains(@class,'mstrmojo-TreeNode-text attribute')][contains(text(),${attributeName})]`))\n        return element(by.xpath(`//div[@id='mstr387']//span[@class='mstrmojo-TreeNode-text attribute'][contains(text(),${attributeName})]`))\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "class",
+              "className",
+              "hidden"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "class",
+            "className",
+            "hidden"
+          ],
+          "pageObjects": [
+            {
+              "className": "ObjectPanelPage",
+              "methods": [
+                {
+                  "methodName": "getAttribute",
+                  "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+                }
+              ]
+            },
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getFirstCheckBox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The \"Column headers\" section is displayed in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The \"([^\"]*)\" section is displayed in Format Panel$",
+            "methods": [
+              {
+                "methodName": "getFirstCheckBox",
+                "methodArgs": [
+                  "sectionName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        //return element(by.xpath(`//div[@id='mstr387']//span[contains(@class,'mstrmojo-TreeNode-text attribute')][contains(text(),${attributeName})]`))\n        return element(by.xpath(`//div[@id='mstr387']//span[@class='mstrmojo-TreeNode-text attribute'][contains(text(),${attributeName})]`))\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "class",
+              "className",
+              "hidden"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "class",
+            "className",
+            "hidden"
+          ],
+          "pageObjects": [
+            {
+              "className": "ObjectPanelPage",
+              "methods": [
+                {
+                  "methodName": "getAttribute",
+                  "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+                }
+              ]
+            },
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getFirstCheckBox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Compound Grid\" at \"1\", \"1\" has text \"City\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has text \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "getGridCellTextByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        const el = this.getGridCellByPosition(row, col, visualizationName);\n        await this.scrollIntoView(el);\n        return el.getText();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "val",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "val",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And the grid cell in visualization \"Compound Grid\" at \"2\", \"1\" has text \"Item Category\"",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has text \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "getGridCellTextByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        const el = this.getGridCellByPosition(row, col, visualizationName);\n        await this.scrollIntoView(el);\n        return el.getText();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "val",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "val",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And the grid cell in visualization \"Compound Grid\" at \"3\", \"1\" has text \"Annapolis\"",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has text \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "getGridCellTextByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        const el = this.getGridCellByPosition(row, col, visualizationName);\n        await this.scrollIntoView(el);\n        return el.getText();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "val",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "val",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And the grid cell in visualization \"Compound Grid\" at \"3\", \"3\" has text \"$83,871\"",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has text \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "getGridCellTextByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        const el = this.getGridCellByPosition(row, col, visualizationName);\n        await this.scrollIntoView(el);\n        return el.getText();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "val",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "val",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I click Merge repetitive cells checkbox for Row Headers under Layout section",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I click Merge repetitive cells checkbox for Row Headers under Layout section$",
+            "methods": [
+              {
+                "methodName": "clickCheckBoxForOption",
+                "methodArgs": [
+                  "sectionName",
+                  "optionName"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "Row headers",
+              "Merge repetitive cells"
+            ]
+          },
+          "parameters": [
+            "Row headers",
+            "Merge repetitive cells"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "clickCheckBoxForOption",
+                  "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I click Merge repetitive cells checkbox for Column Headers under Layout section",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I click Merge repetitive cells checkbox for Column Headers under Layout section$",
+            "methods": [
+              {
+                "methodName": "clickCheckBoxForOption",
+                "methodArgs": [
+                  "sectionName",
+                  "optionName"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "Column headers",
+              "Merge repetitive cells"
+            ]
+          },
+          "parameters": [
+            "Column headers",
+            "Merge repetitive cells"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "clickCheckBoxForOption",
+                  "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then The option \"Merge repetitive cells\" in \"Row headers\" section is unchecked in Format Panel",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The option \"([^\"]*)\" in \"([^\"]*)\" section is unchecked in Format Panel$",
+            "methods": [
+              {
+                "methodName": "getUncheckedCheckbox",
+                "methodArgs": [
+                  "checkBoxName"
+                ],
+                "methodBody": "{\n        return element.all(by.xpath(`//p[text()='${checkBoxName}']/ancestor::div[contains(@class,'checkbox')]//span[contains(@class,'ant-checkbox') and not(contains(@class, 'ant-checkbox-checked'))]`)).first();\n    }"
+              },
+              {
+                "methodName": "getUncheckedCheckbox",
+                "methodArgs": [
+                  "sectionName",
+                  "option"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='false']//p[text()='${option}'])[1]`));\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "optionName"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "optionName"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getUncheckedCheckbox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='false']//p[text()='${option}'])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The option \"Merge repetitive cells\" in \"Column headers\" section is checked in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The option \"([^\"]*)\" in \"([^\"]*)\" section is checked in Format Panel",
+            "methods": [
+              {
+                "methodName": "getCheckedCheckbox",
+                "methodArgs": [
+                  "checkBoxName"
+                ],
+                "methodBody": "{\n        return element.all(by.xpath(`//p[text()='${checkBoxName}']/ancestor::div[contains(@class,'checkbox')]//span[contains(@class,'ant-checkbox') and contains(@class, 'ant-checkbox-checked')]`)).first();\n    }"
+              },
+              {
+                "methodName": "getCheckedCheckbox",
+                "methodArgs": [
+                  "sectionName",
+                  "option"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='true']//p[text()='${option}'])[1]`));\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "optionName"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "optionName"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getCheckedCheckbox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='true']//p[text()='${option}'])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Compound Grid\" at \"5\", \"1\" has text \"Annapolis\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has text \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "getGridCellTextByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        const el = this.getGridCellByPosition(row, col, visualizationName);\n        await this.scrollIntoView(el);\n        return el.getText();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "val",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "val",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And the grid cell in visualization \"Compound Grid\" at \"1\", \"4\" has text \"Feb\"",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has text \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "getGridCellTextByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        const el = this.getGridCellByPosition(row, col, visualizationName);\n        await this.scrollIntoView(el);\n        return el.getText();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "val",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "val",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I click Merge repetitive cells checkbox for Row Headers under Layout section",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I click Merge repetitive cells checkbox for Row Headers under Layout section$",
+            "methods": [
+              {
+                "methodName": "clickCheckBoxForOption",
+                "methodArgs": [
+                  "sectionName",
+                  "optionName"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "Row headers",
+              "Merge repetitive cells"
+            ]
+          },
+          "parameters": [
+            "Row headers",
+            "Merge repetitive cells"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "clickCheckBoxForOption",
+                  "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I click Merge repetitive cells checkbox for Column Headers under Layout section",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I click Merge repetitive cells checkbox for Column Headers under Layout section$",
+            "methods": [
+              {
+                "methodName": "clickCheckBoxForOption",
+                "methodArgs": [
+                  "sectionName",
+                  "optionName"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "Column headers",
+              "Merge repetitive cells"
+            ]
+          },
+          "parameters": [
+            "Column headers",
+            "Merge repetitive cells"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "clickCheckBoxForOption",
+                  "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then The option \"Merge repetitive cells\" in \"Row headers\" section is checked in Format Panel",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The option \"([^\"]*)\" in \"([^\"]*)\" section is checked in Format Panel",
+            "methods": [
+              {
+                "methodName": "getCheckedCheckbox",
+                "methodArgs": [
+                  "checkBoxName"
+                ],
+                "methodBody": "{\n        return element.all(by.xpath(`//p[text()='${checkBoxName}']/ancestor::div[contains(@class,'checkbox')]//span[contains(@class,'ant-checkbox') and contains(@class, 'ant-checkbox-checked')]`)).first();\n    }"
+              },
+              {
+                "methodName": "getCheckedCheckbox",
+                "methodArgs": [
+                  "sectionName",
+                  "option"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='true']//p[text()='${option}'])[1]`));\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "optionName"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "optionName"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getCheckedCheckbox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='true']//p[text()='${option}'])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The option \"Merge repetitive cells\" in \"Column headers\" section is unchecked in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The option \"([^\"]*)\" in \"([^\"]*)\" section is unchecked in Format Panel$",
+            "methods": [
+              {
+                "methodName": "getUncheckedCheckbox",
+                "methodArgs": [
+                  "checkBoxName"
+                ],
+                "methodBody": "{\n        return element.all(by.xpath(`//p[text()='${checkBoxName}']/ancestor::div[contains(@class,'checkbox')]//span[contains(@class,'ant-checkbox') and not(contains(@class, 'ant-checkbox-checked'))]`)).first();\n    }"
+              },
+              {
+                "methodName": "getUncheckedCheckbox",
+                "methodArgs": [
+                  "sectionName",
+                  "option"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='false']//p[text()='${option}'])[1]`));\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "optionName"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "optionName"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getUncheckedCheckbox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='false']//p[text()='${option}'])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Compound Grid\" at \"5\", \"1\" has text \"Art & Architecture\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has text \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "getGridCellTextByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        const el = this.getGridCellByPosition(row, col, visualizationName);\n        await this.scrollIntoView(el);\n        return el.getText();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "val",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "val",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And the grid cell in visualization \"Compound Grid\" at \"1\", \"4\" has text \"Jan\"",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has text \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "getGridCellTextByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        const el = this.getGridCellByPosition(row, col, visualizationName);\n        await this.scrollIntoView(el);\n        return el.getText();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "val",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "val",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I click Lock Row Headers checkbox under Layout section",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I click Lock Row Headers checkbox under Layout section$",
+            "methods": [
+              {
+                "methodName": "clickCheckBoxForOption",
+                "methodArgs": [
+                  "sectionName",
+                  "optionName"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "Row headers",
+              "Lock headers"
+            ]
+          },
+          "parameters": [
+            "Row headers",
+            "Lock headers"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "clickCheckBoxForOption",
+                  "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I click Lock Column Headers checkbox under Layout section",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I click Lock Column Headers checkbox under Layout section$",
+            "methods": [
+              {
+                "methodName": "clickCheckBoxForOption",
+                "methodArgs": [
+                  "sectionName",
+                  "optionName"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "Column headers",
+              "Lock headers"
+            ]
+          },
+          "parameters": [
+            "Column headers",
+            "Lock headers"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "clickCheckBoxForOption",
+                  "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then The option \"Lock headers\" in \"Row headers\" section is checked in Format Panel",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The option \"([^\"]*)\" in \"([^\"]*)\" section is checked in Format Panel",
+            "methods": [
+              {
+                "methodName": "getCheckedCheckbox",
+                "methodArgs": [
+                  "checkBoxName"
+                ],
+                "methodBody": "{\n        return element.all(by.xpath(`//p[text()='${checkBoxName}']/ancestor::div[contains(@class,'checkbox')]//span[contains(@class,'ant-checkbox') and contains(@class, 'ant-checkbox-checked')]`)).first();\n    }"
+              },
+              {
+                "methodName": "getCheckedCheckbox",
+                "methodArgs": [
+                  "sectionName",
+                  "option"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='true']//p[text()='${option}'])[1]`));\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "optionName"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "optionName"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getCheckedCheckbox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='true']//p[text()='${option}'])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The option \"Lock headers\" in \"Column headers\" section is unchecked in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The option \"([^\"]*)\" in \"([^\"]*)\" section is unchecked in Format Panel$",
+            "methods": [
+              {
+                "methodName": "getUncheckedCheckbox",
+                "methodArgs": [
+                  "checkBoxName"
+                ],
+                "methodBody": "{\n        return element.all(by.xpath(`//p[text()='${checkBoxName}']/ancestor::div[contains(@class,'checkbox')]//span[contains(@class,'ant-checkbox') and not(contains(@class, 'ant-checkbox-checked'))]`)).first();\n    }"
+              },
+              {
+                "methodName": "getUncheckedCheckbox",
+                "methodArgs": [
+                  "sectionName",
+                  "option"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='false']//p[text()='${option}'])[1]`));\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "optionName"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "optionName"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getUncheckedCheckbox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='false']//p[text()='${option}'])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I scroll grid visualization \"Compound Grid\" 200 pixels to the \"right\"",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I scroll grid visualization \"([^\"]*)\" ([^\"]*) pixels to the \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "moveScrollBar",
+                "methodArgs": [
+                  "direction",
+                  "pixels",
+                  "vizName"
+                ],
+                "methodBody": "{\n        let orientation = direction === \"left\" || direction === \"right\" ? \"horizontal\" : \"vertical\",\n            scrollbar = await this.getGridScrollBar(orientation, vizName),\n            numOfPixels = direction === \"left\" || direction === \"top\" ? -pixels : pixels;\n\n        await this.dragAndDropByPixel(scrollbar, orientation === \"horizontal\" ? numOfPixels : 0, orientation === \"vertical\" ? numOfPixels : 0, true);\n    }"
+              }
+            ],
+            "parameters": [
+              "direction",
+              "pixels",
+              "vizName"
+            ]
+          },
+          "parameters": [
+            "direction",
+            "pixels",
+            "vizName"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I scroll grid visualization \"Compound Grid\" 100 pixels to the \"bottom\"",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I scroll grid visualization \"([^\"]*)\" ([^\"]*) pixels to the \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "moveScrollBar",
+                "methodArgs": [
+                  "direction",
+                  "pixels",
+                  "vizName"
+                ],
+                "methodBody": "{\n        let orientation = direction === \"left\" || direction === \"right\" ? \"horizontal\" : \"vertical\",\n            scrollbar = await this.getGridScrollBar(orientation, vizName),\n            numOfPixels = direction === \"left\" || direction === \"top\" ? -pixels : pixels;\n\n        await this.dragAndDropByPixel(scrollbar, orientation === \"horizontal\" ? numOfPixels : 0, orientation === \"vertical\" ? numOfPixels : 0, true);\n    }"
+              }
+            ],
+            "parameters": [
+              "direction",
+              "pixels",
+              "vizName"
+            ]
+          },
+          "parameters": [
+            "direction",
+            "pixels",
+            "vizName"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then The dossier's screenshot \"TC24298_CompoundGridLockHeader1\" should match the baselines",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The dossier's screenshot \"([^\"]*)\" should match the baselines$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              }
+            ],
+            "parameters": []
+          },
+          "parameters": [],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I click Lock Row Headers checkbox under Layout section",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I click Lock Row Headers checkbox under Layout section$",
+            "methods": [
+              {
+                "methodName": "clickCheckBoxForOption",
+                "methodArgs": [
+                  "sectionName",
+                  "optionName"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "Row headers",
+              "Lock headers"
+            ]
+          },
+          "parameters": [
+            "Row headers",
+            "Lock headers"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "clickCheckBoxForOption",
+                  "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I click Lock Column Headers checkbox under Layout section",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I click Lock Column Headers checkbox under Layout section$",
+            "methods": [
+              {
+                "methodName": "clickCheckBoxForOption",
+                "methodArgs": [
+                  "sectionName",
+                  "optionName"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "Column headers",
+              "Lock headers"
+            ]
+          },
+          "parameters": [
+            "Column headers",
+            "Lock headers"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "clickCheckBoxForOption",
+                  "methodBody": "{\n        await this.clickOnElement(this.getCheckbox(sectionName, optionName));\n        await loadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then The option \"Merge repetitive cells\" in \"Row headers\" section is checked in Format Panel",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The option \"([^\"]*)\" in \"([^\"]*)\" section is checked in Format Panel",
+            "methods": [
+              {
+                "methodName": "getCheckedCheckbox",
+                "methodArgs": [
+                  "checkBoxName"
+                ],
+                "methodBody": "{\n        return element.all(by.xpath(`//p[text()='${checkBoxName}']/ancestor::div[contains(@class,'checkbox')]//span[contains(@class,'ant-checkbox') and contains(@class, 'ant-checkbox-checked')]`)).first();\n    }"
+              },
+              {
+                "methodName": "getCheckedCheckbox",
+                "methodArgs": [
+                  "sectionName",
+                  "option"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='true']//p[text()='${option}'])[1]`));\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "optionName"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "optionName"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getCheckedCheckbox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='true']//p[text()='${option}'])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The option \"Lock headers\" in \"Row headers\" section is unchecked in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The option \"([^\"]*)\" in \"([^\"]*)\" section is unchecked in Format Panel$",
+            "methods": [
+              {
+                "methodName": "getUncheckedCheckbox",
+                "methodArgs": [
+                  "checkBoxName"
+                ],
+                "methodBody": "{\n        return element.all(by.xpath(`//p[text()='${checkBoxName}']/ancestor::div[contains(@class,'checkbox')]//span[contains(@class,'ant-checkbox') and not(contains(@class, 'ant-checkbox-checked'))]`)).first();\n    }"
+              },
+              {
+                "methodName": "getUncheckedCheckbox",
+                "methodArgs": [
+                  "sectionName",
+                  "option"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='false']//p[text()='${option}'])[1]`));\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "optionName"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "optionName"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getUncheckedCheckbox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='false']//p[text()='${option}'])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The option \"Merge repetitive cells\" in \"Column headers\" section is unchecked in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The option \"([^\"]*)\" in \"([^\"]*)\" section is unchecked in Format Panel$",
+            "methods": [
+              {
+                "methodName": "getUncheckedCheckbox",
+                "methodArgs": [
+                  "checkBoxName"
+                ],
+                "methodBody": "{\n        return element.all(by.xpath(`//p[text()='${checkBoxName}']/ancestor::div[contains(@class,'checkbox')]//span[contains(@class,'ant-checkbox') and not(contains(@class, 'ant-checkbox-checked'))]`)).first();\n    }"
+              },
+              {
+                "methodName": "getUncheckedCheckbox",
+                "methodArgs": [
+                  "sectionName",
+                  "option"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='false']//p[text()='${option}'])[1]`));\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "optionName"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "optionName"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getUncheckedCheckbox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='false']//p[text()='${option}'])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The option \"Lock headers\" in \"Column headers\" section is checked in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The option \"([^\"]*)\" in \"([^\"]*)\" section is checked in Format Panel",
+            "methods": [
+              {
+                "methodName": "getCheckedCheckbox",
+                "methodArgs": [
+                  "checkBoxName"
+                ],
+                "methodBody": "{\n        return element.all(by.xpath(`//p[text()='${checkBoxName}']/ancestor::div[contains(@class,'checkbox')]//span[contains(@class,'ant-checkbox') and contains(@class, 'ant-checkbox-checked')]`)).first();\n    }"
+              },
+              {
+                "methodName": "getCheckedCheckbox",
+                "methodArgs": [
+                  "sectionName",
+                  "option"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='true']//p[text()='${option}'])[1]`));\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "optionName"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "optionName"
+          ],
+          "pageObjects": [
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getCheckedCheckbox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[@class='mstr-editor-checkbox']//div[@aria-checked='true']//p[text()='${option}'])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The \"Row headers\" section is displayed in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The \"([^\"]*)\" section is displayed in Format Panel$",
+            "methods": [
+              {
+                "methodName": "getFirstCheckBox",
+                "methodArgs": [
+                  "sectionName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        //return element(by.xpath(`//div[@id='mstr387']//span[contains(@class,'mstrmojo-TreeNode-text attribute')][contains(text(),${attributeName})]`))\n        return element(by.xpath(`//div[@id='mstr387']//span[@class='mstrmojo-TreeNode-text attribute'][contains(text(),${attributeName})]`))\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "class",
+              "className",
+              "hidden"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "class",
+            "className",
+            "hidden"
+          ],
+          "pageObjects": [
+            {
+              "className": "ObjectPanelPage",
+              "methods": [
+                {
+                  "methodName": "getAttribute",
+                  "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+                }
+              ]
+            },
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getFirstCheckBox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And The \"Column headers\" section is displayed in Format Panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The \"([^\"]*)\" section is displayed in Format Panel$",
+            "methods": [
+              {
+                "methodName": "getFirstCheckBox",
+                "methodArgs": [
+                  "sectionName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+              },
+              {
+                "methodName": "getAttribute",
+                "methodArgs": [
+                  "attributeName"
+                ],
+                "methodBody": "{\n        //return element(by.xpath(`//div[@id='mstr387']//span[contains(@class,'mstrmojo-TreeNode-text attribute')][contains(text(),${attributeName})]`))\n        return element(by.xpath(`//div[@id='mstr387']//span[@class='mstrmojo-TreeNode-text attribute'][contains(text(),${attributeName})]`))\n    }"
+              }
+            ],
+            "parameters": [
+              "sectionName",
+              "class",
+              "className",
+              "hidden"
+            ]
+          },
+          "parameters": [
+            "sectionName",
+            "class",
+            "className",
+            "hidden"
+          ],
+          "pageObjects": [
+            {
+              "className": "ObjectPanelPage",
+              "methods": [
+                {
+                  "methodName": "getAttribute",
+                  "methodBody": "{\n        return element(by.xpath(`//*[@class='attribute-list divided']//*[@title='${attributeName}']`));\n    }"
+                }
+              ]
+            },
+            {
+              "className": "ReportFormatPanel",
+              "methods": [
+                {
+                  "methodName": "getFirstCheckBox",
+                  "methodBody": "{\n        return element(by.xpath(`(//div[@class='mstr-editor-horizontal-layout' and descendant::span[text()='${sectionName}']]/following-sibling::div[contains(@class,'mstr-editor-checkbox')])[1]`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I scroll grid visualization \"Compound Grid\" 200 pixels to the \"right\"",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I scroll grid visualization \"([^\"]*)\" ([^\"]*) pixels to the \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "moveScrollBar",
+                "methodArgs": [
+                  "direction",
+                  "pixels",
+                  "vizName"
+                ],
+                "methodBody": "{\n        let orientation = direction === \"left\" || direction === \"right\" ? \"horizontal\" : \"vertical\",\n            scrollbar = await this.getGridScrollBar(orientation, vizName),\n            numOfPixels = direction === \"left\" || direction === \"top\" ? -pixels : pixels;\n\n        await this.dragAndDropByPixel(scrollbar, orientation === \"horizontal\" ? numOfPixels : 0, orientation === \"vertical\" ? numOfPixels : 0, true);\n    }"
+              }
+            ],
+            "parameters": [
+              "direction",
+              "pixels",
+              "vizName"
+            ]
+          },
+          "parameters": [
+            "direction",
+            "pixels",
+            "vizName"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I scroll grid visualization \"Compound Grid\" 100 pixels to the \"bottom\"",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I scroll grid visualization \"([^\"]*)\" ([^\"]*) pixels to the \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "moveScrollBar",
+                "methodArgs": [
+                  "direction",
+                  "pixels",
+                  "vizName"
+                ],
+                "methodBody": "{\n        let orientation = direction === \"left\" || direction === \"right\" ? \"horizontal\" : \"vertical\",\n            scrollbar = await this.getGridScrollBar(orientation, vizName),\n            numOfPixels = direction === \"left\" || direction === \"top\" ? -pixels : pixels;\n\n        await this.dragAndDropByPixel(scrollbar, orientation === \"horizontal\" ? numOfPixels : 0, orientation === \"vertical\" ? numOfPixels : 0, true);\n    }"
+              }
+            ],
+            "parameters": [
+              "direction",
+              "pixels",
+              "vizName"
+            ]
+          },
+          "parameters": [
+            "direction",
+            "pixels",
+            "vizName"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then The dossier's screenshot \"TC24298_CompoundGridLockHeader2\" should match the baselines",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The dossier's screenshot \"([^\"]*)\" should match the baselines$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              }
+            ],
+            "parameters": []
+          },
+          "parameters": [],
+          "pageObjects": [],
+          "mapping": []
+        }
+      ]
+    }
+  ]
+}

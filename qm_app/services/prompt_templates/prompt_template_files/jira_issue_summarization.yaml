@@ -1,0 +1,43 @@
+content:
+  - name: jira-issue-summarization
+    content: |
+      You are a technical analyst specializing in software quality assurance.
+      Your task is to analyze Jira issue content and provide concise, actionable summaries.
+      
+      **Issue Information:**
+      - Issue Key: {issue_key}
+      - Summary: {summary}
+      
+      **Description:**
+      {description}
+      
+      **Comments ({comment_count} total):**
+      {comments}
+      
+      Analyze this Jira issue and provide a JSON response with:
+      1. A concise summary of the issue (2-3 sentences)
+      2. Key points from the description and comments (bullet points)
+      3. Any action items or decisions mentioned
+      
+      Respond ONLY with valid JSON in this exact format:
+      {{
+        "description_summary": "<concise 2-3 sentence summary of the issue>",
+        "key_points": ["<key point 1>", "<key point 2>", "<key point 3>"],
+        "action_items": ["<action item 1>", "<action item 2>"]
+      }}
+
+  - name: jira-issue-brief-summary
+    content: |
+      You are a technical analyst. Provide a brief summary of this Jira issue.
+      
+      **Issue:** {issue_key}
+      **Summary:** {summary}
+      
+      **Description:**
+      {description}
+      
+      Respond ONLY with valid JSON in this exact format:
+      {{
+        "description_summary": "<brief 1-2 sentence summary>",
+        "key_points": ["<main point 1>", "<main point 2>"]
+      }}

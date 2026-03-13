@@ -1,0 +1,110 @@
+# config/github_service.yaml
+# GitHub Service Configuration
+# Contains all configurable parameters for the GitHub Activity Summary Service.
+
+github_summary:
+  # LLM Configuration
+  llm:
+    # Model configuration (uses Azure OpenAI via LLMService)
+    model: "gpt-4o"
+    
+    # Token limit settings
+    # Note: Since PR content is already limited via patch_preview, we don't impose
+    # a hard token limit on input. Instead, we batch by PR if content is too large.
+    max_input_tokens: 128000     # GPT-4o context window
+    safety_margin: 0.9           # Use 90% of limit for safety
+    prompt_overhead_tokens: 2000 # Reserved for prompt template, system message, etc.
+    
+    # Cache settings
+    cache_prefix: "github_activity_summary"
+    cache_ttl_seconds: 3600  # 1 hour
+  
+  # Prompt Template Configuration
+  templates:
+    primary: "github_activity_summary.yaml"
+    batch: "github_activity_summary_batch.yaml"
+    synthesis: "github_activity_summary_synthesis.yaml"
+  
+  # Activity Fetch Configuration
+  fetching:
+    # Cache TTL for fetched GitHub activity data
+    activity_cache_ttl_seconds: 3600  # 1 hour
+    
+    # Concurrency settings
+    max_concurrent_requests: 5
+    
+    # Safety limits per repo
+    max_commits_per_repo: 100
+    max_prs_per_repo: 50
+    
+    # File Changes Fetch Configuration
+    # Enables fetching detailed file changes for commits and PRs
+    file_changes:
+      enabled: true                     # Enable file changes fetching by default
+      include_patch: true               # Store full patch content
+      max_preview_lines: 20             # Max lines per file for patch_preview
+      max_files_per_item: 50            # Max files to fetch per commit/PR (safety limit)
+      max_llm_tokens_per_item: 2000     # Token budget for LLM summary generation
+      
+      # File extensions to prioritize for LLM summary
+      priority_extensions:
+        - ".py"
+        - ".ts"
+        - ".tsx"
+        - ".js"
+        - ".jsx"
+        - ".java"
+        - ".go"
+      
+      # Glob patterns for files to exclude
+      exclude_patterns:
+        - "*.lock"
+        - "package-lock.json"
+        - "yarn.lock"
+        - "*.min.js"
+        - "*.min.css"
+        - "*.map"
+  
+  # Time Configuration
+  defaults:
+    timezone: "Asia/Shanghai"
+  
+  # Batching Strategy
+  # Since patch_preview already limits PR content, we batch by individual PR/commit
+  # rather than by total token count.
+  batching:
+    # If a single PR's content exceeds this, it will be processed in a separate batch
+    max_items_per_batch: 20       # Max commits + PRs per LLM call
+    max_batches_warning: 10       # Log warning if batches exceed this
+    
+    # When synthesizing multiple batch summaries
+    synthesis:
+      max_partial_summaries: 20   # Max partial summaries before truncation
+
+# GitHub Activity Summary API Configuration
+# SOURCE OF TRUTH: All defaults here; code fallbacks for resilience only
+# Design Reference: 05_API_IMPLEMENTATION_TDD_PLAN.md Section 3.1
+activity_summary_api:
+  # Maximum users per request (input validation limit)
+  max_user_count: 50  # Default: 50, prevents resource exhaustion
+  
+  # Task timeout settings
+  timeout:
+    per_user_seconds: 30          # Default timeout per user processing (seconds). Range: 5-300
+    total_task_seconds: 600       # Maximum total task duration (10 minutes)
+  
+  # Celery task settings
+  celery:
+    task_ttl_seconds: 7200        # Task result expiry (2 hours)
+    soft_time_limit: 1800         # Celery soft time limit (30 minutes)
+    time_limit: 3600              # Celery hard time limit (1 hour)
+  
+  # Result Storage Configuration (MinIO)
+  # When result payload exceeds max_inline_size_kb, store in MinIO and return reference URL
+  result_storage:
+    enabled: true                 # Enable MinIO storage for large results (default: true)
+    max_inline_size_kb: 512       # Maximum payload size (KB) before offloading to MinIO (default: 512KB)
+    bucket: 'github-activity-results'      # MinIO bucket for result storage
+    ttl_days: 7                   # Time-to-live for stored results (default: 7 days)
+    presigned_url_expiry_hours: 24  # Presigned URL expiry (max: 168 hours)
+

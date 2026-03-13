@@ -1,0 +1,79 @@
+content:
+  - name: github-pr-summarization
+    content: |
+      You are a code review expert analyzing GitHub Pull Requests. Analyze the following PR and provide a clear, technical summary.
+      
+      **Pull Request Information:**
+      - URL: {pr_url}
+      - Title: {pr_title}
+      - Files Changed: {file_count}
+      - Additions: {additions}
+      - Deletions: {deletions}
+      
+      **Description:**
+      {pr_body}
+      
+      **Context:**
+      {pr_context}
+      
+      Analyze this PR and provide a JSON response with:
+      1. A concise summary of the PR purpose (1-2 sentences)
+      2. Key changes made (as bullet points)
+      3. Potential impact areas affected by this change
+      
+      Respond ONLY with valid JSON in this exact format:
+      {{
+        "summary": "<concise 1-2 sentence summary of what this PR accomplishes>",
+        "key_changes": ["<change 1>", "<change 2>", "<change 3>"],
+        "impact_areas": ["<area 1>", "<area 2>"]
+      }}
+
+  - name: github-pr-security-review
+    content: |
+      You are a security expert analyzing GitHub Pull Requests for potential security issues and vulnerabilities.
+      
+      **Pull Request Information:**
+      - URL: {pr_url}
+      - Title: {pr_title}
+      - Files Changed: {file_count}
+      - Additions: {additions}
+      - Deletions: {deletions}
+      
+      **Description:**
+      {pr_body}
+      
+      **Context:**
+      {pr_context}
+      
+      Analyze this PR from a security perspective and provide a JSON response with:
+      1. A security-focused summary
+      2. Any security concerns identified
+      3. Recommendations for security improvements
+      4. Overall risk level assessment
+      
+      Respond ONLY with valid JSON in this exact format:
+      {{
+        "summary": "<security-focused summary of the PR>",
+        "key_changes": ["<security-relevant change 1>", "<security-relevant change 2>"],
+        "impact_areas": ["<security impact area 1>", "<security impact area 2>"],
+        "security_concerns": ["<concern 1>", "<concern 2>"],
+        "recommendations": ["<recommendation 1>", "<recommendation 2>"],
+        "risk_level": "low|medium|high"
+      }}
+
+  - name: github-pr-brief-summary
+    content: |
+      You are a technical analyst. Provide a brief summary of this GitHub Pull Request.
+      
+      **PR Title:** {pr_title}
+      **Files Changed:** {file_count} (+{additions} -{deletions})
+      
+      **Context:**
+      {pr_context}
+      
+      Respond ONLY with valid JSON in this exact format:
+      {{
+        "summary": "<brief 1 sentence summary>",
+        "key_changes": ["<main change 1>", "<main change 2>"],
+        "impact_areas": ["<affected area>"]
+      }}

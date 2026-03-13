@@ -1,0 +1,92 @@
+/*!*************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js!./static/visual_diff/css/report.css ***!
+  \*************************************************************************************/
+/* ============================================
+   Report Detail - Analysis Mode & Feature Context
+   ============================================ */
+
+/* Analysis Mode Badges */
+.badge.bg-standard {
+    background-color: #6c757d !important;
+}
+
+.badge.bg-regression {
+    background-color: #dc3545 !important;
+}
+
+.badge.bg-feature_change {
+    background-color: #0d6efd !important;
+}
+
+/* Feature Context Section */
+.feature-context-section {
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.feature-context-section pre {
+    font-family: inherit;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Reference Images Gallery */
+.reference-images-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.reference-image-card {
+    position: relative;
+    width: 150px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    cursor: pointer;
+}
+
+.reference-image-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.reference-image-thumbnail {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+}
+
+.reference-image-label {
+    padding: 8px;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: 500;
+    background-color: #f8f9fa;
+    border-top: 1px solid #dee2e6;
+}
+
+/* Modal Image */
+#modalImage {
+    border-radius: 8px;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .reference-image-card {
+        width: 120px;
+    }
+    
+    .reference-image-thumbnail {
+        height: 90px;
+    }
+    
+    .reference-image-label {
+        font-size: 0.75rem;
+        padding: 6px;
+    }
+}
+

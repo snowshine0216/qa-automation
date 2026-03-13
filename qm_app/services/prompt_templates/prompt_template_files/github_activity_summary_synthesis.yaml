@@ -1,0 +1,38 @@
+# GitHub Activity Summary Synthesis Template
+# Used to merge multiple batch summaries into a single cohesive summary
+
+content:
+  - name: "github-activity-summary-synthesis"
+    description: "Synthesize multiple partial summaries into a single final summary"
+    version: "1.0"
+    variables:
+      required:
+        - github_user
+        - start_time
+        - end_time
+        - partial_summaries
+        - key_activities
+      optional: []
+    template: |
+      You are a technical writer. You are provided with multiple partial summaries of a developer's activity across different batches.
+
+      ## Context
+      - Developer: {{ github_user }}
+      - Time Period: {{ start_time }} to {{ end_time }}
+
+      ## Partial Summaries
+      {{ partial_summaries }}
+
+      ## Key Activities (Draft List)
+      {{ key_activities }}
+
+      ## Instructions
+      1. Synthesize the partial summaries into a single, cohesive, non-redundant 3-4 sentence summary.
+      2. Review and refine the Key Activities list to ensure it is concise and avoids duplication.
+      3. The final summary should feel like a single narrative of everything accomplished in the time period.
+
+      Respond in JSON format:
+      {
+          "summary": "The final synthesized natural language summary",
+          "key_activities": ["Refined Activity 1", "Refined Activity 2", ...]
+      }

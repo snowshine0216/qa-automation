@@ -1,0 +1,94 @@
+- name: "Yaoli, Li"
+  email: "yaolli@microstrategy.com"
+  github_user: "yaolli_mstr"
+  features:
+    - Transaction
+    - Document Service
+    - Custom Crash
+    - Linking
+    - Backend features
+  github_repo:
+    - "mstr-tech/Yati"
+    - "mstr-tech/VizTestAutomation"
+    - "mstr-kiai/web-dossier"
+    - "mstr-kiai/biweb"
+    - "mstr-kiai/workstation-automation"
+    - "mstr-kiai/dossier-mobile"
+- name: "Xue, Yin"
+  email: "xuyin@microstrategy.com"
+  github_user: "xuyin_mstr"
+  features:
+    - Report Editor
+    - Custom Application
+    - Collaboration Service
+    - Subscription, Customized Email
+    - Customized Plugin
+  github_repo:
+    - "mstr-tech/mobile-test-automation"
+    - "mstr-kiai/web-dossier"
+    - "mstr-kiai/workstation-automation"
+    - "mstr-kiai/android-dossier"
+    - "mstr-kiai/quality-tool-suite"
+    - "mstr-tech/application_jenkins_configfile"
+- name: "Peipei, Chen"
+  email: "pchen@microstrategy.com"
+  github_user: "pchen_mstr"
+  features:
+    - Visualizations rendering in Dashboard (e.g., KPI, Graph, Map, NLG, and others relate to chart engine)
+    - Export Engine
+  github_repo:
+    - "mstr-tech/Yati"
+    - "mstr-tech/VizTestAutomation"
+    - "mstr-tech/mobile-test-automation"
+    - "mstr-kiai/web-dossier"
+    - "mstr-kiai/biweb"
+    - "mstr-kiai/workstation-automation"
+    - "mstr-kiai/android-dossier"
+    - "mstr-tech/android-test"
+- name: "Shuai, Xiong"
+  email: "sxiong@microstrategy.com"
+  github_user: "sxiong_mstr"
+  features:
+    - Running / Saving / Editing Dashboards
+    - Embedding SDK
+    - Grid
+    - Rest API
+  github_repo:
+    - "mstr-tech/mobile-test-automation"
+    - "mstr-kiai/web-dossier"
+    - "mstr-kiai/workstation-automation"
+    - "mstr-kiai/dossier-mobile"
+- name: "Lingping, Zhu"
+  manager: true
+  email: "lizhu@microstrategy.com"
+  github_user: "lizhu_mstr"
+  features:
+    - iOS App
+    - MicroStrategy Mobile
+    - MicroStrategy Web
+    - Other features like Developer parity, other editors like dropdown selectors, Filter, Metric Editor,  Attribute Editor
+- name: "Shuang, Wang"
+  email: "shuanwang@microstrategy.com"
+  github_user: "shuanwang_mstr"
+  features:
+    - Library Home Page
+    - BIWeb
+    - Filter
+    - Prompt
+    - URL API
+    - Document Editor
+    - Selectors
+  github_repo:
+    - "mstr-kiai/web-dossier"
+    - "mstr-kiai/biweb"
+  status: "Out of Office"
+
+- name: "Xuejie, Zhang"
+  email: "xuezhang@microstrategy.com"
+  github_user: "xuezhang_mstr"
+  features:
+    - iOS Library App / iOS Mobile App
+    - MicroStrategy Web / BI Web
+  github_repo:
+    - "mstr-kiai/web-dossier"
+    - "mstr-kiai/dossier-mobile"

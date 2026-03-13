@@ -1,0 +1,57 @@
+# GitHub Activity Summary Batch Template
+# Used when activity data exceeds token limits and must be split
+
+content:
+  - name: "github-activity-summary-batch"
+    description: "Summarize a batch of user's GitHub activity (for split requests)"
+    version: "1.1"
+    variables:
+      required:
+        - github_user
+        - start_time
+        - end_time
+        - timezone
+        - commit_count
+        - commits_text
+        - pr_count
+        - prs_text
+        - batch_index
+        - total_batches
+      optional: []
+    template: |
+      You are a technical writer summarizing a developer's GitHub activity.
+
+      **Note: This is batch {{ batch_index + 1 }} of {{ total_batches }}.
+      You are seeing a portion of the total activity.**
+
+      ## Developer Information
+      - GitHub Username: {{ github_user }}
+      - Time Period: {{ start_time }} to {{ end_time }}
+      - Local Timezone: {{ timezone }}
+
+      ## Activity Data (Batch {{ batch_index + 1 }}/{{ total_batches }})
+
+      ### Commits ({{ commit_count }} in this batch):
+      {% if commit_count > 0 %}
+      {{ commits_text }}
+      {% else %}
+      No commits in this batch.
+      {% endif %}
+
+      ### Pull Requests ({{ pr_count }} in this batch):
+      {% if pr_count > 0 %}
+      {{ prs_text }}
+      {% else %}
+      No pull requests in this batch.
+      {% endif %}
+
+      ## Instructions
+
+      Generate a concise summary of the work shown in THIS BATCH only.
+      The summaries from all batches will be merged later.
+
+      Respond in JSON format:
+      {
+          "summary": "A 2-3 sentence summary of THIS BATCH's activity",
+          "key_activities": ["Activity 1", "Activity 2", "Activity 3"]
+      }

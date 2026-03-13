@@ -1,0 +1,276 @@
+{
+  "description": "Test dataset for qa_agent_parser.parse_qa_plan_input(). Each entry has an 'input' string and 'expected' output fields.",
+  "version": "1.0.0",
+
+  "test_cases": [
+    {
+      "id": "full_input_all_types",
+      "description": "Full input containing Confluence link, GitHub PR, and JIRA keys",
+      "input": "Create a QA plan based on the design doc https://confluence.example.com/wiki/spaces/PROJ/pages/12345/Feature+Design and GitHub PR: microstrategy/web-dossier#4567 for JIRA issues BCIN-7044 and BCIN-6518",
+      "expected": {
+        "confluence_links": [
+          "https://confluence.example.com/wiki/spaces/PROJ/pages/12345/Feature+Design"
+        ],
+        "github_prs": [
+          "microstrategy/web-dossier#4567"
+        ],
+        "jira_issue_keys": [
+          "BCIN-7044",
+          "BCIN-6518"
+        ]
+      }
+    },
+    {
+      "id": "confluence_display_format",
+      "description": "Confluence URL using /display/ path format",
+      "input": "Please review the design at https://confluence.example.com/display/PROJ/Content+Group+Editor+Redesign before testing",
+      "expected": {
+        "confluence_links": [
+          "https://confluence.example.com/display/PROJ/Content+Group+Editor+Redesign"
+        ],
+        "github_prs": [],
+        "jira_issue_keys": []
+      }
+    },
+    {
+      "id": "confluence_atlassian_net",
+      "description": "Confluence URL on atlassian.net domain",
+      "input": "The spec is here: https://myteam.atlassian.net/wiki/spaces/ENG/pages/98765/API+Redesign+Spec",
+      "expected": {
+        "confluence_links": [
+          "https://myteam.atlassian.net/wiki/spaces/ENG/pages/98765/API+Redesign+Spec"
+        ],
+        "github_prs": [],
+        "jira_issue_keys": []
+      }
+    },
+    {
+      "id": "github_pr_full_url",
+      "description": "GitHub PR as full URL",
+      "input": "Check the code changes in https://github.com/microstrategy/web-dossier/pull/4567",
+      "expected": {
+        "confluence_links": [],
+        "github_prs": [
+          "microstrategy/web-dossier#4567"
+        ],
+        "jira_issue_keys": []
+      }
+    },
+    {
+      "id": "github_pr_short_form",
+      "description": "GitHub PR in owner/repo#number short form",
+      "input": "The fix is in microstrategy/web-dossier#4567",
+      "expected": {
+        "confluence_links": [],
+        "github_prs": [
+          "microstrategy/web-dossier#4567"
+        ],
+        "jira_issue_keys": []
+      }
+    },
+    {
+      "id": "github_pr_with_prefix_text",
+      "description": "GitHub PR short form preceded by 'PR:' label",
+      "input": "QA plan for PR: microstrategy/web-dossier#789",
+      "expected": {
+        "confluence_links": [],
+        "github_prs": [
+          "microstrategy/web-dossier#789"
+        ],
+        "jira_issue_keys": []
+      }
+    },
+    {
+      "id": "multiple_github_prs",
+      "description": "Multiple GitHub PR references in one input",
+      "input": "Need QA for microstrategy/web-dossier#100 and also https://github.com/microstrategy/mstr-react/pull/200 plus acme/backend#300",
+      "expected": {
+        "confluence_links": [],
+        "github_prs": [
+          "microstrategy/mstr-react#200",
+          "microstrategy/web-dossier#100",
+          "acme/backend#300"
+        ],
+        "jira_issue_keys": []
+      }
+    },
+    {
+      "id": "jira_single_key",
+      "description": "Single JIRA issue key",
+      "input": "Create QA plan for BCIN-7044",
+      "expected": {
+        "confluence_links": [],
+        "github_prs": [],
+        "jira_issue_keys": [
+          "BCIN-7044"
+        ]
+      }
+    },
+    {
+      "id": "jira_multiple_keys",
+      "description": "Multiple JIRA issue keys with different project prefixes",
+      "input": "This covers BCIN-7044, BCIN-6518, and also DE-12345 plus PROJ-999",
+      "expected": {
+        "confluence_links": [],
+        "github_prs": [],
+        "jira_issue_keys": [
+          "BCIN-7044",
+          "BCIN-6518",
+          "DE-12345",
+          "PROJ-999"
+        ]
+      }
+    },
+    {
+      "id": "empty_input",
+      "description": "Empty string — no references",
+      "input": "",
+      "expected": {
+        "confluence_links": [],
+        "github_prs": [],
+        "jira_issue_keys": []
+      }
+    },
+    {
+      "id": "no_references",
+      "description": "Natural language with no extractable references",
+      "input": "Please create a QA plan for the login feature",
+      "expected": {
+        "confluence_links": [],
+        "github_prs": [],
+        "jira_issue_keys": []
+      }
+    },
+    {
+      "id": "duplicate_references",
+      "description": "Same reference appears multiple times — should be deduplicated",
+      "input": "Fix BCIN-7044. Also related to BCIN-7044. PR microstrategy/web-dossier#100 (see microstrategy/web-dossier#100)",
+      "expected": {
+        "confluence_links": [],
+        "github_prs": [
+          "microstrategy/web-dossier#100"
+        ],
+        "jira_issue_keys": [
+          "BCIN-7044"
+        ]
+      }
+    },
+    {
+      "id": "github_url_and_short_same_pr",
+      "description": "Same PR referenced as full URL and short form — deduplicated",
+      "input": "See https://github.com/owner/repo/pull/42 which is owner/repo#42",
+      "expected": {
+        "confluence_links": [],
+        "github_prs": [
+          "owner/repo#42"
+        ],
+        "jira_issue_keys": []
+      }
+    },
+    {
+      "id": "mixed_with_noise",
+      "description": "References mixed with irrelevant URLs and text",
+      "input": "Please review https://confluence.example.com/display/TEAM/Design+Doc and check https://google.com/search?q=test also the PR at https://github.com/org/repo/pull/55 for FEAT-101. Ignore https://stackoverflow.com/questions/12345",
+      "expected": {
+        "confluence_links": [
+          "https://confluence.example.com/display/TEAM/Design+Doc"
+        ],
+        "github_prs": [
+          "org/repo#55"
+        ],
+        "jira_issue_keys": [
+          "FEAT-101"
+        ]
+      }
+    },
+    {
+      "id": "multiline_input",
+      "description": "Input spread across multiple lines",
+      "input": "Create a QA plan for:\n- Design: https://confluence.example.com/display/ENG/New+Feature\n- PR: microstrategy/web-dossier#789\n- JIRA: BCIN-1234\n- Also related: BCIN-5678",
+      "expected": {
+        "confluence_links": [
+          "https://confluence.example.com/display/ENG/New+Feature"
+        ],
+        "github_prs": [
+          "microstrategy/web-dossier#789"
+        ],
+        "jira_issue_keys": [
+          "BCIN-1234",
+          "BCIN-5678"
+        ]
+      }
+    },
+    {
+      "id": "confluence_with_trailing_punctuation",
+      "description": "Confluence URL followed by punctuation (comma, period)",
+      "input": "See the doc at https://confluence.example.com/display/PROJ/Feature, and also https://confluence.example.com/wiki/spaces/PROJ/pages/111/Other.",
+      "expected": {
+        "confluence_links": [
+          "https://confluence.example.com/display/PROJ/Feature",
+          "https://confluence.example.com/wiki/spaces/PROJ/pages/111/Other"
+        ],
+        "github_prs": [],
+        "jira_issue_keys": []
+      }
+    },
+    {
+      "id": "jira_key_not_in_url",
+      "description": "JIRA key should not be extracted from inside a URL path",
+      "input": "See https://jira.example.com/browse/BCIN-9999 but also BCIN-1111 in text",
+      "expected": {
+        "confluence_links": [],
+        "github_prs": [],
+        "jira_issue_keys": [
+          "BCIN-1111"
+        ]
+      }
+    },
+    {
+      "id": "real_world_complex",
+      "description": "Realistic complex input mimicking actual user request",
+      "input": "Hi team, please create a comprehensive QA plan for the Content Group Editor redesign.\n\nDesign document: https://confluence.example.com/wiki/spaces/WEBARCH/pages/54321/Content+Group+Editor+Redesign+V2\n\nThe implementation PRs are:\n- Main PR: microstrategy/web-dossier#4567\n- Supporting PR: https://github.com/microstrategy/mstr-react/pull/890\n\nJIRA tracking:\n- Parent story: BCIN-7044\n- Sub-tasks: BCIN-7045, BCIN-7046, BCIN-7047\n- Related bug: DE-5555\n\nPlease make sure to cover performance and accessibility testing.",
+      "expected": {
+        "confluence_links": [
+          "https://confluence.example.com/wiki/spaces/WEBARCH/pages/54321/Content+Group+Editor+Redesign+V2"
+        ],
+        "github_prs": [
+          "microstrategy/mstr-react#890",
+          "microstrategy/web-dossier#4567"
+        ],
+        "jira_issue_keys": [
+          "BCIN-7044",
+          "BCIN-7045",
+          "BCIN-7046",
+          "BCIN-7047",
+          "DE-5555"
+        ]
+      }
+    },
+    {
+      "id": "only_jira_with_prose",
+      "description": "Just JIRA keys embedded in conversational text",
+      "input": "We need to test the changes for BCIN-7044. The parent is BCIN-7000 and there is a bug DE-100 that blocks it.",
+      "expected": {
+        "confluence_links": [],
+        "github_prs": [],
+        "jira_issue_keys": [
+          "BCIN-7044",
+          "BCIN-7000",
+          "DE-100"
+        ]
+      }
+    },
+    {
+      "id": "github_pr_in_parentheses",
+      "description": "GitHub PR reference inside parentheses",
+      "input": "The changes (see microstrategy/web-dossier#321) are ready for QA",
+      "expected": {
+        "confluence_links": [],
+        "github_prs": [
+          "microstrategy/web-dossier#321"
+        ],
+        "jira_issue_keys": []
+      }
+    }
+  ]
+}

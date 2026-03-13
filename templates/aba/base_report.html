@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <title>{% block title %}Test Summary Report{% endblock %}</title>
+{% load webpack_assets %}
+{% webpack_css 'aba/report_styles' %}
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <div class="container">
+        {% block header %}
+        <div class="header">
+            <h1>{% block header_title %}ABA Test Summary Report{% endblock %}</h1>
+            <p>{% block header_subtitle %}{% endblock %}</p>
+        </div>
+        {% endblock %}
+        
+        {% block metrics %}{% endblock %}
+        
+        {% block filters %}{% endblock %}
+        
+        {% block content %}{% endblock %}
+    </div>
+    
+    {% block modals %}
+    <!-- Modal for expanded content -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+    {% endblock %}
+    
+    {% load webpack_assets %}
+    {% webpack_js 'aba/analytics/report' %}
+    {% webpack_js 'aba/report/main' %}
+    {% block extra_js %}{% endblock %}
+</body>
+</html> 

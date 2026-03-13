@@ -1,0 +1,18 @@
+/**
+ * LEGACY FILE - BACKED UP
+ * 
+ * This file has been replaced by the modular ES6 implementation in:
+ * - static/jira/js/main.js (main orchestration)
+ * - static/jira/js/services/jira-api.js (API service)
+ * - static/jira/js/components/*.js (UI components)
+ * - static/jira/js/config.js (configuration)
+ * 
+ * The template (templates/jira/jira_home.html) now uses:
+ * {% webpack_js 'jira/main' %}
+ * 
+ * This file is kept as backup for reference only.
+ * Date backed up: 2025-11-25
+ * 
+ * DO NOT USE THIS FILE - IT IS NOT LOADED BY THE APPLICATION
+ */
+

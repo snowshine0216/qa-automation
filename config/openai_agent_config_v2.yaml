@@ -1,0 +1,130 @@
+# ==============================================================================
+# LiteLLM Multi-Provider Configuration (Version 2)
+# ==============================================================================
+# This configuration file provides unified model management for all providers.
+# Each entry is identified by a unique 'name' field for direct lookup.
+#
+# Usage:
+#   bundle = SimpleModelFactory.create_model_bundle_v2(name="azure/4o")
+#   bundle = SimpleModelFactory.create_model_bundle_v2(name="openrouter/claude-sonnet-4.5")
+#   bundle = SimpleModelFactory.create_model_bundle_v2(name="vertex_ai/gemini-2.5-pro")
+
+# ------------------------------------------------------------------------------
+# OpenRouter Models
+# ------------------------------------------------------------------------------
+- name: openrouter/claude-sonnet-4.5
+  provider: openrouter
+  base_url: OPENROUTER_BASE_URL
+  api_key_setting: OPENROUTER_API_KEY
+  model: anthropic/claude-sonnet-4.5
+  include_usage: true
+  temperature: 0.0
+
+- name: openrouter/llama-3.3-70b-instruct
+  provider: openrouter
+  base_url: OPENROUTER_BASE_URL
+  api_key_setting: OPENROUTER_API_KEY
+  model: meta-llama/llama-3.3-70b-instruct
+  include_usage: true
+  temperature: 0.0
+
+- name: openrouter/gpt-4o
+  provider: openrouter
+  base_url: OPENROUTER_BASE_URL
+  api_key_setting: OPENROUTER_API_KEY
+  model: openai/gpt-4o
+  include_usage: true
+  temperature: 0.0
+
+# ------------------------------------------------------------------------------
+# Azure OpenAI Models
+# ------------------------------------------------------------------------------
+- name: azure/4o
+  provider: azure
+  base_url: AZURE_4O_BASE_URL
+  api_key_setting: AZURE_4O_OPENAI_KEY
+  api_version: AZURE_4O_API_VERSION
+  model: gpt-4o
+  include_usage: true
+  temperature: 0.0
+
+- name: azure/small-embedding
+  provider: azure
+  base_url: AZURE_4O_BASE_URL
+  api_key_setting: AZURE_4O_OPENAI_KEY
+  api_version: AZURE_4O_API_VERSION
+  model: text-embedding-3-small
+  include_usage: true
+  temperature: 0.0
+
+- name: azure/large-embedding
+  provider: azure
+  base_url: AZURE_41_BASE_URL
+  api_key_setting: AZURE_41_OPENAI_KEY
+  api_version: AZURE_41_API_VERSION
+  model: text-embedding-3-large
+  include_usage: true
+  temperature: 0.0
+
+- name: azure/4.1
+  provider: azure
+  base_url: AZURE_41_BASE_URL
+  api_key_setting: AZURE_41_OPENAI_KEY
+  api_version: AZURE_41_API_VERSION
+  model: gpt-4.1
+  include_usage: true
+  temperature: 0.0
+
+- name: azure/5.1
+  provider: azure
+  base_url: AZURE_51_BASE_URL
+  api_key_setting: AZURE_51_OPENAI_KEY
+  api_version: AZURE_51_API_VERSION
+  model: gpt-5.1
+  include_usage: true
+  temperature: 0.0
+
+# ------------------------------------------------------------------------------
+# Gemini / Vertex AI Models
+# ------------------------------------------------------------------------------
+- name: vertex_ai/gemini-2.5-pro
+  provider: vertex_ai
+  project_id: VERTEX_AI_PROJECT_ID
+  service_account_json_path: VERTEX_AI_SERVICE_ACCOUNT_JSON_PATH
+  model: gemini-2.5-pro
+  include_usage: true
+  temperature: 0.0
+
+- name: vertex_ai/gemini-2.0-flash-exp
+  provider: vertex_ai
+  project_id: VERTEX_AI_PROJECT_ID
+  service_account_json_path: VERTEX_AI_SERVICE_ACCOUNT_JSON_PATH
+  model: gemini-2.0-flash-exp
+  include_usage: true
+  temperature: 0.3
+
+- name: vertex_ai/gemini-1.5-pro
+  provider: vertex_ai
+  project_id: VERTEX_AI_PROJECT_ID
+  service_account_json_path: VERTEX_AI_SERVICE_ACCOUNT_JSON_PATH
+  model: gemini-1.5-pro
+  include_usage: true
+  temperature: 0.0
+
+- name: vertex_ai/gemini-1.5-flash
+  provider: vertex_ai
+  project_id: VERTEX_AI_PROJECT_ID
+  service_account_json_path: VERTEX_AI_SERVICE_ACCOUNT_JSON_PATH
+  model: gemini-1.5-flash
+  include_usage: true
+  temperature: 0.0
+
+# ------------------------------------------------------------------------------
+# Direct OpenAI Models (no provider prefix)
+# ------------------------------------------------------------------------------
+- name: openai/gpt-4o-mini
+  base_url: https://api.openai.com/v1
+  api_key_setting: OPENAI_API_KEY
+  model: gpt-4o-mini
+  include_usage: true
+  temperature: 0.0

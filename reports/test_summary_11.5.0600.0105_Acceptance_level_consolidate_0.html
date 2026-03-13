@@ -1,0 +1,3491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Summary Report - 11.5.0600.0105</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            background-color: #1e88e5;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            color: white;
+        }
+        .metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .metric-card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            flex: 1;
+            min-width: 200px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .metric-value {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .success {
+            color: #4caf50;
+        }
+        .warning {
+            color: #ff9800;
+        }
+        .danger {
+            color: #f44336;
+        }
+        .section {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .section-title {
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            color: #1e88e5;
+        }
+        .subsection {
+            margin-top: 20px;
+        }
+        .chart {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            table-layout: fixed;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            word-wrap: break-word;
+        }
+        th {
+            background-color: #e3f2fd;
+            font-weight: bold;
+            color: #0d47a1;
+        }
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        .highlight {
+            color: #f44336;
+        }
+        .insights {
+            background-color: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            border-left: 4px solid #1e88e5;
+        }
+        .actions {
+            list-style-type: decimal;
+            padding-left: 20px;
+        }
+        .actions li {
+            margin-bottom: 10px;
+        }
+        .failures-by-category {
+            margin-top: 20px;
+        }
+        .category-title {
+            font-size: 18px;
+            margin: 15px 0 10px 0;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #eee;
+            color: #1e88e5;
+        }
+        .note {
+            background-color: #fff8e1;
+            padding: 8px;
+            border-radius: 3px;
+            margin-top: 5px;
+            font-size: 0.9em;
+            border-left: 3px solid #ffc107;
+        }
+        
+        /* Collapsible styles */
+        .collapsible {
+            background-color: #e3f2fd;
+            cursor: pointer;
+            padding: 12px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 16px;
+            border-radius: 5px;
+            margin-bottom: 5px;
+            position: relative;
+            font-weight: bold;
+            color: #1e88e5;
+            border-left: 4px solid #1e88e5;
+        }
+        
+        .collapsible:after {
+            content: '\002B';
+            color: #1e88e5;
+            font-weight: bold;
+            float: right;
+        }
+        
+        .active:after {
+            content: "\2212";
+        }
+        
+        .content {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.2s ease-out;
+            background-color: white;
+            border-radius: 0 0 5px 5px;
+        }
+        
+        .content-inner {
+            padding: 15px;
+        }
+        
+        /* Expandable cell content styles */
+        .expandable-cell {
+            position: relative;
+        }
+        
+        .cell-content {
+            max-height: 60px;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .cell-content.expanded {
+            max-height: 500px;
+        }
+        
+        .expand-btn {
+            background: none;
+            border: none;
+            color: #1e88e5;
+            cursor: pointer;
+            font-size: 12px;
+            text-decoration: underline;
+            padding: 2px 0;
+            margin-top: 5px;
+        }
+        
+        .expand-btn:hover {
+            color: #1565c0;
+        }
+        
+        /* Button styling to match screenshot */
+        .btn {
+            background-color: #1e88e5;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            background-color: #1565c0;
+        }
+        
+        /* Small button style */
+        .btn-small {
+            padding: 4px 8px;
+            font-size: 12px;
+        }
+        
+        /* Pass rate percentage styling */
+        .percentage-high {
+            color: #4caf50;
+        }
+        
+        .percentage-medium {
+            color: #ff9800;
+        }
+        
+        .percentage-low {
+            color: #f44336;
+        }
+        
+        /* Info message styling */
+        .info-message {
+            background-color: #e3f2fd;
+            border-left: 4px solid #1e88e5;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .info-message i {
+            color: #1e88e5;
+            margin-right: 10px;
+        }
+        
+        /* Additional tooltip styling for better visibility */
+        .owner-cell {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .owner-cell:hover::after {
+            content: attr(data-email);
+            position: absolute;
+            left: 0;
+            top: 100%;
+            background: #333;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            z-index: 10;
+            white-space: nowrap;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            font-size: 14px;
+        }
+        
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+        }
+        
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto;
+            padding: 20px;
+            border: 1px solid #888;
+            border-radius: 8px;
+            width: 80%;
+            max-width: 800px;
+            max-height: 80%;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            position: absolute;
+            right: 15px;
+            top: 10px;
+        }
+        
+        .close:hover,
+        .close:focus {
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .modal-title {
+            color: #1e88e5;
+            border-bottom: 2px solid #e3f2fd;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .detail-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+            border-left: 4px solid #1e88e5;
+        }
+        
+        .detail-section h4 {
+            margin-top: 0;
+            color: #1e88e5;
+        }
+        
+        .detail-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .detail-item {
+            background-color: white;
+            padding: 10px;
+            border-radius: 4px;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .detail-item strong {
+            color: #1e88e5;
+        }
+        
+        /* New styles for clickable links */
+        .test-name-link {
+            color: #1e88e5;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        
+        .test-name-link:hover {
+            text-decoration: underline;
+            color: #0d47a1;
+        }
+        
+        .note-id-link {
+            color: #1e88e5;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .note-id-link:hover {
+            text-decoration: underline;
+            color: #0d47a1;
+        }
+        
+        .build-link {
+            color: #1e88e5;
+            text-decoration: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        
+        .build-link:hover {
+            text-decoration: underline;
+            color: #0d47a1;
+        }
+        
+        .clickable-text {
+            color: #1e88e5;
+            cursor: pointer;
+        }
+        
+        .clickable-text:hover {
+            text-decoration: underline;
+        }
+        
+        /* Collapsible Section Styles */
+        .collapsible-section {
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .section-header {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            padding: 15px 20px;
+            cursor: pointer;
+            border: none;
+            width: 100%;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: inherit;
+            transition: background-color 0.3s ease;
+        }
+        
+        .section-header:hover {
+            background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+        }
+        
+        .section-header h2 {
+            margin: 0;
+            color: #1e88e5;
+            font-size: 1.5em;
+            font-weight: 600;
+        }
+        
+        .section-arrow {
+            font-size: 1.2em;
+            color: #1e88e5;
+            transition: transform 0.3s ease;
+            font-weight: bold;
+        }
+        
+        .section-header.collapsed .section-arrow {
+            transform: rotate(-90deg);
+        }
+        
+        .section-content {
+            padding: 20px;
+            background: white;
+            max-height: none;
+            overflow: visible;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        
+        .section-content.collapsed {
+            max-height: 0;
+            padding: 0 20px;
+            overflow: hidden;
+        }
+        
+        /* Go to Top Button Styles */
+        .go-to-top-container {
+            text-align: right;
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 1px solid #e0e0e0;
+        }
+        
+        .go-to-top-btn {
+            background: linear-gradient(135deg, #1e88e5 0%, #1976d2 100%);
+            color: white;
+            border: none;
+            padding: 4px 8px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 3px rgba(30, 136, 229, 0.3);
+        }
+        
+        .go-to-top-btn:hover {
+            background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 2px 6px rgba(30, 136, 229, 0.4);
+        }
+        
+        .go-to-top-btn:active {
+            transform: translateY(0);
+        }
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // Collapsible sections functionality
+            var sectionHeaders = document.getElementsByClassName("section-header");
+            for (var i = 0; i < sectionHeaders.length; i++) {
+                sectionHeaders[i].addEventListener("click", function() {
+                    this.classList.toggle("collapsed");
+                    var content = this.nextElementSibling;
+                    content.classList.toggle("collapsed");
+                });
+            }
+            
+            // Go to top functionality
+            var goToTopBtns = document.getElementsByClassName("go-to-top-btn");
+            for (var i = 0; i < goToTopBtns.length; i++) {
+                goToTopBtns[i].addEventListener("click", function() {
+                    var sectionId = this.getAttribute("data-section");
+                    var targetSection = document.getElementById(sectionId);
+                    if (targetSection) {
+                        targetSection.scrollIntoView({ 
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            }
+            
+            // Modal functionality for expandable content
+            var modal = document.getElementById("detailModal");
+            var modalTitle = document.getElementById("modalTitle");
+            var modalBody = document.getElementById("modalBody");
+            var span = document.getElementsByClassName("close")[0];
+            
+            // Show more buttons
+            var expandBtns = document.getElementsByClassName("expand-btn");
+            for (var i = 0; i < expandBtns.length; i++) {
+                expandBtns[i].addEventListener("click", function() {
+                    var type = this.getAttribute("data-type");
+                    var content = this.getAttribute("data-content");
+                    
+                    if (type === "note") {
+                        var noteId = this.getAttribute("data-note-id");
+                        var noteTitle = this.getAttribute("data-note-title");
+                        var reason = this.getAttribute("data-reason");
+                        var source = this.getAttribute("data-source");
+                        
+                        modalTitle.textContent = "Note Details";
+                        modalBody.innerHTML = `
+                            <div class="detail-section">
+                                <h4>Note Information</h4>
+                                <div class="detail-grid">
+                                    <div class="detail-item">
+                                        <strong>Note ID:</strong><br>
+                                        <a href="#" class="note-id-link" data-note-id="${noteId}">${noteId || "N/A"}</a>
+                                    </div>
+                                    <div class="detail-item">
+                                        <strong>Note Title:</strong><br>
+                                        ${noteTitle || "N/A"}
+                                    </div>
+                                    <div class="detail-item">
+                                        <strong>Reason:</strong><br>
+                                        ${reason || "N/A"}
+                                    </div>
+                                    <div class="detail-item">
+                                        <strong>Source:</strong><br>
+                                        ${source || "N/A"}
+                                    </div>
+                                </div>
+                            </div>
+                        `;
+                    } else if (type === "scenario") {
+                        modalTitle.textContent = "Scenario Details";
+                        
+                        // Debug: log the content to console
+                        console.log("Raw scenario content:", content);
+                        
+                        // Parse scenario content and display
+                        var scenarios = [];
+                        var rawContent = content || "";
+                        
+                        if (!rawContent || rawContent.trim() === "") {
+                            scenarios = ["No scenario data available"];
+                        } else {
+                            // Split by newlines first (from our Python filter)
+                            var lines = rawContent.split('\n').map(s => s.trim()).filter(s => s.length > 0);
+                            
+                            if (lines.length > 0) {
+                                scenarios = lines;
+                            } else {
+                                // Fallback: try other delimiters
+                                if (rawContent.includes(',')) {
+                                    scenarios = rawContent.split(',').map(s => s.trim()).filter(s => s.length > 0);
+                                } else {
+                                    scenarios = [rawContent.trim()];
+                                }
+                            }
+                        }
+                        
+                        // Create the HTML content
+                        var scenarioHtml = '<div class="detail-section"><h4>Scenarios (' + scenarios.length + ')</h4>';
+                        
+                        if (scenarios.length === 1) {
+                            // Single scenario - display as a list item
+                            scenarioHtml += '<ul style="margin-top: 10px; padding-left: 20px;"><li style="margin-bottom: 10px; font-family: monospace; background: #f9f9f9; padding: 10px; border-radius: 3px; word-break: break-word;">' + scenarios[0] + '</li></ul>';
+                        } else {
+                            // Multiple scenarios - display in list
+                            scenarioHtml += '<ul style="margin-top: 10px; padding-left: 20px;">';
+                            scenarios.forEach(function(scenario, index) {
+                                scenarioHtml += '<li style="margin-bottom: 10px; font-family: monospace; background: #f9f9f9; padding: 8px; border-radius: 3px; word-break: break-word;">' + scenario + '</li>';
+                            });
+                            scenarioHtml += '</ul>';
+                        }
+                        
+                        scenarioHtml += '</div>';
+                        
+                        modalBody.innerHTML = scenarioHtml;
+                    }
+                    
+                    modal.style.display = "block";
+                });
+            }
+            
+            // Close modal
+            span.onclick = function() {
+                modal.style.display = "none";
+            }
+            
+            window.onclick = function(event) {
+                if (event.target == modal) {
+                    modal.style.display = "none";
+                }
+            }
+            
+            // Handle test name link clicks
+            document.addEventListener('click', function(event) {
+                if (event.target.classList.contains('test-name-link')) {
+                    event.preventDefault();
+                    var testName = event.target.getAttribute('data-test-name');
+                    var testResultLink = event.target.getAttribute('data-test-result-link');
+                    
+                    if (testResultLink && testResultLink.trim() !== '') {
+                        window.open(testResultLink, '_blank');
+                    } else {
+                        console.log('Test name clicked:', testName);
+                        alert('Test result link not available for: ' + testName);
+                    }
+                }
+            });
+            
+            // Handle note ID link clicks
+            document.addEventListener('click', function(event) {
+                if (event.target.classList.contains('note-id-link')) {
+                    event.preventDefault();
+                    var noteId = event.target.getAttribute('data-note-id');
+                    
+                    if (noteId && noteId !== 'N/A' && noteId.trim() !== '') {
+                        // Create Rally URL format: https://rally1.rallydev.com/#/search/?keywords=DExxxxxx
+                        var rallyUrl = 'https://rally1.rallydev.com/#/search/?keywords=' + noteId;
+                        window.open(rallyUrl, '_blank');
+                    } else {
+                        console.log('Invalid note ID:', noteId);
+                        alert('Invalid note ID: ' + noteId);
+                    }
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>ABA Test Summary Report - Acceptance</h1>
+            <p>Build: <strong>11.5.0600.0105</strong> | Level: <strong>Acceptance (3)</strong> | Consolidate Status: <strong>not consolidated</strong> | Generated: 2025-06-06 06:40:34</p>
+        </div>
+        <div class="metrics">
+            <div class="metric-card">
+                <h3>Planned Tests</h3>
+                <div class="metric-value">218</div>
+            </div>
+            <div class="metric-card">
+                <h3>Completed Tests</h3>
+                <div class="metric-value">218</div>
+            </div>
+            <div class="metric-card">
+                <h3>Pass Rate</h3>
+                <div class="metric-value success">99.58%</div>
+            </div>
+            <div class="metric-card">
+                <h3>Fail Rate</h3>
+                <div class="metric-value warning">0.42%</div>
+            </div>
+        </div>
+        
+        <div class="metrics">
+            <div class="metric-card">
+                <h3>Total Failures</h3>
+                <div class="metric-value">42</div>
+            </div>
+            <div class="metric-card">
+                <h3>New Failures</h3>
+                <div class="metric-value">20</div>
+            </div>
+            <div class="metric-card">
+                <h3>Recurring Failures</h3>
+                <div class="metric-value">5</div>
+            </div>
+            <div class="metric-card">
+                <h3>Similar Recurring Failures</h3>
+                <div class="metric-value">17</div>
+            </div>
+        </div>
+        
+        <!-- New Failures Section -->
+        <div class="collapsible-section" id="new-failures-section">
+            <button class="section-header" type="button">
+                <h2>New Failures</h2>
+                <span class="section-arrow">▼</span>
+            </button>
+            <div class="section-content">
+                
+            <table id="new-failures-table">
+                <thead>
+                    <tr>
+                        <th style="width: 12%;">Test Name</th>
+                        <th style="width: 8%;">Owner</th>
+                        <th style="width: 6%;">OS</th>
+                        <th style="width: 8%;">Total:Pass/Fail</th>
+                        <th style="width: 14%;">Scenario</th>
+                        <th style="width: 8%;">Failure Type</th>
+                        <th style="width: 8%;">Category</th>
+                        <th style="width: 16%;">Note</th>
+                        <th style="width: 12%;">Note Reference Build</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    
+                    
+                    
+                    <tr>
+                        
+                        <td id="2276521" style="word-break: break-word;" rowspan="5">
+                            T918.Document_ModelingService
+                        </td>
+                        <td class="owner-cell" data-email="jiahuang@microstrategy.com" rowspan="5">Huang, Jiaqi</td>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                                
+                                
+                                
+                                
+                                    
+                                    
+                                        
+                                        
+                                        
+                                        
+                                            
+                                        
+                                    
+                                
+                            
+                        
+                        
+                        
+                        <td rowspan="3">
+                            <a href="#" class="test-name-link" data-test-name="T918.Document_ModelingService" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T918/Linux/output.html">Linux</a>
+                        </td>
+                        <td rowspan="3">26:24/2</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                CP02.ReportCancelAfterResumeData, CP03.ReportCancelInRunningMode
+                            </div>
+                            
+                            <button class="expand-btn" data-type="scenario" data-content="CP02.ReportCancelAfterResumeData
+CP03.ReportCancelInRunningMode">Show More</button>
+                            
+                        </td>
+                        <td>
+                            
+                            New
+                        </td>
+                        <td>
+                            
+                            Manual Check
+                        </td>
+                        <td>
+                            
+                            It failed at step: <strong>Then  | Store values in response body into state container via jsonpath</strong> with log: <strong>[{"cells":["$.id","strdossierinstanceid"]}]</strong>
+                            
+                        </td>
+                        <td>
+                            
+                            N/A
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    <tr>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                            
+                            
+                            
+                            
+                                
+                            
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                        
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                CP03.ReportCancelInRunningMode, CP02.ReportCancelAfterResumeData
+                            </div>
+                            
+                            <button class="expand-btn" data-type="scenario" data-content="CP03.ReportCancelInRunningMode
+CP02.ReportCancelAfterResumeData">Show More</button>
+                            
+                        </td>
+                        <td>
+                            
+                            New
+                        </td>
+                        <td>
+                            
+                            Manual Check
+                        </td>
+                        <td>
+                            
+                            It failed at step: <strong>Then  | Logout of Library</strong>
+                            
+                        </td>
+                        <td>
+                            
+                            N/A
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    <tr>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                            
+                            
+                            
+                            
+                                
+                            
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                        
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                {'CP03.ReportCancelInRunningMode', 'CP02.ReportCancelAfterResumeData'}
+                            </div>
+                            
+                            <button class="expand-btn" data-type="scenario" data-content="{'CP03.ReportCancelInRunningMode', 'CP02.ReportCancelAfterResumeData'}">Show More</button>
+                            
+                        </td>
+                        <td>
+                            
+                            Similar Recurring
+                        </td>
+                        <td>
+                            
+                            Automation Defect
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=US619801" target="_blank" class="note-id-link" data-note-id="US619801">US619801</a>:Iteration 19| Stabilize automation script in YES framework
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="US619801" data-note-title="Iteration 19| Stabilize automation script in YES framework" data-reason="The note title mentions 'Stabilize automation script', indicating an automation defect." data-source="history_data_chroma_db_similar">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0051/Acceptance/T918/AMALNX2023/output.html" target="_blank" class="build-link">11.5.0600.0051</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    <tr>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                            
+                            
+                            
+                            
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                                
+                                
+                                
+                                
+                                    
+                                    
+                                
+                            
+                        
+                        
+                        
+                        <td rowspan="2">
+                            <a href="#" class="test-name-link" data-test-name="T918.Document_ModelingService" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T918/Win64/output.html">Windows 64-bit</a>
+                        </td>
+                        <td rowspan="2">28:26/2</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                CP03.ReportCancelInRunningMode, CP02.ReportCancelAfterResumeData
+                            </div>
+                            
+                            <button class="expand-btn" data-type="scenario" data-content="CP03.ReportCancelInRunningMode
+CP02.ReportCancelAfterResumeData">Show More</button>
+                            
+                        </td>
+                        <td>
+                            
+                            New
+                        </td>
+                        <td>
+                            
+                            Manual Check
+                        </td>
+                        <td>
+                            
+                            It failed at step: <strong>Then  | Logout of Library</strong>
+                            
+                        </td>
+                        <td>
+                            
+                            N/A
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    <tr>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                            
+                            
+                            
+                            
+                                
+                            
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                        
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                CP02.ReportCancelAfterResumeData, CP03.ReportCancelInRunningMode
+                            </div>
+                            
+                            <button class="expand-btn" data-type="scenario" data-content="CP02.ReportCancelAfterResumeData
+CP03.ReportCancelInRunningMode">Show More</button>
+                            
+                        </td>
+                        <td>
+                            
+                            New
+                        </td>
+                        <td>
+                            
+                            Manual Check
+                        </td>
+                        <td>
+                            
+                            It failed at step: <strong>Then  | Store values in response body into state container via jsonpath</strong> with log: <strong>[{"cells":["$.id","strdossierinstanceid"]}]</strong>
+                            
+                        </td>
+                        <td>
+                            
+                            N/A
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    
+                    
+                    
+                    <tr>
+                        
+                        <td id="2276853" style="word-break: break-word;" rowspan="1">
+                            T915.DataModeling_MTDITable_Library
+                        </td>
+                        <td class="owner-cell" data-email="juzeng@microstrategy.com" rowspan="1">Zeng, Jugang</td>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                        
+                        
+                        
+                        <td rowspan="1">
+                            <a href="#" class="test-name-link" data-test-name="T915.DataModeling_MTDITable_Library" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T915/Win64/output.html">Windows 64-bit</a>
+                        </td>
+                        <td rowspan="1">19:18/1</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                Request_CrossTab_TC28783
+                            </div>
+                            
+                        </td>
+                        <td>
+                            
+                            New
+                        </td>
+                        <td>
+                            
+                            Others
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=DE252543" target="_blank" class="note-id-link" data-note-id="DE252543">DE252543</a>:[ABA][NotProductIssue] randomly login fail or file import from url failed
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="DE252543" data-note-title="[ABA][NotProductIssue] randomly login fail or file import from url failed" data-reason="The note title indicates a non-product issue with random login failures, suggesting it is categorized as 'Others'." data-source="last_failed_history_data">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0400.0086/Acceptance/T915/Win64/output.html" target="_blank" class="build-link">11.5.0400.0086</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    
+                    
+                    
+                    <tr>
+                        
+                        <td id="2276668" style="word-break: break-word;" rowspan="1">
+                            T747.CustomViz_Regression
+                        </td>
+                        <td class="owner-cell" data-email="pchen@microstrategy.com" rowspan="1">Chen,Peipei</td>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                        
+                        
+                        
+                        <td rowspan="1">
+                            <a href="#" class="test-name-link" data-test-name="T747.CustomViz_Regression" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T747/Win64/output.html">Windows 64-bit</a>
+                        </td>
+                        <td rowspan="1">1:0/1</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                T836.CustomViz_Regression
+                            </div>
+                            
+                        </td>
+                        <td>
+                            
+                            New
+                        </td>
+                        <td>
+                            
+                            Others
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=US605030" target="_blank" class="note-id-link" data-note-id="US605030">US605030</a>:I5 - Test Automation maintenance | AC-Content 
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="US605030" data-note-title="I5 - Test Automation maintenance | AC-Content " data-reason="The note title mentions 'Test Automation maintenance', indicating a non-product issue or expected change." data-source="last_failed_history_data">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0300.0144/Acceptance/T747/Win64/output.html" target="_blank" class="build-link">11.5.0300.0144</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    
+                    
+                    
+                    <tr>
+                        
+                        <td id="2276851" style="word-break: break-word;" rowspan="2">
+                            T711.History_List
+                        </td>
+                        <td class="owner-cell" data-email="linxu@microstrategy.com" rowspan="2">Xu, Li (Linatra)</td>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                                
+                                
+                                
+                                
+                                    
+                                    
+                                
+                            
+                        
+                        
+                        
+                        <td rowspan="2">
+                            <a href="#" class="test-name-link" data-test-name="T711.History_List" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T711/Win64/output.html">Windows 64-bit</a>
+                        </td>
+                        <td rowspan="2">23:19/4</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                HistoryList_Monitor
+                            </div>
+                            
+                        </td>
+                        <td>
+                            
+                            New
+                        </td>
+                        <td>
+                            
+                            Manual Check
+                        </td>
+                        <td>
+                            
+                            It failed at step: <strong>DeleteHistoryList</strong>
+                            
+                        </td>
+                        <td>
+                            
+                            N/A
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    <tr>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                            
+                            
+                            
+                            
+                                
+                            
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                        
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                CheckContentServerStatus, HistoryList_Monitor
+                            </div>
+                            
+                        </td>
+                        <td>
+                            
+                            Similar Recurring
+                        </td>
+                        <td>
+                            
+                            Automation Defect
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=DE326342" target="_blank" class="note-id-link" data-note-id="DE326342">DE326342</a>:[ABA][11.5.0600.0051][T711][WIN2025]Baseline mismatch for 1002.TwoTemplateShareRI
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="DE326342" data-note-title="[ABA][11.5.0600.0051][T711][WIN2025]Baseline mismatch for 1002.TwoTemplateShareRI" data-reason="The note mentions a baseline mismatch, which is typically an automation defect." data-source="history_data_chroma_db_similar">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0051/Acceptance/T711/REDHAT9_4/output.html" target="_blank" class="build-link">11.5.0600.0051</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    
+                    
+                    
+                    <tr>
+                        
+                        <td id="2276852" style="word-break: break-word;" rowspan="1">
+                            T646.DataModeling_MTDIObject_Request
+                        </td>
+                        <td class="owner-cell" data-email="juzeng@microstrategy.com" rowspan="1">Zeng, Jugang</td>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                        
+                        
+                        
+                        <td rowspan="1">
+                            <a href="#" class="test-name-link" data-test-name="T646.DataModeling_MTDIObject_Request" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T646/Win64/output.html">Windows 64-bit</a>
+                        </td>
+                        <td rowspan="1">40:38/2</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                Request_ChangeMapping_MFAGEO_TC28061_01, Request_GEO_Geometry_02_TC41240
+                            </div>
+                            
+                            <button class="expand-btn" data-type="scenario" data-content="Request_ChangeMapping_MFAGEO_TC28061_01
+Request_GEO_Geometry_02_TC41240">Show More</button>
+                            
+                        </td>
+                        <td>
+                            
+                            New
+                        </td>
+                        <td>
+                            
+                            Others
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=DE252543" target="_blank" class="note-id-link" data-note-id="DE252543">DE252543</a>:[ABA][NotProductIssue] randomly login fail or file import from url failed
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="DE252543" data-note-title="[ABA][NotProductIssue] randomly login fail or file import from url failed" data-reason="The note title indicates a non-product issue with random login failures, suggesting it is categorized as 'Others'." data-source="last_failed_history_data">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0400.0086/Acceptance/T646/Win64/output.html" target="_blank" class="build-link">11.5.0400.0086</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    
+                    
+                    
+                    <tr>
+                        
+                        <td id="2276892" style="word-break: break-word;" rowspan="2">
+                            T4973.GTA_NewDI
+                        </td>
+                        <td class="owner-cell" data-email="yahuang@microstrategy.com" rowspan="2">Huang, Yang</td>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                                
+                                
+                                
+                                
+                            
+                        
+                        
+                        
+                        <td rowspan="1">
+                            <a href="#" class="test-name-link" data-test-name="T4973.GTA_NewDI" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T4973/Linux/output.html">Linux</a>
+                        </td>
+                        <td rowspan="1">55:54/1</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                PG_NewDatasets_ChangeDbroleCatalogOptions
+                            </div>
+                            
+                        </td>
+                        <td>
+                            
+                            New
+                        </td>
+                        <td>
+                            
+                            Product Defect
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=DE325941" target="_blank" class="note-id-link" data-note-id="DE325941">DE325941</a>:[T4973] failed on PG_NewDatasets_ChangeDbroleCatalogOptions
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="DE325941" data-note-title="[T4973] failed on PG_NewDatasets_ChangeDbroleCatalogOptions" data-reason="The note title indicates a failure related to database role catalog options, suggesting a product defect." data-source="last_failed_history_data">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0051/Acceptance/T4973/REDHAT9_4/output.html" target="_blank" class="build-link">11.5.0600.0051</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    <tr>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                            
+                            
+                            
+                            
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                        
+                        
+                        
+                        <td rowspan="1">
+                            <a href="#" class="test-name-link" data-test-name="T4973.GTA_NewDI" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T4973/Win64/output.html">Windows 64-bit</a>
+                        </td>
+                        <td rowspan="1">55:54/1</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                PG_NewDatasets_ChangeDbroleCatalogOptions
+                            </div>
+                            
+                        </td>
+                        <td>
+                            
+                            New
+                        </td>
+                        <td>
+                            
+                            Product Defect
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=DE325941" target="_blank" class="note-id-link" data-note-id="DE325941">DE325941</a>:[T4973] failed on PG_NewDatasets_ChangeDbroleCatalogOptions
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="DE325941" data-note-title="[T4973] failed on PG_NewDatasets_ChangeDbroleCatalogOptions" data-reason="The note title indicates a failure related to database role catalog options, suggesting a product defect." data-source="last_failed_history_data">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0051/Acceptance/T4973/REDHAT9_4/output.html" target="_blank" class="build-link">11.5.0600.0051</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    
+                    
+                    
+                    <tr>
+                        
+                        <td id="2276511" style="word-break: break-word;" rowspan="3">
+                            T185.VIManipulation_NewofPolaris
+                        </td>
+                        <td class="owner-cell" data-email="yamao@microstrategy.com" rowspan="3">Mao, Yan</td>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                                
+                                
+                                
+                                
+                                    
+                                    
+                                        
+                                        
+                                        
+                                        
+                                    
+                                
+                            
+                        
+                        
+                        
+                        <td rowspan="2">
+                            <a href="#" class="test-name-link" data-test-name="T185.VIManipulation_NewofPolaris" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T185/Linux/output.html">Linux</a>
+                        </td>
+                        <td rowspan="2">115:108/7</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                TS1402.MDX_AGGrid, TS2000.Copy Paste Panel Stack - Basic Document, TS2004.Copy Paste Panel Stack ...
+                            </div>
+                            
+                            <button class="expand-btn" data-type="scenario" data-content="TS1402.MDX_AGGrid
+TS2000.Copy Paste Panel Stack - Basic Document
+TS2004.Copy Paste Panel Stack - Selector - Across Layout">Show More</button>
+                            
+                        </td>
+                        <td>
+                            
+                            New
+                        </td>
+                        <td>
+                            
+                            Manual Check
+                        </td>
+                        <td>
+                            
+                            It failed at step: <strong>ExecuteXmlCommand</strong>
+                            
+                        </td>
+                        <td>
+                            
+                            N/A
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    <tr>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                            
+                            
+                            
+                            
+                                
+                            
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                        
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                {'TS1402.MDX_AGGrid', 'TS9000_ReduceCubeMemory_PrepareCube', 'TS9002_ReduceCubeMemory_Dashboard_GetR
+                            </div>
+                            
+                            <button class="expand-btn" data-type="scenario" data-content="{'TS1402.MDX_AGGrid', 'TS9000_ReduceCubeMemory_PrepareCube', 'TS9002_ReduceCubeMemory_Dashboard_GetResult', 'TS9003_ReduceCubeMemory_Dashboard_GetElements', 'TS9001_ReduceCubeMemory_Dashboard_Manipulation'}">Show More</button>
+                            
+                        </td>
+                        <td>
+                            
+                            Recurring
+                        </td>
+                        <td>
+                            
+                            Automation Defect
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=US619801" target="_blank" class="note-id-link" data-note-id="US619801">US619801</a>:Iteration 19| Stabilize automation script in YES framework
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="US619801" data-note-title="Iteration 19| Stabilize automation script in YES framework" data-reason="The note title mentions 'Stabilize automation script', indicating an automation defect." data-source="last_failed_history_data">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0061/Acceptance/T185/Win64/output.html" target="_blank" class="build-link">11.5.0600.0061</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    <tr>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                            
+                            
+                            
+                            
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                        
+                        
+                        
+                        <td rowspan="1">
+                            <a href="#" class="test-name-link" data-test-name="T185.VIManipulation_NewofPolaris" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T185/Win64/output.html">Windows 64-bit</a>
+                        </td>
+                        <td rowspan="1">113:108/5</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                TS1402.MDX_AGGrid
+                            </div>
+                            
+                        </td>
+                        <td>
+                            
+                            New
+                        </td>
+                        <td>
+                            
+                            Manual Check
+                        </td>
+                        <td>
+                            
+                            It failed at step: <strong>ExecuteXmlCommand</strong>
+                            
+                        </td>
+                        <td>
+                            
+                            N/A
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    
+                    
+                    
+                    <tr>
+                        
+                        <td id="2277209" style="word-break: break-word;" rowspan="1">
+                            T796.NSMTLSTests
+                        </td>
+                        <td class="owner-cell" data-email="yuguo@microstrategy.com" rowspan="1">Guo, Yuan</td>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                        
+                        
+                        
+                        <td rowspan="1">
+                            <a href="#" class="test-name-link" data-test-name="T796.NSMTLSTests" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance_Cluster/T796/Linux/output.html">Linux</a>
+                        </td>
+                        <td rowspan="1">16:15/1</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                WebTLS_DE210898_TC78836.Run py script to setup mstrWeb TLS config using web GUI
+                            </div>
+                            
+                            <button class="expand-btn" data-type="scenario" data-content="WebTLS_DE210898_TC78836.Run py script to setup mstrWeb TLS config using web GUI">Show More</button>
+                            
+                        </td>
+                        <td>
+                            
+                            New
+                        </td>
+                        <td>
+                            
+                            Automation Defect
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=US607622" target="_blank" class="note-id-link" data-note-id="US607622">US607622</a>:I-13 | Test Automation maintenance
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="US607622" data-note-title="I-13 | Test Automation maintenance" data-reason="The note title indicates 'Test Automation maintenance', which is related to automation issues." data-source="last_failed_history_data">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0500.0026/Acceptance_Cluster/T796/Linux/output.html" target="_blank" class="build-link">11.5.0500.0026</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    
+                    
+                    
+                    <tr>
+                        
+                        <td id="2276847" style="word-break: break-word;" rowspan="1">
+                            T790.SessionRecovery
+                        </td>
+                        <td class="owner-cell" data-email="linxu@microstrategy.com" rowspan="1">Xu, Li (Linatra)</td>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                        
+                        
+                        
+                        <td rowspan="1">
+                            <a href="#" class="test-name-link" data-test-name="T790.SessionRecovery" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T790/Win64/output.html">Windows 64-bit</a>
+                        </td>
+                        <td rowspan="1">9:8/1</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                {'DE222490'}
+                            </div>
+                            
+                        </td>
+                        <td>
+                            
+                            New
+                        </td>
+                        <td>
+                            
+                            Automation Defect
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=DE318341" target="_blank" class="note-id-link" data-note-id="DE318341">DE318341</a>:[T790][SessionRecovery] [Random] Baseline mismatch when clicking mstrLogo button
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="DE318341" data-note-title="[T790][SessionRecovery] [Random] Baseline mismatch when clicking mstrLogo button" data-reason="The note title mentions a random baseline mismatch, suggesting an automation defect related to baseline updates." data-source="chroma_db_similar">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0015/Regression/T790/Win64/output.html" target="_blank" class="build-link">11.5.0600.0015</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    
+                    
+                    
+                    <tr>
+                        
+                        <td id="2276864" style="word-break: break-word;" rowspan="1">
+                            T688.EmbeddedSDK
+                        </td>
+                        <td class="owner-cell" data-email="zhe@microstrategy.com" rowspan="1">He, Ziyu</td>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                        
+                        
+                        
+                        <td rowspan="1">
+                            <a href="#" class="test-name-link" data-test-name="T688.EmbeddedSDK" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T688/Win64/output.html">Windows 64-bit</a>
+                        </td>
+                        <td rowspan="1">4:2/2</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                T900.EmbeddedSDK_Filter, T906.EmbeddedSDK_Defects
+                            </div>
+                            
+                        </td>
+                        <td>
+                            
+                            New
+                        </td>
+                        <td>
+                            
+                            Automation Defect
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=US617481" target="_blank" class="note-id-link" data-note-id="US617481">US617481</a>:AG Grid Automation migration
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="US617481" data-note-title="AG Grid Automation migration" data-reason="The note title mentions 'Automation migration', indicating an Automation Defect." data-source="last_failed_history_data">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0500.0130/Acceptance/T688/Win64/output.html" target="_blank" class="build-link">11.5.0500.0130</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    
+                    
+                    
+                    <tr>
+                        
+                        <td id="2277197" style="word-break: break-word;" rowspan="1">
+                            T670.NewSessionManagement
+                        </td>
+                        <td class="owner-cell" data-email="yunzhu@microstrategy.com" rowspan="1">Zhu, Yunfeng (Jeremy)</td>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                        
+                        
+                        
+                        <td rowspan="1">
+                            <a href="#" class="test-name-link" data-test-name="T670.NewSessionManagement" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance_Cluster/T670/Linux/output.html">Linux</a>
+                        </td>
+                        <td rowspan="1">107:102/5</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                TC24130-SeamlessSetup, TC24130-WebToLibrarySeamlessLogin, TC39632-UF-WebToLibrarySeamlessLogin, T...
+                            </div>
+                            
+                            <button class="expand-btn" data-type="scenario" data-content="TC24130-SeamlessSetup
+TC24130-WebToLibrarySeamlessLogin
+TC39632-UF-WebToLibrarySeamlessLogin
+TC39632-UF-LibraryToWebSeamlessLogin
+TC24130-LibraryToWebSeamlessLogin">Show More</button>
+                            
+                        </td>
+                        <td>
+                            
+                            New
+                        </td>
+                        <td>
+                            
+                            Automation Defect
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=DE324607" target="_blank" class="note-id-link" data-note-id="DE324607">DE324607</a>:[Operational][T1513] Some scenarios fail due to framework didn't restart one i-server successfully
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="DE324607" data-note-title="[Operational][T1513] Some scenarios fail due to framework didn't restart one i-server successfully" data-reason="The note title indicates scenarios failing due to a framework restart issue, suggesting an automation defect." data-source="chroma_db_similar">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0045/Regression_Cluster/T670/Linux/output.html" target="_blank" class="build-link">11.5.0600.0045</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    
+                    
+                    
+                    <tr>
+                        
+                        <td id="2277210" style="word-break: break-word;" rowspan="1">
+                            T1069.Dossier_Linking_Cluster
+                        </td>
+                        <td class="owner-cell" data-email="qma2@microstrategy.com" rowspan="1">Ma, Qi</td>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                        
+                        
+                        
+                        <td rowspan="1">
+                            <a href="#" class="test-name-link" data-test-name="T1069.Dossier_Linking_Cluster" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance_Cluster/T1069/Linux/output.html">Linux</a>
+                        </td>
+                        <td rowspan="1">37:36/1</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                dossierlinking TextImage
+                            </div>
+                            
+                        </td>
+                        <td>
+                            
+                            New
+                        </td>
+                        <td>
+                            
+                            Automation Defect
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=US617465" target="_blank" class="note-id-link" data-note-id="US617465">US617465</a>:Stability and ABA Automation Maintenance in I-19
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="US617465" data-note-title="Stability and ABA Automation Maintenance in I-19" data-reason="The note title mentions 'Automation Maintenance', indicating an automation defect." data-source="last_failed_history_data">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0045/Regression_Cluster/T1069/Linux/output.html" target="_blank" class="build-link">11.5.0600.0045</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                </tbody>
+            </table>
+            
+            
+            <div class="go-to-top-container">
+                <button class="go-to-top-btn" data-section="new-failures-section">
+                    ↑ Top
+                </button>
+            </div>
+            </div>
+        </div>
+        
+        <!-- Similar Recurring Failures Section -->
+        <div class="collapsible-section" id="similar-recurring-failures-section">
+            <button class="section-header" type="button">
+                <h2>Similar Recurring Failures</h2>
+                <span class="section-arrow">▼</span>
+            </button>
+            <div class="section-content">
+                
+            <table id="similar-recurring-failures-table">
+                <thead>
+                    <tr>
+                        <th style="width: 12%;">Test Name</th>
+                        <th style="width: 8%;">Owner</th>
+                        <th style="width: 6%;">OS</th>
+                        <th style="width: 8%;">Total:Pass/Fail</th>
+                        <th style="width: 14%;">Scenario</th>
+                        <th style="width: 8%;">Failure Type</th>
+                        <th style="width: 8%;">Category</th>
+                        <th style="width: 16%;">Note</th>
+                        <th style="width: 12%;">Note Reference Build</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    
+                    
+                    
+                    <tr>
+                        
+                        <td id="2276714" style="word-break: break-word;" rowspan="1">
+                            T959.GTAPTF_OracleADW
+                        </td>
+                        <td class="owner-cell" data-email="jincai@microstrategy.com" rowspan="1">Cai, Jinlei</td>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                        
+                        
+                        
+                        <td rowspan="1">
+                            <a href="#" class="test-name-link" data-test-name="T959.GTAPTF_OracleADW" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T959/Win64/output.html">Windows 64-bit</a>
+                        </td>
+                        <td rowspan="1">9:8/1</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                Upload_WalletFile_Select_Table_DDA_DSNless
+                            </div>
+                            
+                        </td>
+                        <td>
+                            
+                            Similar Recurring
+                        </td>
+                        <td>
+                            
+                            Product Defect
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=DE326972" target="_blank" class="note-id-link" data-note-id="DE326972">DE326972</a>:ABA | T959.GTAPTF_OracleADW Regression Failed
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="DE326972" data-note-title="ABA | T959.GTAPTF_OracleADW Regression Failed" data-reason="The note_id starts with DE and the note_title suggests a regression failure related to the product." data-source="chroma_db_similar">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0094/Regression/T959/Win64/output.html" target="_blank" class="build-link">11.5.0600.0094</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    
+                    
+                    
+                    <tr>
+                        
+                        <td id="2276505" style="word-break: break-word;" rowspan="2">
+                            T69.ObjectManagement_FT
+                        </td>
+                        <td class="owner-cell" data-email="qima@microstrategy.com" rowspan="2">Ma, Qinyuan</td>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                                
+                                
+                                
+                                
+                            
+                        
+                        
+                        
+                        <td rowspan="1">
+                            <a href="#" class="test-name-link" data-test-name="T69.ObjectManagement_FT" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T69/Linux/output.html">Linux</a>
+                        </td>
+                        <td rowspan="1">85:84/1</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                AutoCubeSF+GC
+                            </div>
+                            
+                        </td>
+                        <td>
+                            
+                            Similar Recurring
+                        </td>
+                        <td>
+                            
+                            Product Defect
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=DE325546" target="_blank" class="note-id-link" data-note-id="DE325546">DE325546</a>:[Mosaic Model Copy] Copy a Mosaic Model with table alias, the copied one is corrupted because of incorrect column dependencies 
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="DE325546" data-note-title="[Mosaic Model Copy] Copy a Mosaic Model with table alias, the copied one is corrupted because of incorrect column dependencies " data-reason="The note title describes a corrupted model due to incorrect column dependencies, which is a product defect." data-source="history_data_chroma_db_similar">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0061/Acceptance/T69/Linux/output.html" target="_blank" class="build-link">11.5.0600.0061</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    <tr>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                            
+                            
+                            
+                            
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                        
+                        
+                        
+                        <td rowspan="1">
+                            <a href="#" class="test-name-link" data-test-name="T69.ObjectManagement_FT" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T69/Win64/output.html">Windows 64-bit</a>
+                        </td>
+                        <td rowspan="1">86:85/1</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                AutoCubeSF+GC
+                            </div>
+                            
+                        </td>
+                        <td>
+                            
+                            Similar Recurring
+                        </td>
+                        <td>
+                            
+                            Product Defect
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=DE325546" target="_blank" class="note-id-link" data-note-id="DE325546">DE325546</a>:[Mosaic Model Copy] Copy a Mosaic Model with table alias, the copied one is corrupted because of incorrect column dependencies 
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="DE325546" data-note-title="[Mosaic Model Copy] Copy a Mosaic Model with table alias, the copied one is corrupted because of incorrect column dependencies " data-reason="The note title describes a corrupted model due to incorrect column dependencies, which is a product defect." data-source="history_data_chroma_db_similar">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0061/Acceptance/T69/Linux/output.html" target="_blank" class="build-link">11.5.0600.0061</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    
+                    
+                    
+                    <tr>
+                        
+                        <td id="2276644" style="word-break: break-word;" rowspan="1">
+                            T647.DataModeling_MTDITable_Request
+                        </td>
+                        <td class="owner-cell" data-email="juzeng@microstrategy.com" rowspan="1">Zeng, Jugang</td>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                        
+                        
+                        
+                        <td rowspan="1">
+                            <a href="#" class="test-name-link" data-test-name="T647.DataModeling_MTDITable_Request" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T647/Win64/output.html">Windows 64-bit</a>
+                        </td>
+                        <td rowspan="1">36:34/2</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                Request_Parse_Quoting_TC46713, Request_CrossTab_TC28783
+                            </div>
+                            
+                            <button class="expand-btn" data-type="scenario" data-content="Request_Parse_Quoting_TC46713
+Request_CrossTab_TC28783">Show More</button>
+                            
+                        </td>
+                        <td>
+                            
+                            Similar Recurring
+                        </td>
+                        <td>
+                            
+                            Others
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=DE252543" target="_blank" class="note-id-link" data-note-id="DE252543">DE252543</a>:[ABA][NotProductIssue] randomly login fail or file import from url failed
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="DE252543" data-note-title="[ABA][NotProductIssue] randomly login fail or file import from url failed" data-reason="The note title indicates a non-product issue with random login failures, suggesting it is categorized as 'Others'." data-source="history_data_chroma_db_similar">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0061/Acceptance/T647/Win64/output.html" target="_blank" class="build-link">11.5.0600.0061</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    
+                    
+                    
+                    <tr>
+                        
+                        <td id="2276835" style="word-break: break-word;" rowspan="2">
+                            T4990.AutoDataModel_Library_Selenium
+                        </td>
+                        <td class="owner-cell" data-email="yuwyang@microstrategy.com" rowspan="2">Yang, Yuwei</td>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                                
+                                
+                                
+                                
+                                    
+                                    
+                                
+                            
+                        
+                        
+                        
+                        <td rowspan="2">
+                            <a href="#" class="test-name-link" data-test-name="T4990.AutoDataModel_Library_Selenium" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T4990/Win64/output.html">Windows 64-bit</a>
+                        </td>
+                        <td rowspan="2">26:21/5</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                PG_Data_Model_SAPOData_01_Sanity, PG_Data_Model_S3_Basic_03_Partition
+                            </div>
+                            
+                            <button class="expand-btn" data-type="scenario" data-content="PG_Data_Model_SAPOData_01_Sanity
+PG_Data_Model_S3_Basic_03_Partition">Show More</button>
+                            
+                        </td>
+                        <td>
+                            
+                            Similar Recurring
+                        </td>
+                        <td>
+                            
+                            Product Defect
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=DE326334" target="_blank" class="note-id-link" data-note-id="DE326334">DE326334</a>:[Random] T4990 Mosaic Model |Publish failed randomly with error "Following constraint violations have beendetected: undefined is not a valid value for GUID"
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="DE326334" data-note-title="[Random] T4990 Mosaic Model |Publish failed randomly with error "Following constraint violations have beendetected: undefined is not a valid value for GUID"" data-reason="The error 'undefined is not a valid value for GUID' indicates a product defect related to data validation." data-source="history_data_chroma_db_similar">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0061/Acceptance/T4990/Win64/output.html" target="_blank" class="build-link">11.5.0600.0061</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    <tr>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                            
+                            
+                            
+                            
+                                
+                            
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                        
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                PG_Data_Model_URL_Refresh, PG_Data_Model_SampleFile_01_Sanity, PG_Data_Model_Disk_Refresh
+                            </div>
+                            
+                            <button class="expand-btn" data-type="scenario" data-content="PG_Data_Model_URL_Refresh
+PG_Data_Model_SampleFile_01_Sanity
+PG_Data_Model_Disk_Refresh">Show More</button>
+                            
+                        </td>
+                        <td>
+                            
+                            Similar Recurring
+                        </td>
+                        <td>
+                            
+                            Others
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=US612172" target="_blank" class="note-id-link" data-note-id="US612172">US612172</a>:Validation and Automation for Edit Local File/GA/Web Service
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="US612172" data-note-title="Validation and Automation for Edit Local File/GA/Web Service" data-reason="The note title 'Validation and Automation for Edit Local File/GA/Web Service' suggests a product expected change, categorizing it as Others." data-source="history_data_chroma_db_similar">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0400.0086/Acceptance/T4990/Win64/output.html" target="_blank" class="build-link">11.5.0400.0086</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    
+                    
+                    
+                    <tr>
+                        
+                        <td id="2276678" style="word-break: break-word;" rowspan="1">
+                            T4982.Python_MultiTenancy
+                        </td>
+                        <td class="owner-cell" data-email="yuwyang@microstrategy.com" rowspan="1">Yang, Yuwei</td>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                        
+                        
+                        
+                        <td rowspan="1">
+                            <a href="#" class="test-name-link" data-test-name="T4982.Python_MultiTenancy" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T4982/Win64/output.html">Windows 64-bit</a>
+                        </td>
+                        <td rowspan="1">16:15/1</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                RestfulAPI_Python_03_Datasources_Script_02_FetchData
+                            </div>
+                            
+                            <button class="expand-btn" data-type="scenario" data-content="RestfulAPI_Python_03_Datasources_Script_02_FetchData">Show More</button>
+                            
+                        </td>
+                        <td>
+                            
+                            Similar Recurring
+                        </td>
+                        <td>
+                            
+                            Others
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=DE312166" target="_blank" class="note-id-link" data-note-id="DE312166">DE312166</a>:NonProductionIssue | Python | Update mstrio version in Default Runtime for each release
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="DE312166" data-note-title="NonProductionIssue | Python | Update mstrio version in Default Runtime for each release" data-reason="The update of mstrio version in non-production runtime is categorized as 'Others'." data-source="history_data_chroma_db_similar">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0400.0086/Acceptance/T4982/Win64/output.html" target="_blank" class="build-link">11.5.0400.0086</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    
+                    
+                    
+                    <tr>
+                        
+                        <td id="2276613" style="word-break: break-word;" rowspan="2">
+                            T411.Engine_AutoDataModel
+                        </td>
+                        <td class="owner-cell" data-email="pnagri@microstrategy.com" rowspan="2">Nagri, Puneet</td>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                                
+                                
+                                
+                                
+                                    
+                                    
+                                
+                            
+                        
+                        
+                        
+                        <td rowspan="2">
+                            <a href="#" class="test-name-link" data-test-name="T411.Engine_AutoDataModel" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T411/Win64/output.html">Windows 64-bit</a>
+                        </td>
+                        <td rowspan="2">72:56/16</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                DE306440
+                            </div>
+                            
+                        </td>
+                        <td>
+                            
+                            Similar Recurring
+                        </td>
+                        <td>
+                            
+                            Product Defect
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=DE320522" target="_blank" class="note-id-link" data-note-id="DE320522">DE320522</a>:[25.04] Not able to publish MTDI Cube LU_CUSTOMER table error| no Error thrown in GUI|ERROR in file:PopulateIMDBHelper.cpp
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="DE320522" data-note-title="[25.04] Not able to publish MTDI Cube LU_CUSTOMER table error| no Error thrown in GUI|ERROR in file:PopulateIMDBHelper.cpp" data-reason="The error in the file 'PopulateIMDBHelper.cpp' suggests a product defect related to the MTDI Cube LU_CUSTOMER table." data-source="history_data_chroma_db_similar">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0400.0086/Acceptance/T411/Win64/output.html" target="_blank" class="build-link">11.5.0400.0086</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    <tr>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                            
+                            
+                            
+                            
+                                
+                            
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                        
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                AutoModel_Subtotal_from_Source_InMem_SF, Blending_AutoModel_InMem_vs_AutoModel_InMem, Blending_Au...
+                            </div>
+                            
+                            <button class="expand-btn" data-type="scenario" data-content="AutoModel_Subtotal_from_Source_InMem_SF
+Blending_AutoModel_InMem_vs_AutoModel_InMem
+Blending_AutoModel_InMem_vs_AutoModel_InMem_SF
+F41720_live_TimeEnrichment_xijiang.xml
+AutoModel_Subtotal_from_Source_Live
+Blending_AutoModel_Live_vs_AutoModel_InMem_SF
+Blending_AutoModel_InMem_vs_OLAP_InMem_Paramsf
+F41720_NDE_multipleNDE_LM_CM_DA_SM_blending_LIVE_btan
+AutoModel_Subtotal_from_Source_InMem
+Blending_AutoModel_InMem_vs_OLAP_InMem
+Blending_AutoModel_InMem_vs_OLAP_InMem_SF_Day
+Blending_AutoModel_Live_vs_AutoModel_InMem">Show More</button>
+                            
+                        </td>
+                        <td>
+                            
+                            Similar Recurring
+                        </td>
+                        <td>
+                            
+                            Automation Defect
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=DE325268" target="_blank" class="note-id-link" data-note-id="DE325268">DE325268</a>:[2506][Modeling Server Data Server Merge] Need to Update ABA T411
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="DE325268" data-note-title="[2506][Modeling Server Data Server Merge] Need to Update ABA T411" data-reason="The note title mentions updating ABA, which suggests automation maintenance." data-source="history_data_chroma_db_similar">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0030/Acceptance/T411/Win64/output.html" target="_blank" class="build-link">11.5.0600.0030</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    
+                    
+                    
+                    <tr>
+                        
+                        <td id="2276839" style="word-break: break-word;" rowspan="1">
+                            T1090.AutoDataModel_CC
+                        </td>
+                        <td class="owner-cell" data-email="royu@microstrategy.com" rowspan="1">Yu,Rong(Grace)</td>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                        
+                        
+                        
+                        <td rowspan="1">
+                            <a href="#" class="test-name-link" data-test-name="T1090.AutoDataModel_CC" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T1090/Win64/output.html">Windows 64-bit</a>
+                        </td>
+                        <td rowspan="1">20:19/1</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                PG_Data_Model_Box_Refresh
+                            </div>
+                            
+                        </td>
+                        <td>
+                            
+                            Similar Recurring
+                        </td>
+                        <td>
+                            
+                            Product Defect
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=DE326683" target="_blank" class="note-id-link" data-note-id="DE326683">DE326683</a>:Edit existing mosaic model will show schedule dialog and cannot close it
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="DE326683" data-note-title="Edit existing mosaic model will show schedule dialog and cannot close it" data-reason="The note title describes a specific issue with a product feature, indicating a product defect." data-source="chroma_db_similar">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0094/Regression/T1090/Win64/output.html" target="_blank" class="build-link">11.5.0600.0094</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    
+                    
+                    
+                    <tr>
+                        
+                        <td id="2277206" style="word-break: break-word;" rowspan="1">
+                            T1064.DS_LoadBalancing
+                        </td>
+                        <td class="owner-cell" data-email="xiaolu@microstrategy.com" rowspan="1">Lu, Xiao</td>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                        
+                        
+                        
+                        <td rowspan="1">
+                            <a href="#" class="test-name-link" data-test-name="T1064.DS_LoadBalancing" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance_Cluster/T1064/Linux/output.html">Linux</a>
+                        </td>
+                        <td rowspan="1">80:79/1</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                0103_DocumentEmail_NoFence_Email_6Bursting_ExecuteWithNormalSubs
+                            </div>
+                            
+                            <button class="expand-btn" data-type="scenario" data-content="0103_DocumentEmail_NoFence_Email_6Bursting_ExecuteWithNormalSubs">Show More</button>
+                            
+                        </td>
+                        <td>
+                            
+                            Similar Recurring
+                        </td>
+                        <td>
+                            
+                            Product Defect
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=DE324378" target="_blank" class="note-id-link" data-note-id="DE324378">DE324378</a>:[ABA][T785]Random failure when login with error: Cannot read field "mConfigSessionId" because "local22" is null
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="DE324378" data-note-title="[ABA][T785]Random failure when login with error: Cannot read field "mConfigSessionId" because "local22" is null" data-reason="The note title describes a random failure due to a null pointer, indicating a product defect." data-source="chroma_db_similar">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0094/Regression_Cluster/T1064/Linux/output.html" target="_blank" class="build-link">11.5.0600.0094</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    
+                    
+                    
+                    <tr>
+                        
+                        <td id="2276529" style="word-break: break-word;" rowspan="2">
+                            T1043.LicMgrMigration_KeyRegistry_History
+                        </td>
+                        <td class="owner-cell" data-email="yunzhu@microstrategy.com" rowspan="2">Zhu, Yunfeng (Jeremy)</td>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                                
+                                
+                                
+                                
+                            
+                        
+                        
+                        
+                        <td rowspan="1">
+                            <a href="#" class="test-name-link" data-test-name="T1043.LicMgrMigration_KeyRegistry_History" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T1043/Linux/output.html">Linux</a>
+                        </td>
+                        <td rowspan="1">2:0/2</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                licMgr_migrate_license_APIs_error.License Manager Migration - privilege check, licMgr_migrate_act...
+                            </div>
+                            
+                            <button class="expand-btn" data-type="scenario" data-content="licMgr_migrate_license_APIs_error.License Manager Migration - privilege check
+licMgr_migrate_activation_deactivation.License Manager Migration - activation and deactivation">Show More</button>
+                            
+                        </td>
+                        <td>
+                            
+                            Similar Recurring
+                        </td>
+                        <td>
+                            
+                            Others
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=US614989" target="_blank" class="note-id-link" data-note-id="US614989">US614989</a>:Pre-merge CI for Bot 2.0
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="US614989" data-note-title="Pre-merge CI for Bot 2.0" data-reason="The note title 'Pre-merge CI for Bot 2.0' lacks specific information to categorize as a defect." data-source="history_data_chroma_db_similar">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0400.0105/Acceptance/T1043/Linux/output.html" target="_blank" class="build-link">11.5.0400.0105</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    <tr>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                            
+                            
+                            
+                            
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                        
+                        
+                        
+                        <td rowspan="1">
+                            <a href="#" class="test-name-link" data-test-name="T1043.LicMgrMigration_KeyRegistry_History" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T1043/Win64/output.html">Windows 64-bit</a>
+                        </td>
+                        <td rowspan="1">3:0/3</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                licMgr_migrate_license_APIs_error.License Manager Migration - privilege check, licMgr_migrate_act...
+                            </div>
+                            
+                            <button class="expand-btn" data-type="scenario" data-content="licMgr_migrate_license_APIs_error.License Manager Migration - privilege check
+licMgr_migrate_activation_deactivation.License Manager Migration - activation and deactivation
+licMgr_migrate_license_APIs_Win.License Manager Migration - functional test for all the APIs - for windows os">Show More</button>
+                            
+                        </td>
+                        <td>
+                            
+                            Similar Recurring
+                        </td>
+                        <td>
+                            
+                            Others
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=US614989" target="_blank" class="note-id-link" data-note-id="US614989">US614989</a>:Pre-merge CI for Bot 2.0
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="US614989" data-note-title="Pre-merge CI for Bot 2.0" data-reason="The note title 'Pre-merge CI for Bot 2.0' lacks specific information to categorize as a defect." data-source="history_data_chroma_db_similar">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0400.0105/Acceptance/T1043/Linux/output.html" target="_blank" class="build-link">11.5.0400.0105</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    
+                    
+                    
+                    <tr>
+                        
+                        <td id="2276850" style="word-break: break-word;" rowspan="1">
+                            T750.VizLibrary
+                        </td>
+                        <td class="owner-cell" data-email="pchen@microstrategy.com" rowspan="1">Chen,Peipei</td>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                        
+                        
+                        
+                        <td rowspan="1">
+                            <a href="#" class="test-name-link" data-test-name="T750.VizLibrary" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T750/Win64/output.html">Windows 64-bit</a>
+                        </td>
+                        <td rowspan="1">7:6/1</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                T810.library_CustomViz_CommonContextMenu_Regression
+                            </div>
+                            
+                            <button class="expand-btn" data-type="scenario" data-content="T810.library_CustomViz_CommonContextMenu_Regression">Show More</button>
+                            
+                        </td>
+                        <td>
+                            
+                            Similar Recurring
+                        </td>
+                        <td>
+                            
+                            Automation Defect
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=US618578" target="_blank" class="note-id-link" data-note-id="US618578">US618578</a>:Fix the automation failures from PerBuild Test related to GUI Allocation Change_I18
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="US618578" data-note-title="Fix the automation failures from PerBuild Test related to GUI Allocation Change_I18" data-reason="The note title includes 'Fix the automation failures', which is related to an Automation Defect." data-source="history_data_chroma_db_similar">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0030/Acceptance/T750/Win64/output.html" target="_blank" class="build-link">11.5.0600.0030</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    
+                    
+                    
+                    <tr>
+                        
+                        <td id="2276895" style="word-break: break-word;" rowspan="1">
+                            T614.DocumentServiceKernel_GUID
+                        </td>
+                        <td class="owner-cell" data-email="jiahuang@microstrategy.com" rowspan="1">Huang, Jiaqi</td>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                        
+                        
+                        
+                        <td rowspan="1">
+                            <a href="#" class="test-name-link" data-test-name="T614.DocumentServiceKernel_GUID" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T614/Linux/output.html">Linux</a>
+                        </td>
+                        <td rowspan="1">95:94/1</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                {'TA1012.SaveDossierWithOverwriting'}
+                            </div>
+                            
+                        </td>
+                        <td>
+                            
+                            Similar Recurring
+                        </td>
+                        <td>
+                            
+                            Automation Defect
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=US608710" target="_blank" class="note-id-link" data-note-id="US608710">US608710</a>:Iteration 8| Stabilize automation script in YES framework
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="US608710" data-note-title="Iteration 8| Stabilize automation script in YES framework" data-reason="The note title mentions stabilizing an automation script, categorizing it as an Automation Defect." data-source="history_data_chroma_db_similar">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0300.0220/Acceptance/T614/Win64/output.html" target="_blank" class="build-link">11.5.0300.0220</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    
+                    
+                    
+                    <tr>
+                        
+                        <td id="2276938" style="word-break: break-word;" rowspan="1">
+                            T4701.CUVP01_Demo_AE14
+                        </td>
+                        <td class="owner-cell" data-email="pnagri@microstrategy.com" rowspan="1">Nagri, Puneet</td>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                        
+                        
+                        
+                        <td rowspan="1">
+                            <a href="#" class="test-name-link" data-test-name="T4701.CUVP01_Demo_AE14" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T4701/Linux/output.html">Linux</a>
+                        </td>
+                        <td rowspan="1">12:11/1</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                CUVP01_Demo_09_RWD02
+                            </div>
+                            
+                        </td>
+                        <td>
+                            
+                            Similar Recurring
+                        </td>
+                        <td>
+                            
+                            Automation Defect
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=DE319743" target="_blank" class="note-id-link" data-note-id="DE319743">DE319743</a>:AE14 noise fix in TAS
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="DE319743" data-note-title="AE14 noise fix in TAS" data-reason="The note title mentions a noise fix in TAS, which is related to automation maintenance." data-source="history_data_chroma_db_similar">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0400.0055/Acceptance/T4701/Linux/output.html" target="_blank" class="build-link">11.5.0400.0055</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    
+                    
+                    
+                    <tr>
+                        
+                        <td id="2276970" style="word-break: break-word;" rowspan="1">
+                            T4139.EMMA_FT_CSI_AE14
+                        </td>
+                        <td class="owner-cell" data-email="pnagri@microstrategy.com" rowspan="1">Nagri, Puneet</td>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                        
+                        
+                        
+                        <td rowspan="1">
+                            <a href="#" class="test-name-link" data-test-name="T4139.EMMA_FT_CSI_AE14" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T4139/Linux/output.html">Linux</a>
+                        </td>
+                        <td rowspan="1">40:39/1</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                Comprehensive_Metric_SF_IM
+                            </div>
+                            
+                        </td>
+                        <td>
+                            
+                            Similar Recurring
+                        </td>
+                        <td>
+                            
+                            Automation Defect
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=DE319743" target="_blank" class="note-id-link" data-note-id="DE319743">DE319743</a>:AE14 noise fix in TAS
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="DE319743" data-note-title="AE14 noise fix in TAS" data-reason="The note title mentions a noise fix in TAS, which is related to automation maintenance." data-source="history_data_chroma_db_similar">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0400.0055/Acceptance/T4139/Linux/output.html" target="_blank" class="build-link">11.5.0400.0055</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                </tbody>
+            </table>
+            
+            
+            <div class="go-to-top-container">
+                <button class="go-to-top-btn" data-section="similar-recurring-failures-section">
+                    ↑ Top
+                </button>
+            </div>
+            </div>
+        </div>
+        
+        <!-- Recurring Failures Section -->
+        <div class="collapsible-section" id="recurring-failures-section">
+            <button class="section-header" type="button">
+                <h2>Recurring Failures</h2>
+                <span class="section-arrow">▼</span>
+            </button>
+            <div class="section-content">
+                
+            <table id="recurring-failures-table">
+                <thead>
+                    <tr>
+                        <th style="width: 12%;">Test Name</th>
+                        <th style="width: 8%;">Owner</th>
+                        <th style="width: 6%;">OS</th>
+                        <th style="width: 8%;">Total:Pass/Fail</th>
+                        <th style="width: 14%;">Scenario</th>
+                        <th style="width: 8%;">Failure Type</th>
+                        <th style="width: 8%;">Category</th>
+                        <th style="width: 16%;">Note</th>
+                        <th style="width: 12%;">Note Reference Build</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    
+                    
+                    
+                    
+                    <tr>
+                        
+                        <td id="recurring-failure-2276976" style="word-break: break-word;" rowspan="2">
+                            T935.RESTLogConfig
+                        </td>
+                        <td class="owner-cell" data-email="jinewang@microstrategy.com" rowspan="2">Wang,Jine</td>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                                
+                                
+                                
+                                
+                            
+                        
+                        
+                        
+                        <td rowspan="1">
+                            <a href="#" class="test-name-link" data-test-name="T935.RESTLogConfig" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T935/Linux/output.html">Linux</a>
+                        </td>
+                        <td rowspan="1">3:2/1</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                Find the specific message in Job Trace
+                            </div>
+                            
+                        </td>
+                        <td>
+                            
+                            Recurring
+                        </td>
+                        <td>
+                            
+                            Product Defect
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=DE320091" target="_blank" class="note-id-link" data-note-id="DE320091">DE320091</a>:[Operational defect][T631][Random] Scenario "ACS-RWDCacheSyncWithPrompt.xyati.xml" random fail due to the remote dashboard contains persisted status 
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="DE320091" data-note-title="[Operational defect][T631][Random] Scenario "ACS-RWDCacheSyncWithPrompt.xyati.xml" random fail due to the remote dashboard contains persisted status " data-reason="The failure is due to a persisted status issue in the remote dashboard, indicating a product defect." data-source="last_failed_history_data">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0061/Acceptance/T935/Win64/output.html" target="_blank" class="build-link">11.5.0600.0061</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    <tr>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                            
+                            
+                            
+                            
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                        
+                        
+                        
+                        <td rowspan="1">
+                            <a href="#" class="test-name-link" data-test-name="T935.RESTLogConfig" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T935/Win64/output.html">Windows 64-bit</a>
+                        </td>
+                        <td rowspan="1">3:2/1</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                Find the specific message in Job Trace
+                            </div>
+                            
+                        </td>
+                        <td>
+                            
+                            Recurring
+                        </td>
+                        <td>
+                            
+                            Product Defect
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=DE320091" target="_blank" class="note-id-link" data-note-id="DE320091">DE320091</a>:[Operational defect][T631][Random] Scenario "ACS-RWDCacheSyncWithPrompt.xyati.xml" random fail due to the remote dashboard contains persisted status 
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="DE320091" data-note-title="[Operational defect][T631][Random] Scenario "ACS-RWDCacheSyncWithPrompt.xyati.xml" random fail due to the remote dashboard contains persisted status " data-reason="The failure is due to a persisted status issue in the remote dashboard, indicating a product defect." data-source="last_failed_history_data">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0061/Acceptance/T935/Win64/output.html" target="_blank" class="build-link">11.5.0600.0061</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    
+                    
+                    
+                    <tr>
+                        
+                        <td id="recurring-failure-2276630" style="word-break: break-word;" rowspan="1">
+                            T914.DataModeling_MTDIObject_Library
+                        </td>
+                        <td class="owner-cell" data-email="juzeng@microstrategy.com" rowspan="1">Zeng, Jugang</td>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                        
+                        
+                        
+                        <td rowspan="1">
+                            <a href="#" class="test-name-link" data-test-name="T914.DataModeling_MTDIObject_Library" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T914/Win64/output.html">Windows 64-bit</a>
+                        </td>
+                        <td rowspan="1">39:37/2</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                Request_ChangeMapping_MFAGEO_TC28061_01, Request_GEO_Geometry_02_TC41240
+                            </div>
+                            
+                            <button class="expand-btn" data-type="scenario" data-content="Request_ChangeMapping_MFAGEO_TC28061_01
+Request_GEO_Geometry_02_TC41240">Show More</button>
+                            
+                        </td>
+                        <td>
+                            
+                            Recurring
+                        </td>
+                        <td>
+                            
+                            Others
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=DE252543" target="_blank" class="note-id-link" data-note-id="DE252543">DE252543</a>:[ABA][NotProductIssue] randomly login fail or file import from url failed
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="DE252543" data-note-title="[ABA][NotProductIssue] randomly login fail or file import from url failed" data-reason="The note title indicates a non-product issue with random login failures, suggesting it is categorized as 'Others'." data-source="last_failed_history_data">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0061/Acceptance/T914/Win64/output.html" target="_blank" class="build-link">11.5.0600.0061</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    
+                    
+                    
+                    <tr>
+                        
+                        <td id="recurring-failure-2276993" style="word-break: break-word;" rowspan="1">
+                            T893.GTAPTF_MySQL
+                        </td>
+                        <td class="owner-cell" data-email="rulin@microstrategy.com" rowspan="1">Lin, Ruru</td>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                        
+                        
+                        
+                        <td rowspan="1">
+                            <a href="#" class="test-name-link" data-test-name="T893.GTAPTF_MySQL" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T893/Linux/output.html">Linux</a>
+                        </td>
+                        <td rowspan="1">22:15/7</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                Select_Table_INM_DSNless, Build_Query_INM_DSNless, Type_Query_INM_DSNless, Select_Table_DDA_DSNle...
+                            </div>
+                            
+                            <button class="expand-btn" data-type="scenario" data-content="Select_Table_INM_DSNless
+Build_Query_INM_DSNless
+Type_Query_INM_DSNless
+Select_Table_DDA_DSNless
+ODBC_DSNless
+Type_Query_DDA_DSNless
+Build_Query_DDA_DSNless">Show More</button>
+                            
+                        </td>
+                        <td>
+                            
+                            Recurring
+                        </td>
+                        <td>
+                            
+                            Others
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=US617888" target="_blank" class="note-id-link" data-note-id="US617888">US617888</a>:5. Validation of new driver
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="US617888" data-note-title="5. Validation of new driver" data-reason="The note title mentions 'Validation of new driver', which is a non-product issue." data-source="last_failed_history_data">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0061/Acceptance/T893/Linux/output.html" target="_blank" class="build-link">11.5.0600.0061</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                    
+                    
+                    
+                    <tr>
+                        
+                        <td id="recurring-failure-2276653" style="word-break: break-word;" rowspan="1">
+                            T1077.DS_Bucketing2
+                        </td>
+                        <td class="owner-cell" data-email="jzhou@microstrategy.com" rowspan="1">Zhou,Jian</td>
+                        
+                        
+                        <!-- Calculate if we should show OS and Statistics cells -->
+                        
+                        
+                        
+                        
+                        
+                        <!-- Check if previous row in this group has same OS -->
+                        
+                        
+                        <!-- Calculate rowspan for current OS if we should show it -->
+                        
+                            
+                            
+                        
+                        
+                        
+                        <td rowspan="1">
+                            <a href="#" class="test-name-link" data-test-name="T1077.DS_Bucketing2" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0105/Acceptance/T1077/Win64/output.html">Windows 64-bit</a>
+                        </td>
+                        <td rowspan="1">38:35/3</td>
+                        
+                        <td class="expandable-cell">
+                            <div class="cell-content">
+                                ChapterAccess_Case01_02, FailNotification_Email, DE308228_Dashboard_CacheUpdate
+                            </div>
+                            
+                            <button class="expand-btn" data-type="scenario" data-content="ChapterAccess_Case01_02
+FailNotification_Email
+DE308228_Dashboard_CacheUpdate">Show More</button>
+                            
+                        </td>
+                        <td>
+                            
+                            Recurring
+                        </td>
+                        <td>
+                            
+                            Product Defect
+                        </td>
+                        <td>
+                            
+                            <a href="https://rally1.rallydev.com/#/search/?keywords=DE320193" target="_blank" class="note-id-link" data-note-id="DE320193">DE320193</a>:[ABA][T1077]unstable failed notification mail count for case "FailNotification_FTP","FailNotification_Email","FailNotification_EmailCompress"
+                            
+                            <br><button class="expand-btn" data-type="note" data-note-id="DE320193" data-note-title="[ABA][T1077]unstable failed notification mail count for case "FailNotification_FTP","FailNotification_Email","FailNotification_EmailCompress"" data-reason="The failure is related to an unstable notification mail count, indicating a product defect." data-source="last_failed_history_data">Details</button>
+                            
+                            
+                        </td>
+                        <td>
+                            
+                            <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/11.5.0600.0061/Acceptance/T1077/Linux/output.html" target="_blank" class="build-link">11.5.0600.0061</a>
+                            
+                        </td>
+                    </tr>
+                    
+                    
+                </tbody>
+            </table>
+            
+            
+            <div class="go-to-top-container">
+                <button class="go-to-top-btn" data-section="recurring-failures-section">
+                    ↑ Top
+                </button>
+            </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Modal for expanded content -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2 id="modalTitle"></h2>
+            <div id="modalBody"></div>
+        </div>
+    </div>
+</body>
+</html> 

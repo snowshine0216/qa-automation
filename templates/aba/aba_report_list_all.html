@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% load aba_filters %}
+
+{% block title %}All ABA Test Reports{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">All ABA Test Reports</h1>
+        <div>
+            <a href="{% url 'aba_test_analysis' %}" class="btn btn-primary">
+                <i class="fas fa-flask me-1"></i> Go to ABA Analysis
+            </a>
+            <a href="{% url 'dashboard' %}" class="btn btn-outline-secondary">
+                <i class="fas fa-home me-1"></i> Dashboard
+            </a>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header">
+            <h4>Available Reports ({{ reports|length }} total)</h4>
+            <small class="text-muted">Ordered by creation time (newest first)</small>
+        </div>
+        <div class="card-body">
+            {% if reports %}
+                <div class="list-group">
+                    {% for report in reports %}
+                    <a href="{% url 'aba_view_report' %}?path={{ report.path|urlencode }}" 
+                       class="list-group-item list-group-item-action" target="_blank">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="d-flex align-items-center">
+                                    <strong class="me-2">{{ report.build }}</strong>
+                                    {% if report.level_name %}
+                                    <span class="badge bg-secondary me-2">{{ report.level_name }}</span>
+                                    {% endif %}
+                                    {% if report.is_today %}
+                                    <span class="badge bg-success">New</span>
+                                    {% endif %}
+                                </div>
+                                <small class="text-muted d-block">
+                                    {{ report.name }}
+                                    {% if report.has_timestamp %}
+                                    | Timestamped Report
+                                    {% else %}
+                                    | Level-based Report
+                                    {% endif %}
+                                </small>
+                            </div>
+                            <small class="text-muted">
+                                {{ report.date|date:"M j, Y g:i A" }}
+                            </small>
+                        </div>
+                    </a>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="alert alert-info text-center">
+                    <h5 class="mb-3">No reports available</h5>
+                    <p class="mb-3">
+                        No ABA test reports have been generated yet. Use the ABA Test Analysis page to generate reports.
+                    </p>
+                    <a href="{% url 'aba_test_analysis' %}" class="btn btn-primary">
+                        <i class="fas fa-flask me-2"></i> Generate Reports
+                    </a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if reports %}
+    <div class="card mt-4">
+        <div class="card-header">
+            <h5>Report Types</h5>
+        </div>
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <h6 class="text-primary">
+                        <i class="fas fa-clock me-1"></i> Timestamped Reports
+                    </h6>
+                    <p class="text-muted small">
+                        Reports with timestamps in filename. Only the latest report for each build is shown.
+                    </p>
+                </div>
+                <div class="col-md-6">
+                    <h6 class="text-secondary">
+                        <i class="fas fa-layer-group me-1"></i> Level-based Reports
+                    </h6>
+                    <p class="text-muted small">
+                        Reports organized by analysis level. All level reports are shown.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+.list-group-item {
+    border-left: 4px solid transparent;
+}
+
+.list-group-item:hover {
+    border-left-color: #0d6efd;
+    background-color: #f8f9fa;
+}
+
+.badge {
+    font-size: 0.75em;
+}
+
+.card-header h4 {
+    margin: 0;
+}
+</style>
+{% endblock %} 

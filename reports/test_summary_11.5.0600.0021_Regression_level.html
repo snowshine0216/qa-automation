@@ -1,0 +1,2493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Summary Report - 11.5.0600.0021</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header {
+            background-color: #1e88e5;
+            padding: 20px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+            color: white;
+        }
+        .metrics {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .metric-card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            flex: 1;
+            min-width: 200px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .metric-value {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+        .success {
+            color: #4caf50;
+        }
+        .warning {
+            color: #ff9800;
+        }
+        .danger {
+            color: #f44336;
+        }
+        .section {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .section-title {
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+            color: #1e88e5;
+        }
+        .subsection {
+            margin-top: 20px;
+        }
+        .chart {
+            background-color: #f9f9f9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            table-layout: fixed;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            word-wrap: break-word;
+        }
+        th {
+            background-color: #e3f2fd;
+            font-weight: bold;
+            color: #0d47a1;
+        }
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        .highlight {
+            color: #f44336;
+        }
+        .insights {
+            background-color: #e3f2fd;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            border-left: 4px solid #1e88e5;
+        }
+        .actions {
+            list-style-type: decimal;
+            padding-left: 20px;
+        }
+        .actions li {
+            margin-bottom: 10px;
+        }
+        .failures-by-category {
+            margin-top: 20px;
+        }
+        .category-title {
+            font-size: 18px;
+            margin: 15px 0 10px 0;
+            padding-bottom: 5px;
+            border-bottom: 1px solid #eee;
+            color: #1e88e5;
+        }
+        .note {
+            background-color: #fff8e1;
+            padding: 8px;
+            border-radius: 3px;
+            margin-top: 5px;
+            font-size: 0.9em;
+            border-left: 3px solid #ffc107;
+        }
+        
+        /* Collapsible styles */
+        .collapsible {
+            background-color: #e3f2fd;
+            cursor: pointer;
+            padding: 12px;
+            width: 100%;
+            border: none;
+            text-align: left;
+            outline: none;
+            font-size: 16px;
+            border-radius: 5px;
+            margin-bottom: 5px;
+            position: relative;
+            font-weight: bold;
+            color: #1e88e5;
+            border-left: 4px solid #1e88e5;
+        }
+        
+        .collapsible:after {
+            content: '\002B';
+            color: #1e88e5;
+            font-weight: bold;
+            float: right;
+        }
+        
+        .active:after {
+            content: "\2212";
+        }
+        
+        .content {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.2s ease-out;
+            background-color: white;
+            border-radius: 0 0 5px 5px;
+        }
+        
+        .content-inner {
+            padding: 15px;
+        }
+        
+        /* Button styling to match screenshot */
+        .btn {
+            background-color: #1e88e5;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn:hover {
+            background-color: #1565c0;
+        }
+        
+        /* Small button style */
+        .btn-small {
+            padding: 4px 8px;
+            font-size: 12px;
+        }
+        
+        /* Pass rate percentage styling */
+        .percentage-high {
+            color: #4caf50;
+        }
+        
+        .percentage-medium {
+            color: #ff9800;
+        }
+        
+        .percentage-low {
+            color: #f44336;
+        }
+        
+        /* Info message styling */
+        .info-message {
+            background-color: #e3f2fd;
+            border-left: 4px solid #1e88e5;
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 0 5px 5px 0;
+        }
+        
+        .info-message i {
+            color: #1e88e5;
+            margin-right: 10px;
+        }
+        
+        /* Additional tooltip styling for better visibility */
+        .owner-cell {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .owner-cell:hover::after {
+            content: attr(data-email);
+            position: absolute;
+            left: 0;
+            top: 100%;
+            background: #333;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 3px;
+            z-index: 10;
+            white-space: nowrap;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            font-size: 14px;
+        }
+    </style>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var coll = document.getElementsByClassName("collapsible");
+            for (var i = 0; i < coll.length; i++) {
+                coll[i].addEventListener("click", function() {
+                    this.classList.toggle("active");
+                    var content = this.nextElementSibling;
+                    if (content.style.maxHeight) {
+                        content.style.maxHeight = null;
+                    } else {
+                        content.style.maxHeight = content.scrollHeight + "px";
+                    }
+                });
+            }
+        });
+    </script>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>ABA Test Summary Report - Regression</h1>
+            <p>Build: <strong>11.5.0600.0021</strong> | Level: <strong>Regression (8)</strong> | Generated: 2025-05-24 08:55:24</p>
+        </div>
+        <div class="metrics">
+            <div class="metric-card">
+                <h3>Planned Tests</h3>
+                <div class="metric-value">519</div>
+            </div>
+            <div class="metric-card">
+                <h3>Completed Tests</h3>
+                <div class="metric-value">519</div>
+            </div>
+            <div class="metric-card">
+                <h3>Pass Rate</h3>
+                <div class="metric-value success">95.09%</div>
+            </div>
+            <div class="metric-card">
+                <h3>Fail Rate</h3>
+                <div class="metric-value warning">4.91%</div>
+            </div>
+        </div>
+        
+        <div class="metrics">
+            <div class="metric-card">
+                <h3>Total Failures</h3>
+                <div class="metric-value">105</div>
+            </div>
+            <div class="metric-card">
+                <h3>New Failures</h3>
+                <div class="metric-value">45</div>
+            </div>
+            <div class="metric-card">
+                <h3>Recurring Failures</h3>
+                <div class="metric-value">60</div>
+            </div>
+        </div>
+        
+        <!-- New Failures Section -->
+        <div class="section">
+            <h2 class="section-title">New Failures</h2>
+            
+            <div class="insights">
+                <h3>Key Insights</h3>
+                <p>The test results indicate a significant number of failures due to product defects, particularly in scenarios involving database operations and remote server interactions. Additionally, automation defects are prevalent, suggesting issues with the testing framework stability and script maintenance.</p>
+            </div>
+            
+            
+            <div class="insights">
+                <h3>Recommended Actions</h3>
+                <p>Prioritize addressing product defects related to database operations and remote server interactions to improve reliability. Enhance the stability of the testing framework and maintain automation scripts to reduce automation-related failures.</p>
+            </div>
+            
+            
+            <div class="failures-by-category">
+                
+                <div class="subsection">
+                    <button class="collapsible">Product Defect (22)</button>
+                    <div class="content">
+                        <div class="content-inner">
+                            
+                            <table id="new-failures-product-defect">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 12%;">Test Name</th>
+                                        <th style="width: 12%;">Owner</th>
+                                        <th style="width: 30%;">Note Info</th>
+                                        <th style="width: 18%;">Reason / Source</th>
+                                        <th style="width: 8%;">OS</th>
+                                        <th style="width: 20%;">Statistics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T186.MDX_DirectAcces</td>
+                                        <td class="owner-cell" data-email="mizhu@microstrategy.com">Zhu,Mingzhi</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE322548<br>
+                                            <strong>Title:</strong> [ABA][T186/T930] Reduce the random failure in RobotFramework
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title suggests a product defect related to random failures in RobotFramework.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>
+                                            <strong>Total:</strong> 8<br>
+                                            <strong>Passed:</strong> 7<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T639.HierarchyReporting_01</td>
+                                        <td class="owner-cell" data-email="qichen@microstrategy.com">Chen, Qiuhong</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US199536<br>
+                                            <strong>Title:</strong> Improve the stability of MDX MSAS server in testing period
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title suggests a product stability issue, indicating a Product Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>
+                                            <strong>Total:</strong> 62<br>
+                                            <strong>Passed:</strong> 61<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T997.GTACTF_MySQL</td>
+                                        <td class="owner-cell" data-email="rulin@microstrategy.com">Lin, Ruru</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US617888<br>
+                                            <strong>Title:</strong> 5. Validation of new driver
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates a validation issue with a new driver, suggesting a product defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>
+                                            <strong>Total:</strong> 9<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> 9
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T893.GTAPTF_MySQL</td>
+                                        <td class="owner-cell" data-email="rulin@microstrategy.com">Lin, Ruru</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US617888<br>
+                                            <strong>Title:</strong> 5. Validation of new driver
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title suggests a product defect related to driver validation.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>
+                                            <strong>Total:</strong> 39<br>
+                                            <strong>Passed:</strong> 25<br>
+                                            <strong>Failed:</strong> 14
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T1054.Workstation_Local_Mode</td>
+                                        <td class="owner-cell" data-email="royu@microstrategy.com">Yu,Rong(Grace)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US518621<br>
+                                            <strong>Title:</strong> [ABA Maintain] |Remote servers are unstable,  eg: VRA(Proxy, URL)/DB /OData and save 0.5 pts per iteration
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title suggests instability in remote servers affecting product functionality, categorizing as Product Defect.<br>
+                                            <strong>Source:</strong> last_fail_record
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>
+                                            <strong>Total:</strong> 29<br>
+                                            <strong>Passed:</strong> 28<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T997.GTACTF_MySQL</td>
+                                        <td class="owner-cell" data-email="rulin@microstrategy.com">Lin, Ruru</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US617888<br>
+                                            <strong>Title:</strong> 5. Validation of new driver
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> Consistent with similar test result ID 2208779, indicating a product defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>
+                                            <strong>Total:</strong> 9<br>
+                                            <strong>Passed:</strong> 1<br>
+                                            <strong>Failed:</strong> 8
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T775.GTAPTF_DB2</td>
+                                        <td class="owner-cell" data-email="rulin@microstrategy.com">Lin, Ruru</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE317952<br>
+                                            <strong>Title:</strong> [T775] Random disorder update table case returned by database
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title suggests a database-related issue, indicating a product defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>
+                                            <strong>Total:</strong> 50<br>
+                                            <strong>Passed:</strong> 48<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T610.DataAssets_ERT</td>
+                                        <td class="owner-cell" data-email="royu@microstrategy.com">Yu,Rong(Grace)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US518621<br>
+                                            <strong>Title:</strong> [ABA Maintain] |Remote servers are unstable,  eg: VRA(Proxy, URL)/DB /OData and save 0.5 pts per iteration
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates instability in remote servers, which is a product-related issue.<br>
+                                            <strong>Source:</strong> last_fail_record
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>
+                                            <strong>Total:</strong> 16<br>
+                                            <strong>Passed:</strong> 15<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T5011.AutoDataModel_Sanity</td>
+                                        <td class="owner-cell" data-email="xilin@microstrategy.com">Lin, Xiaoshan (Shirley)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE312652<br>
+                                            <strong>Title:</strong> random failure for T4971
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates a random failure, which is likely a product defect.<br>
+                                            <strong>Source:</strong> last_fail_record
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>
+                                            <strong>Total:</strong> 22<br>
+                                            <strong>Passed:</strong> 19<br>
+                                            <strong>Failed:</strong> 3
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T84.Engine_FT_XMLA</td>
+                                        <td class="owner-cell" data-email="shxu@microstrategy.com">Xu, Shushu</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US199986<br>
+                                            <strong>Title:</strong> [Continued] Improve the stability of MDX Essbase server in testing period
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title suggests a product defect related to server stability.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>
+                                            <strong>Total:</strong> 15<br>
+                                            <strong>Passed:</strong> 14<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T676.SingleNodeSession</td>
+                                        <td class="owner-cell" data-email="xiuyang@microstrategy.com">Yang Xiuyi</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE324601<br>
+                                            <strong>Title:</strong> [Operational][T1028][T676] The test was not restarted successful
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title suggests a product issue with test restart failure, categorizing as Product Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>
+                                            <strong>Total:</strong> 94<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> 94
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T724.CachingAndPerformanceTelemetry</td>
+                                        <td class="owner-cell" data-email="yche@microstrategy.com">Che Yuewei</td>
+                                        <td>
+                                            
+                                            No note available
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> No note title available, but failure type indicates Product Defect.<br>
+                                            <strong>Source:</strong> unknown
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>
+                                            <strong>Total:</strong> 68<br>
+                                            <strong>Passed:</strong> 60<br>
+                                            <strong>Failed:</strong> 8
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T777.OAuth2</td>
+                                        <td class="owner-cell" data-email="jzhou@microstrategy.com">Zhou,Jian</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE324598<br>
+                                            <strong>Title:</strong> [Operational][T631][T97][T628] Some scenarios are not executed due to framework error
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates a framework error, suggesting a product defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>
+                                            <strong>Total:</strong> 21<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> 21
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T22.ReportCachingAndScheduling_FT</td>
+                                        <td class="owner-cell" data-email="xiuyang@microstrategy.com">Yang Xiuyi</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE324598<br>
+                                            <strong>Title:</strong> [Operational][T631][T97][T628] Some scenarios are not executed due to framework error
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates a framework error, suggesting a product defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>
+                                            <strong>Total:</strong> 90<br>
+                                            <strong>Passed:</strong> 78<br>
+                                            <strong>Failed:</strong> 12
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T763.UserSecurity_Defects</td>
+                                        <td class="owner-cell" data-email="yunzhu@microstrategy.com">Zhu, Yunfeng (Jeremy)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE323802<br>
+                                            <strong>Title:</strong> Random failure [T763]| Check user lock failure due to the unstable sleep step
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title suggests an operational issue, indicating a product defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>
+                                            <strong>Total:</strong> 26<br>
+                                            <strong>Passed:</strong> 23<br>
+                                            <strong>Failed:</strong> 3
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T711.History_List</td>
+                                        <td class="owner-cell" data-email="linxu@microstrategy.com">Xu, Li (Linatra)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE324597<br>
+                                            <strong>Title:</strong>  [ABA][11.5.0600.0021][T711]Test not run for Scenario CheckContentServerStatus-DB-False
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title does not indicate automation issues, categorizing as Product Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>
+                                            <strong>Total:</strong> 22<br>
+                                            <strong>Passed:</strong> 19<br>
+                                            <strong>Failed:</strong> 3
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T998.GTACTF_MongoDB_Linux</td>
+                                        <td class="owner-cell" data-email="rulin@microstrategy.com">Lin, Ruru</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE324728<br>
+                                            <strong>Title:</strong> T998 | Operational | Test no run for T998 on build 11.5.0600.0021
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title suggests a product-related issue with the operational test not running.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>
+                                            <strong>Total:</strong> 11<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> 11
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T893.GTAPTF_MySQL</td>
+                                        <td class="owner-cell" data-email="rulin@microstrategy.com">Lin, Ruru</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US617888<br>
+                                            <strong>Title:</strong> 5. Validation of new driver
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title suggests a product defect related to driver validation.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>
+                                            <strong>Total:</strong> 49<br>
+                                            <strong>Passed:</strong> 36<br>
+                                            <strong>Failed:</strong> 13
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T603.MDX_FinancialReporting</td>
+                                        <td class="owner-cell" data-email="mizhu@microstrategy.com">Zhu,Mingzhi</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE324558<br>
+                                            <strong>Title:</strong> [ABA][T620/T603/T930] web error appears when trying to custom sort on recursive attribute in some cases
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title describes a web error during a specific operation, indicating a product defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>
+                                            <strong>Total:</strong> 18<br>
+                                            <strong>Passed:</strong> 17<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T763.UserSecurity_Defects</td>
+                                        <td class="owner-cell" data-email="yunzhu@microstrategy.com">Zhu, Yunfeng (Jeremy)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE323802<br>
+                                            <strong>Title:</strong> Random failure [T763]| Check user lock failure due to the unstable sleep step
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title suggests an operational issue, indicating a product defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>
+                                            <strong>Total:</strong> 38<br>
+                                            <strong>Passed:</strong> 36<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T667.ResendingKafkaMessages</td>
+                                        <td class="owner-cell" data-email="linxu@microstrategy.com">Xu, Li (Linatra)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE324593<br>
+                                            <strong>Title:</strong>  [ABA][11.5.0600.0021][T667]Automation failed for Scenario TC55428_after_modify_limit_
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title suggests a product issue with automation failure after modification, categorizing as Product Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>
+                                            <strong>Total:</strong> 47<br>
+                                            <strong>Passed:</strong> 45<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T4996.GatewayTest_PostgreSQL_Vault</td>
+                                        <td class="owner-cell" data-email="No email available">N/A</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE320273<br>
+                                            <strong>Title:</strong> T4996, T5015,  T5016 failed due to failed to get secret from vault server on build 11.5.0400.0072
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates a failure to retrieve a secret from a vault server, suggesting a product defect.<br>
+                                            <strong>Source:</strong> last_fail_record
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>
+                                            <strong>Total:</strong> 148<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> 148
+                                        </td>
+                                    </tr>
+                                    
+                                </tbody>
+                            </table>
+                            
+                            <div style="text-align: right; margin-top: 15px;">
+                                <a href="#" onclick="this.closest('.subsection').scrollIntoView({behavior: 'smooth'}); return false;" class="btn btn-small">Go to Top</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <button class="collapsible">Automation Defect (7)</button>
+                    <div class="content">
+                        <div class="content-inner">
+                            
+                            <table id="new-failures-automation-defect">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 12%;">Test Name</th>
+                                        <th style="width: 12%;">Owner</th>
+                                        <th style="width: 30%;">Note Info</th>
+                                        <th style="width: 18%;">Reason / Source</th>
+                                        <th style="width: 8%;">OS</th>
+                                        <th style="width: 20%;">Statistics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T910.HTMLContentSecurity</td>
+                                        <td class="owner-cell" data-email="bizhu@microstrategy.com">Zhu,Bingjie</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US618742<br>
+                                            <strong>Title:</strong> Iteration 18| Stabilize automation script in YES framework
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title mentions 'Stabilize automation script', indicating an automation defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>
+                                            <strong>Total:</strong> 35<br>
+                                            <strong>Passed:</strong> 33<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T1008.LibrarySubscription</td>
+                                        <td class="owner-cell" data-email="whua@microstrategy.com">Hua, Wenxiong</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> TS103584<br>
+                                            <strong>Title:</strong> 25.06 |CF | DS  | Win2019+Redhat8.6+MCI |[ABA][Acceptance]ABA functionality test to validate Clustering,Distribution Service
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note_id starts with TS, indicating an automation defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>
+                                            <strong>Total:</strong> 16<br>
+                                            <strong>Passed:</strong> 14<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T1008.LibrarySubscription</td>
+                                        <td class="owner-cell" data-email="whua@microstrategy.com">Hua, Wenxiong</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> TS103584<br>
+                                            <strong>Title:</strong> 25.06 |CF | DS  | Win2019+Redhat8.6+MCI |[ABA][Acceptance]ABA functionality test to validate Clustering,Distribution Service
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note_id starts with TS, indicating an automation defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>
+                                            <strong>Total:</strong> 17<br>
+                                            <strong>Passed:</strong> 15<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T651.Transaction_Services_Regression</td>
+                                        <td class="owner-cell" data-email="zhichen@microstrategy.com">Chen, Zhilinwei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US617464<br>
+                                            <strong>Title:</strong> Stability and ABA Automation Maintenance in I-18
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates 'Automation Maintenance', categorizing as Automation Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>
+                                            <strong>Total:</strong> 240<br>
+                                            <strong>Passed:</strong> 236<br>
+                                            <strong>Failed:</strong> 4
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T612.DossierSDK</td>
+                                        <td class="owner-cell" data-email="feliang@microstrategy.com">Liang, Fei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US618742<br>
+                                            <strong>Title:</strong> Iteration 18| Stabilize automation script in YES framework
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title mentions stabilizing automation scripts, indicating an Automation Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>
+                                            <strong>Total:</strong> 116<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> 116
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T632.MessagingServices</td>
+                                        <td class="owner-cell" data-email="linxu@microstrategy.com">Xu, Li (Linatra)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE324355<br>
+                                            <strong>Title:</strong>   [ABA][11.5.0600.0021][T632]Baseline mismatch for KpiWatcher
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates a baseline mismatch, suggesting an Automation Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>
+                                            <strong>Total:</strong> 51<br>
+                                            <strong>Passed:</strong> 49<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T97.RWDCaching_FT</td>
+                                        <td class="owner-cell" data-email="jinewang@microstrategy.com">Wang,Jine</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE324598<br>
+                                            <strong>Title:</strong> [Operational][T631][T97][T628] Some scenarios are not executed due to framework error
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title mentions a framework error, indicating an automation defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>
+                                            <strong>Total:</strong> 215<br>
+                                            <strong>Passed:</strong> 201<br>
+                                            <strong>Failed:</strong> 14
+                                        </td>
+                                    </tr>
+                                    
+                                </tbody>
+                            </table>
+                            
+                            <div style="text-align: right; margin-top: 15px;">
+                                <a href="#" onclick="this.closest('.subsection').scrollIntoView({behavior: 'smooth'}); return false;" class="btn btn-small">Go to Top</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <button class="collapsible">Others (2)</button>
+                    <div class="content">
+                        <div class="content-inner">
+                            
+                            <table id="new-failures-others">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 12%;">Test Name</th>
+                                        <th style="width: 12%;">Owner</th>
+                                        <th style="width: 30%;">Note Info</th>
+                                        <th style="width: 18%;">Reason / Source</th>
+                                        <th style="width: 8%;">OS</th>
+                                        <th style="width: 20%;">Statistics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T646.DataModeling_MTDIObject_Request</td>
+                                        <td class="owner-cell" data-email="juzeng@microstrategy.com">Zeng, Jugang</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE252543<br>
+                                            <strong>Title:</strong> [ABA][NotProductIssue] randomly login fail or file import from url failed
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title contains 'NotProductIssue', categorizing as Others.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>
+                                            <strong>Total:</strong> 40<br>
+                                            <strong>Passed:</strong> 38<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T915.DataModeling_MTDITable_Library</td>
+                                        <td class="owner-cell" data-email="juzeng@microstrategy.com">Zeng, Jugang</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE252543<br>
+                                            <strong>Title:</strong> [ABA][NotProductIssue] randomly login fail or file import from url failed
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title contains 'NotProductIssue', indicating it is not a product defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>
+                                            <strong>Total:</strong> 19<br>
+                                            <strong>Passed:</strong> 18<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                </tbody>
+                            </table>
+                            
+                            <div style="text-align: right; margin-top: 15px;">
+                                <a href="#" onclick="this.closest('.subsection').scrollIntoView({behavior: 'smooth'}); return false;" class="btn btn-small">Go to Top</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+        
+        <!-- Recurring Failures Section -->
+        <div class="section">
+            <h2 class="section-title">Recurring Failures</h2>
+            
+            <div class="insights">
+                <h3>Key Insights</h3>
+                <p>The majority of failures are related to automation defects, particularly in GUI allocation changes and test automation maintenance, indicating a need for improved stability and maintenance of automation scripts. Additionally, there are a few product defects and non-product issues, such as memory leaks and server connectivity problems.</p>
+            </div>
+            
+            
+            <div class="insights">
+                <h3>Recommended Actions</h3>
+                <p>Focus on enhancing the stability and maintenance of automation scripts, especially those related to GUI allocation and test automation maintenance. Address product defects like memory leaks and ensure server connectivity issues are resolved to prevent non-product related failures.</p>
+            </div>
+            
+            
+            <div class="failures-by-category">
+                
+                <div class="subsection">
+                    <button class="collapsible">Product Defect (4)</button>
+                    <div class="content">
+                        <div class="content-inner">
+                            
+                            <table id="recurring-failures-product-defect">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 12%;">Test Name</th>
+                                        <th style="width: 10%;">Owner</th>
+                                        <th style="width: 28%;">Note Info</th>
+                                        <th style="width: 15%;">Reason / Source</th>
+                                        <th style="width: 8%;">OS</th>
+                                        <th style="width: 10%;">Last Failed Build</th>
+                                        <th style="width: 17%;">Statistics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T620.WebDriver_MDX_FinancialReporting</td>
+                                        <td class="owner-cell" data-email="mizhu@microstrategy.com">Zhu,Mingzhi</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE324558<br>
+                                            <strong>Title:</strong> [ABA][T620/T603/T930] web error appears when trying to custom sort on recursive attribute in some cases
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates a web error related to product functionality, suggesting a Product Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 63<br>
+                                            <strong>Passed:</strong> 61<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T116.Transactions_data_model</td>
+                                        <td class="owner-cell" data-email="yaolli@microstrategy.com">Li,Yaoli</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE265813<br>
+                                            <strong>Title:</strong> [ABA][T116][Redhat7.9][Random]The data type of metric in the RWD XML changed in the specific case.
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title suggests a product defect related to data type changes in XML.<br>
+                                            <strong>Source:</strong> last_fail_record
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 36<br>
+                                            <strong>Passed:</strong> 34<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T1500.MemRelease</td>
+                                        <td class="owner-cell" data-email="xiuyang@microstrategy.com">Yang Xiuyi</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE324208<br>
+                                            <strong>Title:</strong> [T1500][11.5.0600.0015] memory leak is found
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates a memory leak, which is a Product Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 39<br>
+                                            <strong>Passed:</strong> 39<br>
+                                            <strong>Failed:</strong> 0
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T995.GTACTF_SQLServer</td>
+                                        <td class="owner-cell" data-email="rulin@microstrategy.com">Lin, Ruru</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE324462<br>
+                                            <strong>Title:</strong> T995 | Operational Data mismatch on B11.5.0600.0015
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates a data mismatch, suggesting a product defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 13<br>
+                                            <strong>Passed:</strong> 12<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                </tbody>
+                            </table>
+                            
+                            <div style="text-align: right; margin-top: 15px;">
+                                <a href="#" onclick="this.closest('.subsection').scrollIntoView({behavior: 'smooth'}); return false;" class="btn btn-small">Go to Top</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <button class="collapsible">Automation Defect (51)</button>
+                    <div class="content">
+                        <div class="content-inner">
+                            
+                            <table id="recurring-failures-automation-defect">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 12%;">Test Name</th>
+                                        <th style="width: 10%;">Owner</th>
+                                        <th style="width: 28%;">Note Info</th>
+                                        <th style="width: 15%;">Reason / Source</th>
+                                        <th style="width: 8%;">OS</th>
+                                        <th style="width: 10%;">Last Failed Build</th>
+                                        <th style="width: 17%;">Statistics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T1501.VizCommon</td>
+                                        <td class="owner-cell" data-email="pchen@microstrategy.com">Chen,Peipei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US618047<br>
+                                            <strong>Title:</strong>  Fix the automation failures from PerBuild Test related to GUI Allocation Change
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title explicitly mentions fixing automation failures, categorizing it as an Automation Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 8<br>
+                                            <strong>Passed:</strong> 7<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T729.Export_WebTest</td>
+                                        <td class="owner-cell" data-email="yihu@microstrategy.com">Hu, Yi (Yvonne)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US616944<br>
+                                            <strong>Title:</strong> I17 - Test Automation maintenance | BI Visualiation and Export
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title mentions Test Automation maintenance, categorizing as Automation Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 29<br>
+                                            <strong>Passed:</strong> 22<br>
+                                            <strong>Failed:</strong> 7
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T966.HtmlTag_Control</td>
+                                        <td class="owner-cell" data-email="pchen@microstrategy.com">Chen,Peipei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US618047<br>
+                                            <strong>Title:</strong>  Fix the automation failures from PerBuild Test related to GUI Allocation Change
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title explicitly mentions fixing automation failures, indicating an automation defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 7<br>
+                                            <strong>Passed:</strong> 4<br>
+                                            <strong>Failed:</strong> 3
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T665.DossierOnLibrary_Execution</td>
+                                        <td class="owner-cell" data-email="mfan@microstrategy.com">Fan, Mingkang</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US617464<br>
+                                            <strong>Title:</strong> Stability and ABA Automation Maintenance in I-18
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates 'Automation Maintenance', categorizing as Automation Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 27<br>
+                                            <strong>Passed:</strong> 25<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T896.MDLiveUpdate</td>
+                                        <td class="owner-cell" data-email="tyin@microstrategy.com">Yin, Ting</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US618742<br>
+                                            <strong>Title:</strong> Iteration 18| Stabilize automation script in YES framework
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title mentions 'Stabilize automation script', indicating an automation defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 70<br>
+                                            <strong>Passed:</strong> 62<br>
+                                            <strong>Failed:</strong> 8
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T750.VizLibrary</td>
+                                        <td class="owner-cell" data-email="pchen@microstrategy.com">Chen,Peipei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US618047<br>
+                                            <strong>Title:</strong>  Fix the automation failures from PerBuild Test related to GUI Allocation Change
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title explicitly mentions fixing automation failures, indicating an automation defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 13<br>
+                                            <strong>Passed:</strong> 10<br>
+                                            <strong>Failed:</strong> 3
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T886.Viz_Accessibility</td>
+                                        <td class="owner-cell" data-email="pchen@microstrategy.com">Chen,Peipei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US618047<br>
+                                            <strong>Title:</strong>  Fix the automation failures from PerBuild Test related to GUI Allocation Change
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title mentions 'Fix the automation failures', indicating an automation defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 6<br>
+                                            <strong>Passed:</strong> 3<br>
+                                            <strong>Failed:</strong> 3
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T731.Map_Regression</td>
+                                        <td class="owner-cell" data-email="pchen@microstrategy.com">Chen,Peipei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US585460<br>
+                                            <strong>Title:</strong> SET - Validation and Automation Fix on HCL branch - before merge to m2021 in 25.03
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title mentions Automation Fix, categorizing as Automation Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 7<br>
+                                            <strong>Passed:</strong> 5<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T744.HeatmapImagelayout</td>
+                                        <td class="owner-cell" data-email="pchen@microstrategy.com">Chen,Peipei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US618047<br>
+                                            <strong>Title:</strong>  Fix the automation failures from PerBuild Test related to GUI Allocation Change
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates automation failures, categorizing as Automation Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 8<br>
+                                            <strong>Passed:</strong> 7<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T1042.LocaleFormat</td>
+                                        <td class="owner-cell" data-email="pchen@microstrategy.com">Chen,Peipei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US618578<br>
+                                            <strong>Title:</strong> Fix the automation failures from PerBuild Test related to GUI Allocation Change_I18
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title explicitly mentions fixing automation failures, categorizing as Automation Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 2<br>
+                                            <strong>Passed:</strong> 1<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T688.EmbeddedSDK</td>
+                                        <td class="owner-cell" data-email="zhe@microstrategy.com">He, Ziyu</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US617481<br>
+                                            <strong>Title:</strong> AG Grid Automation migration
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates automation migration, categorizing as Automation Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 7<br>
+                                            <strong>Passed:</strong> 2<br>
+                                            <strong>Failed:</strong> 5
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T5018.GTA_AutoModel</td>
+                                        <td class="owner-cell" data-email="jincai@microstrategy.com">Cai, Jinlei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US618328<br>
+                                            <strong>Title:</strong> Service layer - Migrate Data Server component to Modeling Service
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title suggests a migration task, which is related to automation maintenance.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 25<br>
+                                            <strong>Passed:</strong> 17<br>
+                                            <strong>Failed:</strong> 8
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T4978.DataAssets_Google_SignIn</td>
+                                        <td class="owner-cell" data-email="royu@microstrategy.com">Yu,Rong(Grace)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US518621<br>
+                                            <strong>Title:</strong> [ABA Maintain] |Remote servers are unstable,  eg: VRA(Proxy, URL)/DB /OData and save 0.5 pts per iteration
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title mentions 'ABA Maintain', suggesting automation maintenance issues.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 44<br>
+                                            <strong>Passed:</strong> 43<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T4978.DataAssets_Google_SignIn</td>
+                                        <td class="owner-cell" data-email="royu@microstrategy.com">Yu,Rong(Grace)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US518621<br>
+                                            <strong>Title:</strong> [ABA Maintain] |Remote servers are unstable,  eg: VRA(Proxy, URL)/DB /OData and save 0.5 pts per iteration
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title mentions 'ABA Maintain', suggesting automation maintenance issues.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 46<br>
+                                            <strong>Passed:</strong> 45<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T5018.GTA_AutoModel</td>
+                                        <td class="owner-cell" data-email="jincai@microstrategy.com">Cai, Jinlei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US618328<br>
+                                            <strong>Title:</strong> Service layer - Migrate Data Server component to Modeling Service
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title suggests a migration task, which is related to automation maintenance.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 26<br>
+                                            <strong>Passed:</strong> 18<br>
+                                            <strong>Failed:</strong> 8
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T4990.AutoDataModel_Library_Selenium</td>
+                                        <td class="owner-cell" data-email="yuwyang@microstrategy.com">Yang, Yuwei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US612172<br>
+                                            <strong>Title:</strong> Validation and Automation for Edit Local File/GA/Web Service
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title involves validation and automation tasks, suggesting an automation defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 73<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> 73
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T1085.SemanticSearch</td>
+                                        <td class="owner-cell" data-email="linxu@microstrategy.com">Xu, Li (Linatra)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE324357<br>
+                                            <strong>Title:</strong>  [ABA][11.5.0600.0021][T1085]Baseline mismatch for ISRest_SemanticSearch_1000_Sanity
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates a baseline mismatch, categorizing it as an Automation Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 5<br>
+                                            <strong>Passed:</strong> 4<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T39.UserManager_FT</td>
+                                        <td class="owner-cell" data-email="huluo@microstrategy.com">Luo, Huakun</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US617464<br>
+                                            <strong>Title:</strong> Stability and ABA Automation Maintenance in I-18
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title mentions 'ABA Automation Maintenance', indicating automation-related issues.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 51<br>
+                                            <strong>Passed:</strong> 50<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T2062.SubscriptionStatus</td>
+                                        <td class="owner-cell" data-email="daguo@microstrategy.com">Guo, Dawei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE318438<br>
+                                            <strong>Title:</strong> [ABA][T2062] Random failure for scenario "GetSubscriptions_LastRun"
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title suggests random failures in automation scenarios, indicating automation defects.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 6<br>
+                                            <strong>Passed:</strong> 5<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T634.LicenseTelemetry</td>
+                                        <td class="owner-cell" data-email="yunzhu@microstrategy.com">Zhu, Yunfeng (Jeremy)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE324404<br>
+                                            <strong>Title:</strong> [T634] | update baseline since there is one more privilege 322 has been added
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title mentions a baseline update, indicating an Automation Defect.<br>
+                                            <strong>Source:</strong> last_fail_record
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 35<br>
+                                            <strong>Passed:</strong> 33<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T772.ServerNativeRestAPI</td>
+                                        <td class="owner-cell" data-email="qima@microstrategy.com">Ma, Qinyuan</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US547345<br>
+                                            <strong>Title:</strong> [I-server Test] Project duplication in the same environment
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title suggests an issue with test environment setup, indicating an automation defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 18<br>
+                                            <strong>Passed:</strong> 17<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T15.MDUpdate_FT</td>
+                                        <td class="owner-cell" data-email="tyin@microstrategy.com">Yin, Ting</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US618742<br>
+                                            <strong>Title:</strong> Iteration 18| Stabilize automation script in YES framework
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title mentions stabilizing automation scripts, indicating an Automation Defect.<br>
+                                            <strong>Source:</strong> last_fail_record
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 88<br>
+                                            <strong>Passed:</strong> 86<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T947.workstation_engine_defect</td>
+                                        <td class="owner-cell" data-email="zhichen@microstrategy.com">Chen, Zhilinwei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US617462<br>
+                                            <strong>Title:</strong> Stability and ABA Automation Maintenance in I-16
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> Consistent with similar test result ID 2207533, indicating an automation defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 40<br>
+                                            <strong>Passed:</strong> 38<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T1100.NLG_Backend</td>
+                                        <td class="owner-cell" data-email="mfan@microstrategy.com">Fan, Mingkang</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US593294<br>
+                                            <strong>Title:</strong> Stability and ABA Automation Maintenance in I-24
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title mentions automation maintenance, indicating an Automation Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 70<br>
+                                            <strong>Passed:</strong> 67<br>
+                                            <strong>Failed:</strong> 3
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T634.LicenseTelemetry</td>
+                                        <td class="owner-cell" data-email="yunzhu@microstrategy.com">Zhu, Yunfeng (Jeremy)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE324404<br>
+                                            <strong>Title:</strong> [T634] | update baseline since there is one more privilege 322 has been added
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title mentions a baseline update, indicating an Automation Defect.<br>
+                                            <strong>Source:</strong> last_fail_record
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 27<br>
+                                            <strong>Passed:</strong> 26<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T677.PrivilegeEnforcement</td>
+                                        <td class="owner-cell" data-email="slu@microstrategy.com">Lu, Shuchen</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US617463<br>
+                                            <strong>Title:</strong> Stability and ABA Automation Maintenance in I-17
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates 'Automation Maintenance', categorizing as Automation Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 61<br>
+                                            <strong>Passed:</strong> 57<br>
+                                            <strong>Failed:</strong> 4
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T1030.CountingActiveUserforDiffLicenses</td>
+                                        <td class="owner-cell" data-email="xcui@microstrategy.com">CUI,Xiaoning</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US618742<br>
+                                            <strong>Title:</strong> Iteration 18| Stabilize automation script in YES framework
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates stabilizing automation scripts, categorizing as Automation Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 24<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> 24
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T677.PrivilegeEnforcement</td>
+                                        <td class="owner-cell" data-email="slu@microstrategy.com">Lu, Shuchen</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US617463<br>
+                                            <strong>Title:</strong> Stability and ABA Automation Maintenance in I-17
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates 'Automation Maintenance', categorizing as Automation Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 59<br>
+                                            <strong>Passed:</strong> 55<br>
+                                            <strong>Failed:</strong> 4
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T632.MessagingServices</td>
+                                        <td class="owner-cell" data-email="linxu@microstrategy.com">Xu, Li (Linatra)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE324355<br>
+                                            <strong>Title:</strong>   [ABA][11.5.0600.0021][T632]Baseline mismatch for KpiWatcher
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates a baseline mismatch, suggesting an Automation Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 50<br>
+                                            <strong>Passed:</strong> 48<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T1030.CountingActiveUserforDiffLicenses</td>
+                                        <td class="owner-cell" data-email="xcui@microstrategy.com">CUI,Xiaoning</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US618742<br>
+                                            <strong>Title:</strong> Iteration 18| Stabilize automation script in YES framework
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates stabilizing automation scripts, categorizing as Automation Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 24<br>
+                                            <strong>Passed:</strong> 23<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T1055.Export_RESTAPI</td>
+                                        <td class="owner-cell" data-email="yihu@microstrategy.com">Hu, Yi (Yvonne)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US616945<br>
+                                            <strong>Title:</strong> I18- Test Automation maintenance | BI Visualiation and Export
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates automation maintenance, categorizing as Automation Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 7<br>
+                                            <strong>Passed:</strong> 4<br>
+                                            <strong>Failed:</strong> 3
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T1889.Library_ExportReport</td>
+                                        <td class="owner-cell" data-email="yihu@microstrategy.com">Hu, Yi (Yvonne)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US616945<br>
+                                            <strong>Title:</strong> I18- Test Automation maintenance | BI Visualiation and Export
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title mentions 'Test Automation maintenance', indicating automation-related issues.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 18<br>
+                                            <strong>Passed:</strong> 14<br>
+                                            <strong>Failed:</strong> 4
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T1688.NoAccessExport</td>
+                                        <td class="owner-cell" data-email="yihu@microstrategy.com">Hu, Yi (Yvonne)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US608721<br>
+                                            <strong>Title:</strong> I14 - Test Automation maintenance | BI Visualiation and Export
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates automation maintenance, categorizing it as an Automation Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 43<br>
+                                            <strong>Passed:</strong> 28<br>
+                                            <strong>Failed:</strong> 15
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T740.Mapbox_Regression</td>
+                                        <td class="owner-cell" data-email="pchen@microstrategy.com">Chen,Peipei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US618047<br>
+                                            <strong>Title:</strong>  Fix the automation failures from PerBuild Test related to GUI Allocation Change
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates automation failures, categorizing as Automation Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 5<br>
+                                            <strong>Passed:</strong> 3<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T743.NetworkMDX</td>
+                                        <td class="owner-cell" data-email="pchen@microstrategy.com">Chen,Peipei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US607300<br>
+                                            <strong>Title:</strong>  I7 - Test Automation maintenance | AC-Content 
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title mentions Test Automation maintenance, categorizing as Automation Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 9<br>
+                                            <strong>Passed:</strong> 8<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T747.CustomViz_Regression</td>
+                                        <td class="owner-cell" data-email="pchen@microstrategy.com">Chen,Peipei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US618047<br>
+                                            <strong>Title:</strong>  Fix the automation failures from PerBuild Test related to GUI Allocation Change
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title explicitly mentions fixing automation failures, indicating an automation defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 7<br>
+                                            <strong>Passed:</strong> 5<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T1067.Viz_CopyPaste</td>
+                                        <td class="owner-cell" data-email="pchen@microstrategy.com">Chen,Peipei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US618047<br>
+                                            <strong>Title:</strong>  Fix the automation failures from PerBuild Test related to GUI Allocation Change
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title explicitly mentions fixing automation failures, categorizing as Automation Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 4<br>
+                                            <strong>Passed:</strong> 2<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T4989.AutoDataModel_OAuth</td>
+                                        <td class="owner-cell" data-email="royu@microstrategy.com">Yu,Rong(Grace)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE324521<br>
+                                            <strong>Title:</strong> Mosaic Model | T4988, T4989, T5018 failed on build 11.5.0500.0126/11.5.0500.0129
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates failures related to a specific model, which is likely due to automation issues.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 20<br>
+                                            <strong>Passed:</strong> 16<br>
+                                            <strong>Failed:</strong> 4
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T675.IServerREST</td>
+                                        <td class="owner-cell" data-email="yche@microstrategy.com">Che Yuewei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE311200<br>
+                                            <strong>Title:</strong> [Win2025 OS Certification] Several MSTRSvr processes are in task list during the ABA test
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates an issue during an ABA test, categorizing as Automation Defect.<br>
+                                            <strong>Source:</strong> last_fail_record
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 22<br>
+                                            <strong>Passed:</strong> N/A<br>
+                                            <strong>Failed:</strong> 22
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T2062.SubscriptionStatus</td>
+                                        <td class="owner-cell" data-email="daguo@microstrategy.com">Guo, Dawei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE318438<br>
+                                            <strong>Title:</strong> [ABA][T2062] Random failure for scenario "GetSubscriptions_LastRun"
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title suggests random failures in automation scenarios, indicating automation defects.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 7<br>
+                                            <strong>Passed:</strong> 6<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T4994.CustomVizs</td>
+                                        <td class="owner-cell" data-email="pchen@microstrategy.com">Chen,Peipei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US608718<br>
+                                            <strong>Title:</strong> I11 - Test Automation maintenance | BI Visualiation and Export
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title explicitly mentions test automation maintenance, indicating an automation defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 26<br>
+                                            <strong>Passed:</strong> 21<br>
+                                            <strong>Failed:</strong> 5
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T671.DossierPDFExporting</td>
+                                        <td class="owner-cell" data-email="yihu@microstrategy.com">Hu, Yi (Yvonne)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US616945<br>
+                                            <strong>Title:</strong> I18- Test Automation maintenance | BI Visualiation and Export
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates 'Test Automation maintenance', categorizing as Automation Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 164<br>
+                                            <strong>Passed:</strong> 104<br>
+                                            <strong>Failed:</strong> 60
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T4989.AutoDataModel_OAuth</td>
+                                        <td class="owner-cell" data-email="royu@microstrategy.com">Yu,Rong(Grace)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE324521<br>
+                                            <strong>Title:</strong> Mosaic Model | T4988, T4989, T5018 failed on build 11.5.0500.0126/11.5.0500.0129
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates failures related to a specific model, which is likely due to automation issues.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 14<br>
+                                            <strong>Passed:</strong> 13<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T679.CrashReporter</td>
+                                        <td class="owner-cell" data-email="wqi@microstrategy.com">Qi, Weili</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE324704<br>
+                                            <strong>Title:</strong> [T679]Memory leaks rand_lib.c( 581 ): M8Crypto_64.dll!rand_new_drbg
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title suggests a technical issue related to automation, categorizing as Automation Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 6<br>
+                                            <strong>Passed:</strong> 5<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T613.NewExportEngine</td>
+                                        <td class="owner-cell" data-email="yihu@microstrategy.com">Hu, Yi (Yvonne)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US616945<br>
+                                            <strong>Title:</strong> I18- Test Automation maintenance | BI Visualiation and Export
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title mentions test automation maintenance, indicating an Automation Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 148<br>
+                                            <strong>Passed:</strong> 136<br>
+                                            <strong>Failed:</strong> 12
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T679.CrashReporter</td>
+                                        <td class="owner-cell" data-email="wqi@microstrategy.com">Qi, Weili</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE324704<br>
+                                            <strong>Title:</strong> [T679]Memory leaks rand_lib.c( 581 ): M8Crypto_64.dll!rand_new_drbg
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title suggests a technical issue related to automation, categorizing as Automation Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 8<br>
+                                            <strong>Passed:</strong> 6<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T4969.LibraryAuthoring</td>
+                                        <td class="owner-cell" data-email="yihu@microstrategy.com">Hu, Yi (Yvonne)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US616944<br>
+                                            <strong>Title:</strong> I17 - Test Automation maintenance | BI Visualiation and Export
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title mentions 'Test Automation maintenance', indicating automation-related issues.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 20<br>
+                                            <strong>Passed:</strong> 15<br>
+                                            <strong>Failed:</strong> 5
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T1066.Library_Excel_Exporting</td>
+                                        <td class="owner-cell" data-email="yihu@microstrategy.com">Hu, Yi (Yvonne)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US616944<br>
+                                            <strong>Title:</strong> I17 - Test Automation maintenance | BI Visualiation and Export
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates automation maintenance, categorizing as Automation Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 90<br>
+                                            <strong>Passed:</strong> 87<br>
+                                            <strong>Failed:</strong> 3
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T756.JWTAuth_Defects</td>
+                                        <td class="owner-cell" data-email="yunzhu@microstrategy.com">Zhu, Yunfeng (Jeremy)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE324640<br>
+                                            <strong>Title:</strong> T756 | log count mismatch in kernelxml trace log in scenario 9001.TC89619CheckKernelXMLAPITrace
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title suggests a mismatch in logs, indicating an automation defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Linux</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 50<br>
+                                            <strong>Passed:</strong> 49<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T951.workstation_engine_feature_1</td>
+                                        <td class="owner-cell" data-email="zhichen@microstrategy.com">Chen, Zhilinwei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US617463<br>
+                                            <strong>Title:</strong> Stability and ABA Automation Maintenance in I-17
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title mentions automation maintenance, indicating an automation defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 56<br>
+                                            <strong>Passed:</strong> 54<br>
+                                            <strong>Failed:</strong> 2
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T147.Engine_DA_NewDE</td>
+                                        <td class="owner-cell" data-email="mfan@microstrategy.com">Fan, Mingkang</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> US617463<br>
+                                            <strong>Title:</strong> Stability and ABA Automation Maintenance in I-17
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title mentions automation maintenance, indicating an Automation Defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 67<br>
+                                            <strong>Passed:</strong> 64<br>
+                                            <strong>Failed:</strong> 3
+                                        </td>
+                                    </tr>
+                                    
+                                </tbody>
+                            </table>
+                            
+                            <div style="text-align: right; margin-top: 15px;">
+                                <a href="#" onclick="this.closest('.subsection').scrollIntoView({behavior: 'smooth'}); return false;" class="btn btn-small">Go to Top</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="subsection">
+                    <button class="collapsible">Others (5)</button>
+                    <div class="content">
+                        <div class="content-inner">
+                            
+                            <table id="recurring-failures-others">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 12%;">Test Name</th>
+                                        <th style="width: 10%;">Owner</th>
+                                        <th style="width: 28%;">Note Info</th>
+                                        <th style="width: 15%;">Reason / Source</th>
+                                        <th style="width: 8%;">OS</th>
+                                        <th style="width: 10%;">Last Failed Build</th>
+                                        <th style="width: 17%;">Statistics</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T1029.DataAssets_Workstation_NewDI</td>
+                                        <td class="owner-cell" data-email="yuwyang@microstrategy.com">Yang, Yuwei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE324594<br>
+                                            <strong>Title:</strong> NonProductIssue | surveymonkey application expired on 05/17, fitbit sign in failed with recaptch
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title indicates a non-product issue, categorizing as Others.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 49<br>
+                                            <strong>Passed:</strong> 34<br>
+                                            <strong>Failed:</strong> 15
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T669.DataAssets_SDK_Request</td>
+                                        <td class="owner-cell" data-email="zyao@microstrategy.com">Yao, Zhen</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE324594<br>
+                                            <strong>Title:</strong> NonProductIssue | surveymonkey application expired on 05/17, fitbit sign in failed with recaptch
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title contains 'NonProductIssue', categorizing as Others.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 128<br>
+                                            <strong>Passed:</strong> 122<br>
+                                            <strong>Failed:</strong> 6
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T905.DataAssets_CC_SDK_Library</td>
+                                        <td class="owner-cell" data-email="yuwyang@microstrategy.com">Yang, Yuwei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE313260<br>
+                                            <strong>Title:</strong> NonProductIssue|Elastic Search failed due to cannot connect to server
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title contains 'NonProductIssue', indicating it is not a product defect.<br>
+                                            <strong>Source:</strong> exact_match
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 51<br>
+                                            <strong>Passed:</strong> 46<br>
+                                            <strong>Failed:</strong> 5
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T4982.Python_MultiTenancy</td>
+                                        <td class="owner-cell" data-email="yuwyang@microstrategy.com">Yang, Yuwei</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE312166<br>
+                                            <strong>Title:</strong> NonProductionIssue | Python | Update mstrio version in Default Runtime for each release
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title contains 'NonProductionIssue', indicating it is not related to product or automation defects.<br>
+                                            <strong>Source:</strong> last_fail_record
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 34<br>
+                                            <strong>Passed:</strong> 33<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                    <tr>
+                                        <td style="word-break: break-word;">T4977.DataAssets_Workstation_Image_Compare</td>
+                                        <td class="owner-cell" data-email="royu@microstrategy.com">Yu,Rong(Grace)</td>
+                                        <td>
+                                            
+                                            <strong>ID:</strong> DE322521<br>
+                                            <strong>Title:</strong> NonProductIssue| T1010 | aba_cc_installer_windows failed, dataworld password expired. Dropbox sign in failed
+                                            
+                                        </td>
+                                        <td>
+                                            <strong>Reason:</strong> The note title contains 'NonProductIssue', indicating it is not related to product or automation defects.<br>
+                                            <strong>Source:</strong> similar_search
+                                        </td>
+                                        <td>Windows 64-bit</td>
+                                        <td>11.5.0600.0015</td>
+                                        <td>
+                                            <strong>Total:</strong> 31<br>
+                                            <strong>Passed:</strong> 30<br>
+                                            <strong>Failed:</strong> 1
+                                        </td>
+                                    </tr>
+                                    
+                                </tbody>
+                            </table>
+                            
+                            <div style="text-align: right; margin-top: 15px;">
+                                <a href="#" onclick="this.closest('.subsection').scrollIntoView({behavior: 'smooth'}); return false;" class="btn btn-small">Go to Top</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</body>
+</html>

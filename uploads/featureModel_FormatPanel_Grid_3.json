@@ -1,0 +1,3945 @@
+{
+  "name": "FormatPanel_Grid_3",
+  "description": "Grid Format Panel",
+  "scenarios": [
+    {
+      "id": "TC0000_2",
+      "name": "Format panel Column Headers",
+      "steps": [
+        {
+          "featureStep": {
+            "rawText": "When I open dossier by its ID \"B5B6D9F611EA07077A040080EFC51258\"",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I open dossier by its ID \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "openDossierByID",
+                "methodArgs": [
+                  "objectID",
+                  "timeout"
+                ],
+                "methodBody": "{\n        if (browser.params.environment.webOrLibrary.trim() == 'web'){\n            let dossierURL = browser.params.environment.webServerUrl+\"?evt=3140&src=mstrWeb.3140&documentID=\"+objectID+\"&Server=\"+browser.params.environment.iServerHostname\n            +\"&Port=\"+browser.params.environment.iServerPortNumber+\"&Project=\"+browser.params.environment.mstrProject;\n            //  +\"&&uid=\"+browser.params.environment.mstrUsername+\"&pwd=\"+browser.params.environment.mstrPassword;\n            await webWorkflow.openPage(dossierURL);\n            await this.republishCube();\n            await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed(timeout);\n            await browser.sleep(2 * 1000);\n            \n        } else {\n            await libraryPage.openDossierByIDFromLibrary(objectID, timeout); \n            await libraryPage.switchToEditFromLibraryDossierPage(); \n        }  \n        // To dismiss the show tutorial popup \n        await browser.executeScript(`window.localStorage.setItem('dontShowTutorial', '{\"ts\":-1,\"data\":true}');`);\n    }"
+              }
+            ],
+            "parameters": [
+              "objectID"
+            ]
+          },
+          "parameters": [
+            "objectID"
+          ],
+          "pageObjects": [
+            {
+              "className": "DossierAuthoringPage",
+              "methods": [
+                {
+                  "methodName": "openDossierByID",
+                  "methodBody": "{\n        if (browser.params.environment.webOrLibrary.trim() == 'web'){\n            let dossierURL = browser.params.environment.webServerUrl+\"?evt=3140&src=mstrWeb.3140&documentID=\"+objectID+\"&Server=\"+browser.params.environment.iServerHostname\n            +\"&Port=\"+browser.params.environment.iServerPortNumber+\"&Project=\"+browser.params.environment.mstrProject;\n            //  +\"&&uid=\"+browser.params.environment.mstrUsername+\"&pwd=\"+browser.params.environment.mstrPassword;\n            await webWorkflow.openPage(dossierURL);\n            await this.republishCube();\n            await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed(timeout);\n            await browser.sleep(2 * 1000);\n            \n        } else {\n            await libraryPage.openDossierByIDFromLibrary(objectID, timeout); \n            await libraryPage.switchToEditFromLibraryDossierPage(); \n        }  \n        // To dismiss the show tutorial popup \n        await browser.executeScript(`window.localStorage.setItem('dontShowTutorial', '{\"ts\":-1,\"data\":true}');`);\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I switch to the Format Panel tab",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I switch to the Format Panel tab$",
+            "methods": [
+              {
+                "methodName": "switchToFormatPanelByClickingOnIcon",
+                "methodArgs": [],
+                "methodBody": "{\n        await this.clickOnElement(this.formatPanelTab)\n    }"
+              }
+            ],
+            "parameters": []
+          },
+          "parameters": [],
+          "pageObjects": [
+            {
+              "className": "BaseFormatPanel",
+              "methods": [
+                {
+                  "methodName": "switchToFormatPanelByClickingOnIcon",
+                  "methodBody": "{\n        await this.clickOnElement(this.formatPanelTab)\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I switch to the \"Text and Form\" section on new format panel",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I switch to the \"([^\"]*)\" section on new format panel$",
+            "methods": [
+              {
+                "methodName": "switchSection",
+                "methodArgs": [
+                  "sec"
+                ],
+                "methodBody": "{\n        await this.sleep(1)\n        let el = this.getSection(sec);\n        await this.clickOnElement(el);\n    }"
+              }
+            ],
+            "parameters": [
+              "section"
+            ]
+          },
+          "parameters": [
+            "section"
+          ],
+          "pageObjects": [
+            {
+              "className": "BaseFormatPanelReact",
+              "methods": [
+                {
+                  "methodName": "switchSection",
+                  "methodBody": "{\n        await this.sleep(1)\n        let el = this.getSection(sec);\n        await this.clickOnElement(el);\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I change the segment dropdown from \"Entire Grid\" to \"Column Headers\" through the new format panel",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I change the segment dropdown from \"([^\"]*)\" to \"([^\"]*)\" through the new format panel$",
+            "methods": [
+              {
+                "methodName": "changeSegmentControl",
+                "methodArgs": [
+                  "fromOption",
+                  "toOption"
+                ],
+                "methodBody": "{\n        let el1 = await this.getSegmentControlDropDownByCurrentSelection(fromOption);\n        // use script to click in case it's covered by tooltip \n        await this.clickOnElementByInjectingScript(el1);\n        let el2 = this.getSegmentControlOption(toOption);\n        await browser.wait(EC.visibilityOf(el2), 3*1000); \n        await this.clickOnElement(el2);\n    }"
+              }
+            ],
+            "parameters": [
+              "fromOption",
+              "toOption"
+            ]
+          },
+          "parameters": [
+            "fromOption",
+            "toOption"
+          ],
+          "pageObjects": [
+            {
+              "className": "BaseFormatPanelReact",
+              "methods": [
+                {
+                  "methodName": "changeSegmentControl",
+                  "methodBody": "{\n        let el1 = await this.getSegmentControlDropDownByCurrentSelection(fromOption);\n        // use script to click in case it's covered by tooltip \n        await this.clickOnElementByInjectingScript(el1);\n        let el2 = this.getSegmentControlOption(toOption);\n        await browser.wait(EC.visibilityOf(el2), 3*1000); \n        await this.clickOnElement(el2);\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then The segment control dropdown should be \"Column Headers\" in new format panel",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^The segment control dropdown should be \"([^\"]*)\" in new format panel$",
+            "methods": [
+              {
+                "methodName": "getSegmentControlDropDownByCurrentSelection",
+                "methodArgs": [
+                  "currentText"
+                ],
+                "methodBody": "{\n        return element(by.xpath(this.formatPanelPath + `//div[contains(@class, 'dropdown-menu-control-box')]//span[text()='${currentText}']`));\n    }"
+              }
+            ],
+            "parameters": [
+              "expectedOption"
+            ]
+          },
+          "parameters": [
+            "expectedOption"
+          ],
+          "pageObjects": [
+            {
+              "className": "BaseFormatPanelReact",
+              "methods": [
+                {
+                  "methodName": "getSegmentControlDropDownByCurrentSelection",
+                  "methodBody": "{\n        return element(by.xpath(this.formatPanelPath + `//div[contains(@class, 'dropdown-menu-control-box')]//span[text()='${currentText}']`));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I change the font to \"MS Gothic\" from the font pull down list",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I change the font to \"([^\"]*)\" from the font pull down list$",
+            "methods": [
+              {
+                "methodName": "selectTextFont",
+                "methodArgs": [
+                  "font"
+                ],
+                "methodBody": "{\n        await this.sleep(1)\n        let el = this.textFontsPulldown\n        await browser.wait(EC.visibilityOf(el));\n        await this.clickOnElement(el);\n\n        // Make sure the pulldown is open before continuing\n        const elFontOption = this.getTextFontOption(font);\n        await browser.wait(EC.presenceOf(elFontOption));\n        await this.clickOnElement(elFontOption);\n\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed(60);\n    }"
+              },
+              {
+                "methodName": "selectTextFont",
+                "methodArgs": [
+                  "font"
+                ],
+                "methodBody": "{\n        let selector = this.fontSelector\n        await browser.wait(EC.visibilityOf(selector));\n        await this.clickOnElement(selector);\n        let elFontOption = this.getTextFontOption(font);\n        await browser.wait(EC.visibilityOf(elFontOption));\n        await this.clickOnElementByInjectingScript(elFontOption);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed(240);\n    }"
+              }
+            ],
+            "parameters": [
+              "font"
+            ]
+          },
+          "parameters": [
+            "font"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "selectTextFont",
+                  "methodBody": "{\n        let selector = this.fontSelector\n        await browser.wait(EC.visibilityOf(selector));\n        await this.clickOnElement(selector);\n        let elFontOption = this.getTextFontOption(font);\n        await browser.wait(EC.visibilityOf(elFontOption));\n        await this.clickOnElementByInjectingScript(elFontOption);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed(240);\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Visualization 1\" at \"1\", \"1\" has style \"font-family\" with value \"MS Gothic\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has style \"([^\"]*)\" with value \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//div[contains(@class,'mstrmojo-ViewDataDialog')]//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        // Note: tbody[not(@n)] is necessary for selections made in \"outline mode\"\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'mstrmojo-scrollNode')]//div[contains(@class, 'mstrmojo-XtabZone')]//tbody[not(@n)]//tr[${row}]//td[${col}]`;\n        if(browser.params.environment.npmMode === \"mac workstation\"){\n            path = path.replace('mstrmojo-scrollNode', 'mstrmojo-sb-show-default')\n        }\n        return element(by.xpath(path));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`;\n\n        return element.all(by.xpath(path)).first();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "style",
+              "value",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "style",
+            "value",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I select bold for the font style",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I select bold for the font style$",
+            "methods": [
+              {
+                "methodName": "selectFontStyle",
+                "methodArgs": [
+                  "style"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(this.getFontStyleTab(style));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "bold"
+            ]
+          },
+          "parameters": [
+            "bold"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "selectFontStyle",
+                  "methodBody": "{\n        await this.clickOnElement(this.getFontStyleTab(style));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Visualization 1\" at \"1\", \"1\" has style \"font-weight\" with value \"400\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has style \"([^\"]*)\" with value \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//div[contains(@class,'mstrmojo-ViewDataDialog')]//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        // Note: tbody[not(@n)] is necessary for selections made in \"outline mode\"\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'mstrmojo-scrollNode')]//div[contains(@class, 'mstrmojo-XtabZone')]//tbody[not(@n)]//tr[${row}]//td[${col}]`;\n        if(browser.params.environment.npmMode === \"mac workstation\"){\n            path = path.replace('mstrmojo-scrollNode', 'mstrmojo-sb-show-default')\n        }\n        return element(by.xpath(path));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`;\n\n        return element.all(by.xpath(path)).first();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "style",
+              "value",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "style",
+            "value",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I select italic for the font style",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I select italic for the font style$",
+            "methods": [
+              {
+                "methodName": "selectFontStyle",
+                "methodArgs": [
+                  "style"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(this.getFontStyleTab(style));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "italic"
+            ]
+          },
+          "parameters": [
+            "italic"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "selectFontStyle",
+                  "methodBody": "{\n        await this.clickOnElement(this.getFontStyleTab(style));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Visualization 1\" at \"1\", \"1\" has style \"font-style\" with value \"italic\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has style \"([^\"]*)\" with value \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//div[contains(@class,'mstrmojo-ViewDataDialog')]//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        // Note: tbody[not(@n)] is necessary for selections made in \"outline mode\"\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'mstrmojo-scrollNode')]//div[contains(@class, 'mstrmojo-XtabZone')]//tbody[not(@n)]//tr[${row}]//td[${col}]`;\n        if(browser.params.environment.npmMode === \"mac workstation\"){\n            path = path.replace('mstrmojo-scrollNode', 'mstrmojo-sb-show-default')\n        }\n        return element(by.xpath(path));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`;\n\n        return element.all(by.xpath(path)).first();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "style",
+              "value",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "style",
+            "value",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I select underline for the font style",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I select underline for the font style$",
+            "methods": [
+              {
+                "methodName": "selectFontStyle",
+                "methodArgs": [
+                  "style"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(this.getFontStyleTab(style));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "underline"
+            ]
+          },
+          "parameters": [
+            "underline"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "selectFontStyle",
+                  "methodBody": "{\n        await this.clickOnElement(this.getFontStyleTab(style));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Visualization 1\" at \"1\", \"1\" has style \"text-decoration\" with value \"underline\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has style \"([^\"]*)\" with value \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//div[contains(@class,'mstrmojo-ViewDataDialog')]//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        // Note: tbody[not(@n)] is necessary for selections made in \"outline mode\"\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'mstrmojo-scrollNode')]//div[contains(@class, 'mstrmojo-XtabZone')]//tbody[not(@n)]//tr[${row}]//td[${col}]`;\n        if(browser.params.environment.npmMode === \"mac workstation\"){\n            path = path.replace('mstrmojo-scrollNode', 'mstrmojo-sb-show-default')\n        }\n        return element(by.xpath(path));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`;\n\n        return element.all(by.xpath(path)).first();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "style",
+              "value",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "style",
+            "value",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I select strikethrough for the font style",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I select strikethrough for the font style$",
+            "methods": [
+              {
+                "methodName": "selectFontStyle",
+                "methodArgs": [
+                  "style"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(this.getFontStyleTab(style));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "underscore"
+            ]
+          },
+          "parameters": [
+            "underscore"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "selectFontStyle",
+                  "methodBody": "{\n        await this.clickOnElement(this.getFontStyleTab(style));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Visualization 1\" at \"1\", \"1\" has style \"text-decoration\" with value \"line-through\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has style \"([^\"]*)\" with value \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//div[contains(@class,'mstrmojo-ViewDataDialog')]//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        // Note: tbody[not(@n)] is necessary for selections made in \"outline mode\"\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'mstrmojo-scrollNode')]//div[contains(@class, 'mstrmojo-XtabZone')]//tbody[not(@n)]//tr[${row}]//td[${col}]`;\n        if(browser.params.environment.npmMode === \"mac workstation\"){\n            path = path.replace('mstrmojo-scrollNode', 'mstrmojo-sb-show-default')\n        }\n        return element(by.xpath(path));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`;\n\n        return element.all(by.xpath(path)).first();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "style",
+              "value",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "style",
+            "value",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I change the font size to \"28\" by typing in the font size input field",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I change the font size to \"([^\"]*)\" by typing in the font size input field$",
+            "methods": [
+              {
+                "methodName": "setTextFontSize",
+                "methodArgs": [
+                  "size"
+                ],
+                "methodBody": "{\n        const elFontSizeInput = this.textFontSizeInput;\n        await this.doubleClickOnElement(elFontSizeInput);\n        // Backspace and Enter needed to clear the input box and properly move on\n        await this.sendKeys(protractor.Key.BACK_SPACE + size + protractor.Key.ENTER, elFontSizeInput);\n\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              },
+              {
+                "methodName": "setTextFontSize",
+                "methodArgs": [
+                  "size"
+                ],
+                "methodBody": "{\n        const elFontSizeInput = this.textFontSizeInput;\n        await this.doubleClickOnElement(elFontSizeInput);\n        // Backspace and Enter needed to clear the input box and properly move on\n        await this.sendKeys(protractor.Key.BACK_SPACE + size + protractor.Key.ENTER, elFontSizeInput);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed(240);\n    }"
+              }
+            ],
+            "parameters": [
+              "size"
+            ]
+          },
+          "parameters": [
+            "size"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "setTextFontSize",
+                  "methodBody": "{\n        const elFontSizeInput = this.textFontSizeInput;\n        await this.doubleClickOnElement(elFontSizeInput);\n        // Backspace and Enter needed to clear the input box and properly move on\n        await this.sendKeys(protractor.Key.BACK_SPACE + size + protractor.Key.ENTER, elFontSizeInput);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed(240);\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Visualization 1\" at \"1\", \"1\" has style \"font-size\" with value \"37.3333px\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has style \"([^\"]*)\" with value \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//div[contains(@class,'mstrmojo-ViewDataDialog')]//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        // Note: tbody[not(@n)] is necessary for selections made in \"outline mode\"\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'mstrmojo-scrollNode')]//div[contains(@class, 'mstrmojo-XtabZone')]//tbody[not(@n)]//tr[${row}]//td[${col}]`;\n        if(browser.params.environment.npmMode === \"mac workstation\"){\n            path = path.replace('mstrmojo-scrollNode', 'mstrmojo-sb-show-default')\n        }\n        return element(by.xpath(path));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`;\n\n        return element.all(by.xpath(path)).first();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "style",
+              "value",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "style",
+            "value",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I change the font size to \"12\" by typing in the font size input field",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I change the font size to \"([^\"]*)\" by typing in the font size input field$",
+            "methods": [
+              {
+                "methodName": "setTextFontSize",
+                "methodArgs": [
+                  "size"
+                ],
+                "methodBody": "{\n        const elFontSizeInput = this.textFontSizeInput;\n        await this.doubleClickOnElement(elFontSizeInput);\n        // Backspace and Enter needed to clear the input box and properly move on\n        await this.sendKeys(protractor.Key.BACK_SPACE + size + protractor.Key.ENTER, elFontSizeInput);\n\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              },
+              {
+                "methodName": "setTextFontSize",
+                "methodArgs": [
+                  "size"
+                ],
+                "methodBody": "{\n        const elFontSizeInput = this.textFontSizeInput;\n        await this.doubleClickOnElement(elFontSizeInput);\n        // Backspace and Enter needed to clear the input box and properly move on\n        await this.sendKeys(protractor.Key.BACK_SPACE + size + protractor.Key.ENTER, elFontSizeInput);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed(240);\n    }"
+              }
+            ],
+            "parameters": [
+              "size"
+            ]
+          },
+          "parameters": [
+            "size"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "setTextFontSize",
+                  "methodBody": "{\n        const elFontSizeInput = this.textFontSizeInput;\n        await this.doubleClickOnElement(elFontSizeInput);\n        // Backspace and Enter needed to clear the input box and properly move on\n        await this.sendKeys(protractor.Key.BACK_SPACE + size + protractor.Key.ENTER, elFontSizeInput);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed(240);\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Visualization 1\" at \"1\", \"1\" has style \"font-size\" with value \"16px\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has style \"([^\"]*)\" with value \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//div[contains(@class,'mstrmojo-ViewDataDialog')]//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        // Note: tbody[not(@n)] is necessary for selections made in \"outline mode\"\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'mstrmojo-scrollNode')]//div[contains(@class, 'mstrmojo-XtabZone')]//tbody[not(@n)]//tr[${row}]//td[${col}]`;\n        if(browser.params.environment.npmMode === \"mac workstation\"){\n            path = path.replace('mstrmojo-scrollNode', 'mstrmojo-sb-show-default')\n        }\n        return element(by.xpath(path));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`;\n\n        return element.all(by.xpath(path)).first();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "style",
+              "value",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "style",
+            "value",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I open the font color picker",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I open the font color picker$",
+            "methods": [
+              {
+                "methodName": "clickFontColorBtn",
+                "methodArgs": [],
+                "methodBody": "{\n        let el = this.fontColorBtn\n        await browser.wait(EC.visibilityOf(el));\n        await this.clickOnElement(el);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": []
+          },
+          "parameters": [],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "clickFontColorBtn",
+                  "methodBody": "{\n        let el = this.fontColorBtn\n        await browser.wait(EC.visibilityOf(el));\n        await this.clickOnElement(el);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I select the built-in color \"#1C8DD4\" in the color picker",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I select the built-in color \"([^\"]*)\" in the color picker$",
+            "methods": [
+              {
+                "methodName": "clickBuiltInColor",
+                "methodArgs": [
+                  "color"
+                ],
+                "methodBody": "{\n        await this.sleep(1)\n        await this.clickOnElement(this.getBuiltInColor(color));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed(240);\n    }"
+              }
+            ],
+            "parameters": [
+              "color"
+            ]
+          },
+          "parameters": [
+            "color"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "clickBuiltInColor",
+                  "methodBody": "{\n        await this.sleep(1)\n        await this.clickOnElement(this.getBuiltInColor(color));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed(240);\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I click to close the color picker",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I click to close the color picker$",
+            "methods": [
+              {
+                "methodName": "dismissColorPicker",
+                "methodArgs": [],
+                "methodBody": "{\n        let el = $('body');\n        await browser.executeScript(\"var clickEvent = document.createEvent('MouseEvents');clickEvent.initEvent('mousedown', true, true);arguments[0].dispatchEvent (clickEvent);\",el);\n        await browser.wait(EC.invisibilityOf(this.ColorPicker));\n    }"
+              }
+            ],
+            "parameters": []
+          },
+          "parameters": [],
+          "pageObjects": [
+            {
+              "className": "BaseFormatPanelReact",
+              "methods": [
+                {
+                  "methodName": "dismissColorPicker",
+                  "methodBody": "{\n        let el = $('body');\n        await browser.executeScript(\"var clickEvent = document.createEvent('MouseEvents');clickEvent.initEvent('mousedown', true, true);arguments[0].dispatchEvent (clickEvent);\",el);\n        await browser.wait(EC.invisibilityOf(this.ColorPicker));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Visualization 1\" at \"1\", \"1\" has style \"color\" with value \"rgba(28, 141, 212, 1)\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has style \"([^\"]*)\" with value \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//div[contains(@class,'mstrmojo-ViewDataDialog')]//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        // Note: tbody[not(@n)] is necessary for selections made in \"outline mode\"\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'mstrmojo-scrollNode')]//div[contains(@class, 'mstrmojo-XtabZone')]//tbody[not(@n)]//tr[${row}]//td[${col}]`;\n        if(browser.params.environment.npmMode === \"mac workstation\"){\n            path = path.replace('mstrmojo-scrollNode', 'mstrmojo-sb-show-default')\n        }\n        return element(by.xpath(path));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`;\n\n        return element.all(by.xpath(path)).first();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "style",
+              "value",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "style",
+            "value",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I open the font color picker",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I open the font color picker$",
+            "methods": [
+              {
+                "methodName": "clickFontColorBtn",
+                "methodArgs": [],
+                "methodBody": "{\n        let el = this.fontColorBtn\n        await browser.wait(EC.visibilityOf(el));\n        await this.clickOnElement(el);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": []
+          },
+          "parameters": [],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "clickFontColorBtn",
+                  "methodBody": "{\n        let el = this.fontColorBtn\n        await browser.wait(EC.visibilityOf(el));\n        await this.clickOnElement(el);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I select the built-in color \"#38AE6F\" in the color picker",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I select the built-in color \"([^\"]*)\" in the color picker$",
+            "methods": [
+              {
+                "methodName": "clickBuiltInColor",
+                "methodArgs": [
+                  "color"
+                ],
+                "methodBody": "{\n        await this.sleep(1)\n        await this.clickOnElement(this.getBuiltInColor(color));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed(240);\n    }"
+              }
+            ],
+            "parameters": [
+              "color"
+            ]
+          },
+          "parameters": [
+            "color"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "clickBuiltInColor",
+                  "methodBody": "{\n        await this.sleep(1)\n        await this.clickOnElement(this.getBuiltInColor(color));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed(240);\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I click to close the color picker",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I click to close the color picker$",
+            "methods": [
+              {
+                "methodName": "dismissColorPicker",
+                "methodArgs": [],
+                "methodBody": "{\n        let el = $('body');\n        await browser.executeScript(\"var clickEvent = document.createEvent('MouseEvents');clickEvent.initEvent('mousedown', true, true);arguments[0].dispatchEvent (clickEvent);\",el);\n        await browser.wait(EC.invisibilityOf(this.ColorPicker));\n    }"
+              }
+            ],
+            "parameters": []
+          },
+          "parameters": [],
+          "pageObjects": [
+            {
+              "className": "BaseFormatPanelReact",
+              "methods": [
+                {
+                  "methodName": "dismissColorPicker",
+                  "methodBody": "{\n        let el = $('body');\n        await browser.executeScript(\"var clickEvent = document.createEvent('MouseEvents');clickEvent.initEvent('mousedown', true, true);arguments[0].dispatchEvent (clickEvent);\",el);\n        await browser.wait(EC.invisibilityOf(this.ColorPicker));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Visualization 1\" at \"1\", \"1\" has style \"color\" with value \"rgba(56, 174, 111, 1)\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has style \"([^\"]*)\" with value \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//div[contains(@class,'mstrmojo-ViewDataDialog')]//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        // Note: tbody[not(@n)] is necessary for selections made in \"outline mode\"\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'mstrmojo-scrollNode')]//div[contains(@class, 'mstrmojo-XtabZone')]//tbody[not(@n)]//tr[${row}]//td[${col}]`;\n        if(browser.params.environment.npmMode === \"mac workstation\"){\n            path = path.replace('mstrmojo-scrollNode', 'mstrmojo-sb-show-default')\n        }\n        return element(by.xpath(path));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`;\n\n        return element.all(by.xpath(path)).first();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "style",
+              "value",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "style",
+            "value",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I set the text alignment to \"center\"",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I set the text alignment to \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "selectFontAlign",
+                "methodArgs": [
+                  "align"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(await this.getFontAlign(align));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "align"
+            ]
+          },
+          "parameters": [
+            "align"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "selectFontAlign",
+                  "methodBody": "{\n        await this.clickOnElement(await this.getFontAlign(align));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Visualization 1\" at \"1\", \"1\" has style \"text-align\" with value \"center\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has style \"([^\"]*)\" with value \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//div[contains(@class,'mstrmojo-ViewDataDialog')]//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        // Note: tbody[not(@n)] is necessary for selections made in \"outline mode\"\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'mstrmojo-scrollNode')]//div[contains(@class, 'mstrmojo-XtabZone')]//tbody[not(@n)]//tr[${row}]//td[${col}]`;\n        if(browser.params.environment.npmMode === \"mac workstation\"){\n            path = path.replace('mstrmojo-scrollNode', 'mstrmojo-sb-show-default')\n        }\n        return element(by.xpath(path));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`;\n\n        return element.all(by.xpath(path)).first();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "style",
+              "value",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "style",
+            "value",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I set the text alignment to \"right\"",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I set the text alignment to \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "selectFontAlign",
+                "methodArgs": [
+                  "align"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(await this.getFontAlign(align));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "align"
+            ]
+          },
+          "parameters": [
+            "align"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "selectFontAlign",
+                  "methodBody": "{\n        await this.clickOnElement(await this.getFontAlign(align));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Visualization 1\" at \"1\", \"1\" has style \"text-align\" with value \"right\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has style \"([^\"]*)\" with value \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//div[contains(@class,'mstrmojo-ViewDataDialog')]//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        // Note: tbody[not(@n)] is necessary for selections made in \"outline mode\"\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'mstrmojo-scrollNode')]//div[contains(@class, 'mstrmojo-XtabZone')]//tbody[not(@n)]//tr[${row}]//td[${col}]`;\n        if(browser.params.environment.npmMode === \"mac workstation\"){\n            path = path.replace('mstrmojo-scrollNode', 'mstrmojo-sb-show-default')\n        }\n        return element(by.xpath(path));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`;\n\n        return element.all(by.xpath(path)).first();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "style",
+              "value",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "style",
+            "value",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I set the text alignment to \"justify\"",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I set the text alignment to \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "selectFontAlign",
+                "methodArgs": [
+                  "align"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(await this.getFontAlign(align));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "align"
+            ]
+          },
+          "parameters": [
+            "align"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "selectFontAlign",
+                  "methodBody": "{\n        await this.clickOnElement(await this.getFontAlign(align));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Visualization 1\" at \"1\", \"1\" has style \"text-align\" with value \"justify\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has style \"([^\"]*)\" with value \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//div[contains(@class,'mstrmojo-ViewDataDialog')]//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        // Note: tbody[not(@n)] is necessary for selections made in \"outline mode\"\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'mstrmojo-scrollNode')]//div[contains(@class, 'mstrmojo-XtabZone')]//tbody[not(@n)]//tr[${row}]//td[${col}]`;\n        if(browser.params.environment.npmMode === \"mac workstation\"){\n            path = path.replace('mstrmojo-scrollNode', 'mstrmojo-sb-show-default')\n        }\n        return element(by.xpath(path));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`;\n\n        return element.all(by.xpath(path)).first();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "style",
+              "value",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "style",
+            "value",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I set the text alignment to \"left\"",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I set the text alignment to \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "selectFontAlign",
+                "methodArgs": [
+                  "align"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(await this.getFontAlign(align));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "align"
+            ]
+          },
+          "parameters": [
+            "align"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "selectFontAlign",
+                  "methodBody": "{\n        await this.clickOnElement(await this.getFontAlign(align));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Visualization 1\" at \"1\", \"1\" has style \"text-align\" with value \"left\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has style \"([^\"]*)\" with value \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//div[contains(@class,'mstrmojo-ViewDataDialog')]//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        // Note: tbody[not(@n)] is necessary for selections made in \"outline mode\"\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'mstrmojo-scrollNode')]//div[contains(@class, 'mstrmojo-XtabZone')]//tbody[not(@n)]//tr[${row}]//td[${col}]`;\n        if(browser.params.environment.npmMode === \"mac workstation\"){\n            path = path.replace('mstrmojo-scrollNode', 'mstrmojo-sb-show-default')\n        }\n        return element(by.xpath(path));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`;\n\n        return element.all(by.xpath(path)).first();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "style",
+              "value",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "style",
+            "value",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I set the text vertical alignment to \"top\"",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I set the text vertical alignment to \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "selectVerticalAlign",
+                "methodArgs": [
+                  "align"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(await this.getVerticalAlign(align));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "align"
+            ]
+          },
+          "parameters": [
+            "align"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "selectVerticalAlign",
+                  "methodBody": "{\n        await this.clickOnElement(await this.getVerticalAlign(align));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Visualization 1\" at \"1\", \"1\" has style \"vertical-align\" with value \"top\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has style \"([^\"]*)\" with value \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//div[contains(@class,'mstrmojo-ViewDataDialog')]//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        // Note: tbody[not(@n)] is necessary for selections made in \"outline mode\"\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'mstrmojo-scrollNode')]//div[contains(@class, 'mstrmojo-XtabZone')]//tbody[not(@n)]//tr[${row}]//td[${col}]`;\n        if(browser.params.environment.npmMode === \"mac workstation\"){\n            path = path.replace('mstrmojo-scrollNode', 'mstrmojo-sb-show-default')\n        }\n        return element(by.xpath(path));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`;\n\n        return element.all(by.xpath(path)).first();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "style",
+              "value",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "style",
+            "value",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I set the text vertical alignment to \"middle\"",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I set the text vertical alignment to \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "selectVerticalAlign",
+                "methodArgs": [
+                  "align"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(await this.getVerticalAlign(align));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "align"
+            ]
+          },
+          "parameters": [
+            "align"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "selectVerticalAlign",
+                  "methodBody": "{\n        await this.clickOnElement(await this.getVerticalAlign(align));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Visualization 1\" at \"1\", \"1\" has style \"vertical-align\" with value \"middle\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has style \"([^\"]*)\" with value \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//div[contains(@class,'mstrmojo-ViewDataDialog')]//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        // Note: tbody[not(@n)] is necessary for selections made in \"outline mode\"\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'mstrmojo-scrollNode')]//div[contains(@class, 'mstrmojo-XtabZone')]//tbody[not(@n)]//tr[${row}]//td[${col}]`;\n        if(browser.params.environment.npmMode === \"mac workstation\"){\n            path = path.replace('mstrmojo-scrollNode', 'mstrmojo-sb-show-default')\n        }\n        return element(by.xpath(path));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`;\n\n        return element.all(by.xpath(path)).first();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "style",
+              "value",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "style",
+            "value",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I set the text vertical alignment to \"bottom\"",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I set the text vertical alignment to \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "selectVerticalAlign",
+                "methodArgs": [
+                  "align"
+                ],
+                "methodBody": "{\n        await this.clickOnElement(await this.getVerticalAlign(align));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "align"
+            ]
+          },
+          "parameters": [
+            "align"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "selectVerticalAlign",
+                  "methodBody": "{\n        await this.clickOnElement(await this.getVerticalAlign(align));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Visualization 1\" at \"1\", \"1\" has style \"vertical-align\" with value \"bottom\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has style \"([^\"]*)\" with value \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//div[contains(@class,'mstrmojo-ViewDataDialog')]//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        // Note: tbody[not(@n)] is necessary for selections made in \"outline mode\"\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'mstrmojo-scrollNode')]//div[contains(@class, 'mstrmojo-XtabZone')]//tbody[not(@n)]//tr[${row}]//td[${col}]`;\n        if(browser.params.environment.npmMode === \"mac workstation\"){\n            path = path.replace('mstrmojo-scrollNode', 'mstrmojo-sb-show-default')\n        }\n        return element(by.xpath(path));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`;\n\n        return element.all(by.xpath(path)).first();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "style",
+              "value",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "style",
+            "value",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I open the cell fill color picker",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I open the cell fill color picker$",
+            "methods": [
+              {
+                "methodName": "clickCellFillColorBtn",
+                "methodArgs": [],
+                "methodBody": "{\n        let el = this.cellFillColorBtn\n        await browser.wait(EC.visibilityOf(el));\n        await this.clickOnElement(el);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": []
+          },
+          "parameters": [],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "clickCellFillColorBtn",
+                  "methodBody": "{\n        let el = this.cellFillColorBtn\n        await browser.wait(EC.visibilityOf(el));\n        await this.clickOnElement(el);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I select the built-in color \"#FAD47F\" in the color picker",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I select the built-in color \"([^\"]*)\" in the color picker$",
+            "methods": [
+              {
+                "methodName": "clickBuiltInColor",
+                "methodArgs": [
+                  "color"
+                ],
+                "methodBody": "{\n        await this.sleep(1)\n        await this.clickOnElement(this.getBuiltInColor(color));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed(240);\n    }"
+              }
+            ],
+            "parameters": [
+              "color"
+            ]
+          },
+          "parameters": [
+            "color"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "clickBuiltInColor",
+                  "methodBody": "{\n        await this.sleep(1)\n        await this.clickOnElement(this.getBuiltInColor(color));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed(240);\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I click to close the color picker",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I click to close the color picker$",
+            "methods": [
+              {
+                "methodName": "dismissColorPicker",
+                "methodArgs": [],
+                "methodBody": "{\n        let el = $('body');\n        await browser.executeScript(\"var clickEvent = document.createEvent('MouseEvents');clickEvent.initEvent('mousedown', true, true);arguments[0].dispatchEvent (clickEvent);\",el);\n        await browser.wait(EC.invisibilityOf(this.ColorPicker));\n    }"
+              }
+            ],
+            "parameters": []
+          },
+          "parameters": [],
+          "pageObjects": [
+            {
+              "className": "BaseFormatPanelReact",
+              "methods": [
+                {
+                  "methodName": "dismissColorPicker",
+                  "methodBody": "{\n        let el = $('body');\n        await browser.executeScript(\"var clickEvent = document.createEvent('MouseEvents');clickEvent.initEvent('mousedown', true, true);arguments[0].dispatchEvent (clickEvent);\",el);\n        await browser.wait(EC.invisibilityOf(this.ColorPicker));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Visualization 1\" at \"1\", \"1\" has style \"background-color\" with value \"rgba(250, 212, 127, 1)\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has style \"([^\"]*)\" with value \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//div[contains(@class,'mstrmojo-ViewDataDialog')]//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        // Note: tbody[not(@n)] is necessary for selections made in \"outline mode\"\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'mstrmojo-scrollNode')]//div[contains(@class, 'mstrmojo-XtabZone')]//tbody[not(@n)]//tr[${row}]//td[${col}]`;\n        if(browser.params.environment.npmMode === \"mac workstation\"){\n            path = path.replace('mstrmojo-scrollNode', 'mstrmojo-sb-show-default')\n        }\n        return element(by.xpath(path));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`;\n\n        return element.all(by.xpath(path)).first();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "style",
+              "value",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "style",
+            "value",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I open the grid cell border style pulldown list",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I open the grid cell border style pulldown list$",
+            "methods": [
+              {
+                "methodName": "openCellBorderStyleDropDown",
+                "methodArgs": [],
+                "methodBody": "{\n        let pd = await this.gridCellBorderStyleDropDown;\n        let present = await pd.isPresent();\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown2;\n            present = await pd.isPresent();\n        }\n\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown3;\n        }\n\n        await this.clickOnElement(pd);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": []
+          },
+          "parameters": [],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "openCellBorderStyleDropDown",
+                  "methodBody": "{\n        let pd = await this.gridCellBorderStyleDropDown;\n        let present = await pd.isPresent();\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown2;\n            present = await pd.isPresent();\n        }\n\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown3;\n        }\n\n        await this.clickOnElement(pd);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I select cell border style \"dash\" from the pulldown",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I select cell border style \"([^\"]*)\" from the pulldown$",
+            "methods": [
+              {
+                "methodName": "selectCellBorderStyle",
+                "methodArgs": [
+                  "style"
+                ],
+                "methodBody": "{\n        await this.sleep(1)\n        let borderStyle = await this.getCellBorderStyle(style);\n\n        await this.clickOnElement(borderStyle);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "style"
+            ]
+          },
+          "parameters": [
+            "style"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "selectCellBorderStyle",
+                  "methodBody": "{\n        await this.sleep(1)\n        let borderStyle = await this.getCellBorderStyle(style);\n\n        await this.clickOnElement(borderStyle);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Visualization 1\" at \"1\", \"1\" has style \"border-bottom-style\" with value \"dashed\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has style \"([^\"]*)\" with value \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//div[contains(@class,'mstrmojo-ViewDataDialog')]//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        // Note: tbody[not(@n)] is necessary for selections made in \"outline mode\"\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'mstrmojo-scrollNode')]//div[contains(@class, 'mstrmojo-XtabZone')]//tbody[not(@n)]//tr[${row}]//td[${col}]`;\n        if(browser.params.environment.npmMode === \"mac workstation\"){\n            path = path.replace('mstrmojo-scrollNode', 'mstrmojo-sb-show-default')\n        }\n        return element(by.xpath(path));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`;\n\n        return element.all(by.xpath(path)).first();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "style",
+              "value",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "style",
+            "value",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I open the grid cell border style pulldown list",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I open the grid cell border style pulldown list$",
+            "methods": [
+              {
+                "methodName": "openCellBorderStyleDropDown",
+                "methodArgs": [],
+                "methodBody": "{\n        let pd = await this.gridCellBorderStyleDropDown;\n        let present = await pd.isPresent();\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown2;\n            present = await pd.isPresent();\n        }\n\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown3;\n        }\n\n        await this.clickOnElement(pd);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": []
+          },
+          "parameters": [],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "openCellBorderStyleDropDown",
+                  "methodBody": "{\n        let pd = await this.gridCellBorderStyleDropDown;\n        let present = await pd.isPresent();\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown2;\n            present = await pd.isPresent();\n        }\n\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown3;\n        }\n\n        await this.clickOnElement(pd);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I select cell border style \"dot\" from the pulldown",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I select cell border style \"([^\"]*)\" from the pulldown$",
+            "methods": [
+              {
+                "methodName": "selectCellBorderStyle",
+                "methodArgs": [
+                  "style"
+                ],
+                "methodBody": "{\n        await this.sleep(1)\n        let borderStyle = await this.getCellBorderStyle(style);\n\n        await this.clickOnElement(borderStyle);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "style"
+            ]
+          },
+          "parameters": [
+            "style"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "selectCellBorderStyle",
+                  "methodBody": "{\n        await this.sleep(1)\n        let borderStyle = await this.getCellBorderStyle(style);\n\n        await this.clickOnElement(borderStyle);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Visualization 1\" at \"1\", \"1\" has style \"border-bottom-style\" with value \"dotted\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has style \"([^\"]*)\" with value \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//div[contains(@class,'mstrmojo-ViewDataDialog')]//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        // Note: tbody[not(@n)] is necessary for selections made in \"outline mode\"\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'mstrmojo-scrollNode')]//div[contains(@class, 'mstrmojo-XtabZone')]//tbody[not(@n)]//tr[${row}]//td[${col}]`;\n        if(browser.params.environment.npmMode === \"mac workstation\"){\n            path = path.replace('mstrmojo-scrollNode', 'mstrmojo-sb-show-default')\n        }\n        return element(by.xpath(path));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`;\n\n        return element.all(by.xpath(path)).first();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "style",
+              "value",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "style",
+            "value",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I open the grid cell border style pulldown list",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I open the grid cell border style pulldown list$",
+            "methods": [
+              {
+                "methodName": "openCellBorderStyleDropDown",
+                "methodArgs": [],
+                "methodBody": "{\n        let pd = await this.gridCellBorderStyleDropDown;\n        let present = await pd.isPresent();\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown2;\n            present = await pd.isPresent();\n        }\n\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown3;\n        }\n\n        await this.clickOnElement(pd);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": []
+          },
+          "parameters": [],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "openCellBorderStyleDropDown",
+                  "methodBody": "{\n        let pd = await this.gridCellBorderStyleDropDown;\n        let present = await pd.isPresent();\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown2;\n            present = await pd.isPresent();\n        }\n\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown3;\n        }\n\n        await this.clickOnElement(pd);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I select cell border style \"solid\" from the pulldown",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I select cell border style \"([^\"]*)\" from the pulldown$",
+            "methods": [
+              {
+                "methodName": "selectCellBorderStyle",
+                "methodArgs": [
+                  "style"
+                ],
+                "methodBody": "{\n        await this.sleep(1)\n        let borderStyle = await this.getCellBorderStyle(style);\n\n        await this.clickOnElement(borderStyle);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "style"
+            ]
+          },
+          "parameters": [
+            "style"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "selectCellBorderStyle",
+                  "methodBody": "{\n        await this.sleep(1)\n        let borderStyle = await this.getCellBorderStyle(style);\n\n        await this.clickOnElement(borderStyle);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Visualization 1\" at \"1\", \"1\" has style \"border-bottom-style\" with value \"solid\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has style \"([^\"]*)\" with value \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//div[contains(@class,'mstrmojo-ViewDataDialog')]//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        // Note: tbody[not(@n)] is necessary for selections made in \"outline mode\"\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'mstrmojo-scrollNode')]//div[contains(@class, 'mstrmojo-XtabZone')]//tbody[not(@n)]//tr[${row}]//td[${col}]`;\n        if(browser.params.environment.npmMode === \"mac workstation\"){\n            path = path.replace('mstrmojo-scrollNode', 'mstrmojo-sb-show-default')\n        }\n        return element(by.xpath(path));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`;\n\n        return element.all(by.xpath(path)).first();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "style",
+              "value",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "style",
+            "value",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I open the grid cell border style pulldown list",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I open the grid cell border style pulldown list$",
+            "methods": [
+              {
+                "methodName": "openCellBorderStyleDropDown",
+                "methodArgs": [],
+                "methodBody": "{\n        let pd = await this.gridCellBorderStyleDropDown;\n        let present = await pd.isPresent();\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown2;\n            present = await pd.isPresent();\n        }\n\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown3;\n        }\n\n        await this.clickOnElement(pd);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": []
+          },
+          "parameters": [],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "openCellBorderStyleDropDown",
+                  "methodBody": "{\n        let pd = await this.gridCellBorderStyleDropDown;\n        let present = await pd.isPresent();\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown2;\n            present = await pd.isPresent();\n        }\n\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown3;\n        }\n\n        await this.clickOnElement(pd);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I select cell border style \"solid-thick\" from the pulldown",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I select cell border style \"([^\"]*)\" from the pulldown$",
+            "methods": [
+              {
+                "methodName": "selectCellBorderStyle",
+                "methodArgs": [
+                  "style"
+                ],
+                "methodBody": "{\n        await this.sleep(1)\n        let borderStyle = await this.getCellBorderStyle(style);\n\n        await this.clickOnElement(borderStyle);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "style"
+            ]
+          },
+          "parameters": [
+            "style"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "selectCellBorderStyle",
+                  "methodBody": "{\n        await this.sleep(1)\n        let borderStyle = await this.getCellBorderStyle(style);\n\n        await this.clickOnElement(borderStyle);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Visualization 1\" at \"1\", \"1\" has style \"border-bottom-style\" with value \"solid\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has style \"([^\"]*)\" with value \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//div[contains(@class,'mstrmojo-ViewDataDialog')]//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        // Note: tbody[not(@n)] is necessary for selections made in \"outline mode\"\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'mstrmojo-scrollNode')]//div[contains(@class, 'mstrmojo-XtabZone')]//tbody[not(@n)]//tr[${row}]//td[${col}]`;\n        if(browser.params.environment.npmMode === \"mac workstation\"){\n            path = path.replace('mstrmojo-scrollNode', 'mstrmojo-sb-show-default')\n        }\n        return element(by.xpath(path));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`;\n\n        return element.all(by.xpath(path)).first();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "style",
+              "value",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "style",
+            "value",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I open the grid cell border color picker",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I open the grid cell border color picker$",
+            "methods": [
+              {
+                "methodName": "clickCellBorderColorBtn",
+                "methodArgs": [],
+                "methodBody": "{\n        let btn = await this.gridCellBorderColorBtn1;\n        let present = await btn.isPresent();\n        if (!present) {\n            btn = await this.gridCellBorderColorBtn2;\n            present = await btn.isPresent();\n        }\n\n        if (!present) {\n            btn = await this.gridCellBorderColorBtn3;\n        }\n\n        await this.clickOnElement(btn);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": []
+          },
+          "parameters": [],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "clickCellBorderColorBtn",
+                  "methodBody": "{\n        let btn = await this.gridCellBorderColorBtn1;\n        let present = await btn.isPresent();\n        if (!present) {\n            btn = await this.gridCellBorderColorBtn2;\n            present = await btn.isPresent();\n        }\n\n        if (!present) {\n            btn = await this.gridCellBorderColorBtn3;\n        }\n\n        await this.clickOnElement(btn);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I select the built-in color \"#38AE6F\" in the color picker",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I select the built-in color \"([^\"]*)\" in the color picker$",
+            "methods": [
+              {
+                "methodName": "clickBuiltInColor",
+                "methodArgs": [
+                  "color"
+                ],
+                "methodBody": "{\n        await this.sleep(1)\n        await this.clickOnElement(this.getBuiltInColor(color));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed(240);\n    }"
+              }
+            ],
+            "parameters": [
+              "color"
+            ]
+          },
+          "parameters": [
+            "color"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "clickBuiltInColor",
+                  "methodBody": "{\n        await this.sleep(1)\n        await this.clickOnElement(this.getBuiltInColor(color));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed(240);\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I click to close the color picker",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I click to close the color picker$",
+            "methods": [
+              {
+                "methodName": "dismissColorPicker",
+                "methodArgs": [],
+                "methodBody": "{\n        let el = $('body');\n        await browser.executeScript(\"var clickEvent = document.createEvent('MouseEvents');clickEvent.initEvent('mousedown', true, true);arguments[0].dispatchEvent (clickEvent);\",el);\n        await browser.wait(EC.invisibilityOf(this.ColorPicker));\n    }"
+              }
+            ],
+            "parameters": []
+          },
+          "parameters": [],
+          "pageObjects": [
+            {
+              "className": "BaseFormatPanelReact",
+              "methods": [
+                {
+                  "methodName": "dismissColorPicker",
+                  "methodBody": "{\n        let el = $('body');\n        await browser.executeScript(\"var clickEvent = document.createEvent('MouseEvents');clickEvent.initEvent('mousedown', true, true);arguments[0].dispatchEvent (clickEvent);\",el);\n        await browser.wait(EC.invisibilityOf(this.ColorPicker));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Visualization 1\" at \"1\", \"1\" has style \"border-bottom-color\" with value \"rgba(56, 174, 111, 1)\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has style \"([^\"]*)\" with value \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//div[contains(@class,'mstrmojo-ViewDataDialog')]//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        // Note: tbody[not(@n)] is necessary for selections made in \"outline mode\"\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'mstrmojo-scrollNode')]//div[contains(@class, 'mstrmojo-XtabZone')]//tbody[not(@n)]//tr[${row}]//td[${col}]`;\n        if(browser.params.environment.npmMode === \"mac workstation\"){\n            path = path.replace('mstrmojo-scrollNode', 'mstrmojo-sb-show-default')\n        }\n        return element(by.xpath(path));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`;\n\n        return element.all(by.xpath(path)).first();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "style",
+              "value",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "style",
+            "value",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I open the grid cell border style pulldown list",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I open the grid cell border style pulldown list$",
+            "methods": [
+              {
+                "methodName": "openCellBorderStyleDropDown",
+                "methodArgs": [],
+                "methodBody": "{\n        let pd = await this.gridCellBorderStyleDropDown;\n        let present = await pd.isPresent();\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown2;\n            present = await pd.isPresent();\n        }\n\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown3;\n        }\n\n        await this.clickOnElement(pd);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": []
+          },
+          "parameters": [],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "openCellBorderStyleDropDown",
+                  "methodBody": "{\n        let pd = await this.gridCellBorderStyleDropDown;\n        let present = await pd.isPresent();\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown2;\n            present = await pd.isPresent();\n        }\n\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown3;\n        }\n\n        await this.clickOnElement(pd);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I select cell border style \"none\" from the pulldown",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I select cell border style \"([^\"]*)\" from the pulldown$",
+            "methods": [
+              {
+                "methodName": "selectCellBorderStyle",
+                "methodArgs": [
+                  "style"
+                ],
+                "methodBody": "{\n        await this.sleep(1)\n        let borderStyle = await this.getCellBorderStyle(style);\n\n        await this.clickOnElement(borderStyle);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "style"
+            ]
+          },
+          "parameters": [
+            "style"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "selectCellBorderStyle",
+                  "methodBody": "{\n        await this.sleep(1)\n        let borderStyle = await this.getCellBorderStyle(style);\n\n        await this.clickOnElement(borderStyle);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Visualization 1\" at \"1\", \"1\" has style \"border-bottom-style\" with value \"none\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has style \"([^\"]*)\" with value \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//div[contains(@class,'mstrmojo-ViewDataDialog')]//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        // Note: tbody[not(@n)] is necessary for selections made in \"outline mode\"\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'mstrmojo-scrollNode')]//div[contains(@class, 'mstrmojo-XtabZone')]//tbody[not(@n)]//tr[${row}]//td[${col}]`;\n        if(browser.params.environment.npmMode === \"mac workstation\"){\n            path = path.replace('mstrmojo-scrollNode', 'mstrmojo-sb-show-default')\n        }\n        return element(by.xpath(path));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`;\n\n        return element.all(by.xpath(path)).first();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "style",
+              "value",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "style",
+            "value",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I select the cell border orientation \"Vertical Lines\" from the pull down list",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I select the cell border orientation \"([^\"]*)\" from the pull down list$",
+            "methods": [
+              {
+                "methodName": "selectCellBorderOrientation",
+                "methodArgs": [
+                  "option"
+                ],
+                "methodBody": "{\n        let ori = await this.gridCellBorderOrienDropDown2;\n        let present = await ori.isPresent();\n        if (!present) {\n            ori = await this.gridCellBorderOrienDropDown1;\n            present = await ori.isPresent();\n        }\n        await this.clickOnElement(ori);\n        await this.clickOnElement(this.getGridSegmentOrBorderOrientationFromDropDown(option));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "option"
+            ]
+          },
+          "parameters": [
+            "option"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "selectCellBorderOrientation",
+                  "methodBody": "{\n        let ori = await this.gridCellBorderOrienDropDown2;\n        let present = await ori.isPresent();\n        if (!present) {\n            ori = await this.gridCellBorderOrienDropDown1;\n            present = await ori.isPresent();\n        }\n        await this.clickOnElement(ori);\n        await this.clickOnElement(this.getGridSegmentOrBorderOrientationFromDropDown(option));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I open the grid cell border style pulldown list",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I open the grid cell border style pulldown list$",
+            "methods": [
+              {
+                "methodName": "openCellBorderStyleDropDown",
+                "methodArgs": [],
+                "methodBody": "{\n        let pd = await this.gridCellBorderStyleDropDown;\n        let present = await pd.isPresent();\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown2;\n            present = await pd.isPresent();\n        }\n\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown3;\n        }\n\n        await this.clickOnElement(pd);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": []
+          },
+          "parameters": [],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "openCellBorderStyleDropDown",
+                  "methodBody": "{\n        let pd = await this.gridCellBorderStyleDropDown;\n        let present = await pd.isPresent();\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown2;\n            present = await pd.isPresent();\n        }\n\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown3;\n        }\n\n        await this.clickOnElement(pd);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I select cell border style \"dash\" from the pulldown",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I select cell border style \"([^\"]*)\" from the pulldown$",
+            "methods": [
+              {
+                "methodName": "selectCellBorderStyle",
+                "methodArgs": [
+                  "style"
+                ],
+                "methodBody": "{\n        await this.sleep(1)\n        let borderStyle = await this.getCellBorderStyle(style);\n\n        await this.clickOnElement(borderStyle);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "style"
+            ]
+          },
+          "parameters": [
+            "style"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "selectCellBorderStyle",
+                  "methodBody": "{\n        await this.sleep(1)\n        let borderStyle = await this.getCellBorderStyle(style);\n\n        await this.clickOnElement(borderStyle);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Visualization 1\" at \"1\", \"1\" has style \"border-right-style\" with value \"dashed\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has style \"([^\"]*)\" with value \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//div[contains(@class,'mstrmojo-ViewDataDialog')]//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        // Note: tbody[not(@n)] is necessary for selections made in \"outline mode\"\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'mstrmojo-scrollNode')]//div[contains(@class, 'mstrmojo-XtabZone')]//tbody[not(@n)]//tr[${row}]//td[${col}]`;\n        if(browser.params.environment.npmMode === \"mac workstation\"){\n            path = path.replace('mstrmojo-scrollNode', 'mstrmojo-sb-show-default')\n        }\n        return element(by.xpath(path));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`;\n\n        return element.all(by.xpath(path)).first();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "style",
+              "value",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "style",
+            "value",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I open the grid cell border style pulldown list",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I open the grid cell border style pulldown list$",
+            "methods": [
+              {
+                "methodName": "openCellBorderStyleDropDown",
+                "methodArgs": [],
+                "methodBody": "{\n        let pd = await this.gridCellBorderStyleDropDown;\n        let present = await pd.isPresent();\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown2;\n            present = await pd.isPresent();\n        }\n\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown3;\n        }\n\n        await this.clickOnElement(pd);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": []
+          },
+          "parameters": [],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "openCellBorderStyleDropDown",
+                  "methodBody": "{\n        let pd = await this.gridCellBorderStyleDropDown;\n        let present = await pd.isPresent();\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown2;\n            present = await pd.isPresent();\n        }\n\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown3;\n        }\n\n        await this.clickOnElement(pd);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I select cell border style \"dot\" from the pulldown",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I select cell border style \"([^\"]*)\" from the pulldown$",
+            "methods": [
+              {
+                "methodName": "selectCellBorderStyle",
+                "methodArgs": [
+                  "style"
+                ],
+                "methodBody": "{\n        await this.sleep(1)\n        let borderStyle = await this.getCellBorderStyle(style);\n\n        await this.clickOnElement(borderStyle);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "style"
+            ]
+          },
+          "parameters": [
+            "style"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "selectCellBorderStyle",
+                  "methodBody": "{\n        await this.sleep(1)\n        let borderStyle = await this.getCellBorderStyle(style);\n\n        await this.clickOnElement(borderStyle);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Visualization 1\" at \"1\", \"1\" has style \"border-right-style\" with value \"dotted\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has style \"([^\"]*)\" with value \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//div[contains(@class,'mstrmojo-ViewDataDialog')]//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        // Note: tbody[not(@n)] is necessary for selections made in \"outline mode\"\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'mstrmojo-scrollNode')]//div[contains(@class, 'mstrmojo-XtabZone')]//tbody[not(@n)]//tr[${row}]//td[${col}]`;\n        if(browser.params.environment.npmMode === \"mac workstation\"){\n            path = path.replace('mstrmojo-scrollNode', 'mstrmojo-sb-show-default')\n        }\n        return element(by.xpath(path));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`;\n\n        return element.all(by.xpath(path)).first();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "style",
+              "value",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "style",
+            "value",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I open the grid cell border style pulldown list",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I open the grid cell border style pulldown list$",
+            "methods": [
+              {
+                "methodName": "openCellBorderStyleDropDown",
+                "methodArgs": [],
+                "methodBody": "{\n        let pd = await this.gridCellBorderStyleDropDown;\n        let present = await pd.isPresent();\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown2;\n            present = await pd.isPresent();\n        }\n\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown3;\n        }\n\n        await this.clickOnElement(pd);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": []
+          },
+          "parameters": [],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "openCellBorderStyleDropDown",
+                  "methodBody": "{\n        let pd = await this.gridCellBorderStyleDropDown;\n        let present = await pd.isPresent();\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown2;\n            present = await pd.isPresent();\n        }\n\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown3;\n        }\n\n        await this.clickOnElement(pd);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I select cell border style \"solid\" from the pulldown",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I select cell border style \"([^\"]*)\" from the pulldown$",
+            "methods": [
+              {
+                "methodName": "selectCellBorderStyle",
+                "methodArgs": [
+                  "style"
+                ],
+                "methodBody": "{\n        await this.sleep(1)\n        let borderStyle = await this.getCellBorderStyle(style);\n\n        await this.clickOnElement(borderStyle);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "style"
+            ]
+          },
+          "parameters": [
+            "style"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "selectCellBorderStyle",
+                  "methodBody": "{\n        await this.sleep(1)\n        let borderStyle = await this.getCellBorderStyle(style);\n\n        await this.clickOnElement(borderStyle);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Visualization 1\" at \"1\", \"1\" has style \"border-right-style\" with value \"solid\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has style \"([^\"]*)\" with value \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//div[contains(@class,'mstrmojo-ViewDataDialog')]//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        // Note: tbody[not(@n)] is necessary for selections made in \"outline mode\"\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'mstrmojo-scrollNode')]//div[contains(@class, 'mstrmojo-XtabZone')]//tbody[not(@n)]//tr[${row}]//td[${col}]`;\n        if(browser.params.environment.npmMode === \"mac workstation\"){\n            path = path.replace('mstrmojo-scrollNode', 'mstrmojo-sb-show-default')\n        }\n        return element(by.xpath(path));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`;\n\n        return element.all(by.xpath(path)).first();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "style",
+              "value",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "style",
+            "value",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I open the grid cell border style pulldown list",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I open the grid cell border style pulldown list$",
+            "methods": [
+              {
+                "methodName": "openCellBorderStyleDropDown",
+                "methodArgs": [],
+                "methodBody": "{\n        let pd = await this.gridCellBorderStyleDropDown;\n        let present = await pd.isPresent();\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown2;\n            present = await pd.isPresent();\n        }\n\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown3;\n        }\n\n        await this.clickOnElement(pd);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": []
+          },
+          "parameters": [],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "openCellBorderStyleDropDown",
+                  "methodBody": "{\n        let pd = await this.gridCellBorderStyleDropDown;\n        let present = await pd.isPresent();\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown2;\n            present = await pd.isPresent();\n        }\n\n        if (!present) {\n            pd = await this.gridCellBorderStyleDropDown3;\n        }\n\n        await this.clickOnElement(pd);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I select cell border style \"solid-thick\" from the pulldown",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I select cell border style \"([^\"]*)\" from the pulldown$",
+            "methods": [
+              {
+                "methodName": "selectCellBorderStyle",
+                "methodArgs": [
+                  "style"
+                ],
+                "methodBody": "{\n        await this.sleep(1)\n        let borderStyle = await this.getCellBorderStyle(style);\n\n        await this.clickOnElement(borderStyle);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "style"
+            ]
+          },
+          "parameters": [
+            "style"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "selectCellBorderStyle",
+                  "methodBody": "{\n        await this.sleep(1)\n        let borderStyle = await this.getCellBorderStyle(style);\n\n        await this.clickOnElement(borderStyle);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Visualization 1\" at \"1\", \"1\" has style \"border-right-style\" with value \"solid\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has style \"([^\"]*)\" with value \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//div[contains(@class,'mstrmojo-ViewDataDialog')]//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        // Note: tbody[not(@n)] is necessary for selections made in \"outline mode\"\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'mstrmojo-scrollNode')]//div[contains(@class, 'mstrmojo-XtabZone')]//tbody[not(@n)]//tr[${row}]//td[${col}]`;\n        if(browser.params.environment.npmMode === \"mac workstation\"){\n            path = path.replace('mstrmojo-scrollNode', 'mstrmojo-sb-show-default')\n        }\n        return element(by.xpath(path));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`;\n\n        return element.all(by.xpath(path)).first();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "style",
+              "value",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "style",
+            "value",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I open the grid cell border color picker",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I open the grid cell border color picker$",
+            "methods": [
+              {
+                "methodName": "clickCellBorderColorBtn",
+                "methodArgs": [],
+                "methodBody": "{\n        let btn = await this.gridCellBorderColorBtn1;\n        let present = await btn.isPresent();\n        if (!present) {\n            btn = await this.gridCellBorderColorBtn2;\n            present = await btn.isPresent();\n        }\n\n        if (!present) {\n            btn = await this.gridCellBorderColorBtn3;\n        }\n\n        await this.clickOnElement(btn);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": []
+          },
+          "parameters": [],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "clickCellBorderColorBtn",
+                  "methodBody": "{\n        let btn = await this.gridCellBorderColorBtn1;\n        let present = await btn.isPresent();\n        if (!present) {\n            btn = await this.gridCellBorderColorBtn2;\n            present = await btn.isPresent();\n        }\n\n        if (!present) {\n            btn = await this.gridCellBorderColorBtn3;\n        }\n\n        await this.clickOnElement(btn);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I select the built-in color \"#FAD47F\" in the color picker",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I select the built-in color \"([^\"]*)\" in the color picker$",
+            "methods": [
+              {
+                "methodName": "clickBuiltInColor",
+                "methodArgs": [
+                  "color"
+                ],
+                "methodBody": "{\n        await this.sleep(1)\n        await this.clickOnElement(this.getBuiltInColor(color));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed(240);\n    }"
+              }
+            ],
+            "parameters": [
+              "color"
+            ]
+          },
+          "parameters": [
+            "color"
+          ],
+          "pageObjects": [
+            {
+              "className": "NewFormatPanelForGrid",
+              "methods": [
+                {
+                  "methodName": "clickBuiltInColor",
+                  "methodBody": "{\n        await this.sleep(1)\n        await this.clickOnElement(this.getBuiltInColor(color));\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed(240);\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "And I click to close the color picker",
+            "keyword": "And"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I click to close the color picker$",
+            "methods": [
+              {
+                "methodName": "dismissColorPicker",
+                "methodArgs": [],
+                "methodBody": "{\n        let el = $('body');\n        await browser.executeScript(\"var clickEvent = document.createEvent('MouseEvents');clickEvent.initEvent('mousedown', true, true);arguments[0].dispatchEvent (clickEvent);\",el);\n        await browser.wait(EC.invisibilityOf(this.ColorPicker));\n    }"
+              }
+            ],
+            "parameters": []
+          },
+          "parameters": [],
+          "pageObjects": [
+            {
+              "className": "BaseFormatPanelReact",
+              "methods": [
+                {
+                  "methodName": "dismissColorPicker",
+                  "methodBody": "{\n        let el = $('body');\n        await browser.executeScript(\"var clickEvent = document.createEvent('MouseEvents');clickEvent.initEvent('mousedown', true, true);arguments[0].dispatchEvent (clickEvent);\",el);\n        await browser.wait(EC.invisibilityOf(this.ColorPicker));\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Visualization 1\" at \"1\", \"1\" has style \"border-right-color\" with value \"rgba(250, 212, 127, 1)\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has style \"([^\"]*)\" with value \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//div[contains(@class,'mstrmojo-ViewDataDialog')]//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        // Note: tbody[not(@n)] is necessary for selections made in \"outline mode\"\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'mstrmojo-scrollNode')]//div[contains(@class, 'mstrmojo-XtabZone')]//tbody[not(@n)]//tr[${row}]//td[${col}]`;\n        if(browser.params.environment.npmMode === \"mac workstation\"){\n            path = path.replace('mstrmojo-scrollNode', 'mstrmojo-sb-show-default')\n        }\n        return element(by.xpath(path));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`;\n\n        return element.all(by.xpath(path)).first();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "style",
+              "value",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "style",
+            "value",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "When I click on the Wrap Text checkbox",
+            "keyword": "When"
+          },
+          "definition": {
+            "stepType": "When",
+            "pattern": "^I click on the Wrap Text checkbox$",
+            "methods": [
+              {
+                "methodName": "clickOnCheckboxReact",
+                "methodArgs": [
+                  "label"
+                ],
+                "methodBody": "{\n        let el = this.getCheckboxWithLabelReact(label);\n        await this.clickOnElement(el);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+              }
+            ],
+            "parameters": [
+              "Wrap text"
+            ]
+          },
+          "parameters": [
+            "Wrap text"
+          ],
+          "pageObjects": [
+            {
+              "className": "BaseFormatPanelReact",
+              "methods": [
+                {
+                  "methodName": "clickOnCheckboxReact",
+                  "methodBody": "{\n        let el = this.getCheckboxWithLabelReact(label);\n        await this.clickOnElement(el);\n        await LoadingDialog.waitLoadingDataPopUpIsNotDisplayed();\n    }"
+                }
+              ]
+            }
+          ],
+          "mapping": []
+        },
+        {
+          "featureStep": {
+            "rawText": "Then the grid cell in visualization \"Visualization 1\" at \"1\", \"1\" has style \"text-wrap\" with value \"nowrap\"",
+            "keyword": "Then"
+          },
+          "definition": {
+            "stepType": "Then",
+            "pattern": "^the grid cell in visualization \"([^\"]*)\" at \"([^\"]*)\", \"([^\"]*)\" has style \"([^\"]*)\" with value \"([^\"]*)\"$",
+            "methods": [
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "sleep",
+                "methodArgs": [
+                  null
+                ],
+                "methodBody": "{\n        await browser.sleep(secondsToSleep * 1000);\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col"
+                ],
+                "methodBody": "{\n        return element(by.xpath(`//div[contains(@class,'mstrmojo-ViewDataDialog')]//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        // Note: tbody[not(@n)] is necessary for selections made in \"outline mode\"\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'mstrmojo-scrollNode')]//div[contains(@class, 'mstrmojo-XtabZone')]//tbody[not(@n)]//tr[${row}]//td[${col}]`;\n        if(browser.params.environment.npmMode === \"mac workstation\"){\n            path = path.replace('mstrmojo-scrollNode', 'mstrmojo-sb-show-default')\n        }\n        return element(by.xpath(path));\n    }"
+              },
+              {
+                "methodName": "getGridCellByPosition",
+                "methodArgs": [
+                  "row",
+                  "col",
+                  "visualizationName"
+                ],
+                "methodBody": "{\n        let path = `${this.getContainerPath(visualizationName)}//div[contains(@class, 'ag-') and @r = '${row}' and @c = '${col}']`;\n\n        return element.all(by.xpath(path)).first();\n    }"
+              }
+            ],
+            "parameters": [
+              "row",
+              "col",
+              "visualizationName",
+              "style",
+              "value",
+              "expectedValue"
+            ]
+          },
+          "parameters": [
+            "row",
+            "col",
+            "visualizationName",
+            "style",
+            "value",
+            "expectedValue"
+          ],
+          "pageObjects": [],
+          "mapping": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,558 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Jira Test Set Copy{% endblock %}
+
+{% block extra_css %}
+{% load webpack_assets %}
+{% webpack_css 'jira/styles' %}
+<meta name="csrf-token" content="{{ csrf_token }}">
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <div>
+                    <h1 class="h3 mb-0 text-primary">
+                        <i class="fab fa-jira me-2"></i>Jira Test Set Copy
+                    </h1>
+                    <p class="text-muted mb-0">Copy test sets from one sprint/release to another</p>
+                </div>
+                <div class="d-flex gap-2">
+                    <button class="btn btn-outline-primary" id="loadSavedFiltersBtn">
+                        <i class="fas fa-bookmark me-1"></i>Load Saved Filters
+                    </button>
+                    <button class="btn btn-secondary" id="submitCopyJobBtn" disabled title="Select project, release, stage, and target release to enable">
+                        <i class="fas fa-copy me-1"></i>Submit Copy Job
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress Section (Hidden initially) -->
+    <div class="row" id="progressSection" style="display: none;">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-tasks me-2"></i>Copy Progress
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="text-muted">Overall Progress</span>
+                                    <span class="text-muted" id="overallProgressText">0%</span>
+                                </div>
+                                <div class="progress" style="height: 20px;">
+                                    <div class="progress-bar progress-bar-striped progress-bar-animated" 
+                                         id="overallProgressBar" role="progressbar" style="width: 0%"></div>
+                                </div>
+                            </div>
+                            <div class="row text-center">
+                                <div class="col-3">
+                                    <div class="border rounded p-2">
+                                        <div class="h5 mb-0 text-primary" id="totalItems">0</div>
+                                        <small class="text-muted">Total Items</small>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <div class="border rounded p-2">
+                                        <div class="h5 mb-0 text-success" id="successfulItems">0</div>
+                                        <small class="text-muted">Successful</small>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <div class="border rounded p-2">
+                                        <div class="h5 mb-0 text-warning" id="partialItems">0</div>
+                                        <small class="text-muted">Partial</small>
+                                    </div>
+                                </div>
+                                <div class="col-3">
+                                    <div class="border rounded p-2">
+                                        <div class="h5 mb-0 text-danger" id="failedItems">0</div>
+                                        <small class="text-muted">Failed</small>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="text-center">
+                                <div class="h4 mb-2" id="jobStatus">Queued</div>
+                                <div class="text-muted mb-3" id="jobId">Job ID: -</div>
+                                <button class="btn btn-outline-danger btn-sm" id="cancelJobBtn" style="display: none;">
+                                    <i class="fas fa-stop me-1"></i>Cancel Job
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detailed Progress Section (Hidden initially) -->
+    <div class="row" id="detailedProgressSection" style="display: none;">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-info-circle me-2"></i>Progress Details
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <!-- Running job details -->
+                    <div id="runningJobDetails" style="display: none;">
+                        <h6 class="text-primary mb-3">Test Set Creation Progress</h6>
+                        <div class="table-responsive">
+                            <table class="table table-sm table-hover detailed-progress-table" id="testSetProgressTable">
+                                <thead>
+                                    <tr>
+                                        <th>Test Set Key</th>
+                                        <th>New Key</th>
+                                        <th>Status</th>
+                                        <th>Progress</th>
+                                        <th>Create TS</th>
+                                        <th>Update SP</th>
+                                        <th>Create ST</th>
+                                        <th>Create Links</th>
+                                        <th>Last Updated</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    
+                    <!-- Completed job results -->
+                    <div id="completedJobResults" style="display: none;">
+                        <h6 class="text-success mb-3">Job Results</h6>
+                        <div id="formattedResults" class="formatted-results-section">
+                            <!-- Formatted results will be displayed here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Selected Items Summary -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-list-check me-2"></i>Selected Items Summary
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <div class="summary-section">
+                                <h6 class="text-primary mb-2">Projects</h6>
+                                <div class="linkbar-summary" id="projectSummary">
+                                    <span class="text-muted">No projects selected</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <div class="summary-section">
+                                <h6 class="text-primary mb-2">Stages</h6>
+                                <div class="linkbar-summary" id="stageSummary">
+                                    <span class="text-muted">No stages selected</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-3 col-md-4 col-sm-6">
+                            <div class="summary-section">
+                                <h6 class="text-primary mb-2">Sprints</h6>
+                                <div class="linkbar-summary" id="sprintSummary">
+                                    <span class="text-muted">No sprints selected</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-2 col-md-6 col-sm-6">
+                            <div class="summary-section">
+                                <h6 class="text-primary mb-2">Releases</h6>
+                                <div class="linkbar-summary" id="releaseSummary">
+                                    <span class="text-muted">No releases selected</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-1 col-md-6 col-sm-6">
+                            <div class="summary-section">
+                                <h6 class="text-primary mb-2">Issue Type</h6>
+                                <div class="linkbar-summary" id="issueTypeSummary">
+                                    <span class="badge bg-primary">Test Set</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <!-- Filter Configuration -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-filter me-2"></i>Filter Configuration
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form id="filterForm">
+                        <!-- 1st Row: Project + Sprint -->
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Project</label>
+                                <div class="linkbar-container">
+                                    <div class="linkbar-search">
+                                        <input type="text" class="form-control" placeholder="Search projects..." id="projectSearch">
+                                    </div>
+                                    <div class="linkbar-items" id="projectLinkbar">
+                                        <!-- Project items will be loaded dynamically -->
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Sprint</label>
+                                <div class="linkbar-container">
+                                    <div class="linkbar-search">
+                                        <input type="text" class="form-control" placeholder="Search sprints..." id="sprintSearch">
+                                    </div>
+                                    <div class="linkbar-items" id="sprintLinkbar">
+                                        <!-- Sprint items will be loaded dynamically -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- 2nd Row: Release + Stage + Keywords + Issue Type -->
+                        <div class="row">
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label">Release</label>
+                                <div class="linkbar-container" style="max-height: 120px;">
+                                    <div class="linkbar-search">
+                                        <input type="text" class="form-control" placeholder="Search releases..." id="releaseSearch">
+                                    </div>
+                                    <div class="linkbar-items" id="releaseLinkbar">
+                                        <!-- Release items will be loaded dynamically -->
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-3 mb-3">
+                                <label class="form-label">Stage</label>
+                                <div class="linkbar-container">
+                                    <div class="linkbar-items" id="stageLinkbar">
+                                        <div class="linkbar-item" data-value="Code Freeze">Code Freeze</div>
+                                        <div class="linkbar-item" data-value="Release Validation">Release Validation</div>
+                                        <div class="linkbar-item" data-value="GA Build Validation">GA Build Validation</div>
+                                        <div class="linkbar-item" data-value="Post GA Validation">Post GA Validation</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <label for="keywordsInput" class="form-label">Keywords (comma-separated)</label>
+                                <textarea class="form-control" id="keywordsInput" name="keywords" rows="4"
+                                       placeholder="Enter keywords separated by commas">Acceptance,acceptance,Performance,performance,Certification,certification,Platform,platform,Regression,regression,manual,Manual,E2E,Validation,validation,Compatibility,Certify,certify,Stability,stability,UB,Benchmark,Post GA,GA,compatibility,Security,Smoke,Internationalization,Release Validation,GA Validation,RC Validation,Sanity,sanity,Release validation,ABA,CUVP,CI,Pre-Submission,Post-Submission,Bi-Weekly</textarea>
+                            </div>
+                            <div class="col-md-2 mb-3">
+                                <label class="form-label">Issue Type</label>
+                                <div class="linkbar-container">
+                                    <div class="linkbar-items">
+                                        <div class="linkbar-item selected" data-value="Test Set">
+                                            <i class="fas fa-check-circle me-1"></i>Test Set
+                                        </div>
+                                    </div>
+                                </div>
+                                <small class="form-text text-muted">Currently only Test Set is supported</small>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button type="button" class="btn btn-outline-primary" id="saveFilterBtn">
+                                <i class="fas fa-save me-1"></i>Save Filter
+                            </button>
+                            <button type="button" class="btn btn-outline-secondary" id="clearFilterBtn">
+                                <i class="fas fa-eraser me-1"></i>Clear
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Target Configuration -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-target me-2"></i>Target Configuration
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <form id="targetForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <label class="form-label mb-0">Sprint Mapping</label>
+                                    <button type="button" class="btn btn-outline-primary btn-sm" id="addSprintMappingBtn">
+                                        <i class="fas fa-plus me-1"></i>Add Mapping
+                                    </button>
+                                </div>
+                                <div id="sprintMappingContainer">
+                                    <!-- Sprint mapping pairs will be added here -->
+                                </div>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label for="targetReleaseSelect" class="form-label">Target Release</label>
+                                <select class="form-select" id="targetReleaseSelect" name="target_release" required>
+                                    <option value="">Select Target Release</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>
+                            <strong>Note:</strong> Configure sprint mappings to define how source sprints map to target sprints. The target release will be applied to all copied test sets.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>    <!-- Test Set Results -->
+    <div class="row" id="testSetResults" style="display: none;">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-list me-2"></i>Test Sets Found
+                        <span class="badge bg-primary ms-2" id="testSetCount">0</span>
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover" id="testSetTable">
+                            <thead>
+                                <tr>
+                                    <th>Key</th>
+                                    <th>Summary</th>
+                                    <th>Status</th>
+                                    <th>Assignee</th>
+                                    <th>Created</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Job History -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-history me-2"></i>Job History
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <!-- Job history container for dynamic loading -->
+                    <div id="jobHistoryContainer">
+                        <div class="text-center text-muted">
+                            <i class="fas fa-spinner fa-spin me-2"></i>Loading history...
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Save Filter Modal -->
+<div class="modal fade" id="saveFilterModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Save Filter</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <form id="saveFilterForm">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="filterName" class="form-label">Filter Name</label>
+                        <input type="text" class="form-control" id="filterName" required>
+                    </div>
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="isFavorite">
+                            <label class="form-check-label" for="isFavorite">
+                                Mark as favorite
+                            </label>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-primary" id="confirmSaveFilterBtn">Save Filter</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Load Saved Filters Modal -->
+<div class="modal fade" id="loadSavedFiltersModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Load Saved Filters</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table class="table table-hover" id="savedFiltersTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Usage Count</th>
+                                <th>Favorite</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Job Details Modal -->
+<div class="modal fade" id="jobDetailsModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Job Details</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="jobDetailsContent">
+                    <!-- Job details will be loaded here -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Confirmation Modal -->
+<div class="modal fade" id="confirmCopyModal" tabindex="-1">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content jira-modal">
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    <i class="fas fa-clipboard-check me-2"></i>Confirm Test Set Copy
+                </h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div id="confirmCopyContent">
+                    <!-- Preview content -->
+                    <div class="alert alert-info mb-4">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <strong>Review the details below before confirming the copy operation</strong>
+                    </div>
+                    
+                    <!-- JQL Query Section -->
+                    <div class="mb-4">
+                        <h6 class="text-primary mb-2">
+                            <i class="fas fa-code me-2"></i>JQL Query Used
+                        </h6>
+                        <div class="card">
+                            <div class="card-body">
+                                <code id="previewJQL" class="d-block text-wrap" style="white-space: pre-wrap; background: #f5f5f5; padding: 10px; border-radius: 4px;"></code>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Test Set Keys Section -->
+                    <div class="mb-4">
+                        <h6 class="text-primary mb-2">
+                            <i class="fas fa-list-ul me-2"></i>Test Sets Found
+                            <span class="badge bg-primary ms-2" id="previewTestSetCount">0</span>
+                        </h6>
+                        <div class="card">
+                            <div class="card-body" style="max-height: 300px; overflow-y: auto;">
+                                <div id="previewTestSetKeys" class="d-flex flex-wrap gap-2">
+                                    <!-- Test set keys will be displayed here as badges -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Target Configuration Summary -->
+                    <div class="mb-3">
+                        <h6 class="text-primary mb-2">
+                            <i class="fas fa-bullseye me-2"></i>Target Configuration
+                        </h6>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="card bg-light">
+                                    <div class="card-body py-2">
+                                        <small class="text-muted">Target Release</small>
+                                        <div class="fw-bold" id="previewTargetRelease">-</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card bg-light">
+                                    <div class="card-body py-2">
+                                        <small class="text-muted">Sprint Mappings</small>
+                                        <div class="fw-bold" id="previewSprintMappings">-</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancelCopyBtn" data-bs-dismiss="modal">
+                    <i class="fas fa-times me-1"></i>Cancel
+                </button>
+                <button type="button" class="btn btn-success" id="confirmCopyBtn">
+                    <i class="fas fa-check me-1"></i>Confirm and Start Copy
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% load webpack_assets %}
+<!-- Jira Test Set Copy Module (Webpack bundled with cache busting) -->
+{% webpack_js 'jira/main' %}
+{% endblock %}

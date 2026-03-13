@@ -1,0 +1,578 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block extra_css %}
+{% load webpack_assets %}
+{% webpack_css 'aba/analysis' %}
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<style>
+/* Ensure navbar styles from base.html are not overridden */
+.navbar .nav-link {
+    color: rgba(255, 255, 255, 0.8) !important;
+    transition: all 0.3s ease !important;
+    border-radius: 4px !important;
+    margin: 0 2px !important;
+    padding: 8px 12px !important;
+}
+.navbar .nav-link:hover {
+    color: rgba(255, 255, 255, 1) !important;
+    background-color: rgba(255, 255, 255, 0.1) !important;
+}
+.navbar .nav-link.active {
+    color: #ffffff !important;
+    background-color: rgba(255, 255, 255, 0.25) !important;
+    font-weight: 600 !important;
+    border-bottom: 2px solid #ffffff !important;
+}
+/* Force correct modal positioning - override any conflicting styles */
+.modal {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    z-index: 1055 !important;
+    display: none !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    outline: 0 !important;
+}
+
+.modal.show {
+    display: block !important;
+}
+
+.modal-dialog {
+    position: relative !important;
+    width: auto !important;
+    margin: 1.75rem auto !important;
+    pointer-events: none !important;
+    max-width: 500px !important;
+}
+
+.modal-dialog-centered {
+    display: flex !important;
+    align-items: center !important;
+    min-height: calc(100% - 1rem) !important;
+}
+
+.modal-content {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    pointer-events: auto !important;
+    background-color: #fff !important;
+    background-clip: padding-box !important;
+    border: 1px solid rgba(0,0,0,.2) !important;
+    border-radius: 0.375rem !important;
+    outline: 0 !important;
+}
+
+.modal-backdrop {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    z-index: 1050 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    background-color: #000 !important;
+}
+
+.modal-backdrop.show {
+    opacity: 0.5 !important;
+}
+
+/* Ensure modal is always on top */
+#loadingModal {
+    z-index: 9999 !important;
+}
+
+#loadingModal .modal-dialog {
+    z-index: 9999 !important;
+}
+
+/* Tracker Statistics Styling */
+.tracker-stats {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 0.375rem;
+    padding: 1rem;
+    margin-top: 1rem;
+}
+
+.tracker-stats .job-info {
+    border-bottom: 1px solid #dee2e6;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.tracker-stats .job-info code {
+    background-color: #e9ecef;
+    padding: 0.125rem 0.25rem;
+    border-radius: 0.25rem;
+    font-size: 0.875em;
+}
+
+.tracker-stats .stats-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.tracker-stats .stats-badges .badge {
+    font-size: 0.875rem;
+    padding: 0.375rem 0.75rem;
+    display: inline-flex;
+    align-items: center;
+}
+
+.tracker-stats .error-details {
+    background-color: #fff3cd;
+    border: 1px solid #ffeaa7;
+    border-radius: 0.25rem;
+    padding: 0.75rem;
+    margin-top: 0.5rem;
+}
+
+.tracker-stats .error-item {
+    font-family: 'Courier New', monospace;
+    font-size: 0.8rem;
+    word-break: break-word;
+}
+
+.tracker-stats .timing-info {
+    padding-top: 0.5rem;
+    border-top: 1px solid #dee2e6;
+    margin-top: 0.5rem;
+}
+
+.tracker-stats .progress {
+    height: 10px;
+    background-color: #e9ecef;
+    border-radius: 0.25rem;
+    overflow: hidden;
+}
+
+.tracker-stats .progress-text {
+    color: #6c757d;
+    font-size: 0.875rem;
+}
+
+/* Alert styling enhancements */
+.alert {
+    border-radius: 0.375rem;
+    border: 1px solid transparent;
+}
+
+.alert-success {
+    background-color: #d1e7dd;
+    border-color: #badbcc;
+    color: #0f5132;
+}
+
+.alert-danger {
+    background-color: #f8d7da;
+    border-color: #f5c2c7;
+    color: #842029;
+}
+
+/* Enhanced badge styling */
+.badge {
+    font-weight: 500;
+    letter-spacing: 0.025em;
+}
+
+.badge.bg-success {
+    background-color: #198754 !important;
+}
+
+.badge.bg-info {
+    background-color: #0dcaf0 !important;
+}
+
+.badge.bg-warning {
+    background-color: #ffc107 !important;
+    color: #000 !important;
+}
+
+.badge.bg-danger {
+    background-color: #dc3545 !important;
+}
+
+.badge.bg-secondary {
+    background-color: #6c757d !important;
+}
+
+/* Workflow Progress Modal Styles */
+#workflowProgressModal .modal-dialog {
+    max-width: 500px !important;
+}
+
+#workflowProgressModal .workflow-progress-container {
+    padding: 1rem;
+}
+
+#workflowProgressModal .stage-title {
+    color: #2c3e50;
+    font-weight: 600;
+    font-size: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+#workflowProgressModal .stage-title .fa-sync {
+    color: #0d6efd;
+}
+
+#workflowProgressModal .stage-title .fa-check-circle {
+    color: #198754;
+}
+
+#workflowProgressModal .stage-title .fa-exclamation-triangle {
+    color: #dc3545;
+}
+
+#workflowProgressModal .stage-message {
+    color: #6c757d;
+    font-size: 1rem;
+    min-height: 24px;
+}
+
+#workflowProgressModal .spinner-border {
+    width: 3rem !important;
+    height: 3rem !important;
+    border-width: 0.25rem;
+}
+
+#workflowProgressModal .text-muted {
+    font-size: 0.875rem;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+            <h1 class="mb-4">ABA Test Analysis</h1>
+            
+            <!-- Section 1: Migration (Collapsed by default) -->
+            <div class="card mb-4">
+                <div class="card-header" data-bs-toggle="collapse" data-bs-target="#migrationSection" aria-expanded="false" aria-controls="migrationSection" style="cursor: pointer;">
+                    <h3 class="mb-0">
+                        <i class="fas fa-chevron-right me-2" id="migrationIcon"></i>
+                        Migration & Data Synchronization
+                    </h3>
+                </div>
+                <div class="collapse" id="migrationSection">
+                    <div class="card-body">
+                        <div class="row">
+                            <!-- Sync Builds -->
+                            <div class="col-md-4 mb-3">
+                                <h5>Sync Builds</h5>
+                                <div class="form-group mb-2">
+                                    <label for="sync-builds-start">Start Number (Optional):</label>
+                                    <input type="text" class="form-control" id="sync-builds-start" placeholder="e.g., 11.5.0500.0030">
+                                </div>
+                                <div class="form-group mb-2">
+                                    <label for="sync-builds-end">End Number (Optional):</label>
+                                    <input type="text" class="form-control" id="sync-builds-end" placeholder="e.g., 11.5.0500.0035">
+                                </div>
+                                <button class="btn btn-outline-info" id="sync_buildsBtn">Sync Builds</button>
+                            </div>
+                            
+                            <!-- Sync Tests -->
+                            <div class="col-md-4 mb-3">
+                                <h5>Sync Tests</h5>
+                                <div class="form-group mb-2">
+                                    <label for="sync-tests-builds">Build Numbers (comma separated):</label>
+                                    <textarea class="form-control" id="sync-tests-builds" rows="3" placeholder="11.5.0500.0034,11.5.0500.0035"></textarea>
+                                </div>
+                                <button class="btn btn-outline-info" id="sync_testsBtn">Sync Tests</button>
+                            </div>
+                            
+                            <!-- Sync Notes -->
+                            <div class="col-md-4 mb-3">
+                                <h5>Sync Notes</h5>
+                                <p class="text-muted">Sync all test notes from the database</p>
+                                <button class="btn btn-outline-info" id="syncNotesBtn">Sync Notes</button>
+                            </div>
+                        </div>
+                        <div id="migration-status" class="alert mt-3" style="display:none;"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 2: Analysis Preparation (Collapsed by default) -->
+            <div class="card mb-4">
+                <div class="card-header" data-bs-toggle="collapse" data-bs-target="#analysisSection" aria-expanded="false" aria-controls="analysisSection" style="cursor: pointer;">
+                    <h3 class="mb-0">
+                        <i class="fas fa-chevron-right me-2" id="analysisIcon"></i>
+                        Analysis Preparation
+                    </h3>
+                </div>
+                <div class="collapse" id="analysisSection">
+                    <div class="card-body">
+                        <!-- Storage Section -->
+                        <div class="row mb-4">
+                            <div class="col-md-12">
+                                <h5>Storage</h5>
+                            </div>
+                            <div class="col-md-4 mb-3">
+                                <h6>Store RAG Data</h6>
+                                <button class="btn btn-outline-success" id="store_ragBtn">Store RAG Data</button>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <h6>Store Notes</h6>
+                                <button class="btn btn-outline-success" id="store_notesBtn">Store Notes</button>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <h6>Analyze Notes</h6>
+                                <div class="form-group mb-2">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="use-existing-analysis" checked>
+                                        <label class="form-check-label" for="use-existing-analysis">
+                                            Use Existing Analysis
+                                        </label>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline-success" id="analyze_notesBtn">Analyze Notes</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Separator Line -->
+                        <hr class="my-4">
+                        
+                        <!-- Analysis Section -->
+                        <div class="row mb-4">
+                            <div class="col-md-12">
+                                <h5>Analysis</h5>
+                            </div>
+                            
+                            <!-- Debug Toggle -->
+                            <div class="col-md-12 mb-3">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="debug-mode">
+                                    <label class="form-check-label" for="debug-mode">
+                                        <strong>Debug Mode</strong> - Enable detailed logging and debug output
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- Single Row: Analyze Results and Analyze Build -->
+                            <div class="col-md-6 mb-3">
+                                <h6>Analyze Results</h6>
+                                <div class="row mb-2">
+                                    <div class="col-md-6">
+                                        <label for="analyze-results-build-number">Build Number:</label>
+                                        <input type="text" class="form-control" id="analyze-results-build-number" placeholder="e.g., 11.5.0500.0034" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="analyze-results-consolidate-status">Consolidate Status:</label>
+                                        <select class="form-control" id="analyze-results-consolidate-status">
+                                            <option value="none" selected>None</option>
+                                            <option value="0">Unconsolidated</option>
+                                            <option value="1">Consolidating</option>
+                                            <option value="2">Consolidated</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline-success" id="analyze_resultsBtn">Analyze Results</button>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <h6>Analyze Build</h6>
+                                <div class="row mb-2">
+                                    <div class="col-md-6">
+                                        <label for="analyze-build-number">Build Number:</label>
+                                        <input type="text" class="form-control" id="analyze-build-number" placeholder="e.g., 11.5.0500.0034" required>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <label for="analyze-consolidate-status">Consolidate Status:</label>
+                                        <select class="form-control" id="analyze-consolidate-status">
+                                            <option value="none" selected>None</option>
+                                            <option value="0">Unconsolidated</option>
+                                            <option value="1">Consolidating</option>
+                                            <option value="2">Consolidated</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <button class="btn btn-outline-success" id="analyze_buildBtn">Analyze Build</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Separator Line -->
+                        <hr class="my-4">
+                        
+                        <div id="analysis-status" class="alert mt-3" style="display:none;"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Section 3: Report Generation (Open by default) -->
+            <div class="card mb-4">
+                <div class="card-header" data-bs-toggle="collapse" data-bs-target="#reportSection" aria-expanded="true" aria-controls="reportSection" style="cursor: pointer;">
+                    <h3 class="mb-0">
+                        <i class="fas fa-chevron-down me-2" id="reportIcon"></i>
+                        Report Generation
+                    </h3>
+                </div>
+                <div class="collapse show" id="reportSection">
+                    <div class="card-body">
+                        <div class="row">
+                            <!-- Generate Report -->
+                            <div class="col-md-6">
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <h4>Generate New Report</h4>
+                                    </div>
+                                    <div class="card-body">
+                                        <form id="generate-report-form">
+                                            <div class="form-group mb-3">
+                                                <label for="report-build-number">Build Number:</label>
+                                                <input type="text" class="form-control" id="report-build-number" placeholder="e.g., 11.5.0500.0034" required>
+                                            </div>
+                                            <div class="form-group mb-3">
+                                                <label for="report-consolidate-status">Consolidate Status:</label>
+                                                <select class="form-control" id="report-consolidate-status">
+                                                    <option value="none" selected>None</option>
+                                                    <option value="0">Unconsolidated</option>
+                                                    <option value="1">Consolidating</option>
+                                                    <option value="2">Consolidated</option>
+                                                </select>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6 mb-2">
+                                                    <button type="button" class="btn btn-outline-primary w-100" id="generateReportBtn">
+                                                        <i class="fas fa-file-alt me-1"></i>Generate Report Only
+                                                    </button>
+                                                </div>
+                                                <div class="col-md-6 mb-2">
+                                                    <button type="button" class="btn btn-primary w-100" id="runFullWorkflowBtn">
+                                                        <i class="fas fa-magic me-1"></i>Full Workflow
+                                                        <i class="fas fa-info-circle ms-1" 
+                                                           data-bs-toggle="tooltip" 
+                                                           data-bs-placement="top" 
+                                                           data-bs-html="true"
+                                                           title="<strong>Full Workflow includes:</strong><br>
+                                                                  1. Sync builds for specified build number<br>
+                                                                  2. Sync tests for specified build number<br>
+                                                                  3. Analysis preparation (tests, builds)<br>
+                                                                  4. Build analysis<br>
+                                                                  5. Report generation<br>
+                                                                  <em>All in one automated step with retry logic</em>"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </form>
+                                        <div id="report-status" class="alert mt-3" style="display:none;"></div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Recent Builds -->
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <h4>Recent Builds</h4>
+                                    </div>
+                                    <div class="card-body">
+                                        {% for branch, builds in grouped_builds.items %}
+                                        <div class="mb-3">
+                                            <h6>{{ branch }}</h6>
+                                            <div class="list-group">
+                                                {% for build in builds %}
+                                                <a href="#" class="list-group-item list-group-item-action build-selector" data-build="{{ build }}">
+                                                    {{ build }}
+                                                </a>
+                                                {% endfor %}
+                                            </div>
+                                        </div>
+                                        {% empty %}
+                                        <div class="alert alert-warning">No recent builds found</div>
+                                        {% endfor %}
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Console Panel for Workflow Progress -->
+                            <div class="col-md-6">
+                                {% include 'components/console-panel.html' with title='Workflow Console' %}
+                            </div>
+                        </div>
+                        
+                        <!-- Recent Reports (Full Width Below) -->
+                        <div class="row mt-4">
+                            <div class="col-md-12">
+                                <div class="card mb-4">
+                                    <div class="card-header">
+                                        <h4>Recent Reports</h4>
+                                        <small class="text-muted">Latest timestamped report for each build + all level-based reports</small>
+                                    </div>
+                                    <div class="card-body">
+                                        <div class="list-group">
+                                            {% for report in reports %}
+                                            <a href="{% url 'aba_view_report' %}?path={{ report.path|urlencode }}" target="_blank" class="list-group-item list-group-item-action">
+                                                <div class="d-flex justify-content-between align-items-center">
+                                                    <div>
+                                                        <strong>{{ report.build }}</strong>
+                                                        {% if report.level_name %}
+                                                        <span class="badge bg-secondary ms-1">{{ report.level_name }}</span>
+                                                        {% endif %}
+                                                    </div>
+                                                    {% if report.is_today %}
+                                                    <span class="badge bg-primary rounded-pill">Latest</span>
+                                                    {% endif %}
+                                                </div>
+                                                <small class="text-muted">{{ report.name }}</small>
+                                            </a>
+                                            {% empty %}
+                                            <div class="list-group-item">No reports found</div>
+                                            {% endfor %}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="loadingModal" tabindex="-1" role="dialog" aria-labelledby="loadingModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+        <div class="modal-content">
+            <div class="modal-header border-0">
+                <h5 class="modal-title" id="loadingModalLabel">Processing...</h5>
+            </div>
+            <div class="modal-body text-center py-4">
+                <div class="spinner-border text-primary mb-3" role="status" style="width: 3rem; height: 3rem;">
+                    <span class="visually-hidden">Loading...</span>
+                </div>
+                <p id="loading-message" class="mb-0 text-muted">Please wait while we process your request.</p>
+                <div class="mt-3">
+                    <small class="text-muted">This usually takes a few moments...</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% load webpack_assets %}
+<script>
+    // Make CSRF token available globally for JavaScript modules
+    window.csrfToken = '{{ csrf_token }}';
+</script>
+<!-- Load webpack chunks in correct order: runtime -> common -> main -->
+{% webpack_js 'runtime' False %}
+{% webpack_js 'common' False %}
+{% webpack_js 'aba/analysis/main' %}
+{% endblock %}

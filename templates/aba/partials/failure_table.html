@@ -1,0 +1,155 @@
+{% load aba_filters %}
+<!-- Failure Table Partial Template -->
+<!-- Parameters: failures, section_id, section_title, table_id -->
+<div class="collapsible-section" id="{{ section_id }}">
+    <button class="section-header" type="button">
+        <h2>{{ section_title }}</h2>
+        <span class="section-arrow">▼</span>
+    </button>
+    <div class="section-content">
+        {% if failures %}
+        <table id="{{ table_id }}">
+            <thead>
+                <tr>
+                    <th style="width: 12%;">Test Name</th>
+                    <th style="width: 8%;">Owner</th>
+                    <th style="width: 6%;">OS</th>
+                    <th style="width: 8%;">Total:Pass/Fail</th>
+                    <th style="width: 14%;">Scenario</th>
+                    <th style="width: 8%;">Failure Type</th>
+                    <th style="width: 16%;">Reference Note</th>
+                    <th style="width: 8%;">Note Category</th>
+                    <th style="width: 12%;">Note Build</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for failure_group in failures %}
+                {% set sorted_failure_group = failure_group | sort(attribute='os' ) %}
+                {% for loop_failure in sorted_failure_group %}
+                {% set failure = loop_failure %}
+                <tr>
+                    {% if loop.first %}
+                    <td id="{{ section_id }}-{{ failure.test_result_id }}" style="word-break: break-word;" rowspan="{{ sorted_failure_group|length }}">
+                        {{ failure.test_name }}
+                    </td>
+                    <td class="owner-cell" data-email="{{ failure.email if failure.email else 'No email available' }}" rowspan="{{ sorted_failure_group|length }}">{{ failure.fullname if failure.fullname else "N/A" }}</td>
+                    {% endif %}
+                    
+                    <!-- Calculate if we should show OS and Statistics cells -->
+                    {% set current_os = failure.os if failure.os else "N/A" %}
+                    {% set current_stats = failure.tot_nbr ~ ':' ~ failure.tot_nbr_passed ~ '/' ~ (failure.tot_nbr - failure.tot_nbr_passed if (failure.tot_nbr is defined and failure.tot_nbr_passed is defined) else '0') %}
+                    {% set should_show_os = true %}
+                    {% set os_rowspan = 1 %}
+                    
+                    <!-- Check if previous row in this group has same OS -->
+                    {% if loop.index0 > 0 %}
+                        {% set prev_failure = sorted_failure_group[loop.index0 - 1] %}
+                        {% set prev_os = prev_failure.os if prev_failure.os else "N/A" %}
+                        {% set prev_stats = prev_failure.tot_nbr ~ ':' ~ prev_failure.tot_nbr_passed ~ '/' ~ (prev_failure.tot_nbr - prev_failure.tot_nbr_passed if (prev_failure.tot_nbr is defined and prev_failure.tot_nbr_passed is defined) else '0') %}
+                        {% if prev_os == current_os and prev_stats == current_stats %}
+                            {% set should_show_os = false %}
+                        {% endif %}
+                    {% endif %}
+                    
+                    <!-- Calculate rowspan for current OS if we should show it -->
+                    {% if should_show_os %}
+                        {% set os_rowspan = 1 %}
+                        {% if loop.index0 + 1 < sorted_failure_group|length %}
+                            {% set next_failure = sorted_failure_group[loop.index0 + 1] %}
+                            {% set next_os = next_failure.os if next_failure.os else "N/A" %}
+                            {% set next_stats = next_failure.tot_nbr ~ ':' ~ next_failure.tot_nbr_passed ~ '/' ~ (next_failure.tot_nbr - next_failure.tot_nbr_passed if (next_failure.tot_nbr is defined and next_failure.tot_nbr_passed is defined) else '0') %}
+                            {% if next_os == current_os and next_stats == current_stats %}
+                                {% set os_rowspan = os_rowspan + 1 %}
+                                {% if loop.index0 + 2 < sorted_failure_group|length %}
+                                    {% set next_failure_2 = sorted_failure_group[loop.index0 + 2] %}
+                                    {% set next_os_2 = next_failure_2.os if next_failure_2.os else "N/A" %}
+                                    {% set next_stats_2 = next_failure_2.tot_nbr ~ ':' ~ next_failure_2.tot_nbr_passed ~ '/' ~ (next_failure_2.tot_nbr - next_failure_2.tot_nbr_passed if (next_failure_2.tot_nbr is defined and next_failure_2.tot_nbr_passed is defined) else '0') %}
+                                    {% if next_os_2 == current_os and next_stats_2 == current_stats %}
+                                        {% set os_rowspan = os_rowspan + 1 %}
+                                    {% endif %}
+                                {% endif %}
+                            {% endif %}
+                        {% endif %}
+                    {% endif %}
+                    
+                    {% if should_show_os %}
+                    <td rowspan="{{ os_rowspan }}">
+                        <a href="#" class="test-name-link" data-test-name="{{ failure.test_name }}" data-test-result-link="http://testanalysis.labs.microstrategy.com/EcoOutput/{{ failure.result_link if failure.result_link else '' }}">{{ current_os }}</a>
+                    </td>
+                    <td rowspan="{{ os_rowspan }}">{{ current_stats }}</td>
+                    {% endif %}
+                    <td class="expandable-cell">
+                        {% set formatted_scenario = failure.scenario | format_scenario %}
+                        <div class="cell-content">
+                            {% if formatted_scenario and formatted_scenario | length > 40 %}
+                                {{ formatted_scenario | truncatechars:40 }}
+                            {% else %}
+                                {{ formatted_scenario }}
+                            {% endif %}
+                        </div>
+                        {% if failure.scenario and formatted_scenario and formatted_scenario | length > 40 %}
+                        <button class="expand-btn" data-type="scenario" data-content="{{ failure.scenario | format_scenario_for_modal }}">Show More</button>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <div class="failure-type-cell">
+                            <div class="failure-type-name">
+                                {{ failure.failure_type | get_failure_type_name }}
+                            </div>
+                            {% if failure.failure_type == 3 and failure.distance %}
+                            <div class="similarity-percentage">
+                                Similarity: {{ failure.distance | calculate_similarity_percentage }}
+                            </div>
+                            {% endif %}
+                            {% if failure.failure_type == 3 and failure.actual_log and failure.compared_log %}
+                            <button class="details-btn log-comparison-btn" 
+                                    data-type="log-comparison" 
+                                    data-actual-log="{{ failure.actual_log | escape }}"
+                                    data-compared-log="{{ failure.compared_log | escape }}"
+                                    data-title="Log Comparison">
+                                Details
+                            </button>
+                            {% endif %}
+                        </div>
+                    </td>
+                    <td>
+                        {% if failure.note_id %}
+                        {% if '-' in failure.note_id %}
+                        <a href="https://strategyagile.atlassian.net/browse/{{ failure.note_id }}" target="_blank" class="note-id-link" data-note-id="{{ failure.note_id }}">{{ failure.note_id }}</a>:{{ failure.note_title if failure.note_title else "Need Manual Check" }}
+                        {% else %}
+                        <a href="https://rally1.rallydev.com/#/search/?keywords={{ failure.note_id }}" target="_blank" class="note-id-link" data-note-id="{{ failure.note_id }}">{{ failure.note_id }}</a>:{{ failure.note_title if failure.note_title else "Need Manual Check" }}
+                        {% endif %}
+                        {% if failure.note_title %}
+                        <br><button class="expand-btn" data-type="note" data-note-id="{{ failure.note_id }}" data-note-title="{{ failure.note_title }}" data-reason="{{ failure.lu_reason if failure.lu_reason else 'N/A' }}" data-source="{{ failure.note_source if failure.note_source else 'N/A' }}">Details</button>
+                        {% endif %}
+                        {% else %}
+                        Failure Location: <strong>{{ failure.action if failure.action else "N/A" }}</strong>{% if failure.chroma_entries and failure.chroma_entries != "N/A" %} with log: <strong>{{ failure.chroma_entries }}</strong>{% endif %}
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% set category_map = {1: "Product Defect", 2: "Automation Defect", 3: "Others", 4: "Need Manual Check"} %}
+                        {{ category_map.get(failure.lu_category_id, "Need Manual Check") if failure.lu_category_id else "Need Manual Check" }}
+                    </td>
+                    <td>
+                        {% if failure.note_result_link %}
+                        <a href="http://testanalysis.labs.microstrategy.com/EcoOutput/{{ failure.note_result_link }}" target="_blank" class="build-link">{{ failure.note_build_number if failure.note_build_number else "N/A" }}</a>
+                        {% else %}
+                        {{ failure.note_build_number if failure.note_build_number else "N/A" }}
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <p>No {{ section_title.lower() }} found</p>
+        {% endif %}
+        
+        <div class="go-to-top-container">
+            <button class="go-to-top-btn" data-section="{{ section_id }}">
+                ↑ Top
+            </button>
+        </div>
+    </div>
+</div> 

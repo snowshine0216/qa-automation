@@ -1,0 +1,60 @@
+# Ready for Test Defect Monitor Configuration
+
+# Assignee filter (can be configured to other users)
+# Use 'currentUser()' for current user, or specific username
+assignee_filter: Xue Yin
+
+# Custom Fields
+ready_state_field: "customfield_10091" 
+ready_state_yes_value: "Yes"
+ready_state_no_value: "No"
+
+# Status Configuration
+done_status: "Done"
+
+# Comment Templates
+mark_done_comment_template: |
+  This defect has been tested and verified as fixed.
+  
+  *Test Summary:*
+  {test_summary}
+
+  Status updated to Done automatically.
+
+reopen_comment_template: |
+  *Defect Reopened*
+  
+  This defect requires additional investigation or fixes.
+  
+  *Reason:*
+  {reason}
+  
+  *Next Steps:*
+  {next_steps}
+  
+  Ready State set to No and reassigned to original SE.
+
+# Cache Configuration
+cache:
+  # Enable/disable Redis caching
+  enabled: true
+  
+  # Cache TTL for search results (5 minutes = 300 seconds)
+  search_ttl: 300
+  
+  # Cache TTL for LLM analysis (1 hour = 3600 seconds)
+  analysis_ttl: 3600
+  
+  # Cache key prefix
+  key_prefix: "ready_for_test:v1"
+
+# Processing Configuration
+batch_size: 20
+max_concurrent_analysis: 3
+max_concurrent_updates: 5
+
+# LLM Configuration
+llm:
+  temperature: 0.1
+  max_tokens: 2000
+  model: "gpt-4"

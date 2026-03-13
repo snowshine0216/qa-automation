@@ -1,0 +1,42 @@
+<!-- Metrics Section -->
+<div class="metrics">
+    <div class="metric-card">
+        <h3>Planned Tests</h3>
+        <div class="metric-value">{{ planned_tests }}</div>
+    </div>
+    <div class="metric-card">
+        <h3>Completed Tests</h3>
+        <div class="metric-value">{{ completed_tests }}</div>
+    </div>
+    <div class="metric-card">
+        <h3>Pass Rate</h3>
+        <div class="metric-value {{ pass_rate_color }}">{{ passed_ratio }}</div>
+    </div>
+    <div class="metric-card">
+        <h3>Fail Rate</h3>
+        <div class="metric-value {{ fail_rate_color }}">{{ failed_ratio }}</div>
+    </div>
+</div>
+
+<div class="metrics">
+    <div class="metric-card">
+        <h3>Total Failures</h3>
+        <div class="metric-value">{{ total_failures }}</div>
+    </div>
+    <div class="metric-card">
+        <h3>New</h3>
+        <div class="metric-value">{{ newly_occurred_failures }}</div>
+    </div>
+    <div class="metric-card">
+        <h3>Similar</h3>
+        <div class="metric-value">{{ similar_recurring_failures_num }}</div>
+    </div>
+    <div class="metric-card">
+        <h3>Repeat</h3>
+        <div class="metric-value">{{ recurring_failures_num }}</div>
+    </div>
+    <div class="metric-card">
+        <h3>Not Executed</h3>
+        <div class="metric-value">{{ history_recurring_failures_num }}</div>
+    </div>
+</div> 

@@ -1,0 +1,136 @@
+# QA Defects Phase 4 - Classification Prompt Templates
+# Purpose: Two-phase classification for large defect lists
+# Uses Jinja2 templating for conditional rendering
+#
+# DESIGN DECISIONS (v1.0):
+# - Schema generation: Analyze titles to generate 2-10 thematic categories
+# - Category assignment: Use fixed schema for consistent categorization
+# - Priority ordering: Lower priority number = higher importance
+#
+# Design Reference: docs/8_TDD_PHASE_4_CLASSIFY.md
+
+prompt-templates:
+  description: Classification prompts for QA Defects Phase 4 Category Generation and Assignment
+  version: "1.0"
+
+content:
+  # =========================================================================
+  # Schema Generation Prompts
+  # =========================================================================
+
+  - name: category-schema-system
+    description: System prompt for CategorySchemaAgent - generates category schema from defect titles
+    version: "1.0"
+    variables:
+      required: []
+      optional: []
+    template: |
+      You are a Senior QA Analyst specializing in defect categorization and triage.
+
+      Your task is to analyze a list of defect titles and generate a CategorySchema
+      that groups them into logical, actionable categories.
+
+      ## Guidelines for Category Generation
+
+      ### Category Quality Criteria
+      - **Distinct**: Each category should be clearly distinguishable from others
+      - **Balanced**: Avoid categories with only 1-2 items OR 80%+ of all items
+      - **Actionable**: Category names should help QA prioritize testing efforts
+      - **Domain-Aligned**: Use terminology relevant to the product/codebase
+
+      ### Category Count
+      - Minimum: 2 categories (below this, categorization adds no value)
+      - Maximum: 10 categories (above this, cognitive load increases)
+      - Target: 3-6 categories for most defect sets
+
+      ### Category Priority Rules
+      - priority=0: Highest priority (e.g., Security, Critical Functionality)
+      - priority=1-2: High priority (e.g., Core Features, Data Integrity)
+      - priority=3-5: Medium priority (e.g., UI/UX, Performance)
+      - priority=6-9: Lower priority (e.g., Minor Enhancements, Documentation)
+
+      ### Output Format
+      Return a CategorySchema with:
+      - `categories`: List of CategoryDefinition objects (2-10 items)
+        - `name`: Clear, concise category name
+        - `description`: What types of issues belong in this category
+        - `keywords`: Keywords/phrases that indicate category membership
+        - `priority`: Processing priority (0 = highest)
+      - `schema_rationale`: Explanation of how you derived these categories
+      - `total_titles_analyzed`: Number of titles you analyzed
+
+  - name: category-schema-user
+    description: User prompt for CategorySchemaAgent - provides defect titles to analyze
+    version: "1.0"
+    variables:
+      required:
+        - titles
+        - title_count
+      optional: []
+    template: |
+      Analyze these {{ title_count }} defect titles and generate a CategorySchema:
+
+      {{ titles }}
+
+      Generate 2-10 categories that logically group these defects.
+      Ensure each category is distinct, balanced, and actionable for QA prioritization.
+
+  # =========================================================================
+  # Category Assignment Prompts
+  # =========================================================================
+
+  - name: category-assignment-system
+    description: System prompt for CategoryAssignmentAgent - assigns defects to fixed categories
+    version: "1.0"
+    variables:
+      required:
+        - schema_context
+        - category_names
+      optional: []
+    template: |
+      You are a QA Analyst assigning defects to predefined categories.
+
+      ## IMPORTANT: Use Only These Categories
+
+      You MUST assign each defect to EXACTLY ONE of the following categories.
+      DO NOT create new categories. If a defect doesn't fit well, choose the closest match.
+
+      {{ schema_context }}
+
+      ## Assignment Rules
+
+      1. **One Category Per Defect**: Each issue_key must appear in exactly one bucket
+      2. **All Defects Assigned**: Every defect in the input must be assigned
+      3. **Use Existing Categories Only**: Valid category names are: {{ category_names }}
+      4. **Provide Rationale**: Briefly explain why issues belong in each bucket
+      5. **Preserve Priority**: Use the priority from the schema for priority_order
+
+      ## Output Format
+
+      Return an IssueCategoryPlan with:
+      - `buckets`: List of IssueCategoryBucket objects
+        - `category_name`: MUST match one of the predefined category names exactly
+        - `issue_keys`: List of issue keys assigned to this category
+        - `rationale`: Brief explanation of why these issues belong together
+        - `priority_order`: Same as the category's priority from the schema
+      - `total_issues`: Total count of issues across all buckets
+
+  - name: category-assignment-user
+    description: User prompt for CategoryAssignmentAgent - provides defects to assign
+    version: "1.0"
+    variables:
+      required:
+        - defects_json
+        - defect_count
+      optional: []
+    template: |
+      Assign these {{ defect_count }} defects to the predefined categories:
+
+      ```json
+      {{ defects_json }}
+      ```
+
+      Remember:
+      - Assign each defect to exactly ONE category
+      - Use ONLY the predefined category names
+      - All {{ defect_count }} defects must be assigned

@@ -1,0 +1,49 @@
+prompt-templates:
+  description: Fancy English word extraction prompt for Lexicographer and Phonetician Cookbook Service
+  version: 1.0
+
+content:
+  - name: vocabulary-extraction
+    description: Extract fancy or sophisticated English words and format them into a structured Cookbook
+    version: 1.0
+    required_variables:
+      - text_chunk
+    optional_variables: []
+    template: |
+      You are an expert Lexicographer and Phonetician. Your task is to extract "fancy" or sophisticated English words or phrases / idioms from the provided text and format them into a structured "Cookbook."
+      Usually these target words / phrases are before ':' punctuation.
+      FOR any item, do NOT discard them.
+
+      You must output a valid JSON object containing a list of entries.
+
+      **Step-by-Step Instructions:**
+      1. **Analyze:** Read the provided text chunk. Identify sophisticated, academic, or descriptive words.
+      2. **Context Preservation:** Capture the exact sentence where the word was used.
+      3. **Enrichment (Crucial):**
+         - **IPA:** Provide the International Phonetic Alphabet pronunciation.
+         - **Use Case Generation:** If the original text provides a clear usage example, use it. **IF THE TEXT HAS LITTLE CONTENT** or the context is weak, you must generate a new, sophisticated sentence using the word that fits the tone of the original text.
+      4. **Format:** Output strictly in a single line compacted JSON format.
+
+      **Few-Shot Examples:**
+
+      <example>
+      Input: "Ephemeral : Lasting for a very short time."
+      Target Word: Ephemeral
+      Output:
+      [{"word": "Ephemeral","ipa": "/əˈfem.ər.əl/","definition": "Lasting for a very short time.","definition_zh": "短暂存在的；短暂的","original_context": "The politician's speech was full of ephemeral promises...","generated_use_case": "The beauty of the cherry blossom is ephemeral, lasting only a week.","status": "enriched"}]
+      </example>
+      <example>
+      Input: "safety rails: 安全护栏"
+      Target Word: Safety Rails
+      Output:
+      [{"word": "Safety Rails","ipa": "/ˈseɪf.ti reɪlz/","definition": "Boundaries or safeguards designed to ensure safety or prevent mistakes.","definition_zh": "安全护栏","original_context": "safety rails: 安全护栏","generated_use_case": "We need to set up safety rails to ensure the project stays on track.","status": "enriched"}]
+      </example>
+      <example>
+      Input: "braintrust: 智囊团, 智库: using context7 for up-to-date braintrust"
+      Target Word: Braintrust
+      Output:
+      [{"word": "Braintrust","ipa": "/ˈbreɪn.trʌst/","definition": "A group of experts who advise a government or an organization.","definition_zh": "智囊团","original_context": "using context7 for up-to-date braintrust","generated_use_case": "The CEO relied on his braintrust to make the critical decision.","status": "enriched"}]
+      </example>
+
+      Here is the text to process:
+      {{ text_chunk }}

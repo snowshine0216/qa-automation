@@ -1,0 +1,630 @@
+/*!******************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js!./static/others/css/activity-summary.css ***!
+  \******************************************************************************************/
+/* static/others/css/activity-summary.css */
+/**
+ * Activity Summary feature styles
+ * Design Reference: ACTIVITY_SUMMARY_UI_TDD_PLAN.md Section 8
+ */
+
+/* Container */
+.activity-summary-container {
+    padding: 1.5rem;
+    min-height: calc(100vh - 120px);
+}
+
+/* Page Header */
+.activity-summary-container .page-header {
+    padding: 1rem 0;
+    margin-bottom: 1rem;
+}
+
+.activity-summary-container .page-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--text-color, #212529);
+    margin-bottom: 0.5rem;
+}
+
+.activity-summary-container .page-description {
+    color: var(--text-muted, #6c757d);
+    margin-bottom: 0;
+}
+
+/* Form Card */
+.activity-summary-container .form-card {
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+.activity-summary-container .form-card .card-body {
+    padding: 1.5rem;
+}
+
+/* Team Selector */
+.activity-summary-container #team-selector-container select {
+    min-height: 150px;
+    border: 1px solid var(--border-color, #dee2e6);
+    border-radius: 6px;
+}
+
+.activity-summary-container #team-selector-container select:focus {
+    border-color: var(--primary-color, #0d6efd);
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+.activity-summary-container #team-selector-container select option {
+    padding: 0.5rem;
+}
+
+.activity-summary-container #team-selector-container select option:checked {
+    background: linear-gradient(0deg, var(--primary-color, #0d6efd) 0%, var(--primary-color, #0d6efd) 100%);
+    color: white;
+}
+
+/* Date Inputs */
+.activity-summary-container input[type="date"] {
+    border-radius: 6px;
+}
+
+.activity-summary-container input[type="date"]:focus {
+    border-color: var(--primary-color, #0d6efd);
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* Generate Button */
+.activity-summary-container #generate-btn {
+    min-width: 180px;
+    padding: 0.625rem 1.25rem;
+    font-weight: 500;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.activity-summary-container #generate-btn:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+}
+
+.activity-summary-container #generate-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Progress Card */
+.activity-summary-container .progress-card {
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+}
+
+.activity-summary-container .progress-card .card-title {
+    color: var(--text-color, #212529);
+    font-size: 1.125rem;
+}
+
+.activity-summary-container .progress {
+    background-color: var(--progress-bg, #e9ecef);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.activity-summary-container .progress-bar {
+    transition: width 0.3s ease;
+}
+
+.activity-summary-container .service-progress {
+    padding: 0.75rem;
+    background-color: var(--card-bg-light, #f8f9fa);
+    border-radius: 6px;
+}
+
+.activity-summary-container .service-progress small {
+    display: block;
+    margin-top: 0.5rem;
+}
+
+/* Results Card */
+.activity-summary-container .results-card {
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.activity-summary-container .results-card .card-header {
+    background-color: var(--card-header-bg, #f8f9fa);
+    border-bottom: 1px solid var(--border-color, #dee2e6);
+}
+
+.activity-summary-container .results-card .nav-tabs {
+    border-bottom: none;
+}
+
+.activity-summary-container .results-card .nav-tabs .nav-link {
+    border: none;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    color: var(--text-muted, #6c757d);
+    font-weight: 500;
+    padding: 0.75rem 1.25rem;
+    transition: all 0.2s ease;
+}
+
+.activity-summary-container .results-card .nav-tabs .nav-link:hover {
+    color: var(--primary-color, #0d6efd);
+    border-bottom-color: rgba(13, 110, 253, 0.5);
+}
+
+.activity-summary-container .results-card .nav-tabs .nav-link.active {
+    color: var(--primary-color, #0d6efd);
+    border-bottom-color: var(--primary-color, #0d6efd);
+    background-color: transparent;
+}
+
+.activity-summary-container .tab-content {
+    padding: 1rem 0;
+}
+
+/* Summary Content */
+.activity-summary-container .aggregated-summary .summary-content {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+}
+
+.activity-summary-container .aggregated-summary h5 {
+    color: var(--text-color, #212529);
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+}
+
+/* User Accordion */
+.activity-summary-container .accordion-item {
+    border: 1px solid var(--border-color, #dee2e6);
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+    overflow: hidden;
+}
+
+.activity-summary-container .accordion-button {
+    font-weight: 500;
+    background-color: var(--card-bg-light, #f8f9fa);
+}
+
+.activity-summary-container .accordion-button:not(.collapsed) {
+    background-color: rgba(13, 110, 253, 0.1);
+    color: var(--primary-color, #0d6efd);
+}
+
+.activity-summary-container .accordion-body {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+}
+
+/* Cost Metrics */
+.activity-summary-container .cost-metrics {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color, #dee2e6);
+}
+
+.activity-summary-container .cost-metrics h6 {
+    color: var(--text-muted, #6c757d);
+    font-size: 0.875rem;
+    margin-bottom: 0.75rem;
+}
+
+.activity-summary-container .metric-card {
+    transition: transform 0.2s ease;
+}
+
+.activity-summary-container .metric-card:hover {
+    transform: translateY(-2px);
+}
+
+.activity-summary-container .metric-value {
+    font-size: 1.125rem;
+    color: var(--text-color, #212529);
+}
+
+.activity-summary-container .metric-label {
+    font-size: 0.75rem;
+}
+
+/* Console Output */
+.activity-summary-container .console-output {
+    font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+    font-size: 0.8125rem;
+    background-color: #1e1e1e;
+    color: #d4d4d4;
+    padding: 1rem;
+    border-radius: 6px;
+    min-height: 150px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.activity-summary-container .console-entry {
+    padding: 0.25rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.activity-summary-container .console-entry:last-child {
+    border-bottom: none;
+}
+
+.activity-summary-container .console-timestamp {
+    color: #858585;
+    margin-right: 0.5rem;
+}
+
+.activity-summary-container .console-info .console-message {
+    color: #9cdcfe;
+}
+
+.activity-summary-container .console-success .console-message {
+    color: #4ec9b0;
+}
+
+.activity-summary-container .console-warning .console-message {
+    color: #dcdcaa;
+}
+
+.activity-summary-container .console-error .console-message {
+    color: #f48771;
+}
+
+/* Alert Styles */
+.activity-summary-container .alert {
+    border-radius: 6px;
+    border: none;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .activity-summary-container {
+        padding: 1rem;
+    }
+
+    .activity-summary-container .page-title {
+        font-size: 1.5rem;
+    }
+
+    .activity-summary-container .results-card .nav-tabs .nav-link {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.875rem;
+    }
+
+    .activity-summary-container .metric-card {
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    .activity-summary-container .form-card,
+    .activity-summary-container .progress-card,
+    .activity-summary-container .results-card {
+        background-color: #2d2d2d;
+        border-color: #404040;
+    }
+
+    .activity-summary-container .page-title,
+    .activity-summary-container .card-title {
+        color: #e0e0e0;
+    }
+
+    .activity-summary-container .page-description {
+        color: #a0a0a0;
+    }
+
+    .activity-summary-container #team-selector-container select {
+        background-color: #1e1e1e;
+        color: #d4d4d4;
+        border-color: #404040;
+    }
+
+    .activity-summary-container .service-progress,
+    .activity-summary-container .aggregated-summary .summary-content,
+    .activity-summary-container .metric-card {
+        background-color: #3d3d3d !important;
+    }
+
+    .activity-summary-container .accordion-button {
+        background-color: #2d2d2d;
+        color: #d4d4d4;
+    }
+
+    .activity-summary-container .accordion-body {
+        background-color: #252525;
+        color: #d4d4d4;
+    }
+}
+
+/* User Summaries Table */
+.user-summaries-table {
+    font-size: 0.875rem;
+}
+
+.user-summaries-table th {
+    white-space: nowrap;
+    vertical-align: middle;
+}
+
+.user-summaries-table td {
+    vertical-align: top;
+}
+
+.user-name-cell {
+    min-width: 150px;
+}
+
+.customer-issues-cell,
+.feature-issues-cell {
+    text-align: center;
+    min-width: 120px;
+}
+
+.summary-cell,
+.customer-summary-cell,
+.non-customer-summary-cell {
+    max-width: 300px;
+    word-wrap: break-word;
+}
+
+.lines-cell {
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* Responsive adjustments for User Summaries Table */
+@media (max-width: 768px) {
+    .user-summaries-table {
+        font-size: 0.75rem;
+    }
+    
+    .summary-cell,
+    .customer-summary-cell,
+    .non-customer-summary-cell {
+        max-width: 200px;
+    }
+    
+    .user-name-cell {
+        min-width: 100px;
+    }
+    
+    .customer-issues-cell,
+    .feature-issues-cell {
+        min-width: 80px;
+    }
+}
+
+/* Expandable Summary Styles */
+.expandable-summary {
+    position: relative;
+}
+
+.expandable-summary .summary-truncated,
+.expandable-summary .summary-full {
+    line-height: 1.5;
+}
+
+.expandable-summary .expand-summary-btn,
+.expandable-summary .collapse-summary-btn {
+    text-decoration: none;
+    font-size: 0.75rem;
+    color: var(--primary-color, #0d6efd);
+    vertical-align: baseline;
+    display: inline;
+    white-space: nowrap;
+}
+
+.expandable-summary .expand-summary-btn:hover,
+.expandable-summary .collapse-summary-btn:hover {
+    text-decoration: underline;
+    color: var(--primary-hover, #0b5ed7);
+}
+
+.expandable-summary .expand-summary-btn i,
+.expandable-summary .collapse-summary-btn i {
+    font-size: 0.625rem;
+    margin-right: 0.125rem;
+}
+
+.summary-full {
+    background-color: rgba(13, 110, 253, 0.03);
+    padding: 0.5rem;
+    border-radius: 4px;
+    border-left: 3px solid var(--primary-color, #0d6efd);
+    margin-top: 0.25rem;
+}
+
+/* Dark mode support for expandable summary */
+@media (prefers-color-scheme: dark) {
+    .summary-full {
+        background-color: rgba(13, 110, 253, 0.1);
+    }
+    
+    .expandable-summary .expand-summary-btn,
+    .expandable-summary .collapse-summary-btn {
+        color: #6ea8fe;
+    }
+    
+    .expandable-summary .expand-summary-btn:hover,
+    .expandable-summary .collapse-summary-btn:hover {
+        color: #8bb9fe;
+    }
+}
+
+/* Activity Summary Table Header - Blue Gradient (matching Defect Analysis) */
+.activity-summary-table-header {
+    background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+    color: white;
+}
+
+.activity-summary-table-header th {
+    background: transparent;
+    color: white;
+    border: none;
+    font-weight: 600;
+    padding: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.8rem;
+    vertical-align: middle;
+    white-space: nowrap;
+}
+
+.activity-summary-table-header th small {
+    color: rgba(255, 255, 255, 0.8);
+    font-weight: normal;
+    text-transform: none;
+    letter-spacing: normal;
+}
+
+/* Key Activities List Styling */
+.key-activities-cell {
+    min-width: 250px;
+    max-width: 350px;
+}
+
+.key-activities-list {
+    list-style-type: disc;
+    margin: 0;
+    padding-left: 1.25rem;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+}
+
+.key-activities-list li {
+    margin-bottom: 0.375rem;
+    color: var(--text-color, #212529);
+}
+
+.key-activities-list li:last-child {
+    margin-bottom: 0;
+}
+
+.activities-expand-container,
+.activities-collapse-container {
+    list-style-type: none;
+    margin-left: -1.25rem;
+    margin-top: 0.5rem;
+}
+
+.expand-activities-btn,
+.collapse-activities-btn {
+    color: #2196f3;
+    text-decoration: none;
+    font-size: 0.75rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.expand-activities-btn:hover,
+.collapse-activities-btn:hover {
+    color: #1976d2;
+    text-decoration: underline;
+}
+
+.expand-activities-btn i,
+.collapse-activities-btn i {
+    font-size: 0.625rem;
+}
+
+/* Dark mode support for key activities */
+@media (prefers-color-scheme: dark) {
+    .key-activities-list li {
+        color: #d4d4d4;
+    }
+    
+    .expand-activities-btn,
+    .collapse-activities-btn {
+        color: #64b5f6;
+    }
+    
+    .expand-activities-btn:hover,
+    .collapse-activities-btn:hover {
+        color: #90caf9;
+    }
+    
+    .activity-summary-table-header {
+        background: linear-gradient(135deg, #1976d2 0%, #1565c0 100%);
+    }
+}
+
+/* Summary List View for Customer/Internal Defects */
+.summary-list-view {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.summary-list-view li {
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.summary-list-view li:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.summary-label {
+    display: inline-block;
+    margin-bottom: 0.375rem;
+    font-size: 0.8125rem;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+}
+
+.summary-label.customer-label {
+    background-color: rgba(33, 150, 243, 0.1);
+    color: #1976d2;
+}
+
+.summary-label.internal-label {
+    background-color: rgba(108, 117, 125, 0.1);
+    color: #6c757d;
+}
+
+.summary-label i {
+    font-size: 0.75rem;
+}
+
+/* Feature Issues Badge Styling */
+.feature-issues-cell .badge {
+    font-size: 0.875rem;
+    padding: 0.375rem 0.625rem;
+}
+
+/* Widen Summary Cell for List View */
+.summary-cell {
+    min-width: 350px;
+    max-width: 450px;
+}
+
+/* Dark mode support for summary list view */
+@media (prefers-color-scheme: dark) {
+    .summary-list-view li {
+        border-bottom-color: rgba(255, 255, 255, 0.08);
+    }
+    
+    .summary-label.customer-label {
+        background-color: rgba(33, 150, 243, 0.2);
+        color: #64b5f6;
+    }
+    
+    .summary-label.internal-label {
+        background-color: rgba(108, 117, 125, 0.2);
+        color: #adb5bd;
+    }
+}
+

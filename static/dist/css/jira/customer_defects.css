@@ -1,0 +1,1138 @@
+/*!****************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js!./static/jira/css/customer_defects.css ***!
+  \****************************************************************************************/
+/* Customer Defect Analysis - Styles */
+/* Extends the base jira.css styling with customer defect specific components */
+
+:root {
+    --defect-primary: #2196f3;
+    --defect-primary-dark: #1976d2;
+    --defect-primary-light: #bbdefb;
+    --defect-success: #4caf50;
+    --defect-warning: #ff9800;
+    --defect-danger: #f44336;
+    --defect-info: #00bcd4;
+    --defect-light: #f8f9fa;
+    --defect-dark: #343a40;
+    --defect-border: #dee2e6;
+    
+    /* Console colors */
+    --console-bg: #1e1e1e;
+    --console-text: #00ff00;
+}
+
+/* Card Styling */
+.card {
+    border: none;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+    background: linear-gradient(135deg, var(--defect-primary) 0%, var(--defect-primary-dark) 100%);
+    color: white;
+    border-radius: 12px 12px 0 0 !important;
+    padding: 15px 20px;
+    border: none;
+}
+
+.card-header h5 {
+    margin: 0;
+    font-weight: 600;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+/* Stat Cards */
+.stat-card {
+    background: white;
+    border: 2px solid var(--defect-border);
+    border-radius: 10px;
+    padding: 15px;
+    transition: all 0.3s ease;
+}
+
+.stat-card:hover {
+    border-color: var(--defect-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.2);
+}
+
+.stat-number {
+    font-size: 2rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--defect-dark);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Progress Bar */
+.progress {
+    border-radius: 10px;
+    background-color: var(--defect-light);
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: linear-gradient(90deg, var(--defect-success) 0%, var(--defect-primary) 100%);
+    border-radius: 10px;
+    transition: width 0.6s ease;
+}
+
+/* Status Badges */
+.badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Job Info Section */
+.job-info {
+    background-color: var(--defect-light);
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.job-info strong {
+    color: var(--defect-primary);
+}
+
+.job-info code {
+    background-color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+/* Activity Log */
+.activity-log {
+    max-height: 200px;
+    overflow-y: auto;
+    background-color: var(--defect-light);
+    border-radius: 8px;
+    padding: 10px;
+    border: 1px solid var(--defect-border);
+}
+
+.activity-item {
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+    transition: all 0.2s ease;
+    animation: slideInRight 0.3s ease-out;
+}
+
+.activity-item:last-child {
+    margin-bottom: 0;
+}
+
+.activity-item.success {
+    background-color: rgba(76, 175, 80, 0.1);
+    border-left: 3px solid var(--defect-success);
+}
+
+.activity-item.warning {
+    background-color: rgba(255, 152, 0, 0.1);
+    border-left: 3px solid var(--defect-warning);
+}
+
+.activity-item.error {
+    background-color: rgba(244, 67, 54, 0.1);
+    border-left: 3px solid var(--defect-danger);
+}
+
+.activity-item.info {
+    background-color: rgba(33, 150, 243, 0.1);
+    border-left: 3px solid var(--defect-primary);
+}
+
+@keyframes slideInRight {
+    from {
+        transform: translateX(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Tabs Styling */
+.nav-tabs {
+    border-bottom: 2px solid var(--defect-border);
+}
+
+.nav-tabs .nav-link {
+    border: none;
+    color: var(--defect-dark);
+    font-weight: 600;
+    padding: 12px 20px;
+    border-radius: 8px 8px 0 0;
+    transition: all 0.3s ease;
+    margin-right: 5px;
+}
+
+.nav-tabs .nav-link:hover {
+    background-color: var(--defect-light);
+    color: var(--defect-primary);
+}
+
+.nav-tabs .nav-link.active {
+    background-color: var(--defect-primary);
+    color: white;
+    border-bottom: 3px solid var(--defect-primary-dark);
+}
+
+.nav-tabs .nav-link .badge {
+    font-size: 0.7rem;
+    padding: 3px 8px;
+}
+
+.nav-tabs .nav-link.active .badge {
+    background-color: rgba(255, 255, 255, 0.3) !important;
+    color: white;
+}
+
+/* Tab Content */
+.tab-content {
+    padding-top: 20px;
+}
+
+.tab-pane {
+    animation: fadeIn 0.4s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Defect Table Styling */
+.defect-table {
+    font-size: 0.9rem;
+}
+
+.table-responsive {
+    max-height: 600px;
+    overflow-y: auto;
+    overflow-x: auto;
+    position: relative;
+    border: 1px solid var(--defect-border);
+    border-radius: 8px;
+}
+
+.defect-table,
+.completed-defect-table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+/* Ensure all table cells respect overflow */
+.defect-table td,
+.defect-table th,
+.completed-defect-table td,
+.completed-defect-table th {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Column-specific styling using classes for flexibility */
+/* Checkbox column - only in RCA tab */
+.col-checkbox {
+    width: 40px !important;
+    min-width: 40px !important;
+    max-width: 40px !important;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Issue Key column - fixed width, no truncation */
+.col-issue-key {
+    width: 95px !important;
+    min-width: 95px !important;
+    max-width: 95px !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: clip !important;
+}
+
+/* Summary column - constrained width, truncate with ellipsis */
+.col-summary {
+    width: 35% !important;
+    min-width: 200px !important;
+    max-width: 500px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+/* Category column */
+.col-category {
+    width: 130px !important;
+    min-width: 120px !important;
+    max-width: 140px !important;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Priority column */
+.col-priority {
+    width: 80px !important;
+    min-width: 70px !important;
+    max-width: 85px !important;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Status column */
+.col-status {
+    width: 95px !important;
+    min-width: 85px !important;
+    max-width: 100px !important;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Proposed Owner column */
+.col-owner {
+    width: 120px !important;
+    min-width: 110px !important;
+    max-width: 140px !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Actions column */
+.col-actions {
+    width: 80px !important;
+    min-width: 70px !important;
+    max-width: 90px !important;
+    text-align: center;
+    overflow: hidden;
+}
+
+/* Affected Customers column */
+.col-affected-customers {
+    width: 150px !important;
+    min-width: 120px !important;
+    max-width: 200px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+/* Affected Customers text styling */
+.affected-customers-text {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.85rem;
+    color: var(--defect-dark);
+}
+
+/* Affected Customers Cell - same behavior as summary-cell */
+.affected-customers-cell {
+    display: block;
+    max-width: 100%;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    cursor: default;
+}
+
+.affected-customers-cell:hover {
+    color: var(--defect-primary);
+}
+
+/* Legacy classes for backward compatibility */
+.affected-customers-truncated {
+    cursor: help;
+    border-bottom: 1px dotted var(--defect-border);
+}
+
+.affected-customers-truncated:hover {
+    color: var(--defect-primary);
+}
+
+.defect-table thead th {
+    background: linear-gradient(135deg, var(--defect-primary) 0%, var(--defect-primary-dark) 100%);
+    color: white;
+    border: none;
+    font-weight: 600;
+    padding: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.8rem;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.defect-table tbody tr {
+    transition: all 0.2s ease;
+    border-bottom: 1px solid var(--defect-border);
+}
+
+.defect-table tbody tr:hover {
+    background-color: rgba(33, 150, 243, 0.05);
+    transform: scale(1.005);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.defect-table tbody td {
+    padding: 12px;
+    vertical-align: middle;
+}
+
+/* Summary Cell - constrained width with ellipsis truncation */
+.summary-cell {
+    display: block;
+    max-width: 100%;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+}
+
+/* Issue Key link styling */
+.issue-key {
+    white-space: nowrap !important;
+    font-weight: 600;
+}
+
+/* Pagination Styling */
+.pagination-container {
+    padding: 15px;
+    background-color: var(--defect-light);
+    border-radius: 8px;
+    margin-top: 15px;
+}
+
+.pagination-info {
+    font-size: 0.9rem;
+    color: var(--defect-dark);
+    font-weight: 500;
+}
+
+.pagination .page-link {
+    color: var(--defect-primary);
+    border: 1px solid var(--defect-border);
+    border-radius: 6px;
+    margin: 0 2px;
+    padding: 6px 12px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.pagination .page-link:hover {
+    background-color: var(--defect-primary);
+    color: white;
+    border-color: var(--defect-primary);
+    transform: translateY(-1px);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--defect-primary);
+    border-color: var(--defect-primary);
+    color: white;
+}
+
+.pagination .page-item.disabled .page-link {
+    color: #6c757d;
+    background-color: white;
+    border-color: var(--defect-border);
+    cursor: not-allowed;
+}
+
+.pagination .page-item.disabled .page-link:hover {
+    transform: none;
+}
+
+/* Issue Key Styling */
+.issue-key {
+    font-weight: 600;
+    color: var(--defect-primary);
+    text-decoration: none;
+    transition: all 0.2s ease;
+}
+
+.issue-key:hover {
+    color: var(--defect-primary-dark);
+    text-decoration: underline;
+}
+
+/* Category Badge Styling */
+.category-badge {
+    font-size: 0.75rem;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* Category-specific badge colors */
+.category-badge.category-unscheduled {
+    background-color: #6c757d !important;
+    color: white !important;
+}
+
+.category-badge.category-requires_rca {
+    background-color: rgba(220, 53, 69, 0.15) !important;
+    color: #c92a2a !important;
+    border: 1px solid rgba(220, 53, 69, 0.3);
+}
+
+.category-badge.category-urgent_research {
+    background-color: rgba(255, 152, 0, 0.15) !important;
+    color: #e67700 !important;
+    border: 1px solid rgba(255, 152, 0, 0.3);
+}
+
+.category-badge.category-future_release {
+    background-color: rgba(13, 202, 240, 0.15) !important;
+    color: #0891b2 !important;
+    border: 1px solid rgba(13, 202, 240, 0.3);
+}
+
+.badge.bg-primary {
+    background-color: #2196f3 !important;
+    color: white !important;
+}
+
+.badge.bg-secondary {
+    background-color: #9e9e9e !important;
+    color: white !important;
+}
+
+.badge.bg-warning {
+    background-color: #ff9800 !important;
+    color: white !important;
+}
+
+.badge.bg-info {
+    background-color: #00bcd4 !important;
+    color: white !important;
+}
+
+.badge.bg-danger {
+    background-color: #f44336 !important;
+    color: white !important;
+}
+
+/* Status Badge Styling */
+.status-badge {
+    font-size: 0.75rem;
+    padding: 4px 10px;
+    border-radius: 12px;
+    color: #000000 !important; /* Black text for all status badges */
+}
+
+.status-identified {
+    background-color: rgba(33, 150, 243, 0.2);
+}
+
+.status-in_progress {
+    background-color: rgba(255, 152, 0, 0.2);
+}
+
+.status-resolved {
+    background-color: rgba(76, 175, 80, 0.2);
+}
+
+.status-to_do {
+    background-color: rgba(158, 158, 158, 0.2);
+}
+
+/* Priority Badge Styling */
+.badge.bg-danger {
+    background-color: #dc3545 !important;
+    color: white !important;
+}
+
+.badge.bg-warning {
+    background-color: #ffc107 !important;
+    color: #000 !important;
+}
+
+.badge.bg-info {
+    background-color: #0dcaf0 !important;
+    color: #000 !important;
+}
+
+.badge.bg-success {
+    background-color: #198754 !important;
+    color: white !important;
+}
+
+.badge.bg-secondary {
+    background-color: #6c757d !important;
+    color: white !important;
+}
+
+/* Owner Display */
+.owner-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.owner-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--defect-primary) 0%, var(--defect-primary-dark) 100%);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+.owner-unassigned {
+    background: linear-gradient(135deg, #9e9e9e 0%, #757575 100%);
+}
+
+.owner-name {
+    font-weight: 500;
+    color: var(--defect-dark);
+}
+
+.owner-unassigned-text {
+    color: #9e9e9e;
+    font-style: italic;
+}
+
+/* Confidence Indicator */
+.confidence-indicator {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.confidence-bar {
+    width: 60px;
+    height: 6px;
+    background-color: var(--defect-light);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.confidence-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.3s ease;
+}
+
+.confidence-high {
+    background: linear-gradient(90deg, var(--defect-success) 0%, #66bb6a 100%);
+}
+
+.confidence-medium {
+    background: linear-gradient(90deg, var(--defect-warning) 0%, #ffb74d 100%);
+}
+
+.confidence-low {
+    background: linear-gradient(90deg, var(--defect-danger) 0%, #ef5350 100%);
+}
+
+.confidence-value {
+    font-size: 0.8rem;
+    color: var(--defect-dark);
+    font-weight: 500;
+}
+
+/* Days Badge */
+.days-badge {
+    background-color: var(--defect-light);
+    color: var(--defect-dark);
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.days-critical {
+    background-color: rgba(244, 67, 54, 0.2);
+    color: var(--defect-danger);
+}
+
+.days-warning {
+    background-color: rgba(255, 152, 0, 0.2);
+    color: var(--defect-warning);
+}
+
+/* Action Buttons */
+.btn-action {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+}
+
+.btn-action:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* Report Table */
+#reportsTable tbody tr {
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#reportsTable tbody tr:hover {
+    background-color: rgba(33, 150, 243, 0.05);
+}
+
+.report-status {
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.report-status.available {
+    background-color: rgba(76, 175, 80, 0.2);
+    color: var(--defect-success);
+}
+
+.report-status.generating {
+    background-color: rgba(255, 152, 0, 0.2);
+    color: var(--defect-warning);
+}
+
+.report-status.expired {
+    background-color: rgba(158, 158, 158, 0.2);
+    color: #616161;
+}
+
+/* Modal Styling */
+.modal-content {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, var(--defect-primary) 0%, var(--defect-primary-dark) 100%);
+    color: white;
+    border-radius: 12px 12px 0 0;
+    border: none;
+}
+
+.modal-header .btn-close {
+    filter: invert(1);
+}
+
+.modal-body {
+    padding: 30px;
+}
+
+.modal-footer {
+    border: none;
+    padding: 20px 30px;
+    background-color: var(--defect-light);
+    border-radius: 0 0 12px 12px;
+}
+
+/* Form Controls */
+.form-select,
+.form-control {
+    border: 2px solid var(--defect-border);
+    border-radius: 8px;
+    padding: 10px 15px;
+    transition: all 0.3s ease;
+}
+
+.form-select:focus,
+.form-control:focus {
+    border-color: var(--defect-primary);
+    box-shadow: 0 0 0 0.2rem rgba(33, 150, 243, 0.25);
+}
+
+.form-select[multiple] {
+    min-height: 120px;
+}
+
+.form-select[multiple] option {
+    padding: 8px 12px;
+    border-radius: 4px;
+    margin: 2px 0;
+}
+
+.form-select[multiple] option:checked {
+    background: linear-gradient(90deg, var(--defect-primary) 0%, var(--defect-primary-dark) 100%);
+    color: white;
+}
+
+/* Button Styling */
+.btn {
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--defect-primary) 0%, var(--defect-primary-dark) 100%);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, var(--defect-primary-dark) 0%, #1565c0 100%);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+}
+
+.btn-outline-primary {
+    border: 2px solid var(--defect-primary);
+    color: var(--defect-primary);
+    background: transparent;
+}
+
+.btn-outline-primary:hover {
+    background: var(--defect-primary);
+    color: white;
+    transform: translateY(-1px);
+}
+
+.btn-outline-secondary {
+    border: 2px solid var(--defect-border);
+    color: var(--defect-dark);
+    background: transparent;
+}
+
+.btn-outline-secondary:hover {
+    background: var(--defect-dark);
+    color: white;
+    transform: translateY(-1px);
+}
+
+.btn-outline-danger {
+    border: 2px solid var(--defect-danger);
+    color: var(--defect-danger);
+    background: transparent;
+}
+
+.btn-outline-danger:hover {
+    background: var(--defect-danger);
+    color: white;
+    transform: translateY(-1px);
+}
+
+/* Loading Spinner */
+.spinner-border {
+    width: 20px;
+    height: 20px;
+    border-width: 2px;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--defect-dark);
+    opacity: 0.6;
+}
+
+.empty-state i {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    color: var(--defect-primary);
+}
+
+.empty-state h5 {
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    font-size: 0.9rem;
+}
+
+/* WebSocket Connection Indicator */
+.ws-indicator {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 10px 15px;
+    border-radius: 20px;
+    background-color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    font-size: 0.85rem;
+    font-weight: 600;
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.ws-indicator.connected {
+    border: 2px solid var(--defect-success);
+    color: var(--defect-success);
+}
+
+.ws-indicator.disconnected {
+    border: 2px solid var(--defect-danger);
+    color: var(--defect-danger);
+}
+
+.ws-indicator.connecting {
+    border: 2px solid var(--defect-warning);
+    color: var(--defect-warning);
+}
+
+.ws-indicator i {
+    margin-right: 5px;
+}
+
+/* Notification Toast */
+.notification-toast {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    min-width: 300px;
+    max-width: 400px;
+    z-index: 9999;
+    animation: slideInRight 0.3s ease-out;
+}
+
+.toast {
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    margin-bottom: 10px;
+}
+
+.toast-header {
+    border-radius: 8px 8px 0 0;
+    font-weight: 600;
+}
+
+.toast-body {
+    font-size: 0.9rem;
+}
+
+/* Scrollbar Styling */
+.activity-log::-webkit-scrollbar,
+.table-responsive::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+.activity-log::-webkit-scrollbar-track,
+.table-responsive::-webkit-scrollbar-track {
+    background: var(--defect-light);
+    border-radius: 4px;
+}
+
+.activity-log::-webkit-scrollbar-thumb,
+.table-responsive::-webkit-scrollbar-thumb {
+    background: var(--defect-primary);
+    border-radius: 4px;
+}
+
+.activity-log::-webkit-scrollbar-thumb:hover,
+.table-responsive::-webkit-scrollbar-thumb:hover {
+    background: var(--defect-primary-dark);
+}
+
+/* Console Panel Styles */
+/* Base styles are defined in components.css */
+
+.header-section {
+    text-align: center;
+    margin: 2rem 0;
+    padding: 1rem;
+}
+
+.header-section h1 {
+    margin-bottom: 0.5rem;
+    font-weight: 300;
+}
+
+.header-section .lead {
+    margin-bottom: 0;
+    opacity: 0.9;
+}
+
+#connectionStatus {
+    font-size: 0.75rem;
+    padding: 0.4rem 0.6rem;
+}
+
+#connectionStatus.bg-success {
+    background-color: #28a745 !important;
+}
+
+#connectionStatus.bg-danger {
+    background-color: #dc3545 !important;
+}
+
+#connectionStatus.bg-warning {
+    background-color: #ffc107 !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .card-body {
+        padding: 15px;
+    }
+
+    .stat-card {
+        margin-bottom: 10px;
+    }
+
+    .stat-number {
+        font-size: 1.5rem;
+    }
+
+    .stat-label {
+        font-size: 0.75rem;
+    }
+
+    .defect-table {
+        font-size: 0.85rem;
+    }
+
+    .defect-table thead th,
+    .defect-table tbody td {
+        padding: 8px;
+    }
+
+    .nav-tabs .nav-link {
+        padding: 10px 15px;
+        font-size: 0.85rem;
+    }
+
+    .activity-log {
+        max-height: 150px;
+    }
+
+    .job-info {
+        font-size: 0.85rem;
+    }
+
+    .ws-indicator {
+        bottom: 10px;
+        right: 10px;
+        font-size: 0.75rem;
+        padding: 8px 12px;
+    }
+}
+
+/* Print Styles */
+@media print {
+    .card-header,
+    .btn,
+    .ws-indicator,
+    #jobStatusSection,
+    .modal {
+        display: none !important;
+    }
+
+    .card {
+        box-shadow: none;
+        border: 1px solid var(--defect-border);
+    }
+
+    .table {
+        font-size: 0.8rem;
+    }
+}
+
+/* Dark Mode Support */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --defect-light: #2d3748;
+        --defect-dark: #e2e8f0;
+        --defect-border: #4a5568;
+    }
+
+    .card {
+        background-color: #2d3748;
+        color: #e2e8f0;
+    }
+
+    .stat-card {
+        background-color: #1a202c;
+        border-color: #4a5568;
+    }
+
+    .form-select,
+    .form-control {
+        background-color: #1a202c;
+        border-color: #4a5568;
+        color: #e2e8f0;
+    }
+
+    .activity-log {
+        background-color: #1a202c;
+        border-color: #4a5568;
+    }
+
+    .defect-table tbody tr:hover {
+        background-color: rgba(33, 150, 243, 0.1);
+    }
+}
+
+/* ========================================
+   Analysis Button - Analyzing State
+   ======================================== */
+
+/* Analyzing button state */
+#startAnalysisBtn.analyzing {
+    pointer-events: none;
+    opacity: 0.95;
+}
+
+/* Three-dot bouncing spinner for analyzing state */
+.spinner-dots {
+    display: inline-block;
+    font-size: 1.2em;
+    letter-spacing: 2px;
+}
+
+.spinner-dots::after {
+    content: '⁘';
+    animation: spinner-dots-pulse 1.5s infinite;
+}
+
+@keyframes spinner-dots-pulse {
+    0%, 100% { 
+        opacity: 0.3; 
+    }
+    50% { 
+        opacity: 1; 
+    }
+}
+

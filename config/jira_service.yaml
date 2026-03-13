@@ -1,0 +1,123 @@
+# config/jira_service.yaml
+# Jira Service Configuration
+# Contains all configurable parameters for the Jira Activity Summary Service.
+
+jira_activity_summary:
+  # LLM Configuration
+  llm:
+    # Model configuration (uses Azure OpenAI via LLMService)
+    model: "gpt-4o"
+    
+    # Token limit settings
+    max_input_tokens: 8000       # Maximum input token limit
+    safety_margin: 0.9           # Use 90% of limit for safety
+    prompt_overhead_tokens: 500  # Reserved for prompt template
+    effective_content_limit: 6700  # Calculated: max_input_tokens * safety_margin - prompt_overhead_tokens
+    
+    # Cache settings
+    cache_prefix: "jira_activity_summary"
+    cache_ttl_seconds: 3600  # 1 hour
+
+  # Prompt Template Configuration
+  templates: "jira_activity_summary.yaml"
+
+  # JQL Query Templates
+  # Placeholders: {user_email}, {start_date}, {end_date}
+  jql_templates:
+    # Non-Customer Issues (Internal Defects)
+    # Issues logged or processed by users that do NOT have customer impact
+    non_customer: |
+      (
+        (assignee = "{user_email}" AND updated >= "{start_date}" AND updated <= "{end_date}")
+        OR
+        (reporter = "{user_email}" AND createdDate >= "{start_date}" AND createdDate <= "{end_date}")
+        OR issueKey IN updatedBy("{user_email}", "{start_date}", "{end_date}")
+      )
+      AND type = Defect
+      AND "Affected Customers[Paragraph]" IS EMPTY
+    
+    # Customer Issues
+    # Issues with customer impact that were processed by users
+    customer: |
+      (
+        (assignee = "{user_email}" AND updated >= "{start_date}" AND updated <= "{end_date}")
+        OR issueKey IN updatedBy("{user_email}", "{start_date}", "{end_date}")
+      )
+      AND issuetype = Defect
+      AND "Affected Customers[Paragraph]" IS NOT EMPTY
+
+  # Issue Status Configuration
+  status:
+    # Statuses considered as "closed" for issue tracking
+    closed_statuses:
+      - "Resolved"
+      - "Closed"
+      - "Done"
+      - "Verified"
+      - "Released"
+    
+    # Custom field ID for latest status (if available)
+    latest_status_field_id: "customfield_10050"
+
+  # Fetching Configuration
+  fetching:
+    # Maximum comments to fetch per issue
+    max_comments_per_issue: 5
+
+    max_comments_length: 1000
+    
+    # Maximum description length for LLM context (characters)
+    max_description_length: 2000
+    
+    # Concurrency settings
+    max_concurrent_requests: 5
+    
+    # Cache TTL for fetched Jira activity data
+    activity_cache_ttl_seconds: 3600  # 1 hour
+
+  # Time Configuration
+  defaults:
+    timezone: "Asia/Shanghai"
+
+  # Batching Strategy
+  batching:
+    # Maximum issues per LLM call
+    max_issues_per_batch: 30
+    max_batches_warning: 10       # Log warning if batches exceed this
+    
+    # When synthesizing multiple batch summaries
+    synthesis:
+      max_partial_summaries: 20   # Max partial summaries before truncation
+
+# Jira Activity Summary API Configuration
+activity_summary_api:
+  # Task timeout settings
+  timeout:
+    per_user_seconds: 30
+    total_task_seconds: 600
+  
+  # Celery task settings
+  celery:
+    task_ttl_seconds: 7200
+    soft_time_limit: 1800
+    time_limit: 3600
+  
+  # Result Storage Configuration (MinIO)
+  result_storage:
+    enabled: true
+    max_inline_size_kb: 512
+    bucket: 'jira-activity-results'
+    ttl_days: 7
+    presigned_url_expiry_hours: 24
+  
+  # Input validation
+  validation:
+    max_user_count: 50
+  
+  # API Rate Limiting Configuration
+  # Controls request throttling to prevent abuse
+  rate_limiting:
+    enabled: true
+    start_requests_per_minute: 10    # POST /activity-summary/
+    polling_requests_per_minute: 60  # GET /activity-summary/{task_id}/
+

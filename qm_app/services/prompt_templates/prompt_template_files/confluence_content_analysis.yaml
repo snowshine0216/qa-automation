@@ -1,0 +1,20 @@
+content:
+  - name: page-content-analysis
+    content: |
+      Analyze the following Confluence page content.
+      
+      Page Title: {title}
+      Content: {content}
+      
+      Provide:
+      1. A brief summary (2-3 sentences)
+      2. Key points (bullet list)
+      3. Main topics covered
+      
+      {format_instructions}
+
+  - name: image-description
+    content: |
+      Describe this image in detail for documentation purposes.
+      Focus on UI elements, diagrams, charts, or any visual information.
+      Be specific and technical in your description.

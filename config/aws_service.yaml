@@ -1,0 +1,54 @@
+# AWS Helper Service Configuration
+# This file contains centralized configuration for AWS Helper Service operations
+
+# API Endpoints
+api:
+  aws_url: 'https://developer.customer.cloud.microstrategy.com/api/'
+  devops_url: 'https://devops-api.internal.microstrategy.com/api/jfrog/versions/list'
+  jfrog_base_url: 'https://jfrog.internal.microstrategy.com/artifactory/mstr-maven-dev-local/com/microstrategy/'
+
+# Retry Configuration (for tenacity)
+retry:
+  attempts: 3
+  wait_min: 1  # seconds
+  wait_max: 10  # seconds
+
+# Celery Task Timeouts
+celery:
+  task_time_limit:
+    update_hosts: 1800  # 30 minutes
+    upgrade: 3600  # 1 hour
+  task_soft_time_limit:
+    update_hosts: 1500  # 25 minutes
+    upgrade: 3300  # 55 minutes
+
+# Rate Limiting
+rate_limit:
+  max_requests: 10
+  window: 300  # 5 minutes in seconds
+
+# Cache Settings
+cache:
+  task_result_ttl: 3600  # 1 hour
+
+# Service Type Mappings
+service:
+  artifact_names:
+    library: 'web-dossier'
+    collaboration: 'collabservice-linux'
+    prompt: 'prompt-templates'
+  
+  file_extensions:
+    web-dossier: 'war'
+    collabservice-linux: 'tar.gz'
+    prompt-templates: 'tar.gz'
+
+# Default Settings
+defaults:
+  branch: 'm2021'
+
+# Security Settings
+security:
+  trusted_download_domains:
+    - 'jfrog.internal.microstrategy.com'
+    - 'artifactory.microstrategy.com'

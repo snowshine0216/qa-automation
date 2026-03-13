@@ -1,0 +1,18 @@
+# AWS Management Migration - Additional Dependencies
+
+# WebSocket support for Django
+channels>=4.0.0
+channels-redis>=4.1.0
+
+# For SSH connections to AWS servers
+paramiko>=3.0.0
+
+# For web scraping (getting latest versions)
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+
+# HTTP requests
+requests>=2.31.0
+
+# Async support
+asgiref>=3.7.0

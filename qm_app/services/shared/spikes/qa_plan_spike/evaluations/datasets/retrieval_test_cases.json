@@ -1,0 +1,269 @@
+{
+    "metadata": {
+        "description": "Test cases for QA Agent Retrieval evaluation. Queries are based on real 26.02 features from Confluence (CQT space). Expected results are mapped to RCA categories in the Weaviate RAG DB (RCAReports collection).",
+        "source_confluence_page": "https://microstrategy.atlassian.net/wiki/spaces/CQT/pages/5573509172/26.02+Feature+QA+Summary",
+        "rag_collection": "RCAReports",
+        "total_issues_in_rag": 233,
+        "created": "2026-02-10",
+        "version": "1.0.0"
+    },
+    "test_cases": [
+        {
+            "id": "retrieval_01",
+            "description": "Modern Grid layout optimization — Fit to Container/Content experience improvement",
+            "query": "Creating QA plan for BCIN-6634 Optimize the layout of the modern grid for less cut-offs, improving Fit to Container and Fit to Content behavior",
+            "feature_title": "Optimize the layout of the modern grid for less cut-offs, improving Fit to Container and Fit to Content behavior",
+            "feature_id": "BCIN-6634",
+            "confluence_url": "https://microstrategy.atlassian.net/wiki/spaces/CQT/pages/5693669377",
+            "expected_results": {
+                "expected_issues": ["BCIN-6594", "BCIN-6577", "BCIN-6560"],
+                "expected_categories": [
+                    "Dashboard Visualization - Modern Grid (Values, Layout, Accessibility)"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find Modern Grid layout and rendering issues from RAG."
+            }
+        },
+        {
+            "id": "retrieval_02",
+            "description": "Modern Grid multi-form attribute support enhancement",
+            "query": "Creating QA plan for BCIN-6637 Enhance the multi-form attribute support in modern grid",
+            "feature_title": "Enhance the multi-form attribute support in modern grid",
+            "feature_id": "BCIN-6637",
+            "confluence_url": "https://microstrategy.atlassian.net/wiki/spaces/CQT/pages/5739446430",
+            "expected_results": {
+                "expected_issues": ["BCIN-6594", "BCIN-6577"],
+                "expected_categories": [
+                    "Dashboard Visualization - Modern Grid (Values, Layout, Accessibility)"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find Modern Grid visualization issues including layout and value rendering."
+            }
+        },
+        {
+            "id": "retrieval_03",
+            "description": "Modern Grid outline state persistence after user manipulations",
+            "query": "Creating QA plan for BCIN-3759 Maintain Outline State After End User Manipulations for Modern Grid in Library Web",
+            "feature_title": "Maintain Outline State After End User Manipulations for Modern Grid in Library Web",
+            "feature_id": "BCIN-3759",
+            "confluence_url": "https://microstrategy.atlassian.net/wiki/spaces/CQT/pages/5714378853",
+            "expected_results": {
+                "expected_issues": ["BCIN-6594", "BCIN-6577"],
+                "expected_categories": [
+                    "Dashboard Visualization - Modern Grid (Values, Layout, Accessibility)"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find Modern Grid rendering and state management issues."
+            }
+        },
+        {
+            "id": "retrieval_04",
+            "description": "Embed SDK parallel rendering support for incremental rendering",
+            "query": "Creating QA plan for BCED-4238 Support parallel render for Embed SDK with incremental rendering in embedding workflow",
+            "feature_title": "Support parallel render for Embed SDK with incremental rendering in embedding workflow",
+            "feature_id": "BCED-4238",
+            "confluence_url": "https://microstrategy.atlassian.net/wiki/spaces/CQT/pages/5774573993",
+            "expected_results": {
+                "expected_issues": ["BCED-4471", "BCED-4104", "BCED-3620"],
+                "expected_categories": [
+                    "Embedding SDK - Native & Error / Confirm Handling",
+                    "Embedding SDK – Layout & Resource Handling"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find Embedding SDK lifecycle, dialog, and resource handling issues."
+            }
+        },
+        {
+            "id": "retrieval_05",
+            "description": "Dashboard filter editing in paused mode for MSAS live connect",
+            "query": "Creating QA plan for BCDA-3039 Support editing filters, in-canvas selector and derived elements in paused mode for MSAS live connect Dashboard",
+            "feature_title": "Support editing filters, in-canvas selector and derived elements in paused mode for MSAS live connect Dashboard",
+            "feature_id": "BCDA-3039",
+            "confluence_url": "https://microstrategy.atlassian.net/wiki/spaces/CQT/pages/5638488078",
+            "expected_results": {
+                "expected_issues": ["BCEN-2301"],
+                "expected_categories": [
+                    "Workstation / Library - Report Editing & Filters"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find filter editing and persistence issues from Library/Workstation."
+            }
+        },
+        {
+            "id": "retrieval_06",
+            "description": "Dynamic date filter options in dashboard filter panel",
+            "query": "Creating QA plan for BCDA-3032 Add dynamic date filter options in dashboard filter panel including both authoring and consumption",
+            "feature_title": "Add dynamic date filter options in dashboard filter panel including both authoring and consumption",
+            "feature_id": "BCDA-3032",
+            "confluence_url": "https://microstrategy.atlassian.net/wiki/spaces/CQT/pages/5759762440",
+            "expected_results": {
+                "expected_issues": ["BCEN-2301"],
+                "expected_categories": [
+                    "Workstation / Library - Report Editing & Filters"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find filter-related issues from dashboard and workstation."
+            }
+        },
+        {
+            "id": "retrieval_07",
+            "description": "Dashboard TOC horizontal content panel display",
+            "query": "Creating QA plan for BCDA-3070 Support display dashboard TOC content panel horizontally in Library Web Consumption",
+            "feature_title": "Support display dashboard TOC content panel horizontally in Library Web Consumption",
+            "feature_id": "BCDA-3070",
+            "confluence_url": "https://microstrategy.atlassian.net/wiki/spaces/CQT/pages/5758386201",
+            "expected_results": {
+                "expected_issues": ["BCVE-4222", "BCDA-6709"],
+                "expected_categories": [
+                    "UI Behavior – Library Menus and TOC"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find TOC and Library menu UI behavior issues."
+            }
+        },
+        {
+            "id": "retrieval_08",
+            "description": "Maximize visualization in dashboard panel stack",
+            "query": "Creating QA plan for BCDA-7522 Allow user to maximize visualization in a panel to the entire dashboard",
+            "feature_title": "Allow user to maximize visualization in a panel to the entire dashboard",
+            "feature_id": "BCDA-7522",
+            "confluence_url": "https://microstrategy.atlassian.net/wiki/spaces/CQT/pages/5745017152",
+            "expected_results": {
+                "expected_issues": ["BCDA-95", "BCDA-2181"],
+                "expected_categories": [
+                    "Dashboard Freeform Layout - Hidden Objects & Crashes"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find dashboard layout and rendering stability issues."
+            }
+        },
+        {
+            "id": "retrieval_09",
+            "description": "Visualization-level color palette for more chart types",
+            "query": "Creating QA plan for BCVE-5670 Support a visualization-level color palette for more visualization types including Histogram, Boxplot, Sankey, Time series",
+            "feature_title": "Support a visualization-level color palette for more visualization types including Histogram, Boxplot, Sankey, Time series",
+            "feature_id": "BCVE-5670",
+            "confluence_url": "https://microstrategy.atlassian.net/wiki/spaces/CQT/pages/5573509172",
+            "expected_results": {
+                "expected_issues": [],
+                "expected_categories": [
+                    "Engine Stability - Report Theme / Color Palette Crashes"
+                ],
+                "minimum_matches": 0,
+                "description": "Should find color palette and theme crash/stability issues."
+            }
+        },
+        {
+            "id": "retrieval_10",
+            "description": "Unify element icons in Dashboard for consistency",
+            "query": "Creating QA plan for BCED-3541 Unify elements icons in Dashboard to enhance consistency and clarity",
+            "feature_title": "Unify elements icons in Dashboard to enhance consistency and clarity",
+            "feature_id": "BCED-3541",
+            "confluence_url": "https://microstrategy.atlassian.net/wiki/spaces/CQT/pages/5753995289",
+            "expected_results": {
+                "expected_issues": ["BCDA-5692", "BCFR-2267"],
+                "expected_categories": [
+                    "UI Behavior – Library Menus and TOC"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find UI consistency and visual behavior issues."
+            }
+        },
+        {
+            "id": "retrieval_11",
+            "description": "New wildcards for DB execution progress identification",
+            "query": "Creating QA plan for BCFR-3071 New wildcards to help identify DB execution progress while running a dashboard",
+            "feature_title": "New wildcards to help identify DB execution progress while running a dashboard",
+            "feature_id": "BCFR-3071",
+            "confluence_url": "https://microstrategy.atlassian.net/wiki/spaces/CQT/pages/5782208514",
+            "expected_results": {
+                "expected_issues": [],
+                "expected_categories": [
+                ],
+                "minimum_matches": 0,
+                "description": "only sql updates are supported, so expected to have no matches."
+            }
+        },
+        {
+            "id": "retrieval_12",
+            "description": "Derived metric relationship update tool for dashboard validation",
+            "query": "Creating QA plan for BCFR-3273 A tool to update derived metric relationships to ensure valid derived metrics in dashboards pass validation",
+            "feature_title": "A tool to update derived metric relationships to ensure valid derived metrics in dashboards pass validation",
+            "feature_id": "BCFR-3273",
+            "confluence_url": "https://microstrategy.atlassian.net/wiki/spaces/CQT/pages/5789745169",
+            "expected_results": {
+                "expected_issues": [""],
+                "expected_categories": [
+                    ""
+                ],
+                "minimum_matches": 0,
+                "description": "It's an internal tool, so expected to have no matches."
+            }
+        },
+        {
+            "id": "retrieval_13",
+            "description": "Dashboard contextual link configuration for attributes and metrics",
+            "query": "Creating QA plan for BCEN-4386 Ability to configure dashboard contextual Link availability on attribute and metrics in visualizations",
+            "feature_title": "Ability to configure dashboard contextual Link availability on attribute and metrics in visualizations",
+            "feature_id": "BCEN-4386",
+            "confluence_url": "https://microstrategy.atlassian.net/wiki/spaces/CQT/pages/5781979897",
+            "expected_results": {
+                "expected_issues": ["BCDA-5736"],
+                "expected_categories": [
+                    "contextual link"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find contextual link related issues."
+            }
+        },
+        {
+            "id": "retrieval_14",
+            "description": "Cross-feature: Modern Grid export to Excel risk areas",
+            "query": "Creating QA plan for Modern Grid Excel export,",
+            "feature_title": "Modern Grid Excel export - stability risks with Fit to Content and iterator usage in export workflows",
+            "feature_id": "BCIN-6634",
+            "confluence_url": "https://microstrategy.atlassian.net/wiki/spaces/CQT/pages/5693669377",
+            "expected_results": {
+                "expected_issues": ["BCVE-5836", "BCVE-5784"],
+                "expected_categories": [
+                    "Export - Modern Grid to Excel & Iterator Management"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find Excel export crash and iterator issues related to Modern Grid."
+            }
+        },
+        {
+            "id": "retrieval_15",
+            "description": "User-provided example: curved line smoothness setting",
+            "query": "Creating QA plan for BCVE-5178 Support the smoothness setting of the curved line",
+            "feature_title": "Support the smoothness setting of the curved line",
+            "feature_id": "BCVE-5178",
+            "confluence_url": "",
+            "expected_results": {
+                "expected_issues": ["BCVE-5679", "BCVE-6326"],
+                "expected_categories": [
+                    "PDF Export - Fonts, Emojis, Pagination & UI Elements"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find visualization rendering and export issues related to line charts."
+            }
+        },
+        {
+            "id": "retrieval_16",
+            "description": "Cube-based report creation in Library Web",
+            "query": "Creating QA plan for BCIN-5335 Ability to create cube-based report in Library Web",
+            "feature_title": "Ability to create cube-based report in Library Web",
+            "feature_id": "BCIN-5335",
+            "confluence_url": "https://microstrategy.atlassian.net/wiki/spaces/CQT/pages/5572952136",
+            "expected_results": {
+                "expected_issues": ["BCIN-6968", "BCIN-6921"],
+                "expected_categories": [
+                    "Workstation / Library - Report Editing & Filters",
+                    "Performance – Report Editor & Requests"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find Library report creation and editor performance issues."
+            }
+        }
+    ]
+}

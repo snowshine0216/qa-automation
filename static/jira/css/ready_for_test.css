@@ -1,0 +1,145 @@
+/* Ready for Test Defects - Styles */
+
+/* Card Styling */
+.card {
+    border: none;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    border-radius: 12px;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+}
+
+.card-header {
+    font-weight: 600;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+/* Analysis Modal Styling */
+#analysisModal .card-header {
+    font-weight: 600;
+}
+
+#analysisModal .card-body ul,
+#analysisModal .card-body ol {
+    padding-left: 1.5rem;
+}
+
+#analysisModal .card-body li {
+    margin-bottom: 0.5rem;
+}
+
+#analysisModal .badge {
+    font-size: 0.875rem;
+    padding: 0.35rem 0.65rem;
+}
+
+/* Ensure loading modal has higher z-index than analysis modal */
+#loadingModal {
+    z-index: 9999 !important;
+}
+
+#loadingModal .modal-backdrop {
+    z-index: 9998 !important;
+}
+
+/* Ensure analysis modal appears above loading modal backdrop */
+#analysisModal {
+    z-index: 10000 !important;
+}
+
+#analysisModal.show ~ .modal-backdrop {
+    z-index: 9999 !important;
+}
+
+/* Table Styling */
+#defectsTable {
+    font-size: 0.9rem;
+}
+
+#defectsTable thead {
+    background-color: #f8f9fa;
+}
+
+#defectsTable tbody tr:hover {
+    background-color: #f1f3f5;
+    cursor: pointer;
+}
+
+/* Filter Section */
+.card-header h5 {
+    margin: 0;
+    font-weight: 600;
+}
+
+/* Badge Styling */
+.badge {
+    font-size: 0.875rem;
+    padding: 0.35rem 0.65rem;
+}
+
+/* Button Styling */
+.btn {
+    border-radius: 6px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Form Controls */
+.form-select,
+.form-control {
+    border-radius: 6px;
+    border: 1px solid #ced4da;
+    transition: all 0.2s ease;
+}
+
+.form-select:focus,
+.form-control:focus {
+    border-color: #80bdff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Analysis Editor */
+#analysisEditor {
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+    line-height: 1.6;
+}
+
+/* Issue Info Cards */
+.issue-info .card-body p {
+    margin-bottom: 0.5rem;
+}
+
+.issue-info .card-body strong {
+    color: #495057;
+    font-weight: 600;
+}
+
+/* Analysis Details Cards */
+.analysis-section .card {
+    margin-bottom: 1rem;
+}
+
+.analysis-section .card-header {
+    padding: 0.75rem 1rem;
+}
+
+.analysis-section .card-body {
+    padding: 1rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    #analysisModal .modal-dialog {
+        margin: 0.5rem;
+    }
+    
+    #analysisModal .card-body {
+        padding: 0.75rem;
+    }
+}

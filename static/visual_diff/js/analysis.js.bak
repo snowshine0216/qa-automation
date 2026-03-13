@@ -1,0 +1,1883 @@
+/**
+ * Visual Diff Analysis JavaScript
+ * Handles UI interactions and WebSocket communication for real-time analysis updates
+ */
+
+console.log('Visual Diff Analysis JS loaded - Version 3.1');
+
+class VisualDiffAnalyzer {
+    constructor() {
+        console.log('VisualDiffAnalyzer constructor called');
+        this.currentTaskId = null;
+        this.analysisRunning = false;
+        this.pollingInterval = null;
+        this.pollingFrequency = 2000; // Poll every 2 seconds
+        
+        // Pagination settings
+        this.pagination = {
+            needsReview: { currentPage: 1, itemsPerPage: 20 },
+            passed: { currentPage: 1, itemsPerPage: 20 },
+            failed: { currentPage: 1, itemsPerPage: 20 },
+            allTests: { currentPage: 1, itemsPerPage: 20 }
+        };
+        
+        // Store full groups for pagination
+        this.fullGroups = {
+            needsReview: [],
+            passed: [],
+            failed: []
+        };
+        
+        // Store all test cases for pagination
+        this.allTestCases = [];
+        
+        // Initialize lazy loading observer
+        this.initLazyLoadObserver();
+        
+        this.init();
+    }
+
+    init() {
+        console.log('Initializing VisualDiffAnalyzer...');
+        this.setupEventListeners();
+        this.updateConnectionStatus('connected');
+        this.addConsoleMessage('System initialized (polling mode)', 'info');
+        console.log('VisualDiffAnalyzer initialization complete');
+    }
+
+    initLazyLoadObserver() {
+        /**
+         * Initialize Intersection Observer for lazy loading images
+         * Images will only load when they're about to enter the viewport
+         */
+        if (!('IntersectionObserver' in window)) {
+            console.log('IntersectionObserver not supported - using immediate loading');
+            this.lazyLoadObserver = null;
+            return;
+        }
+
+        const observerOptions = {
+            root: null, // Use viewport as root
+            rootMargin: '200px', // Start loading 200px before image enters viewport (increased for better UX)
+            threshold: 0.01 // Trigger when 1% of image is visible
+        };
+
+        this.lazyLoadObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    const uniqueId = img.getAttribute('data-unique-id');
+                    console.debug(`👁️ Image visible, loading: ${uniqueId}`);
+                    this.loadLazyImage(img);
+                    observer.unobserve(img); // Stop observing once loaded
+                }
+            });
+        }, observerOptions);
+
+        console.log('✅ Lazy loading observer initialized with 200px root margin');
+    }
+
+    loadLazyImage(img) {
+        /**
+         * Load a lazy image and set up event handlers
+         * @param {HTMLImageElement} img - Image element to load
+         */
+        const imageUrl = img.getAttribute('data-src');
+        const uniqueId = img.getAttribute('data-unique-id');
+        const title = img.getAttribute('data-title');
+
+        if (!imageUrl) {
+            console.warn(`No imageUrl for image with id: ${uniqueId}`);
+            return;
+        }
+
+        console.debug(`🔄 Loading image: ${uniqueId}`);
+
+        // Set up event handlers BEFORE setting src to catch cached images
+        img.onload = () => {
+            console.debug(`✅ onload fired for: ${uniqueId}`);
+            this.handleImageLoad(uniqueId);
+        };
+        img.onerror = (e) => {
+            console.error(`❌ onerror fired for: ${uniqueId}`, e);
+            this.handleImageError(uniqueId);
+        };
+        img.onclick = () => this.showImageModal(imageUrl, title);
+
+        // Check if image is already loaded (cached case)
+        if (img.complete && img.naturalHeight !== 0) {
+            // Image is already loaded from cache
+            console.debug(`📦 Image already cached: ${uniqueId}`);
+            this.handleImageLoad(uniqueId);
+            img.classList.remove('lazy-load');
+            return;
+        }
+
+        // Start loading the image - this triggers ONE request
+        console.debug(`📥 Setting src for: ${uniqueId}, URL: ${imageUrl.substring(0, 80)}...`);
+        img.src = imageUrl;
+        img.classList.remove('lazy-load');
+    }
+
+    observeLazyImages() {
+        /**
+         * Find and observe all lazy-load images in the document
+         * Call this after adding new images to the DOM
+         */
+        if (!this.lazyLoadObserver) {
+            // Fallback: load all images immediately if observer not supported
+            console.log('⚠️ IntersectionObserver not available, loading all images immediately');
+            document.querySelectorAll('img.lazy-load').forEach(img => {
+                this.loadLazyImage(img);
+            });
+            return;
+        }
+
+        const lazyImages = document.querySelectorAll('img.lazy-load');
+        
+        if (lazyImages.length === 0) {
+            console.log('ℹ️ No lazy-load images found to observe');
+            return;
+        }
+        
+        console.log(`👁️ Starting to observe ${lazyImages.length} lazy-load images`);
+        
+        lazyImages.forEach((img, index) => {
+            const uniqueId = img.getAttribute('data-unique-id');
+            console.debug(`  [${index + 1}/${lazyImages.length}] Observing: ${uniqueId}`);
+            this.lazyLoadObserver.observe(img);
+        });
+
+        console.log(`✅ Now observing ${lazyImages.length} lazy-load images`);
+    }
+
+    setupEventListeners() {
+        // Start analysis button
+        document.getElementById('startAnalysisBtn').addEventListener('click', () => {
+            this.startAnalysis();
+        });
+
+        // Clear console
+        document.getElementById('clearConsole').addEventListener('click', () => {
+            this.clearConsole();
+        });
+
+        // Enter key handling
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    if (input.id === 'jenkinsUrl') {
+                        this.startAnalysis();
+                    }
+                }
+            });
+        });
+    }
+
+    startPolling(taskId) {
+        console.log(`Starting polling for task ${taskId}`);
+        this.currentTaskId = taskId;
+        
+        // Clear any existing polling
+        this.stopPolling();
+        
+        // Start polling
+        this.pollingInterval = setInterval(() => {
+            this.checkTaskStatus(taskId);
+        }, this.pollingFrequency);
+        
+        // Also check immediately
+        this.checkTaskStatus(taskId);
+    }
+
+    stopPolling() {
+        if (this.pollingInterval) {
+            clearInterval(this.pollingInterval);
+            this.pollingInterval = null;
+            console.log('Stopped polling');
+        }
+    }
+
+    async checkTaskStatus(taskId) {
+        try {
+            const response = await fetch(`/visual-diff/task/${taskId}/status/`);
+            const data = await response.json();
+            
+            console.log('Task status:', data);
+            
+            // Update progress
+            if (data.progress !== undefined) {
+                this.updateProgress(data.progress);
+            }
+            
+            // Update console with message
+            if (data.message) {
+                this.addConsoleMessage(`[${taskId}] ${data.message}`, 'info');
+            }
+            
+            // Handle different statuses
+            if (data.status === 'completed') {
+                this.stopPolling();
+                this.handleTaskComplete(data);
+            } else if (data.status === 'failed' || data.status === 'error') {
+                this.stopPolling();
+                this.handleTaskError(data);
+            }
+            // Otherwise keep polling (running status)
+            
+        } catch (error) {
+            console.error('Failed to check task status:', error);
+            this.addConsoleMessage(`Failed to check task status: ${error.message}`, 'error');
+        }
+    }
+
+    handleTaskComplete(data) {
+        this.addConsoleMessage(`Analysis completed successfully!`, 'success');
+        this.updateProgress(100);
+        this.analysisRunning = false;
+        this.setButtonLoading(false);
+        
+        // Check if report is available
+        if (data.report) {
+            console.log('Report available, rendering...');
+            this.renderReport(data.report);
+        } else {
+            console.error('Task completed but no report available');
+            this.addConsoleMessage('Task completed but report is not available', 'error');
+        }
+    }
+
+    handleTaskError(data) {
+        this.addConsoleMessage(`Analysis failed: ${data.message}`, 'error');
+        if (data.error) {
+            this.addConsoleMessage(`Error details: ${data.error}`, 'error');
+        }
+        this.updateProgress(0);
+        this.analysisRunning = false;
+        this.setButtonLoading(false);
+    }
+
+    startAnalysis() {
+        const jenkinsUrl = document.getElementById('jenkinsUrl').value.trim();
+        
+        if (!jenkinsUrl) {
+            this.showAlert('Please enter a Jenkins URL', 'warning');
+            return;
+        }
+
+        if (this.analysisRunning) {
+            this.showAlert('Analysis already running', 'warning');
+            return;
+        }
+
+        // Hide previous report
+        document.getElementById('reportSection').style.display = 'none';
+
+        this.analysisRunning = true;
+        this.setButtonLoading(true);
+        this.addConsoleMessage('Starting visual diff analysis...', 'info');
+
+        const requestData = {
+            jenkins_url: jenkinsUrl,
+            username: document.getElementById('username').value.trim() || null,
+            api_token: document.getElementById('apiToken').value.trim() || null,
+            max_jobs: document.getElementById('maxJobs').value ? parseInt(document.getElementById('maxJobs').value) : null,
+            use_db: document.getElementById('useDb').checked,
+            force_refresh: document.getElementById('forceRefresh').checked,
+            vision_model: document.getElementById('visionModel').value
+        };
+
+        fetch('/visual-diff/analyze/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify(requestData)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.status === 'started') {
+                this.currentTaskId = data.task_id;
+                this.addConsoleMessage(`Started: ${data.message} (Task ID: ${data.task_id})`, 'info');
+                this.addConsoleMessage('Polling for updates...', 'info');
+                
+                // Start polling for task status
+                this.startPolling(data.task_id);
+            } else {
+                this.showAlert(data.error || 'Unknown error', 'danger');
+                this.analysisRunning = false;
+                this.setButtonLoading(false);
+            }
+        })
+        .catch(error => {
+            this.addConsoleMessage(`Request failed: ${error}`, 'error');
+            this.analysisRunning = false;
+            this.setButtonLoading(false);
+        });
+    }
+
+    renderReport(report) {
+        console.log('renderReport called with:', report);
+        
+        if (!report) {
+            console.error('No report provided to renderReport!');
+            return;
+        }
+        
+        // Show report section
+        document.getElementById('reportSection').style.display = 'block';
+        console.log('Report section displayed');
+
+        // Update statistics with fallbacks
+        document.getElementById('totalTests').textContent = report.total_tests || 0;
+        document.getElementById('failedTests').textContent = report.failed_tests || 0;
+        document.getElementById('passedTests').textContent = report.passed_tests || 0;
+        document.getElementById('totalDifferences').textContent = report.total_differences || 0;
+
+        // Update counts with safe access
+        const passedGroups = report.likely_passed_groups || [];
+        const failedGroups = report.likely_failed_groups || [];
+        const needsReviewGroups = report.needs_human_review_groups || [];
+        
+        // Count tests by their actual likely_passed status, not by which group they're in
+        // A group can contain both passed and failed tests
+        let passedTestCount = 0;
+        let failedTestCount = 0;
+        let needsReviewTestCount = 0;
+        
+        // Count from all groups
+        [...passedGroups, ...failedGroups, ...needsReviewGroups].forEach(group => {
+            if (group.test_cases) {
+                group.test_cases.forEach(tc => {
+                    if (tc.needs_human_review === true && tc.likely_passed === true) {
+                        needsReviewTestCount++;
+                    } else if (tc.likely_passed === true) {
+                        passedTestCount++;
+                    } else {
+                        failedTestCount++;
+                    }
+                });
+            }
+        });
+        
+        document.getElementById('passedCount').textContent = passedTestCount;
+        document.getElementById('failedCount').textContent = failedTestCount;
+        document.getElementById('needsReviewCount').textContent = needsReviewTestCount;
+
+        console.log(`Report summary: ${report.total_tests} tests, ${passedTestCount} passed tests, ${failedTestCount} failed tests, ${needsReviewTestCount} needs review tests`);
+
+        // Render all tests table
+        console.log('Rendering all tests table...');
+        this.renderAllTestsTable(report);
+
+        // Store full groups for pagination
+        this.fullGroups.needsReview = needsReviewGroups;
+        this.fullGroups.passed = passedGroups;
+        this.fullGroups.failed = failedGroups;
+        
+        // Reset pagination to page 1
+        this.pagination.needsReview.currentPage = 1;
+        this.pagination.passed.currentPage = 1;
+        this.pagination.failed.currentPage = 1;
+        this.pagination.allTests.currentPage = 1;
+
+        // Render needs review tests
+        console.log('Rendering needs review test groups...');
+        this.renderTestGroups(needsReviewGroups, 'needsReviewTestsContainer', 'warning', 'needsReview');
+
+        // Render passed tests
+        console.log('Rendering passed test groups...');
+        this.renderTestGroups(passedGroups, 'passedTestsContainer', 'success', 'passed');
+
+        // Render failed tests
+        console.log('Rendering failed test groups...');
+        this.renderTestGroups(failedGroups, 'failedTestsContainer', 'danger', 'failed');
+
+        console.log('Report rendering complete');
+
+        // Populate test group filter dropdown
+        this.populateTestGroupFilter(report);
+
+        // Initialize lazy loading for all images
+        this.observeLazyImages();
+
+        // Scroll to report
+        setTimeout(() => {
+            document.getElementById('reportSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 100);
+    }
+
+    populateTestGroupFilter(report) {
+        const filterSelect = document.getElementById('testGroupFilter');
+        if (!filterSelect) return;
+
+        // Clear existing options except "All"
+        filterSelect.innerHTML = '<option value="all" selected>All Test Groups</option>';
+
+        // Collect all unique test group names
+        const testGroupNames = new Set();
+        const allGroups = [
+            ...(report.likely_passed_groups || []),
+            ...(report.likely_failed_groups || []),
+            ...(report.needs_human_review_groups || [])
+        ];
+
+        allGroups.forEach(group => {
+            if (group.test_name) {
+                testGroupNames.add(group.test_name);
+            }
+        });
+
+        // Add options for each test group (sorted alphabetically)
+        Array.from(testGroupNames).sort().forEach(groupName => {
+            const option = document.createElement('option');
+            option.value = groupName;
+            option.textContent = groupName;
+            filterSelect.appendChild(option);
+        });
+
+        // Add change event listener
+        filterSelect.addEventListener('change', () => {
+            this.filterReportByTestGroup(filterSelect.value);
+        });
+    }
+
+    filterReportByTestGroup(selectedGroup) {
+        console.log(`Filtering report by test group: ${selectedGroup}`);
+
+        // Get all group containers
+        const allContainers = [
+            { element: document.getElementById('failedTestsContainer'), type: 'failed' },
+            { element: document.getElementById('needsReviewTestsContainer'), type: 'needsReview' },
+            { element: document.getElementById('passedTestsContainer'), type: 'passed' }
+        ];
+
+        // If "all" is selected, show everything
+        if (selectedGroup === 'all') {
+            // Re-render all groups
+            this.renderTestGroups(this.fullGroups.failed, 'failedTestsContainer', 'danger', 'failed');
+            this.renderTestGroups(this.fullGroups.needsReview, 'needsReviewTestsContainer', 'warning', 'needsReview');
+            this.renderTestGroups(this.fullGroups.passed, 'passedTestsContainer', 'success', 'passed');
+            
+            // Also re-render the all tests table
+            this.renderAllTestsTablePaginated();
+            return;
+        }
+
+        // Filter each group type
+        const filteredFailed = this.fullGroups.failed.filter(g => g.test_name === selectedGroup);
+        const filteredNeedsReview = this.fullGroups.needsReview.filter(g => g.test_name === selectedGroup);
+        const filteredPassed = this.fullGroups.passed.filter(g => g.test_name === selectedGroup);
+
+        // Re-render with filtered groups
+        this.renderTestGroups(filteredFailed, 'failedTestsContainer', 'danger', 'failed');
+        this.renderTestGroups(filteredNeedsReview, 'needsReviewTestsContainer', 'warning', 'needsReview');
+        this.renderTestGroups(filteredPassed, 'passedTestsContainer', 'success', 'passed');
+
+        // Filter all tests table
+        const filteredTestCases = [];
+        [...filteredFailed, ...filteredNeedsReview, ...filteredPassed].forEach(group => {
+            if (group.test_cases) {
+                group.test_cases.forEach(tc => {
+                    filteredTestCases.push({ testCase: tc, group: group });
+                });
+            }
+        });
+
+        // Update the all tests table with filtered data
+        const tbody = document.getElementById('allTestsTableBody');
+        if (tbody && filteredTestCases.length > 0) {
+            tbody.innerHTML = '';
+            let rowNumber = 1;
+            filteredTestCases.forEach(({ testCase, group }) => {
+                const row = this.createTestCaseRow(testCase, group, rowNumber++);
+                tbody.appendChild(row);
+            });
+            
+            // Add event listeners to Details buttons
+            tbody.querySelectorAll('button.details-btn[data-row-id]').forEach(button => {
+                button.addEventListener('click', (e) => {
+                    e.stopPropagation(); // Prevent row click event
+                    const rowId = e.currentTarget.dataset.rowId;
+                    const row = document.getElementById(rowId);
+                    if (row) {
+                        const testCase = JSON.parse(row.dataset.testCase);
+                        const group = JSON.parse(row.dataset.group);
+                        this.showTestDetailsFromRow(testCase, group);
+                    }
+                });
+            });
+        } else if (tbody) {
+            tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted">No test cases found for this group</td></tr>';
+        }
+        
+        // Re-initialize lazy loading for filtered images
+        this.observeLazyImages();
+    }
+
+    createTestCaseRow(testCase, group, rowNumber) {
+        const row = document.createElement('tr');
+        const rowId = `filtered-test-row-${rowNumber}`;
+        
+        // Store data on row for event listener
+        row.dataset.testCase = JSON.stringify(testCase);
+        row.dataset.group = JSON.stringify(group);
+        row.id = rowId;
+
+        // Determine status badge
+        let statusBadge = '';
+        if (testCase.needs_human_review && testCase.likely_passed) {
+            statusBadge = '<span class="badge bg-warning">Needs Review</span>';
+        } else if (testCase.likely_passed) {
+            statusBadge = '<span class="badge bg-success">Likely Passed</span>';
+        } else {
+            statusBadge = '<span class="badge bg-danger">Likely Failed</span>';
+        }
+
+        row.innerHTML = `
+            <td class="text-center">${rowNumber}</td>
+            <td>${this.escapeHtml(group.test_name || 'N/A')}</td>
+            <td>${this.escapeHtml(testCase.test_name || 'N/A')}</td>
+            <td class="text-center">${statusBadge}</td>
+            <td class="text-center">${testCase.differences ? testCase.differences.length : 0}</td>
+            <td class="text-center">
+                ${testCase.categories && testCase.categories.length > 0 
+                    ? testCase.categories.map(cat => `<span class="badge bg-info me-1">${this.escapeHtml(cat)}</span>`).join('')
+                    : '<span class="text-muted">None</span>'}
+            </td>
+            <td class="text-center">
+                <code class="text-muted" style="font-size: 0.75rem;">${this.escapeHtml(testCase.test_id || 'N/A')}</code>
+            </td>
+            <td class="text-center">
+                <button class="btn btn-sm btn-outline-primary me-1 details-btn" data-row-id="${rowId}">
+                    <i class="fas fa-eye"></i>
+                </button>
+                <button class="btn btn-sm btn-outline-secondary" onclick="event.stopPropagation(); window.open('${testCase.test_url}', '_blank')">
+                    <i class="fas fa-external-link-alt"></i>
+                </button>
+            </td>
+        `;
+
+        return row;
+    }
+
+    renderAllTestsTable(report) {
+        console.log('renderAllTestsTable called');
+        const tbody = document.getElementById('allTestsTableBody');
+        
+        if (!tbody) {
+            console.error('Table body element not found!');
+            return;
+        }
+        
+        tbody.innerHTML = '';
+
+        let rowNumber = 1;
+        
+        // Safely get groups with fallback to empty arrays
+        const passedGroups = report.likely_passed_groups || [];
+        const failedGroups = report.likely_failed_groups || [];
+        const needsReviewGroups = report.needs_human_review_groups || [];
+        
+        // Combine all groups (passed, failed, and needs review)
+        const allGroups = [...passedGroups, ...failedGroups, ...needsReviewGroups];
+        console.log('All groups:', allGroups);
+        console.log('Total groups:', allGroups.length);
+        console.log('Passed groups:', passedGroups.length, 'Failed groups:', failedGroups.length, 'Needs review groups:', needsReviewGroups.length);
+        
+        if (allGroups.length === 0) {
+            console.log('No groups found, showing empty message');
+            tbody.innerHTML = '<tr><td colspan="8" class="text-center text-muted py-4">No test results available</td></tr>';
+            return;
+        }
+
+        // Flatten all test cases from all groups with their group info
+        let allTestCases = [];
+        allGroups.forEach((group, groupIdx) => {
+            console.log(`Processing group ${groupIdx}:`, group);
+            if (!group.test_cases || group.test_cases.length === 0) {
+                console.log(`Group ${groupIdx} has no test cases, skipping`);
+                return;
+            }
+            console.log(`Group ${groupIdx} has ${group.test_cases.length} test cases`);
+
+            group.test_cases.forEach((testCase, caseIdx) => {
+                console.log(`  Adding test case ${caseIdx}:`, testCase.test_name);
+                // Add group info to each test case for sorting and display
+                allTestCases.push({
+                    testCase: testCase,
+                    group: group,
+                    diffCount: testCase.differences ? testCase.differences.length : 0
+                });
+            });
+        });
+
+        // Sort by: 1) differences (desc), 2) status (failed first), 3) group name (asc)
+        allTestCases.sort((a, b) => {
+            // First: Sort by differences count descending
+            if (b.diffCount !== a.diffCount) {
+                return b.diffCount - a.diffCount;
+            }
+            
+            // Second: Sort by status (likely failed first)
+            const aFailed = a.testCase.likely_passed === false;
+            const bFailed = b.testCase.likely_passed === false;
+            if (aFailed !== bFailed) {
+                return aFailed ? -1 : 1; // Failed tests first
+            }
+            
+            // Third: Sort by group name ascending
+            const groupNameA = (a.group.job_name || '').toLowerCase();
+            const groupNameB = (b.group.job_name || '').toLowerCase();
+            return groupNameA.localeCompare(groupNameB);
+        });
+
+        console.log(`Sorted ${allTestCases.length} test cases`);
+        
+        // Store all test cases for pagination
+        this.allTestCases = allTestCases;
+        
+        // Apply pagination
+        const paginationInfo = this.pagination.allTests;
+        const totalItems = allTestCases.length;
+        const startIdx = (paginationInfo.currentPage - 1) * paginationInfo.itemsPerPage;
+        const endIdx = startIdx + paginationInfo.itemsPerPage;
+        const paginatedTestCases = allTestCases.slice(startIdx, endIdx);
+        
+        console.log(`Paginated to ${paginatedTestCases.length} test cases (page ${paginationInfo.currentPage})`);
+
+        // Render paginated test cases
+        paginatedTestCases.forEach(({ testCase, group, diffCount }) => {
+                const row = document.createElement('tr');
+                
+                // Determine status class based on INDIVIDUAL test case, not group
+                // Use testCase.likely_passed and needs_human_review fields to determine the status
+                // Only true if explicitly set to true in the database
+                const testPassed = testCase.likely_passed === true;
+                const needsReview = testCase.needs_human_review === true;
+                
+                let statusClass, statusIcon, statusText;
+                if (needsReview && testPassed) {
+                    // Needs human review (production expected change) - regardless of pass/fail status
+                    statusClass = 'warning';
+                    statusIcon = 'user-check';
+                    statusText = 'Needs Review';
+                } else if (testPassed) {
+                    // Likely passed and no review needed
+                    statusClass = 'success';
+                    statusIcon = 'check-circle';
+                    statusText = 'Likely Passed';
+                } else {
+                    // Likely failed (explicitly false or null/undefined)
+                    statusClass = 'danger';
+                    statusIcon = 'times-circle';
+                    statusText = 'Likely Failed';
+                }
+                
+                // Format categories
+                // Special case: if status is "Likely Failed" and differences is 0, show "Other"
+                let categoriesHtml;
+                if (!testPassed && diffCount === 0) {
+                    categoriesHtml = '<span class="badge bg-secondary me-1" style="font-size: 0.7rem;">Other</span>';
+                } else {
+                    categoriesHtml = testCase.categories && testCase.categories.length > 0
+                        ? testCase.categories.map(cat => `<span class="badge bg-secondary me-1" style="font-size: 0.7rem;">${this.escapeHtml(cat)}</span>`).join('')
+                        : '<span class="text-muted">None</span>';
+                }
+                
+                // Use diffCount from destructuring (already calculated)
+                const diffBadgeClass = diffCount > 0 ? 'bg-warning' : 'bg-success';
+                
+                // Create unique row ID for data storage
+                const rowId = `test-row-${rowNumber}`;
+                
+                // Extract last part of scenario name after last /
+                const fullTestName = testCase.test_name || 'N/A';
+                const displayTestName = fullTestName.includes('/') 
+                    ? fullTestName.split('/').pop() 
+                    : fullTestName;
+                
+                row.innerHTML = `
+                    <td>${rowNumber}</td>
+                    <td><code style="font-size: 0.85rem;">${this.escapeHtml(testCase.test_id || 'N/A')}</code></td>
+                    <td title="${this.escapeHtml(fullTestName)}"><strong>${this.escapeHtml(displayTestName)}</strong></td>
+                    <td><span class="badge bg-primary">${this.escapeHtml(group.job_name)}</span></td>
+                    <td><span class="badge bg-${statusClass}"><i class="fas fa-${statusIcon}"></i> ${statusText}</span></td>
+                    <td><span class="badge ${diffBadgeClass}">${diffCount}</span></td>
+                    <td>${categoriesHtml}</td>
+                    <td>
+                        <button class="btn btn-sm btn-outline-primary" data-row-id="${rowId}">
+                            <i class="fas fa-eye"></i> Details
+                        </button>
+                        <a href="${this.escapeHtml(testCase.test_url)}" target="_blank" class="btn btn-sm btn-outline-secondary" title="View in Jenkins">
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
+                    </td>
+                `;
+                
+                // Store data on the row element
+                row.dataset.testCase = JSON.stringify(testCase);
+                row.dataset.group = JSON.stringify(group);
+                row.id = rowId;
+                
+                tbody.appendChild(row);
+                rowNumber++;
+                console.log(`  Row ${rowNumber - 1} appended to table`);
+        });
+        
+        console.log(`Total rows added to table: ${rowNumber - 1}`);
+        
+        // Add event listeners to Details buttons
+        tbody.querySelectorAll('button[data-row-id]').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const rowId = e.currentTarget.dataset.rowId;
+                const row = document.getElementById(rowId);
+                if (row) {
+                    const testCase = JSON.parse(row.dataset.testCase);
+                    const group = JSON.parse(row.dataset.group);
+                    this.showTestDetailsFromRow(testCase, group);
+                }
+            });
+        });
+        
+        // Update pagination controls
+        this.updateAllTestsTablePagination(totalItems);
+    }
+
+    showTestDetailsFromRow(testCase, group) {
+        this.showTestDetails(testCase.test_name, testCase, group);
+    }
+
+    showTestDetails(testName, testCase, group = null) {
+        // Create a modal to show test details
+        let modal = document.getElementById('testDetailModal');
+        if (!modal) {
+            const modalHtml = `
+                <div class="modal fade" id="testDetailModal" tabindex="-1">
+                    <div class="modal-dialog modal-xl">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="testDetailModalTitle">Test Details</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body" id="testDetailModalBody">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+            modal = document.getElementById('testDetailModal');
+        }
+
+        // Extract last part of test name for display
+        const displayTestName = testName.includes('/') ? testName.split('/').pop() : testName;
+        
+        // Update modal content
+        document.getElementById('testDetailModalTitle').textContent = `Test: ${displayTestName}`;
+        
+        const modalBody = document.getElementById('testDetailModalBody');
+        
+        // Format differences
+        let differencesHtml = '<p class="text-muted">No differences found</p>';
+        if (testCase.differences && testCase.differences.length > 0) {
+            differencesHtml = '<ul class="list-group">';
+            testCase.differences.forEach((diff, idx) => {
+                differencesHtml += `<li class="list-group-item">${idx + 1}. ${this.escapeHtml(diff)}</li>`;
+            });
+            differencesHtml += '</ul>';
+        }
+
+        // Format categories
+        let categoriesHtml = '<span class="text-muted">None</span>';
+        if (testCase.categories && testCase.categories.length > 0) {
+            categoriesHtml = testCase.categories.map(cat => 
+                `<span class="badge bg-secondary me-1">${this.escapeHtml(cat)}</span>`
+            ).join('');
+        }
+
+        // Check if there are differences
+        const hasDifferences = testCase.differences && testCase.differences.length > 0;
+        
+        // Format raw response (analysis)
+        const rawResponse = testCase.analysis || 'No raw response available';
+        
+        modalBody.innerHTML = `
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <strong>Test ID:</strong><br>
+                    <code>${this.escapeHtml(testCase.test_id || 'N/A')}</code>
+                </div>
+                <div class="col-md-4">
+                    <strong>Test URL:</strong><br>
+                    <a href="${this.escapeHtml(testCase.test_url)}" target="_blank" class="text-truncate d-inline-block" style="max-width: 200px;" title="${this.escapeHtml(testCase.test_url)}">
+                        ${this.escapeHtml(testCase.test_url)}
+                    </a>
+                </div>
+                <div class="col-md-4">
+                    <strong>Platform:</strong><br>
+                    ${this.escapeHtml(testCase.platform || 'Web')}
+                </div>
+            </div>
+            
+            ${group ? `
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <strong>Job/Group:</strong><br>
+                        <span class="badge bg-primary">${this.escapeHtml(group.job_name)}</span>
+                    </div>
+                    <div class="col-md-6">
+                        <strong>Status:</strong><br>
+                        <span class="badge bg-${group.status === 'likely_passed' ? 'success' : 'danger'}">
+                            ${group.status === 'likely_passed' ? 'Likely Passed' : 'Likely Failed'}
+                        </span>
+                    </div>
+                </div>
+            ` : ''}
+            
+            <div class="mb-3">
+                <strong>Raw Response:</strong>
+                <div class="card">
+                    <div class="card-body" style="max-height: 300px; overflow-y: auto; background-color: #f8f9fa;">
+                        <pre style="white-space: pre-wrap; word-wrap: break-word; margin: 0;">${this.escapeHtml(rawResponse)}</pre>
+                    </div>
+                </div>
+            </div>
+            
+            ${hasDifferences ? `
+                <div class="mb-3">
+                    <strong>Differences Detected:</strong>
+                    ${differencesHtml}
+                </div>
+            ` : `
+                <div class="mb-3">
+                    <div class="alert alert-success">
+                        <i class="fas fa-check-circle"></i> No differences detected - Test likely passed
+                    </div>
+                </div>
+            `}
+
+            ${testCase.images && testCase.images.length > 0 ? `
+                <div class="row">
+                    <div class="col-md-12">
+                        <strong>Test Images (${testCase.images.length} screenshots):</strong>
+                        ${testCase.images.map((img, idx) => `
+                            <div class="card mb-3 mt-2">
+                                <div class="card-header bg-light">
+                                    <strong>Screenshot ${idx + 1}:</strong> ${this.escapeHtml(img.screenshot_name)}
+                                </div>
+                                <div class="card-body">
+                                    <div class="row">
+                                        ${img.mismatch_image_url ? `
+                                            <div class="col-md-4 text-center">
+                                                <label class="text-muted mb-1">Diff Image</label><br>
+                                                <img src="${this.escapeHtml(img.mismatch_image_url)}" 
+                                                     alt="Diff ${idx + 1}" 
+                                                     class="img-fluid rounded cursor-pointer"
+                                                     onclick="window.visualDiffAnalyzer.showImageModal('${this.escapeHtml(img.mismatch_image_url)}', 'Diff Image - ${this.escapeHtml(img.screenshot_name)}')"
+                                                     style="cursor: pointer; max-height: 300px;">
+                                            </div>
+                                        ` : ''}
+                                        ${img.current_image_url ? `
+                                            <div class="col-md-4 text-center">
+                                                <label class="text-muted mb-1">Actual Image</label><br>
+                                                <img src="${this.escapeHtml(img.current_image_url)}" 
+                                                     alt="Actual ${idx + 1}" 
+                                                     class="img-fluid rounded cursor-pointer"
+                                                     onclick="window.visualDiffAnalyzer.showImageModal('${this.escapeHtml(img.current_image_url)}', 'Actual Image - ${this.escapeHtml(img.screenshot_name)}')"
+                                                     style="cursor: pointer; max-height: 300px;">
+                                            </div>
+                                        ` : ''}
+                                        ${img.baseline_image_url ? `
+                                            <div class="col-md-4 text-center">
+                                                <label class="text-muted mb-1">Baseline Image</label><br>
+                                                <img src="${this.escapeHtml(img.baseline_image_url)}" 
+                                                     alt="Baseline ${idx + 1}" 
+                                                     class="img-fluid rounded cursor-pointer"
+                                                     onclick="window.visualDiffAnalyzer.showImageModal('${this.escapeHtml(img.baseline_image_url)}', 'Baseline Image - ${this.escapeHtml(img.screenshot_name)}')"
+                                                     style="cursor: pointer; max-height: 300px;">
+                                            </div>
+                                        ` : ''}
+                                    </div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            ` : ''}
+        `;
+
+        // Show modal
+        const bsModal = new bootstrap.Modal(modal);
+        bsModal.show();
+    }
+
+    renderTestGroups(groups, containerId, statusClass, paginationType = null) {
+        const container = document.getElementById(containerId);
+        
+        if (!container) {
+            console.error(`Container not found: ${containerId}`);
+            return;
+        }
+        
+        if (!groups || groups.length === 0) {
+            console.log(`No groups for ${containerId}`);
+            container.innerHTML = '<p class="text-muted text-center py-4">No tests in this category</p>';
+            // Clear pagination if it exists
+            if (paginationType) {
+                const paginationContainer = container.nextElementSibling;
+                if (paginationContainer && paginationContainer.classList.contains('pagination-container')) {
+                    paginationContainer.remove();
+                }
+            }
+            return;
+        }
+
+        console.log(`Rendering ${groups.length} groups for ${containerId}`);
+
+        // Sort groups by differences count (descending)
+        const sortedGroups = [...groups].sort((a, b) => {
+            const diffA = a.differences || 0;
+            const diffB = b.differences || 0;
+            return diffB - diffA;
+        });
+        
+        // Apply pagination if a pagination type is specified
+        let paginatedGroups = sortedGroups;
+        if (paginationType && this.pagination[paginationType]) {
+            const paginationInfo = this.pagination[paginationType];
+            const startIdx = (paginationInfo.currentPage - 1) * paginationInfo.itemsPerPage;
+            const endIdx = startIdx + paginationInfo.itemsPerPage;
+            paginatedGroups = sortedGroups.slice(startIdx, endIdx);
+            console.log(`Paginated to ${paginatedGroups.length} groups (page ${paginationInfo.currentPage})`);
+        }
+        
+        container.innerHTML = '';
+
+        paginatedGroups.forEach((group, idx) => {
+            console.log(`Rendering group ${idx}:`, group.test_name);
+            const groupCard = document.createElement('div');
+            groupCard.className = 'test-group-card mb-3';
+            
+            let categoriesHtml = '';
+            if (group.categories && group.categories.length > 0) {
+                categoriesHtml = group.categories.map(cat => 
+                    `<span class="badge bg-secondary me-1">${cat}</span>`
+                ).join('');
+            }
+
+            // Extract last part of test name after last /
+            const fullTestName = group.test_name || '';
+            const displayTestName = fullTestName.includes('/') 
+                ? fullTestName.split('/').pop() 
+                : fullTestName;
+
+            groupCard.innerHTML = `
+                <div class="test-group-header" onclick="window.visualDiffAnalyzer.toggleTestGroup(this)">
+                    <div class="d-flex justify-content-between align-items-start">
+                        <div class="flex-grow-1">
+                            <h6 class="mb-1">
+                                <i class="fas fa-chevron-right expand-icon"></i>
+                                ${this.escapeHtml(displayTestName)}
+                            </h6>
+                            <div class="test-meta">
+                                <span class="badge bg-primary me-2">${this.escapeHtml(group.job_name)}</span>
+                                <span class="badge bg-info me-2">${this.escapeHtml(group.build_number || group.test_id || 'N/A')}</span>
+                                <span class="badge bg-warning">${group.differences} differences</span>
+                            </div>
+                            ${categoriesHtml ? `<div class="mt-2">${categoriesHtml}</div>` : ''}
+                        </div>
+                        <a href="${this.escapeHtml(group.test_url)}" target="_blank" class="btn btn-sm btn-outline-primary" onclick="event.stopPropagation()">
+                            <i class="fas fa-external-link-alt"></i> View in Jenkins
+                        </a>
+                    </div>
+                </div>
+                <div class="test-group-body" style="display: none;">
+                    ${this.renderTestCases(group.test_cases, group.test_id)}
+                </div>
+            `;
+
+            container.appendChild(groupCard);
+        });
+        
+        // Update pagination controls if pagination type is specified
+        if (paginationType) {
+            this.updatePaginationControls(paginationType, sortedGroups.length);
+        }
+        
+        // Initialize lazy loading for newly rendered images
+        setTimeout(() => this.observeLazyImages(), 100);
+    }
+
+    renderTestCases(testCases, testId) {
+        if (!testCases || testCases.length === 0) {
+            return '<p class="text-muted p-3">No test cases available</p>';
+        }
+
+        // Sort test cases by number of differences (descending)
+        const sortedTestCases = [...testCases].sort((a, b) => {
+            const diffA = a.differences ? a.differences.length : 0;
+            const diffB = b.differences ? b.differences.length : 0;
+            return diffB - diffA;
+        });
+
+        let html = '<div class="test-cases-container">';
+
+        sortedTestCases.forEach(testCase => {
+            const categoriesHtml = testCase.categories && testCase.categories.length > 0 
+                ? testCase.categories.map(cat => `<span class="badge bg-secondary me-1">${cat}</span>`).join('')
+                : '';
+
+            // Check if there are differences
+            const hasDifferences = testCase.differences && testCase.differences.length > 0;
+
+            // Extract last part of test name after last /
+            const fullTestName = testCase.test_name || '';
+            const displayTestName = fullTestName.includes('/') 
+                ? fullTestName.split('/').pop() 
+                : fullTestName;
+
+            // Determine layout based on number of images
+            const hasImages = testCase.images && testCase.images.length > 0;
+            let useThreeColumnLayout = false;
+            
+            // Check if any image has all 3 types (diff, actual, baseline)
+            if (hasImages) {
+                useThreeColumnLayout = testCase.images.some(img => 
+                    img.mismatch_image_url && img.current_image_url && img.baseline_image_url
+                );
+            }
+            
+            if (useThreeColumnLayout) {
+                // Layout 1: All 3 images in one row (full width)
+                html += `
+                    <div class="test-case-card">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <h6 class="test-case-title">${this.escapeHtml(displayTestName)}</h6>
+                                <div class="mb-2">
+                                    <span class="badge bg-info">${this.escapeHtml(testCase.platform)}</span>
+                                    ${categoriesHtml}
+                                </div>
+                                <a href="${this.escapeHtml(testCase.test_url)}" target="_blank" class="btn btn-sm btn-outline-primary mb-3">
+                                    <i class="fas fa-external-link-alt"></i> View Test
+                                </a>
+                                ${hasDifferences ? `
+                                    <div class="differences-list mb-3">
+                                        <strong>Differences Found:</strong>
+                                        <ul>
+                                            ${testCase.differences.map(diff => `<li>${this.escapeHtml(diff)}</li>`).join('')}
+                                        </ul>
+                                    </div>
+                                ` : ''}
+                            </div>
+                        </div>
+                        ${testCase.images.map((img, idx) => {
+                            const imgIdBase = `${testId}-layout1-${idx}`;
+                            return `
+                            <div class="mb-3 p-2" style="border: 1px solid #dee2e6; border-radius: 4px; background-color: #f8f9fa;">
+                                <h6 class="text-muted mb-3" style="font-size: 0.85rem;">Screenshot: ${this.escapeHtml(img.screenshot_name)}</h6>
+                                <div class="row">
+                                    ${img.mismatch_image_url ? `
+                                        <div class="col-md-4 text-center">
+                                            <label class="image-label">Diff Image</label>
+                                            ${this.generateImageHTML(
+                                                img.mismatch_image_url,
+                                                `Diff ${idx + 1}`,
+                                                `Diff Image - ${img.screenshot_name}`,
+                                                `${imgIdBase}-diff`,
+                                                '400px'
+                                            )}
+                                        </div>
+                                    ` : ''}
+                                    ${img.current_image_url ? `
+                                        <div class="col-md-4 text-center">
+                                            <label class="image-label">Actual Image</label>
+                                            ${this.generateImageHTML(
+                                                img.current_image_url,
+                                                `Actual ${idx + 1}`,
+                                                `Actual Image - ${img.screenshot_name}`,
+                                                `${imgIdBase}-actual`,
+                                                '400px'
+                                            )}
+                                        </div>
+                                    ` : ''}
+                                    ${img.baseline_image_url ? `
+                                        <div class="col-md-4 text-center">
+                                            <label class="image-label">Baseline Image</label>
+                                            ${this.generateImageHTML(
+                                                img.baseline_image_url,
+                                                `Baseline ${idx + 1}`,
+                                                `Baseline Image - ${img.screenshot_name}`,
+                                                `${imgIdBase}-baseline`,
+                                                '400px'
+                                            )}
+                                        </div>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        `;}).join('')}
+                    </div>
+                `;
+            } else {
+                // Layout 2: Original layout - differences on left, images on right
+                html += `
+                    <div class="test-case-card">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <h6 class="test-case-title">${this.escapeHtml(displayTestName)}</h6>
+                                <div class="mb-2">
+                                    <span class="badge bg-info">${this.escapeHtml(testCase.platform)}</span>
+                                    ${categoriesHtml}
+                                </div>
+                                <a href="${this.escapeHtml(testCase.test_url)}" target="_blank" class="btn btn-sm btn-outline-primary mb-3">
+                                    <i class="fas fa-external-link-alt"></i> View Test
+                                </a>
+                                ${hasDifferences ? `
+                                    <div class="differences-list">
+                                        <strong>Differences Found:</strong>
+                                        <ul>
+                                            ${testCase.differences.map(diff => `<li>${this.escapeHtml(diff)}</li>`).join('')}
+                                        </ul>
+                                    </div>
+                                ` : ''}
+                            </div>
+                            <div class="col-md-8">
+                                <div class="image-comparison image-scroll-container">
+                                    ${hasImages ? `
+                                        ${testCase.images.map((img, idx) => {
+                                            const imgIdBase = `${testId}-layout2-${idx}`;
+                                            return `
+                                            <div class="mb-3 p-2" style="border: 1px solid #dee2e6; border-radius: 4px; background-color: #f8f9fa;">
+                                                <h6 class="text-muted mb-2" style="font-size: 0.85rem;">Screenshot: ${this.escapeHtml(img.screenshot_name)}</h6>
+                                                ${img.mismatch_image_url ? `
+                                                    <div class="comparison-image mb-2">
+                                                        <label class="image-label">Diff Image</label>
+                                                        ${this.generateImageHTML(
+                                                            img.mismatch_image_url,
+                                                            `Diff ${idx + 1}`,
+                                                            `Diff Image - ${img.screenshot_name}`,
+                                                            `${imgIdBase}-diff`
+                                                        )}
+                                                    </div>
+                                                ` : ''}
+                                                ${img.current_image_url ? `
+                                                    <div class="comparison-image mb-2">
+                                                        <label class="image-label">Actual</label>
+                                                        ${this.generateImageHTML(
+                                                            img.current_image_url,
+                                                            `Actual ${idx + 1}`,
+                                                            `Actual Image - ${img.screenshot_name}`,
+                                                            `${imgIdBase}-actual`
+                                                        )}
+                                                    </div>
+                                                ` : ''}
+                                                ${img.baseline_image_url ? `
+                                                    <div class="comparison-image mb-2">
+                                                        <label class="image-label">Baseline</label>
+                                                        ${this.generateImageHTML(
+                                                            img.baseline_image_url,
+                                                            `Baseline ${idx + 1}`,
+                                                            `Baseline Image - ${img.screenshot_name}`,
+                                                            `${imgIdBase}-baseline`
+                                                        )}
+                                                    </div>
+                                                ` : ''}
+                                            </div>
+                                        `;}).join('')}
+                                    ` : ''}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }
+        });
+
+        html += '</div>';
+        return html;
+    }
+
+    toggleTestGroup(headerElement) {
+        const groupCard = headerElement.parentElement;
+        const bodyElement = groupCard.querySelector('.test-group-body');
+        const icon = headerElement.querySelector('.expand-icon');
+        
+        if (bodyElement.style.display === 'none') {
+            bodyElement.style.display = 'block';
+            icon.style.transform = 'rotate(90deg)';
+            
+            // Trigger lazy loading for images in this expanded group
+            setTimeout(() => {
+                const groupImages = bodyElement.querySelectorAll('img.lazy-load');
+                groupImages.forEach(img => {
+                    if (this.lazyLoadObserver) {
+                        this.lazyLoadObserver.observe(img);
+                    } else {
+                        this.loadLazyImage(img);
+                    }
+                });
+            }, 50);
+        } else {
+            bodyElement.style.display = 'none';
+            icon.style.transform = 'rotate(0deg)';
+        }
+    }
+
+    showImageModal(imageUrl, title) {
+        // Create modal if it doesn't exist
+        let modal = document.getElementById('imageModal');
+        if (!modal) {
+            const modalHtml = `
+                <div class="modal fade" id="imageModal" tabindex="-1">
+                    <div class="modal-dialog modal-xl">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <h5 class="modal-title" id="imageModalTitle">Image</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                            </div>
+                            <div class="modal-body text-center">
+                                <img id="imageModalImg" src="" class="img-fluid" alt="Image">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.body.insertAdjacentHTML('beforeend', modalHtml);
+            modal = document.getElementById('imageModal');
+        }
+
+        // Update modal content
+        document.getElementById('imageModalTitle').textContent = title;
+        document.getElementById('imageModalImg').src = imageUrl;
+
+        // Show modal
+        const bsModal = new bootstrap.Modal(modal);
+        bsModal.show();
+    }
+
+    formatAnalysis(analysis) {
+        if (!analysis) return 'No analysis available';
+        
+        // Simple formatting - preserve line breaks
+        return this.escapeHtml(analysis).replace(/\n/g, '<br>');
+    }
+
+    escapeHtml(text) {
+        if (!text) return '';
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
+    }
+
+    generateImageHTML(imageUrl, alt, title, uniqueId, maxHeight = '400px') {
+        /**
+         * Generate HTML for an image
+         * @param {string} imageUrl - URL of the image
+         * @param {string} alt - Alt text for the image
+         * @param {string} title - Title for the modal
+         * @param {string} uniqueId - Unique identifier for this image instance
+         * @param {string} maxHeight - Maximum height for the image
+         * @returns {string} HTML string with image
+         */
+        return `
+            <div class="image-wrapper" id="wrapper-${uniqueId}">
+                <img data-src="${this.escapeHtml(imageUrl)}" 
+                     alt="${this.escapeHtml(alt)}" 
+                     id="img-${uniqueId}"
+                     class="img-fluid rounded cursor-pointer image-actual lazy-load"
+                     data-title="${this.escapeHtml(title)}"
+                     data-unique-id="${uniqueId}"
+                     style="max-height: ${maxHeight}; object-fit: contain;">
+            </div>
+        `;
+    }
+
+
+
+    handleImageLoad(uniqueId) {
+        /**
+         * Handle successful image load
+         */
+        console.debug(`✅ Image loaded: ${uniqueId}`);
+    }
+
+    handleImageError(uniqueId) {
+        /**
+         * Handle image load error
+         */
+        const img = document.getElementById(`img-${uniqueId}`);
+        
+        console.error(`❌ Image failed to load: ${uniqueId}`);
+        
+        if (img) {
+            img.style.display = 'none';
+        }
+    }
+
+    addConsoleMessage(message, type = 'info') {
+        const console = document.getElementById('console');
+        const timestamp = new Date().toLocaleTimeString();
+        
+        const line = document.createElement('div');
+        line.className = `console-line ${type}`;
+        line.innerHTML = `<span class="timestamp">[${timestamp}]</span> ${message}`;
+        
+        console.appendChild(line);
+        console.scrollTop = console.scrollHeight;
+
+        // Keep only last 1000 lines
+        while (console.children.length > 1000) {
+            console.removeChild(console.firstChild);
+        }
+    }
+
+    clearConsole() {
+        document.getElementById('console').innerHTML = '';
+        this.addConsoleMessage('Console cleared', 'info');
+    }
+
+    updateConnectionStatus(status) {
+        const statusBadge = document.getElementById('connectionStatus');
+        if (!statusBadge) return;
+        
+        statusBadge.className = `badge bg-${this.getStatusColor(status)}`;
+        
+        // For polling mode, show "Connected (Polling)"
+        if (status === 'connected') {
+            statusBadge.textContent = 'Connected (Polling)';
+        } else {
+            statusBadge.textContent = status.charAt(0).toUpperCase() + status.slice(1);
+        }
+    }
+
+    getStatusColor(status) {
+        const colors = {
+            'connected': 'success',
+            'disconnected': 'danger',
+            'connecting': 'warning'
+        };
+        return colors[status] || 'secondary';
+    }
+
+    updateProgress(progress) {
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        
+        progressBar.style.width = `${progress}%`;
+        progressText.textContent = progress === 0 ? 'Ready' : `${progress}%`;
+        
+        if (progress > 0 && progress < 100) {
+            progressBar.classList.add('progress-bar-animated', 'progress-bar-striped');
+        } else {
+            progressBar.classList.remove('progress-bar-animated', 'progress-bar-striped');
+        }
+    }
+
+    setButtonLoading(isLoading) {
+        const button = document.getElementById('startAnalysisBtn');
+        const originalText = '<i class="fas fa-play"></i> Start Analysis';
+        
+        if (isLoading) {
+            button.disabled = true;
+            button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
+        } else {
+            button.disabled = false;
+            button.innerHTML = originalText;
+        }
+    }
+
+    showAlert(message, type) {
+        const alertDiv = document.createElement('div');
+        alertDiv.className = `alert alert-${type} alert-dismissible fade show`;
+        alertDiv.innerHTML = `
+            ${message}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        `;
+
+        const container = document.querySelector('.col-md-8');
+        container.insertBefore(alertDiv, container.firstElementChild);
+
+        setTimeout(() => {
+            if (alertDiv.parentNode) {
+                alertDiv.remove();
+            }
+        }, 5000);
+    }
+    
+    updatePaginationControls(paginationType, totalItems) {
+        // Find the container based on pagination type (where test groups are rendered)
+        let containerId;
+        if (paginationType === 'needsReview') {
+            containerId = 'needsReviewTestsContainer';
+        } else if (paginationType === 'passed') {
+            containerId = 'passedTestsContainer';
+        } else if (paginationType === 'failed') {
+            containerId = 'failedTestsContainer';
+        } else {
+            return;
+        }
+        
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        
+        const paginationInfo = this.pagination[paginationType];
+        const totalPages = Math.ceil(totalItems / paginationInfo.itemsPerPage);
+        
+        // Find or create pagination container after the test container
+        let paginationContainer = container.nextElementSibling;
+        if (!paginationContainer || !paginationContainer.classList.contains('pagination-container')) {
+            paginationContainer = document.createElement('div');
+            paginationContainer.className = 'pagination-container mt-3';
+            container.parentNode.insertBefore(paginationContainer, container.nextSibling);
+        }
+        
+        if (totalPages <= 1) {
+            paginationContainer.innerHTML = '';
+            return;
+        }
+        
+        let paginationHTML = `
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="pagination-info">
+                    Showing ${((paginationInfo.currentPage - 1) * paginationInfo.itemsPerPage) + 1} 
+                    to ${Math.min(paginationInfo.currentPage * paginationInfo.itemsPerPage, totalItems)} 
+                    of ${totalItems} items
+                </div>
+                <div class="d-flex gap-2 align-items-center">
+                    <label class="me-2">Items per page:</label>
+                    <select class="form-select form-select-sm" style="width: 80px;" onchange="window.visualDiffAnalyzer.changeItemsPerPage('${paginationType}', this.value)">
+                        <option value="10" ${paginationInfo.itemsPerPage === 10 ? 'selected' : ''}>10</option>
+                        <option value="20" ${paginationInfo.itemsPerPage === 20 ? 'selected' : ''}>20</option>
+                        <option value="50" ${paginationInfo.itemsPerPage === 50 ? 'selected' : ''}>50</option>
+                        <option value="100" ${paginationInfo.itemsPerPage === 100 ? 'selected' : ''}>100</option>
+                    </select>
+                </div>
+                <nav>
+                    <ul class="pagination pagination-sm mb-0">
+                        <li class="page-item ${paginationInfo.currentPage === 1 ? 'disabled' : ''}">
+                            <a class="page-link" href="#" onclick="window.visualDiffAnalyzer.goToPage('${paginationType}', ${paginationInfo.currentPage - 1}); return false;">Previous</a>
+                        </li>
+        `;
+        
+        // Show page numbers with ellipsis for large page counts
+        const maxVisiblePages = 5;
+        let startPage = Math.max(1, paginationInfo.currentPage - Math.floor(maxVisiblePages / 2));
+        let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+        
+        if (endPage - startPage < maxVisiblePages - 1) {
+            startPage = Math.max(1, endPage - maxVisiblePages + 1);
+        }
+        
+        if (startPage > 1) {
+            paginationHTML += `
+                <li class="page-item">
+                    <a class="page-link" href="#" onclick="window.visualDiffAnalyzer.goToPage('${paginationType}', 1); return false;">1</a>
+                </li>
+            `;
+            if (startPage > 2) {
+                paginationHTML += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
+            }
+        }
+        
+        for (let i = startPage; i <= endPage; i++) {
+            paginationHTML += `
+                <li class="page-item ${i === paginationInfo.currentPage ? 'active' : ''}">
+                    <a class="page-link" href="#" onclick="window.visualDiffAnalyzer.goToPage('${paginationType}', ${i}); return false;">${i}</a>
+                </li>
+            `;
+        }
+        
+        if (endPage < totalPages) {
+            if (endPage < totalPages - 1) {
+                paginationHTML += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
+            }
+            paginationHTML += `
+                <li class="page-item">
+                    <a class="page-link" href="#" onclick="window.visualDiffAnalyzer.goToPage('${paginationType}', ${totalPages}); return false;">${totalPages}</a>
+                </li>
+            `;
+        }
+        
+        paginationHTML += `
+                        <li class="page-item ${paginationInfo.currentPage === totalPages ? 'disabled' : ''}">
+                            <a class="page-link" href="#" onclick="window.visualDiffAnalyzer.goToPage('${paginationType}', ${paginationInfo.currentPage + 1}); return false;">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        `;
+        
+        paginationContainer.innerHTML = paginationHTML;
+    }
+    
+    goToPage(paginationType, page) {
+        const paginationInfo = this.pagination[paginationType];
+        const groups = this.fullGroups[paginationType];
+        
+        if (!groups || groups.length === 0) return;
+        
+        const totalPages = Math.ceil(groups.length / paginationInfo.itemsPerPage);
+        
+        if (page < 1 || page > totalPages) return;
+        
+        paginationInfo.currentPage = page;
+        
+        // Re-render the test groups with new pagination
+        let containerId, statusClass;
+        if (paginationType === 'needsReview') {
+            containerId = 'needsReviewTestsContainer';
+            statusClass = 'warning';
+        } else if (paginationType === 'passed') {
+            containerId = 'passedTestsContainer';
+            statusClass = 'success';
+        } else if (paginationType === 'failed') {
+            containerId = 'failedTestsContainer';
+            statusClass = 'danger';
+        }
+        
+        this.renderTestGroups(groups, containerId, statusClass, paginationType);
+        
+        // Scroll to the container
+        const container = document.getElementById(containerId);
+        if (container) {
+            container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    }
+    
+    changeItemsPerPage(paginationType, itemsPerPage) {
+        const paginationInfo = this.pagination[paginationType];
+        paginationInfo.itemsPerPage = parseInt(itemsPerPage);
+        paginationInfo.currentPage = 1; // Reset to first page
+        
+        if (paginationType === 'allTests') {
+            // Re-render the all tests table
+            this.renderAllTestsTablePaginated();
+        } else {
+            const groups = this.fullGroups[paginationType];
+            if (groups) {
+                // Re-render with new items per page
+                let containerId, statusClass;
+                if (paginationType === 'needsReview') {
+                    containerId = 'needsReviewTestsContainer';
+                    statusClass = 'warning';
+                } else if (paginationType === 'passed') {
+                    containerId = 'passedTestsContainer';
+                    statusClass = 'success';
+                } else if (paginationType === 'failed') {
+                    containerId = 'failedTestsContainer';
+                    statusClass = 'danger';
+                }
+                
+                this.renderTestGroups(groups, containerId, statusClass, paginationType);
+            }
+        }
+    }
+    
+    updateAllTestsTablePagination(totalItems) {
+        // Find the table container
+        const tableContainer = document.querySelector('#allTestsSection .table-scroll-container');
+        if (!tableContainer) return;
+        
+        const paginationInfo = this.pagination.allTests;
+        const totalPages = Math.ceil(totalItems / paginationInfo.itemsPerPage);
+        
+        // Find or create pagination container
+        let paginationContainer = tableContainer.nextElementSibling;
+        if (!paginationContainer || !paginationContainer.classList.contains('pagination-container')) {
+            paginationContainer = document.createElement('div');
+            paginationContainer.className = 'pagination-container mt-3';
+            tableContainer.parentNode.insertBefore(paginationContainer, tableContainer.nextSibling);
+        }
+        
+        if (totalPages <= 1) {
+            paginationContainer.innerHTML = '';
+            return;
+        }
+        
+        let paginationHTML = `
+            <div class="d-flex justify-content-between align-items-center">
+                <div class="pagination-info">
+                    Showing ${((paginationInfo.currentPage - 1) * paginationInfo.itemsPerPage) + 1} 
+                    to ${Math.min(paginationInfo.currentPage * paginationInfo.itemsPerPage, totalItems)} 
+                    of ${totalItems} tests
+                </div>
+                <div class="d-flex gap-2 align-items-center">
+                    <label class="me-2">Tests per page:</label>
+                    <select class="form-select form-select-sm" style="width: 80px;" onchange="window.visualDiffAnalyzer.changeItemsPerPage('allTests', this.value)">
+                        <option value="10" ${paginationInfo.itemsPerPage === 10 ? 'selected' : ''}>10</option>
+                        <option value="20" ${paginationInfo.itemsPerPage === 20 ? 'selected' : ''}>20</option>
+                        <option value="50" ${paginationInfo.itemsPerPage === 50 ? 'selected' : ''}>50</option>
+                        <option value="100" ${paginationInfo.itemsPerPage === 100 ? 'selected' : ''}>100</option>
+                    </select>
+                </div>
+                <nav>
+                    <ul class="pagination pagination-sm mb-0">
+                        <li class="page-item ${paginationInfo.currentPage === 1 ? 'disabled' : ''}">
+                            <a class="page-link" href="#" onclick="window.visualDiffAnalyzer.goToAllTestsPage(${paginationInfo.currentPage - 1}); return false;">Previous</a>
+                        </li>
+        `;
+        
+        // Show page numbers with ellipsis for large page counts
+        const maxVisiblePages = 5;
+        let startPage = Math.max(1, paginationInfo.currentPage - Math.floor(maxVisiblePages / 2));
+        let endPage = Math.min(totalPages, startPage + maxVisiblePages - 1);
+        
+        if (endPage - startPage < maxVisiblePages - 1) {
+            startPage = Math.max(1, endPage - maxVisiblePages + 1);
+        }
+        
+        if (startPage > 1) {
+            paginationHTML += `
+                <li class="page-item">
+                    <a class="page-link" href="#" onclick="window.visualDiffAnalyzer.goToAllTestsPage(1); return false;">1</a>
+                </li>
+            `;
+            if (startPage > 2) {
+                paginationHTML += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
+            }
+        }
+        
+        for (let i = startPage; i <= endPage; i++) {
+            paginationHTML += `
+                <li class="page-item ${i === paginationInfo.currentPage ? 'active' : ''}">
+                    <a class="page-link" href="#" onclick="window.visualDiffAnalyzer.goToAllTestsPage(${i}); return false;">${i}</a>
+                </li>
+            `;
+        }
+        
+        if (endPage < totalPages) {
+            if (endPage < totalPages - 1) {
+                paginationHTML += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
+            }
+            paginationHTML += `
+                <li class="page-item">
+                    <a class="page-link" href="#" onclick="window.visualDiffAnalyzer.goToAllTestsPage(${totalPages}); return false;">${totalPages}</a>
+                </li>
+            `;
+        }
+        
+        paginationHTML += `
+                        <li class="page-item ${paginationInfo.currentPage === totalPages ? 'disabled' : ''}">
+                            <a class="page-link" href="#" onclick="window.visualDiffAnalyzer.goToAllTestsPage(${paginationInfo.currentPage + 1}); return false;">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        `;
+        
+        paginationContainer.innerHTML = paginationHTML;
+    }
+    
+    goToAllTestsPage(page) {
+        if (!this.allTestCases || this.allTestCases.length === 0) return;
+        
+        const paginationInfo = this.pagination.allTests;
+        const totalPages = Math.ceil(this.allTestCases.length / paginationInfo.itemsPerPage);
+        
+        if (page < 1 || page > totalPages) return;
+        
+        paginationInfo.currentPage = page;
+        
+        // Re-render the table with new page
+        this.renderAllTestsTablePaginated();
+        
+        // Scroll to the table
+        const table = document.getElementById('allTestsTable');
+        if (table) {
+            table.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    }
+    
+    renderAllTestsTablePaginated() {
+        const tbody = document.getElementById('allTestsTableBody');
+        if (!tbody || !this.allTestCases || this.allTestCases.length === 0) {
+            console.error('Cannot render paginated table - missing data');
+            return;
+        }
+        
+        tbody.innerHTML = '';
+        
+        // Apply pagination
+        const paginationInfo = this.pagination.allTests;
+        const totalItems = this.allTestCases.length;
+        const startIdx = (paginationInfo.currentPage - 1) * paginationInfo.itemsPerPage;
+        const endIdx = startIdx + paginationInfo.itemsPerPage;
+        const paginatedTestCases = this.allTestCases.slice(startIdx, endIdx);
+        
+        let rowNumber = startIdx + 1; // Start numbering from the correct index
+        
+        // Render paginated test cases
+        paginatedTestCases.forEach(({ testCase, group, diffCount }) => {
+            const row = document.createElement('tr');
+            
+            // Determine status class based on INDIVIDUAL test case
+            // Only true if explicitly set to true in the database
+            const testPassed = testCase.likely_passed === true;
+            const needsReview = testCase.needs_human_review === true;
+            
+            let statusClass, statusIcon, statusText;
+            if (needsReview && testPassed) {
+                statusClass = 'warning';
+                statusIcon = 'user-check';
+                statusText = 'Needs Review';
+            } else if (testPassed) {
+                statusClass = 'success';
+                statusIcon = 'check-circle';
+                statusText = 'Likely Passed';
+            } else {
+                statusClass = 'danger';
+                statusIcon = 'times-circle';
+                statusText = 'Likely Failed';
+            }
+            
+            // Format categories
+            let categoriesHtml;
+            if (!testPassed && diffCount === 0) {
+                categoriesHtml = '<span class="badge bg-secondary me-1" style="font-size: 0.7rem;">Other</span>';
+            } else {
+                categoriesHtml = testCase.categories && testCase.categories.length > 0
+                    ? testCase.categories.map(cat => `<span class="badge bg-secondary me-1" style="font-size: 0.7rem;">${this.escapeHtml(cat)}</span>`).join('')
+                    : '<span class="text-muted">None</span>';
+            }
+            
+            const diffBadgeClass = diffCount > 0 ? 'bg-warning' : 'bg-success';
+            const rowId = `test-row-${rowNumber}`;
+            
+            // Extract last part of scenario name
+            const fullTestName = testCase.test_name || 'N/A';
+            const displayTestName = fullTestName.includes('/') 
+                ? fullTestName.split('/').pop() 
+                : fullTestName;
+            
+            row.innerHTML = `
+                <td>${rowNumber}</td>
+                <td><code style="font-size: 0.85rem;">${this.escapeHtml(testCase.test_id || 'N/A')}</code></td>
+                <td title="${this.escapeHtml(fullTestName)}"><strong>${this.escapeHtml(displayTestName)}</strong></td>
+                <td><span class="badge bg-primary">${this.escapeHtml(group.job_name)}</span></td>
+                <td><span class="badge bg-${statusClass}"><i class="fas fa-${statusIcon}"></i> ${statusText}</span></td>
+                <td><span class="badge ${diffBadgeClass}">${diffCount}</span></td>
+                <td>${categoriesHtml}</td>
+                <td>
+                    <button class="btn btn-sm btn-outline-primary" data-row-id="${rowId}">
+                        <i class="fas fa-eye"></i> Details
+                    </button>
+                    <a href="${this.escapeHtml(testCase.test_url)}" target="_blank" class="btn btn-sm btn-outline-secondary" title="View in Jenkins">
+                        <i class="fas fa-external-link-alt"></i>
+                    </a>
+                </td>
+            `;
+            
+            // Store data on the row element
+            row.dataset.testCase = JSON.stringify(testCase);
+            row.dataset.group = JSON.stringify(group);
+            row.id = rowId;
+            
+            tbody.appendChild(row);
+            rowNumber++;
+        });
+        
+        // Add event listeners to Details buttons
+        tbody.querySelectorAll('button[data-row-id]').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const rowId = e.currentTarget.dataset.rowId;
+                const row = document.getElementById(rowId);
+                if (row) {
+                    const testCase = JSON.parse(row.dataset.testCase);
+                    const group = JSON.parse(row.dataset.group);
+                    this.showTestDetailsFromRow(testCase, group);
+                }
+            });
+        });
+        
+        // Update pagination controls
+        this.updateAllTestsTablePagination(totalItems);
+    }
+}
+
+// Toggle section expand/collapse
+function toggleSection(sectionId) {
+    const section = document.getElementById(sectionId);
+    const icon = document.getElementById(sectionId + 'Icon');
+    
+    if (!section || !icon) {
+        console.error('Section or icon not found:', sectionId);
+        return;
+    }
+    
+    // Toggle collapsed class
+    section.classList.toggle('collapsed');
+    icon.classList.toggle('rotated');
+    
+    // Update max-height for smooth animation
+    if (section.classList.contains('collapsed')) {
+        section.style.maxHeight = '0';
+    } else {
+        section.style.maxHeight = section.scrollHeight + 'px';
+        // Update max-height after content changes
+        setTimeout(() => {
+            section.style.maxHeight = 'none';
+        }, 300);
+    }
+}
+
+// Expand all sections
+function expandAllSections() {
+    const collapsibleSections = ['allTestsSection', 'passedTestsSection', 'failedTestsSection'];
+    collapsibleSections.forEach(sectionId => {
+        const section = document.getElementById(sectionId);
+        const icon = document.getElementById(sectionId + 'Icon');
+        
+        if (section && icon) {
+            section.classList.remove('collapsed');
+            icon.classList.remove('rotated');
+            section.style.maxHeight = 'none';
+        }
+    });
+}
+
+// Collapse all sections
+function collapseAllSections() {
+    const collapsibleSections = ['allTestsSection', 'passedTestsSection', 'failedTestsSection'];
+    collapsibleSections.forEach(sectionId => {
+        const section = document.getElementById(sectionId);
+        const icon = document.getElementById(sectionId + 'Icon');
+        
+        if (section && icon) {
+            section.classList.add('collapsed');
+            icon.classList.add('rotated');
+            section.style.maxHeight = '0';
+        }
+    });
+}
+
+// Initialize when DOM is loaded
+document.addEventListener('DOMContentLoaded', () => {
+    if (document.getElementById('jenkinsUrl')) {
+        window.visualDiffAnalyzer = new VisualDiffAnalyzer();
+    }
+    
+    // Initialize all collapsible sections as expanded
+    const collapsibleSections = ['allTestsSection', 'passedTestsSection', 'failedTestsSection'];
+    collapsibleSections.forEach(sectionId => {
+        const section = document.getElementById(sectionId);
+        if (section) {
+            section.style.maxHeight = 'none';
+        }
+    });
+    
+    // Log lazy loading status
+    if ('IntersectionObserver' in window) {
+        console.log('✅ Lazy loading enabled - images load only when visible');
+    } else {
+        console.log('ℹ️ Lazy loading not available - loading all images immediately');
+    }
+});
+
+// Clean up polling when page is about to unload
+window.addEventListener('beforeunload', () => {
+    if (window.visualDiffAnalyzer) {
+        window.visualDiffAnalyzer.stopPolling();
+    }
+});

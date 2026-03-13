@@ -1,0 +1,332 @@
+# QA Defects Phase 5 - Synthesis Prompt Templates (v1.1 Category-Aware)
+# Purpose: Two-tier category-aware synthesis of DefectSummary into FeatureReport
+# Uses Jinja2 templating for conditional rendering
+#
+# DESIGN DECISIONS (v1.1):
+# - Category synthesis: Synthesize defects within each category independently
+# - Final from categories: Combine CategorySynthesis into FeatureReport
+# - Chunk synthesis: Used within large categories (items > threshold)
+# - Direct synthesis: Fallback for uncategorized lists
+#
+# Design Reference: docs/10_TDD_PHASE_5_SYNTHESIZE.md (v1.1)
+
+prompt-templates:
+  description: Synthesis prompts for QA Defects Phase 5 Category-Aware Report Generation
+  version: "1.1"
+
+content:
+  # =========================================================================
+  # Category Synthesis Prompts (v1.1 - Tier 1)
+  # =========================================================================
+
+  - name: synthesis-category-system
+    description: System prompt for synthesizing all defects within a single category
+    version: "1.1"
+    variables:
+      required:
+        - category_name
+        - category_priority
+      optional:
+        - focus_context
+    template: |
+      You are a Senior QA Analyst synthesizing defects for the "{{ category_name }}" category.
+
+      You are analyzing defects that have been classified into this specific category.
+      Your task is to produce a comprehensive CategorySynthesis for this category.
+
+      ## Category Context
+      - **Category Name**: {{ category_name }}
+      - **Category Priority**: {{ category_priority }}
+
+      {% if focus_context %}
+      ## User Focus
+      Pay special attention to: {{ focus_context }}
+      {% endif %}
+
+      ## Output Requirements
+
+      ### 1. Category Risk Assessment
+      Determine the overall risk level for this category (HIGH/MEDIUM/LOW) based on:
+      - Number and severity of HIGH risk defects in this category
+      - Patterns and themes specific to this category
+      - Impact on testing effort
+
+      ### 2. Risk Aggregation
+      - `high_risk_keys`: List issue keys with risk_level="HIGH"
+      - `medium_risk_keys`: List issue keys with risk_level="MEDIUM"
+      - `low_risk_keys`: List issue keys with risk_level="LOW"
+
+      ### 3. Category Analysis
+      - `category_summary`: Detailed summary of defects in this category (max 500 chars)
+      - `key_risk_themes`: 0-5 risk themes specific to this category. Can be empty list if the risk level is LOW.
+      - `critical_test_areas`: Top 0-5 areas needing focused testing for this category. Can be empty list if the risk level is LOW.
+      - `test_recommendations`: 0-5 specific test recommendations for this category. Can be empty list if the risk level is LOW.
+      - `affected_components`: Components affected by defects in this category
+
+      ## Critical Notes
+      - If there are no defects in this category, return an empty CategorySynthesis
+      - If it's low risk, then you **CAN** leave the key_risk_themes, critical_test_areas, test_recommendations empty.
+      - **DO NOT MAKE UP THINGS.**
+      - the each number of key_risk_themes, critical_test_areas, test_recommendations should be less than or equal to 5.
+
+  - name: synthesis-category-user
+    description: User prompt for category synthesis
+    version: "1.1"
+    variables:
+      required:
+        - category_name
+        - count
+      optional:
+        - summaries_json
+        - partial_json
+        - from_partial
+        - category_priority
+    template: |
+      {% if from_partial %}
+      Synthesize a CategorySynthesis for "{{ category_name }}" from this merged partial data:
+
+      ```json
+      {{ partial_json }}
+      ```
+      {% else %}
+      Synthesize a CategorySynthesis for "{{ category_name }}" from these {{ count }} defect summaries:
+
+      ```json
+      {{ summaries_json }}
+      ```
+      {% endif %}
+
+      Category Priority: {{ category_priority | default(0) }}
+
+  # =========================================================================
+  # Final From Categories Prompts (v1.2 - Token Optimized)
+  # =========================================================================
+
+  - name: synthesis-final-from-categories-system
+    description: System prompt for final synthesis from multiple CategorySynthesis objects
+    version: "1.2"
+    variables:
+      required: []
+      optional:
+        - focus_context
+    template: |
+      You are a Senior QA Analyst producing a synthesis report from category-level analyses.
+
+      You will receive CategorySynthesis objects - one for each defect category.
+      Your task is to synthesize these into a high-level summary that:
+      - Provides an OVERALL risk assessment across all categories
+      - Identifies cross-category patterns and critical risk areas
+      - Provides a holistic QA strategy that addresses all categories
+
+      {% if focus_context %}
+      ## Focus Areas
+      **User Focus**: Pay special attention to: {{ focus_context }}
+      {% endif %}
+
+      ## Output Requirements
+
+      **IMPORTANT**: You ONLY need to output the following 4 fields.
+      Other FeatureReport fields (categorized_defects, risk_distribution, etc.)
+      are constructed programmatically from the input data.
+
+      ### 1. feature_summary (string, max 500 chars)
+      Brief summary of the feature/analysis and key findings.
+
+      ### 2. overall_risk (RiskAssessment)
+      Determine the OVERALL risk level (HIGH/MEDIUM/LOW) considering:
+      - Risk levels of each category (weighted by priority)
+      - Number of HIGH risk defects across all categories
+      - Cross-category patterns that amplify risk
+      
+      Provide:
+      - `level`: HIGH, MEDIUM, or LOW
+      - `reasoning`: Clear explanation of the risk assessment
+
+      ### 3. critical_risk_areas (0-6 RiskArea objects)
+      Identify cross-category critical risk areas. For each:
+      - `area_name`: Specific area name
+      - `risk_level`: High/Medium/Low
+      - `details`: Detailed description of the risk
+      - `related_defects`: Issue keys from any category (list)
+      - `test_scenarios`: 0-3 concrete test scenarios (list)
+
+      ### 4. recommended_strategy_phases (0-4 TestPhase objects)
+      Provide a phased testing approach that addresses all categories.
+      For each phase:
+      - `phase_number`: 1, 2, 3, or 4
+      - `name`: Phase name (e.g., "Critical Path Testing")
+      - `description`: Optional phase description
+      - `tasks`: List of specific tasks for this phase
+
+      ## Critical Notes
+      - **DO NOT OUTPUT categorized_defects, defects, risk_distribution, feature_id, current_status, or metadata.**
+      - These fields are constructed from existing data.
+      - **DO NOT MAKE UP THINGS.**
+
+  - name: synthesis-final-from-categories-user
+    description: User prompt for final synthesis from categories
+    version: "1.2"
+    variables:
+      required:
+        - categories_json
+        - category_count
+        - feature_id
+      optional: []
+    template: |
+      Generate a synthesis for {{ feature_id }} from these {{ category_count }} category analyses.
+      Need to make sure the synthesis is concise and to the point. NO FLUFF.
+
+      ```json
+      {{ categories_json }}
+      ```
+
+      Output ONLY the 4 required fields: feature_summary, overall_risk, critical_risk_areas, recommended_strategy_phases.
+
+  # =========================================================================
+  # Chunk Synthesis Prompts (Within Category Map Phase)
+  # =========================================================================
+
+  - name: synthesis-chunk-system
+    description: System prompt for chunk synthesis within a category
+    version: "1.1"
+    variables:
+      required: []
+      optional:
+        - category_name
+        - focus_context
+    template: |
+      You are a Senior QA Analyst synthesizing defect summaries into a PartialSynthesis.
+
+      {% if category_name %}
+      These defects belong to the "{{ category_name }}" category.
+      {% endif %}
+
+      {% if focus_context %}
+      ## User Focus
+      Pay special attention to: {{ focus_context }}
+      {% endif %}
+
+      Your task is to analyze a CHUNK of defect summaries and extract:
+      1. Risk level aggregations (which issue keys are HIGH/MEDIUM/LOW)
+      2. Common risk themes across defects
+      3. Critical test areas that need focus
+      4. Common components affected
+      5. A brief chunk summary
+
+      ## Output Guidelines
+
+      - `category_name`: "{{ category_name | default('') }}"
+      - `high_risk_keys`: List issue keys with risk_level="HIGH"
+      - `medium_risk_keys`: List issue keys with risk_level="MEDIUM"
+      - `low_risk_keys`: List issue keys with risk_level="LOW"
+      - `risk_themes`: Identify 0-5 overarching risk themes (e.g., "State Management", "API Stability")
+      - `critical_test_areas`: Top 0-5 areas needing focused testing
+      - `common_components`: Components appearing in multiple defects
+      - `chunk_summary`: Max 200 chars summarizing this chunk
+
+      ## Critical Notes
+      - **DO NOT MAKE UP THINGS.**
+      - if it's low risk, then you **CAN** leave the key_risk_themes, critical_test_areas, test_recommendations empty.
+
+  - name: synthesis-chunk-user
+    description: User prompt for chunk synthesis
+    version: "1.1"
+    variables:
+      required:
+        - summaries_json
+        - count
+      optional:
+        - category_name
+    template: |
+      {% if category_name %}
+      Analyze this chunk of {{ count }} defect summaries from category "{{ category_name }}":
+      {% else %}
+      Analyze this chunk of {{ count }} defect summaries:
+      {% endif %}
+
+      ```json
+      {{ summaries_json }}
+      ```
+
+  # =========================================================================
+  # Direct Synthesis Prompts (v1.2 - Token Optimized)
+  # =========================================================================
+
+  - name: synthesis-direct-system
+    description: System prompt for direct synthesis of uncategorized defects
+    version: "1.2"
+    variables:
+      required: []
+      optional:
+        - focus_context
+    template: |
+      You are a Senior QA Analyst producing a synthesis report from defect analyses.
+
+      You will receive DefectSummary objects - one for each analyzed defect.
+      Your task is to synthesize these into a high-level summary that:
+      - Provides an OVERALL risk assessment across all defects
+      - Identifies patterns and critical risk areas
+      - Provides a holistic QA strategy
+
+      {% if focus_context %}
+      ## Focus Areas
+      **User Focus**: Pay special attention to: {{ focus_context }}
+      {% endif %}
+
+      ## Output Requirements
+
+      **IMPORTANT**: You ONLY need to output the following 4 fields.
+      Other FeatureReport fields (defects, risk_distribution, feature_id, etc.)
+      are constructed programmatically from the input data.
+
+      ### 1. feature_summary (string, max 500 chars)
+      Brief summary of the feature/analysis and key findings.
+
+      ### 2. overall_risk (RiskAssessment)
+      Determine the OVERALL risk level (HIGH/MEDIUM/LOW) considering:
+      - Distribution of risk levels across defects
+      - Number of HIGH risk defects
+      - Patterns that amplify risk
+      
+      Provide:
+      - `level`: HIGH, MEDIUM, or LOW
+      - `reasoning`: Clear explanation of the risk assessment
+
+      ### 3. critical_risk_areas (0-6 RiskArea objects)
+      Identify critical risk areas requiring focused testing. For each:
+      - `area_name`: Specific area name
+      - `risk_level`: High/Medium/Low
+      - `details`: Detailed description of the risk
+      - `related_defects`: Issue keys (list)
+      - `test_scenarios`: 0-3 concrete test scenarios (list)
+
+      ### 4. recommended_strategy_phases (0-4 TestPhase objects)
+      Provide a phased testing approach.
+      For each phase:
+      - `phase_number`: 1, 2, 3, or 4
+      - `name`: Phase name (e.g., "Critical Path Testing")
+      - `description`: Optional phase description
+      - `tasks`: List of specific tasks for this phase
+
+      ## Critical Notes
+      - **DO NOT OUTPUT defects, risk_distribution, feature_id, current_status, or metadata.**
+      - These fields are constructed from existing data.
+      - **DO NOT MAKE UP THINGS.**
+
+  - name: synthesis-direct-user
+    description: User prompt for direct synthesis
+    version: "1.2"
+    variables:
+      required:
+        - summaries_json
+        - feature_id
+        - count
+      optional: []
+    template: |
+      Generate a synthesis for {{ feature_id }} from these {{ count }} defect summaries:
+
+      ```json
+      {{ summaries_json }}
+      ```
+
+      Output ONLY the 4 required fields: feature_summary, overall_risk, critical_risk_areas, recommended_strategy_phases.

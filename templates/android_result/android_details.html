@@ -1,0 +1,676 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Android Test Results - {{ active_tab|title }}{% endblock %}
+
+{% block extra_css %}
+{% load webpack_assets %}
+{% webpack_css 'android_result/styles' %}
+<style>
+    .android-details-container {
+        max-width: 1400px;
+        margin: 0 auto;
+        padding: 20px;
+    }
+    
+    .details-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+    
+    .back-btn {
+        background: #1e88e5;
+        color: white;
+        border: 1px solid #1e88e5;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .back-btn:hover {
+        background: #1976d2;
+        border-color: #1976d2;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(30, 136, 229, 0.3);
+    }
+    
+    .header-title {
+        color: #2c3e50;
+        font-size: 2rem;
+        margin: 0;
+    }
+    
+    .sync-form {
+        display: inline-block;
+    }
+    
+    .sync-btn {
+        background: #28a745;
+        color: white;
+        border: 1px solid #28a745;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+    }
+    
+    .sync-btn:hover {
+        background: #218838;
+        border-color: #218838;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+    }
+    
+    .tab-navigation {
+        display: flex;
+        margin-bottom: 30px;
+        border-bottom: 2px solid #e9ecef;
+    }
+    
+    .tab-btn {
+        background: none;
+        border: none;
+        padding: 15px 30px;
+        font-size: 1.1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        color: #6c757d;
+        border-bottom: 3px solid transparent;
+        position: relative;
+    }
+    
+    .tab-btn.active {
+        color: #1e88e5;
+        border-bottom-color: #1e88e5;
+    }
+    
+    .tab-btn:hover {
+        color: #1e88e5;
+        background-color: #f8f9fa;
+    }
+    
+    .tab-btn i {
+        margin-right: 8px;
+    }
+    
+    .summary-section {
+        margin-bottom: 30px;
+    }
+    
+    .summary-cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-bottom: 20px;
+    }
+    
+    .summary-card {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border: 1px solid #dee2e6;
+        border-radius: 8px;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        border-left: 4px solid #1e88e5;
+        transition: all 0.3s ease;
+    }
+    
+    .summary-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(30, 136, 229, 0.2);
+    }
+    
+    .summary-card.mismatch {
+        border-left-color: #ffc107;
+    }
+    
+    .summary-card.crash {
+        border-left-color: #dc3545;
+    }
+    
+    .summary-label {
+        font-size: 0.85rem;
+        color: #6c757d;
+        margin-bottom: 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        font-weight: 500;
+    }
+    
+    .summary-value {
+        font-size: 2rem;
+        font-weight: 600;
+        color: #1e88e5;
+    }
+    
+    .results-section {
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        overflow: hidden;
+    }
+    
+    .bulk-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px;
+        background: #f8f9fa;
+        border-bottom: 1px solid #e9ecef;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+    
+    .selection-info {
+        font-weight: 600;
+        color: #2c3e50;
+    }
+    
+    .action-buttons {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    
+    .btn {
+        padding: 10px 20px;
+        border: none;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+    
+    .btn:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+    
+    .btn-success {
+        background: #1e88e5;
+        color: white;
+        border: 1px solid #1e88e5;
+    }
+    
+    .btn-success:hover:not(:disabled) {
+        background: #1976d2;
+        border-color: #1976d2;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(30, 136, 229, 0.3);
+    }
+    
+    .btn-warning {
+        background: #17a2b8;
+        color: white;
+        border: 1px solid #17a2b8;
+    }
+    
+    .btn-warning:hover:not(:disabled) {
+        background: #138496;
+        border-color: #138496;
+        transform: translateY(-1px);
+        box-shadow: 0 2px 8px rgba(23, 162, 184, 0.3);
+    }
+    
+    .table-container {
+        overflow-x: auto;
+    }
+    
+    .results-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+    
+    .results-table th {
+        background: #f8f9fa;
+        padding: 15px 12px;
+        text-align: left;
+        font-weight: 600;
+        color: #2c3e50;
+        border-bottom: 2px solid #e9ecef;
+        white-space: nowrap;
+        position: relative;
+    }
+    
+    .results-table th .sort-indicator {
+        margin-left: 5px;
+        font-size: 0.8rem;
+        opacity: 0.7;
+    }
+    
+    .results-table th:hover .sort-indicator {
+        opacity: 1;
+    }
+    
+    .results-table th[title*="Sorted"] {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border-left: 3px solid #1e88e5;
+    }
+    
+    .results-table th[title*="Sorted"]:hover {
+        background: linear-gradient(135deg, #e9ecef 0%, #dee2e6 100%);
+    }
+    
+    .results-table td {
+        padding: 12px;
+        border-bottom: 1px solid #e9ecef;
+        vertical-align: middle;
+    }
+    
+    .results-table tbody tr:hover {
+        background-color: #f8f9fa;
+    }
+    
+    .result-row.crash {
+        background-color: #fff5f5;
+    }
+    
+    .result-row.mismatch {
+        background-color: #fff8f0;
+    }
+    
+    .status-badge {
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+    }
+    
+    .status-badge.success {
+        background: #d4edda;
+        color: #155724;
+    }
+    
+    .status-badge.pending {
+        background: #fff3cd;
+        color: #856404;
+    }
+    
+    .status-badge.mismatch {
+        background: #f8d7da;
+        color: #721c24;
+    }
+    
+    .status-badge.crash {
+        background: #f5c6cb;
+        color: #721c24;
+    }
+    
+    .defects-list, .errors-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+    
+    .defect-tag, .error-tag {
+        background: #e9ecef;
+        color: #495057;
+        padding: 2px 8px;
+        border-radius: 12px;
+        font-size: 0.75rem;
+        max-width: 200px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    
+    .error-tag {
+        background: #f8d7da;
+        color: #721c24;
+    }
+    
+    .no-defects, .no-errors {
+        color: #6c757d;
+        font-style: italic;
+    }
+    
+    .loading-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+    }
+    
+    .loading-spinner {
+        background: white;
+        padding: 30px;
+        border-radius: 10px;
+        text-align: center;
+        /* Override global spinner animation - this is a container, not a spinner */
+        animation: none;
+        width: auto;
+        height: auto;
+        border: none;
+        display: block;
+    }
+    
+    .loading-spinner i {
+        font-size: 2rem;
+        color: #667eea;
+        margin-bottom: 15px;
+        display: block;
+    }
+    
+    .loading-spinner p {
+        margin: 0;
+        color: #2c3e50;
+        font-weight: 600;
+    }
+    
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 10000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0,0,0,0.5);
+    }
+    
+    .modal-content {
+        background-color: white;
+        margin: 5% auto;
+        padding: 0;
+        border-radius: 10px;
+        width: 90%;
+        max-width: 600px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    }
+    
+    .modal-header {
+        padding: 20px;
+        border-bottom: 1px solid #e9ecef;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+    
+    .modal-header h3 {
+        margin: 0;
+        color: #2c3e50;
+    }
+    
+    .close {
+        font-size: 28px;
+        font-weight: bold;
+        cursor: pointer;
+        color: #aaa;
+    }
+    
+    .close:hover {
+        color: #000;
+    }
+    
+    .modal-body {
+        padding: 20px;
+    }
+    
+    .modal-body textarea {
+        width: 100%;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        padding: 12px;
+        font-family: inherit;
+        resize: vertical;
+    }
+    
+    .modal-footer {
+        padding: 20px;
+        border-top: 1px solid #e9ecef;
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+    
+    .btn-secondary {
+        background: #6c757d;
+        color: white;
+        border: 1px solid #6c757d;
+    }
+    
+    .btn-secondary:hover {
+        background: #5a6268;
+        border-color: #5a6268;
+    }
+    
+    @media (max-width: 768px) {
+        .details-header {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        
+        .summary-cards {
+            grid-template-columns: 1fr;
+        }
+        
+        .bulk-actions {
+            flex-direction: column;
+            align-items: stretch;
+        }
+        
+        .action-buttons {
+            justify-content: center;
+        }
+        
+        .tab-navigation {
+            justify-content: center;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="android-details-container">
+    <div class="details-header">
+        <a href="{% url 'android:android_main' %}" class="back-btn">
+            <i class="fas fa-arrow-left"></i>
+            Back to Main
+        </a>
+        <h1 class="header-title">{{ active_tab|title }} Test Results</h1>
+        <form method="post" class="sync-form" id="sync-form">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="sync">
+            <button type="submit" class="sync-btn" id="sync-btn">
+                <i class="fas fa-sync-alt"></i> Sync Results
+            </button>
+        </form>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="tab-navigation">
+        <a href="{% url 'android:android_details' %}?tab=snow" 
+           class="tab-btn {% if active_tab == 'snow' %}active{% endif %}">
+            <i class="fas fa-snowflake"></i>
+            Snow Suites
+        </a>
+        <a href="{% url 'android:android_details' %}?tab=emma" 
+           class="tab-btn {% if active_tab == 'emma' %}active{% endif %}">
+            <i class="fas fa-chart-line"></i>
+            Emma Suites
+        </a>
+    </div>
+
+    <!-- Summary Counts Section -->
+    <div class="summary-section">
+        <div class="summary-cards">
+            <div class="summary-card">
+                <div class="summary-label">Total Suites</div>
+                <div class="summary-value">{{ total_suites }}</div>
+            </div>
+            <div class="summary-card mismatch">
+                <div class="summary-label">Mismatch Count</div>
+                <div class="summary-value">{{ total_mismatch_count }}</div>
+            </div>
+            <div class="summary-card crash">
+                <div class="summary-label">Crash Count</div>
+                <div class="summary-value">{{ total_crash_count }}</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="results-section">
+        <form method="post" id="bulk-action-form">
+            {% csrf_token %}
+            <div class="bulk-actions">
+                <div class="selection-info">
+                    <span id="selected-count">0</span> suites selected
+                </div>
+                <div class="action-buttons">
+                    <button type="button" class="btn btn-success" id="update-baseline-btn" disabled>
+                        <i class="fas fa-image"></i> Update Baseline
+                    </button>
+                    <button type="button" class="btn btn-warning" id="update-defects-btn" disabled>
+                        <i class="fas fa-bug"></i> Update Defects
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>
+                                <input type="checkbox" id="select-all">
+                            </th>
+                            <th>Test ID</th>
+                            <th>Suite Name</th>
+                            <th>Mismatch Count</th>
+                            <th>Crash Count</th>
+                            <th title="Sorted by Test Time (Newest First)">Test Time <i class="fas fa-sort-down sort-indicator" style="color: #1e88e5;"></i></th>
+                            <th>Baseline Updated</th>
+                            <th>Defects</th>
+                            <th>Errors</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for result in results %}
+                        <tr class="result-row {% if result.crash_cnt > 0 %}crash{% elif result.mismatch_cnt > 0 %}mismatch{% endif %}" 
+                            data-suite="{{ result.test_suite }}" data-test-id="{{ result.id }}">
+                            <td>
+                                <input type="checkbox" class="suite-checkbox" name="test_ids" value="{{ result.id }}">
+                            </td>
+                            <td class="test-id">{{ result.id }}</td>
+                            <td class="suite-name">{{ result.test_suite }}</td>
+                            <td class="mismatch-count">{{ result.mismatch_cnt }}</td>
+                            <td class="crash-count">{{ result.crash_cnt }}</td>
+                            <td class="test-time">{{ result.test_timestamp|date:"Y-m-d H:i:s" }}</td>
+                            <td class="baseline-status">
+                                {% if result.baseline_update %}
+                                    <span class="status-badge success">Updated</span>
+                                {% else %}
+                                    <span class="status-badge pending">Pending</span>
+                                {% endif %}
+                            </td>
+                            <td class="defects">
+                                {% if result.defects %}
+                                    <div class="defects-list">
+                                        {% for defect in result.defects %}
+                                            <span class="defect-tag">{{ defect }}</span>
+                                        {% endfor %}
+                                    </div>
+                                {% else %}
+                                    <span class="no-defects">None</span>
+                                {% endif %}
+                            </td>
+                            <td class="errors">
+                                {% if result.errors %}
+                                    <div class="errors-list">
+                                        {% for error in result.errors %}
+                                            <span class="error-tag">{{ error }}</span>
+                                        {% endfor %}
+                                    </div>
+                                {% else %}
+                                    <span class="no-errors">None</span>
+                                {% endif %}
+                            </td>
+                            <td class="status">
+                                <span class="status-badge {{ result.status|lower }}">{{ result.status }}</span>
+                            </td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="10" class="no-results" style="text-align: center; padding: 40px; color: #6c757d;">
+                                No {{ active_tab }} test results found. Click "Sync Results" to fetch data.
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </form>
+    </div>
+
+    <!-- Loading overlay -->
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-spinner">
+            <i class="fas fa-spinner fa-spin"></i>
+            <p>Processing...</p>
+        </div>
+    </div>
+
+    <!-- Defects Update Modal -->
+    <div class="modal" id="defects-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Update Defects</h3>
+                <span class="close" id="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <p>Enter defects (one per line):</p>
+                <textarea id="defects-input" rows="10" placeholder="Image comparison failed&#10;Test timeout&#10;Element not found"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancel-defects">Cancel</button>
+                <button type="button" class="btn btn-warning" id="confirm-defects">Update Defects</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+{% load webpack_assets %}
+{% webpack_js 'android_result/main' %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const syncForm = document.getElementById('sync-form');
+    const loadingOverlay = document.getElementById('loading-overlay');
+    
+    if (syncForm) {
+        syncForm.addEventListener('submit', function() {
+            loadingOverlay.style.display = 'flex';
+        });
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,126 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:14
+    volumes:
+      - postgres_data_dev:/var/lib/postgresql/data/
+    environment:
+      - POSTGRES_PASSWORD=devpassword
+      - POSTGRES_USER=devuser
+      - POSTGRES_DB=qanalyst_dev
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U devuser"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: always
+
+  redis:
+    image: redis:7
+    volumes:
+      - redis_data_dev:/data
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: always
+
+  # ==========================================================================
+  # QA Plan Service Migrations (Development)
+  # ==========================================================================
+  # Runs Alembic migrations for QA Plan Service session management tables.
+  qa-plan-migrate:
+    build: .
+    command: >
+      sh -c "cd /app/qm_app/services/qa_service/qa_plan_service &&
+             alembic upgrade head"
+    environment:
+      - DB_NAME=qanalyst_dev
+      - DB_USER=devuser
+      - DB_PASSWORD=devpassword
+      - DB_HOST=db
+      - DB_PORT=5432
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"  # Run once and exit
+
+  web:
+    build: .
+    restart: always
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      qa-plan-migrate:
+        condition: service_completed_successfully  # Wait for migrations
+    environment:
+      - DEBUG=True
+      - SECRET_KEY=dev-secret-key-change-in-production
+      - DB_NAME=qanalyst_dev
+      - DB_USER=devuser
+      - DB_PASSWORD=devpassword
+      - DB_HOST=db
+      - DB_PORT=5432
+      - REDIS_URL=redis://redis:6379/1
+      - DEPLOYMENT_MODE=uvicorn-dev
+      - WORKERS=1
+      - ALLOWED_HOSTS=localhost,127.0.0.1,0.0.0.0
+      - MSSQL_SERVER=techsql2022.labs.microstrategy.com
+      - MSSQL_PORT=1433
+      - MSSQL_DATABASE=POSTTESTDB
+      - MSSQL_USERNAME=POSTTESTDB
+      - MSSQL_PASSWORD=POSTTESTDB
+      - SQL_SERVER_DRIVER=ODBC Driver 17 for SQL Server
+      - ACCEPT_EULA=Y
+    volumes:
+      - ./:/app
+      - dev_static_volume:/app/static
+      - dev_media_volume:/app/media
+      - ./logs:/app/logs
+    ports:
+      - "8000:8000"
+    command: ["./start.sh"]
+
+  # Celery worker for async background tasks (development mode)
+  # Listens to both 'default' and 'aba' queues
+  # Note: Use 'prefork' pool (not 'solo') to support task cancellation/revocation
+  celery:
+    build: .
+    command: celery -A quality_management worker --loglevel=info --pool=prefork --concurrency=2 -Q default,aba
+    depends_on:
+      - db
+      - redis
+    environment:
+      - DEBUG=True
+      - SECRET_KEY=dev-secret-key-change-in-production
+      - DB_NAME=qanalyst_dev
+      - DB_USER=devuser
+      - DB_PASSWORD=devpassword
+      - DB_HOST=db
+      - DB_PORT=5432
+      - REDIS_URL=redis://redis:6379/1
+      - MSSQL_SERVER=techsql2022.labs.microstrategy.com
+      - MSSQL_PORT=1433
+      - MSSQL_DATABASE=POSTTESTDB
+      - MSSQL_USERNAME=POSTTESTDB
+      - MSSQL_PASSWORD=POSTTESTDB
+      - SQL_SERVER_DRIVER=ODBC Driver 17 for SQL Server
+      - ACCEPT_EULA=Y
+    volumes:
+      - ./:/app
+      - ./logs:/app/logs
+    restart: always
+
+volumes:
+  postgres_data_dev:
+  redis_data_dev:
+  dev_static_volume:
+  dev_media_volume:

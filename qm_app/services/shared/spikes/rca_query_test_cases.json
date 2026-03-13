@@ -1,0 +1,798 @@
+{
+    "test_cases": [
+        {
+            "id": 1,
+            "query": "I am creating a QA plan for the upcoming release. Which critical stability areas in the Engine and Export workflow require the most regression testing?",
+            "expected_results": {
+                "expected_categories": [
+                    "Engine Stability - Report Theme / Color Palette Crashes",
+                    "Export - Modern Grid to Excel & Iterator Management"
+                ],
+                "expected_severity": [
+                    "critical",
+                    "high"
+                ],
+                "expected_issues": [
+                    "BCEN-4346",
+                    "BCEN-4303",
+                    "BCVE-5836"
+                ],
+                "minimum_matches": 1,
+                "description": "Should identify high-risk backend areas like Engine crashes and Export failures."
+            }
+        },
+        {
+            "id": 2,
+            "query": "We are releasing new features for Modern Grid. What are the key risk areas and common failure patterns I should focus on?",
+            "expected_results": {
+                "expected_categories": [
+                    "Export – Modern Grid PDF/Excel",
+                    "Dashboard Visualization - Modern Grid (Values, Layout, Accessibility)"
+                ],
+                "expected_severity": [
+                    "high",
+                    "critical"
+                ],
+                "expected_issues": [
+                    "BCVE-5836",
+                    "BCIN-6594"
+                ],
+                "minimum_matches": 1,
+                "description": "Should highlight risks in Modern Grid, specifically around export and visualization correctness."
+            }
+        },
+        {
+            "id": 3,
+            "query": "I need to design test cases for Workstation Editors. What are the historical pain points and complex scenarios that often break?",
+            "expected_results": {
+                "expected_categories": [
+                    "Workstation / Library - Report Editing & Filters"
+                ],
+                "expected_severity": [
+                    "medium",
+                    "high"
+                ],
+                "expected_issues": [
+                    "BCIN-6567",
+                    "BCIN-6653"
+                ],
+                "minimum_matches": 1,
+                "description": "Should identify complex editor workflows like large Excel imports and Metric persistence."
+            }
+        },
+        {
+            "id": 4,
+            "query": "We are updating our client-side embedding libraries and third-party integrations. What regressions should we watch out for?",
+            "expected_results": {
+                "expected_categories": [
+                    "Embedding SDK - Native & Error / Confirm Handling",
+                    "Embedding SDK – Layout & Resource Handling"
+                ],
+                "expected_severity": [
+                    "medium",
+                    "high"
+                ],
+                "expected_issues": [
+                    "BCED-4471",
+                    "BCED-3620"
+                ],
+                "minimum_matches": 1,
+                "description": "Should warn about SDK workflows, dialog handling, and resource loading."
+            }
+        },
+        {
+            "id": 5,
+            "query": "What are the common UI/UX inconsistencies we encounter in Dashboard displays that would justify investing in visual regression automation?",
+            "expected_results": {
+                "expected_categories": [
+                    "Dashboard Visualization - Modern Grid (Values, Layout, Accessibility)",
+                    "UI Behavior – Library Menus and TOC"
+                ],
+                "expected_severity": [
+                    "low",
+                    "medium"
+                ],
+                "expected_issues": [
+                    "BCIN-6594",
+                    "BCVE-4222"
+                ],
+                "minimum_matches": 1,
+                "description": "Should identify visual defects like functional grid rendering and menu behavior."
+            }
+        },
+        {
+            "id": 6,
+            "query": "We are introducing a dynamic color palette system for Dashboards. What are the known stability risks regarding theme application found in previous releases?",
+            "expected_results": {
+                "expected_categories": [
+                    "Engine Stability - Report Theme / Color Palette Crashes"
+                ],
+                "expected_severity": [
+                    "critical"
+                ],
+                "expected_issues": [
+                    "BCEN-4303",
+                    "BCEN-4346",
+                    "BCEN-4323"
+                ],
+                "minimum_matches": 1,
+                "description": "QA Plan: Identify crashes related to report themes and null pointer handling."
+            }
+        },
+        {
+            "id": 7,
+            "query": "I am creating the test plan for the new 'High-Fidelity PDF Export' feature. What are the critical regression areas for font and emojis?",
+            "expected_results": {
+                "expected_categories": [
+                    "PDF Export - Fonts, Emojis, Pagination & UI Elements"
+                ],
+                "expected_severity": [
+                    "medium",
+                    "high"
+                ],
+                "expected_issues": [
+                    "BCVE-5679",
+                    "BCVE-6326"
+                ],
+                "minimum_matches": 1,
+                "description": "QA Plan: Focus on font rendering, emojis, and layout preservation in PDF."
+            }
+        },
+        {
+            "id": 8,
+            "query": "We are preparing to release the 'Next-Gen Modern Grid' visualization. What are the historical quality hotspots I should cover in the QA plan regarding layout?",
+            "expected_results": {
+                "expected_categories": [
+                    "Dashboard Visualization - Modern Grid (Values, Layout, Accessibility)"
+                ],
+                "expected_severity": [
+                    "high"
+                ],
+                "expected_issues": [
+                    "BCIN-6594",
+                    "BCIN-6577"
+                ],
+                "minimum_matches": 1,
+                "description": "QA Plan: Modern grid layout, resizing, and value rendering risks."
+            }
+        },
+        {
+            "id": 9,
+            "query": "I need to scope regression for the 'Embedding SDK 2.0' release. particularly around dialog handling. What have been the common failure points?",
+            "expected_results": {
+                "expected_categories": [
+                    "Embedding SDK - Native & Error / Confirm Handling"
+                ],
+                "expected_severity": [
+                    "medium",
+                    "high"
+                ],
+                "expected_issues": [
+                    "BCED-4471",
+                    "BCED-4104"
+                ],
+                "minimum_matches": 1,
+                "description": "QA Plan: Embedding SDK integration, specifically confirm/error dialogs."
+            }
+        },
+        {
+            "id": 10,
+            "query": "We are enhancing the Workstation Report Editor with new filter capabilities. What existing defects regarding filtering should we verify to prevent regression?",
+            "expected_results": {
+                "expected_categories": [
+                    "Workstation / Library - Report Editing & Filters"
+                ],
+                "expected_severity": [
+                    "high"
+                ],
+                "expected_issues": [
+                    "BCIN-6653",
+                    "BCIN-6567"
+                ],
+                "minimum_matches": 1,
+                "description": "QA Plan: User input in filters, excel imports, and persistence."
+            }
+        },
+        {
+            "id": 11,
+            "query": "The new 'Smart Error' initiative aims to improve Library error messages. What specific error mapping gaps should we target?",
+            "expected_results": {
+                "expected_categories": [
+                    "Library - Error Mapping & Dialog Display"
+                ],
+                "expected_severity": [
+                    "medium"
+                ],
+                "expected_issues": [
+                    "BCIN-6921",
+                    "BCIN-6574"
+                ],
+                "minimum_matches": 1,
+                "description": "QA Plan: Logic around missing details in error dialogs."
+            }
+        },
+        {
+            "id": 12,
+            "query": "We are optimizing the 'Load Pages on Demand' engine. What are the key scenarios involving 'No Data' that historically cause issues?",
+            "expected_results": {
+                "expected_categories": [
+                    "Dashboard Engine - Custom No-Data Message & Load Pages on Demand"
+                ],
+                "expected_severity": [
+                    "high"
+                ],
+                "expected_issues": [
+                    "BCFR-3267",
+                    "BCFR-3253"
+                ],
+                "minimum_matches": 1,
+                "description": "QA Plan: Custom No-Data messages interacting with LPOD and Live-Connect."
+            }
+        },
+        {
+            "id": 13,
+            "query": "Planning the 'Excel Export 2.0' feature. What are the stability risks associated with 'FitToContent' and iterator usage?",
+            "expected_results": {
+                "expected_categories": [
+                    "Export - Modern Grid to Excel & Iterator Management"
+                ],
+                "expected_severity": [
+                    "critical"
+                ],
+                "expected_issues": [
+                    "BCVE-5836",
+                    "BCVE-5784"
+                ],
+                "minimum_matches": 1,
+                "description": "QA Plan: Crash risks during Excel export with specific grid settings."
+            }
+        },
+        {
+            "id": 14,
+            "query": "We are increasing the concurrency limit for the Job Engine. What thread-safety and cancellation issues should we include in our stress tests?",
+            "expected_results": {
+                "expected_categories": [
+                    "Engine Stability - Canceled Instances & Thread Safety"
+                ],
+                "expected_severity": [
+                    "critical"
+                ],
+                "expected_issues": [
+                    "BCFR-3351"
+                ],
+                "minimum_matches": 1,
+                "description": "QA Plan: High concurrency, job cancellation, and memory safety."
+            }
+        },
+        {
+            "id": 15,
+            "query": "I am designing the test strategy for the 'Mobile Library iOS Update'. What visual regressions in charts and grids are specific to mobile devices?",
+            "expected_results": {
+                "expected_categories": [
+                    "Mobile Library – Charts & Grids Behavior (iOS/iPad)"
+                ],
+                "expected_severity": [
+                    "medium"
+                ],
+                "expected_issues": [
+                    "BCIN-5873",
+                    "BCDA-6713"
+                ],
+                "minimum_matches": 1,
+                "description": "QA Plan: Mobile-specific visualization rendering issues."
+            }
+        },
+        {
+            "id": 16,
+            "query": "We are rolling out 'WCAG 2.1 Compliance' for Dashboards. Which contrast and ARIA semantic issues have been reported recently?",
+            "expected_results": {
+                "expected_categories": [
+                    "Accessibility – High Contrast & ARIA Semantics"
+                ],
+                "expected_severity": [
+                    "medium"
+                ],
+                "expected_issues": [
+                    "BCDA-6848",
+                    "BCVE-5254"
+                ],
+                "minimum_matches": 1,
+                "description": "QA Plan: High contrast visibility and ARIA attributes in menus."
+            }
+        },
+        {
+            "id": 17,
+            "query": "We are hardening the 'Share Link' entry point. What security validation vectors regarding domains and URLs should we test?",
+            "expected_results": {
+                "expected_categories": [
+                    "Security & URL Validation – Share Links API"
+                ],
+                "expected_severity": [
+                    "high"
+                ],
+                "expected_issues": [
+                    "BCDA-6855"
+                ],
+                "minimum_matches": 1,
+                "description": "QA Plan: URL validation, domain whitelisting, and tampering checks."
+            }
+        },
+        {
+            "id": 18,
+            "query": "Refactoring the 'Project Creation Wizard'. What are the concurrency and locking risks we need to mitigate?",
+            "expected_results": {
+                "expected_categories": [
+                    "Project Creation & Risk Assessment Locking"
+                ],
+                "expected_severity": [
+                    "high"
+                ],
+                "expected_issues": [
+                    "BCEN-4825"
+                ],
+                "minimum_matches": 1,
+                "description": "QA Plan: Project creation locking and parallel execution safety."
+            }
+        },
+        {
+            "id": 19,
+            "query": "We are enabling 'Progressive Search' on SuperCubes. What performance and filtering milestones should be in the QA plan?",
+            "expected_results": {
+                "expected_categories": [
+                    "Search & Filtering – Progressive Search on Large Cubes"
+                ],
+                "expected_severity": [
+                    "medium"
+                ],
+                "expected_issues": [
+                    "BCDA-7450"
+                ],
+                "minimum_matches": 1,
+                "description": "QA Plan: Search performance on large datasets and partitioning handling."
+            }
+        },
+        {
+            "id": 20,
+            "query": "We are refreshing the 'Library Navigation UI'. What are the key regression areas for Menus and TOC behavior?",
+            "expected_results": {
+                "expected_categories": [
+                    "UI Behavior – Library Menus and TOC"
+                ],
+                "expected_severity": [
+                    "low"
+                ],
+                "expected_issues": [
+                    "BCVE-4222",
+                    "BCDA-6709"
+                ],
+                "minimum_matches": 1,
+                "description": "QA Plan: UI interaction, menu persistence, and text display."
+            }
+        },
+        {
+            "id": 21,
+            "query": "I am testing the new 'Metric Editor Tokens'. What edge cases regarding ignore-filtering flags should I verify?",
+            "expected_results": {
+                "expected_categories": [
+                    "Sorting & Formatting – Metrics, Subtotals, Nulls"
+                ],
+                "expected_severity": [
+                    "low"
+                ],
+                "expected_issues": [
+                    "BCED-2018"
+                ],
+                "minimum_matches": 1,
+                "description": "QA Plan: Metric syntax validation and formatting tokens."
+            }
+        },
+        {
+            "id": 22,
+            "query": "We are updating the 'Strategy Workstation' Formula Engine. What are the validation rules for ApplyComparison that need testing?",
+            "expected_results": {
+                "expected_categories": [
+                    "Strategy Workstation - ApplyComparison Validation"
+                ],
+                "expected_severity": [
+                    "medium"
+                ],
+                "expected_issues": [
+                    "BCED-4204"
+                ],
+                "minimum_matches": 1,
+                "description": "QA Plan: Formula validation logic and immutability."
+            }
+        },
+        {
+            "id": 23,
+            "query": "Performance tuning for 'Auto Dashboards'. What incremental rendering metrics should be tracked in the QA plan?",
+            "expected_results": {
+                "expected_categories": [
+                    "Auto Dashboards - Incremental Rendering & Performance"
+                ],
+                "expected_severity": [
+                    "medium"
+                ],
+                "expected_issues": [
+                    "BCFR-3143"
+                ],
+                "minimum_matches": 1,
+                "description": "QA Plan: Dashboard initialization time and incremental render performance."
+            }
+        },
+        {
+            "id": 24,
+            "query": "We are improving 'Freeform Layout' rendering. What are the crash risks associated with hidden objects?",
+            "expected_results": {
+                "expected_categories": [
+                    "Dashboard Freeform Layout - Hidden Objects & Crashes"
+                ],
+                "expected_severity": [
+                    "high"
+                ],
+                "expected_issues": [
+                    "BCVE-6403"
+                ],
+                "minimum_matches": 1,
+                "description": "QA Plan: Handling of hidden zero-width objects in freeform mode."
+            }
+        },
+        {
+            "id": 25,
+            "query": "Testing 'Legacy Dashboard Editor' compatibility mode. What are the server version checks required for selectors?",
+            "expected_results": {
+                "expected_categories": [
+                    "Legacy Dashboard Editor - Selector & Server Version Compatibility"
+                ],
+                "expected_severity": [
+                    "medium"
+                ],
+                "expected_issues": [
+                    "BCDA-7958"
+                ],
+                "minimum_matches": 1,
+                "description": "QA Plan: Backward compatibility for editors and server version checks."
+            }
+        },
+        {
+            "id": 26,
+            "query": "I am testing the new 'Silent ApplyFilters' ability in the Embedding SDK. How should I verify the dialog behavior when the result is not ready?",
+            "expected_results": {
+                "expected_categories": [
+                    "Embedding SDK - Native & Error / Confirm Handling"
+                ],
+                "expected_severity": [
+                    "medium"
+                ],
+                "expected_issues": [
+                    "BCED-4471"
+                ],
+                "minimum_matches": 1,
+                "description": "Feature Testing: Verify applyFilters timing and error dialog suppression."
+            }
+        },
+        {
+            "id": 27,
+            "query": "I'm verifying the input handling for the new 'Smart Filter' in Workstation. What are the edge cases for text input and pasting into 'In List' filters?",
+            "expected_results": {
+                "expected_categories": [
+                    "Workstation / Library - Report Editing & Filters"
+                ],
+                "expected_severity": [
+                    "medium"
+                ],
+                "expected_issues": [
+                    "BCIN-6653"
+                ],
+                "minimum_matches": 1,
+                "description": "Feature Testing: Text input, IME support, and persistence in filters."
+            }
+        },
+        {
+            "id": 28,
+            "query": "I am testing the 'Fail-Safe' Library Error Display. How should I verify the dialog content when the error 'details' property is missing?",
+            "expected_results": {
+                "expected_categories": [
+                    "Library - Error Mapping & Dialog Display"
+                ],
+                "expected_severity": [
+                    "low"
+                ],
+                "expected_issues": [
+                    "BCIN-6921"
+                ],
+                "minimum_matches": 1,
+                "description": "Feature Testing: Fallback behavior for incomplete error objects."
+            }
+        },
+        {
+            "id": 29,
+            "query": "Validating the 'Custom No-Data Message' feature. How does it interact with 'Load Pages on Demand' when switching chapters?",
+            "expected_results": {
+                "expected_categories": [
+                    "Dashboard Engine - Custom No-Data Message & Load Pages on Demand"
+                ],
+                "expected_severity": [
+                    "high"
+                ],
+                "expected_issues": [
+                    "BCFR-3267"
+                ],
+                "minimum_matches": 1,
+                "description": "Feature Testing: Verify no-data message logic doesn't break page loading."
+            }
+        },
+        {
+            "id": 30,
+            "query": "I am executing stress tests for 'Dashboard Themes'. How can I reproduce the crash involving NULL pointer exceptions in the palette logic?",
+            "expected_results": {
+                "expected_categories": [
+                    "Engine Stability - Report Theme / Color Palette Crashes"
+                ],
+                "expected_severity": [
+                    "critical"
+                ],
+                "expected_issues": [
+                    "BCEN-4303"
+                ],
+                "minimum_matches": 1,
+                "description": "Feature Testing: Reproduce crashes by toggling themes under load."
+            }
+        },
+        {
+            "id": 31,
+            "query": "Testing 'Fit To Content' for Modern Grid Excel export. What are the specific grid configurations that trigger the iterator crash?",
+            "expected_results": {
+                "expected_categories": [
+                    "Export - Modern Grid to Excel & Iterator Management"
+                ],
+                "expected_severity": [
+                    "critical"
+                ],
+                "expected_issues": [
+                    "BCVE-5836"
+                ],
+                "minimum_matches": 1,
+                "description": "Feature Testing: Identify iterator crash conditions in Excel export."
+            }
+        },
+        {
+            "id": 32,
+            "query": "Verifying 'PDF Emoji Support'. What specific fonts or characters should I use to check for rendering fallbacks?",
+            "expected_results": {
+                "expected_categories": [
+                    "PDF Export - Fonts, Emojis, Pagination & UI Elements"
+                ],
+                "expected_severity": [
+                    "low"
+                ],
+                "expected_issues": [
+                    "BCVE-6326"
+                ],
+                "minimum_matches": 1,
+                "description": "Feature Testing: Verify font fallback and emoji rendering in PDFs."
+            }
+        },
+        {
+            "id": 33,
+            "query": "Testing 'Modern Grid Accessibility'. How do I verify the focus indicator contrast and borders meet the new requirements?",
+            "expected_results": {
+                "expected_categories": [
+                    "Dashboard Visualization - Modern Grid (Values, Layout, Accessibility)"
+                ],
+                "expected_severity": [
+                    "low"
+                ],
+                "expected_issues": [
+                    "BCIN-6560"
+                ],
+                "minimum_matches": 1,
+                "description": "Feature Testing: Check accessibility compliance for grid focus states."
+            }
+        },
+        {
+            "id": 34,
+            "query": "I am testing the 'Legacy Selector' compatibility. What happens when I try to edit an Attribute Selector on an older server version?",
+            "expected_results": {
+                "expected_categories": [
+                    "Legacy Dashboard Editor - Selector & Server Version Compatibility"
+                ],
+                "expected_severity": [
+                    "medium"
+                ],
+                "expected_issues": [
+                    "BCDA-7958"
+                ],
+                "minimum_matches": 1,
+                "description": "Feature Testing: Verify server version checks prevent 500 errors."
+            }
+        },
+        {
+            "id": 35,
+            "query": "Testing 'ApplyComparison' in Strategy Workstation. How should the validation logic behave when I use 'lodash merge' on tokens?",
+            "expected_results": {
+                "expected_categories": [
+                    "Strategy Workstation - ApplyComparison Validation"
+                ],
+                "expected_severity": [
+                    "medium"
+                ],
+                "expected_issues": [
+                    "BCED-4204"
+                ],
+                "minimum_matches": 1,
+                "description": "Feature Testing: Verify token immutability during validation."
+            }
+        },
+        {
+            "id": 36,
+            "query": "Verifying 'Incremental Rendering' for Auto Dashboards. How do I measure the document initialization time improvement?",
+            "expected_results": {
+                "expected_categories": [
+                    "Auto Dashboards - Incremental Rendering & Performance"
+                ],
+                "expected_severity": [
+                    "medium"
+                ],
+                "expected_issues": [
+                    "BCFR-3143"
+                ],
+                "minimum_matches": 1,
+                "description": "Feature Testing: Performance verification of rendering optimizations."
+            }
+        },
+        {
+            "id": 37,
+            "query": "Testing 'Job Cancellation' stability. What is the procedure to verify that canceled instances are not reused?",
+            "expected_results": {
+                "expected_categories": [
+                    "Engine Stability - Canceled Instances & Thread Safety"
+                ],
+                "expected_severity": [
+                    "critical"
+                ],
+                "expected_issues": [
+                    "BCFR-3351"
+                ],
+                "minimum_matches": 1,
+                "description": "Feature Testing: Verify instance cleanup after cancellation."
+            }
+        },
+        {
+            "id": 38,
+            "query": "I am testing 'Freeform Layout' rendering. What zero-width object configuration should I create to stress test the export engine?",
+            "expected_results": {
+                "expected_categories": [
+                    "Dashboard Freeform Layout - Hidden Objects & Crashes"
+                ],
+                "expected_severity": [
+                    "high"
+                ],
+                "expected_issues": [
+                    "BCVE-6403"
+                ],
+                "minimum_matches": 1,
+                "description": "Feature Testing: Create hidden objects to verify crash fixes."
+            }
+        },
+        {
+            "id": 39,
+            "query": "Testing 'Project Creation Locks'. How can I simulate the race condition between creation and risk assessment?",
+            "expected_results": {
+                "expected_categories": [
+                    "Project Creation & Risk Assessment Locking"
+                ],
+                "expected_severity": [
+                    "high"
+                ],
+                "expected_issues": [
+                    "BCEN-4825"
+                ],
+                "minimum_matches": 1,
+                "description": "Feature Testing: Simulate concurrency to test locking mechanisms."
+            }
+        },
+        {
+            "id": 40,
+            "query": "Validating 'Compound Grid Sorting' on iPad. Where should NULL values appear when sorting column sets?",
+            "expected_results": {
+                "expected_categories": [
+                    "Mobile Library – Charts & Grids Behavior (iOS/iPad)"
+                ],
+                "expected_severity": [
+                    "medium"
+                ],
+                "expected_issues": [
+                    "BCDA-6713"
+                ],
+                "minimum_matches": 1,
+                "description": "Feature Testing: Verify sorting logic on mobile devices."
+            }
+        },
+        {
+            "id": 41,
+            "query": "Testing 'Request Batching' in the Editor. How can I confirm that attribute requests are being grouped correctly?",
+            "expected_results": {
+                "expected_categories": [
+                    "Performance – Report Editor & Requests"
+                ],
+                "expected_severity": [
+                    "medium"
+                ],
+                "expected_issues": [
+                    "BCIN-6535"
+                ],
+                "minimum_matches": 1,
+                "description": "Feature Testing: Verify network request batching in the editor."
+            }
+        },
+        {
+            "id": 42,
+            "query": "I am testing 'Metric Formatting' tokens. What is the expected behavior for the '{{!}}' token when aggregation is set to None?",
+            "expected_results": {
+                "expected_categories": [
+                    "Sorting & Formatting – Metrics, Subtotals, Nulls"
+                ],
+                "expected_severity": [
+                    "low"
+                ],
+                "expected_issues": [
+                    "BCED-2018"
+                ],
+                "minimum_matches": 1,
+                "description": "Feature Testing: Verify persistence of special formatting tokens."
+            }
+        },
+        {
+            "id": 43,
+            "query": "Testing 'Share Link Security'. What domains should I try to inject to verify the allowed origins validation?",
+            "expected_results": {
+                "expected_categories": [
+                    "Security & URL Validation – Share Links API"
+                ],
+                "expected_severity": [
+                    "high"
+                ],
+                "expected_issues": [
+                    "BCDA-6855"
+                ],
+                "minimum_matches": 1,
+                "description": "Feature Testing: Security testing for malicious URL injection."
+            }
+        },
+        {
+            "id": 44,
+            "query": "Running 'ScanMD' migration tests. How do I verify that misplaced dbtables are correctly moved to System Objects?",
+            "expected_results": {
+                "expected_categories": [
+                    "Migration & Schema Tools – ScanMD / DFCSchema"
+                ],
+                "expected_severity": [
+                    "medium"
+                ],
+                "expected_issues": [
+                    "BCEN-3678"
+                ],
+                "minimum_matches": 1,
+                "description": "Feature Testing: Verify schema repair tool functionality."
+            }
+        },
+        {
+            "id": 45,
+            "query": "Testing 'Library Menu' interactions. How long should the three-dot menu remain visible after hover?",
+            "expected_results": {
+                "expected_categories": [
+                    "UI Behavior – Library Menus and TOC"
+                ],
+                "expected_severity": [
+                    "low"
+                ],
+                "expected_issues": [
+                    "BCVE-4222"
+                ],
+                "minimum_matches": 1,
+                "description": "Feature Testing: Verify UI timing and hover state persistence."
+            }
+        }
+    ]
+}

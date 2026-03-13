@@ -1,0 +1,321 @@
+{% extends "base.html" %}
+{% load static %}
+{% load aba_filters %}
+
+{% block title %}ABA User Analytics Dashboard{% endblock %}
+
+{% block extra_css %}
+{% load webpack_assets %}
+{% webpack_css 'aba/user_analytics_dashboard' %}
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid">
+    <!-- Page Header -->
+    <div class="row mb-2">
+        <div class="col-12 page-header">
+            <h1 class="h3"><i class="fas fa-users me-2"></i>ABA User Analytics Dashboard</h1>
+            <p class="text-muted">Monitor user behavior and engagement patterns for ABA test reports</p>
+        </div>
+    </div>
+
+    {% if error_message %}
+    <!-- Error Display -->
+    <div class="error-container">
+        <div class="error-icon">
+            <i class="fas fa-exclamation-triangle"></i>
+        </div>
+        <h4>Unable to Load Analytics Data</h4>
+        <p>{{ error_message }}</p>
+        {% if error_details and user.is_staff %}
+        <details class="mt-3">
+            <summary>Technical Details (Staff Only)</summary>
+            <pre class="text-start mt-2">{{ error_details }}</pre>
+        </details>
+        {% endif %}
+        <a href="{% url 'aba_user_analytics_dashboard' %}" class="btn btn-primary mt-3">
+            <i class="fas fa-refresh me-1"></i>Try Again
+        </a>
+    </div>
+    {% else %}
+
+    <!-- Filters Section -->
+    <div class="filter-section">
+        <div class="filter-header">
+            <i class="fas fa-filter"></i>Filter
+        </div>
+        <div class="filter-content">
+            <form method="get" id="filter-form">
+                <div class="row">
+                    <div class="col-md-4">
+                        <div class="filter-group">
+                            <label for="days">Time Range</label>
+                            <select name="days" id="days" class="form-select">
+                                <option value="7" {% if time_range.days_back == 7 %}selected{% endif %}>Last 7 days</option>
+                                <option value="30" {% if time_range.days_back == 30 %}selected{% endif %}>Last 30 days</option>
+                                <option value="90" {% if time_range.days_back == 90 %}selected{% endif %}>Last 90 days</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="filter-group">
+                            <label for="build_number">Build Number</label>
+                            <select name="build_number" id="build_number" class="form-select">
+                                <option value="" {% if not selected_build_number %}selected{% endif %}>All Builds</option>
+                                {% for build in available_builds %}
+                                <option value="{{ build.build_number }}" {% if selected_build_number == build.build_number %}selected{% endif %}>
+                                    {{ build.build_number }}
+                                </option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Time Range Info -->
+    <div class="time-range-info">
+        <i class="fas fa-calendar-alt me-2"></i>
+        <strong>Current Time Range:</strong> {{ time_range.start_date }} to {{ time_range.end_date }} 
+        ({{ time_range.days_back }} days)
+    </div>
+
+    {% if overview_metrics %}
+    <!-- Content Tables Row - Moved to Top -->
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <div class="chart-container">
+                <div class="chart-title">
+                    <i class="fas fa-filter"></i>Filter Activity
+                </div>
+                <div class="chart-content">
+                    {% if overview_metrics.filter_activity %}
+                    <div class="filter-activity-table-container">
+                        <table class="table table-sm mb-0">
+                            <thead>
+                                <tr>
+                                    <th>IP Address</th>
+                                    <th>Filter Type</th>
+                                    <th>Filter Value</th>
+                                    <th>Usage Count</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for filter in overview_metrics.filter_activity %}
+                                <tr>
+                                    <td><small><code>{{ filter.ip_address|default:"N/A" }}</code></small></td>
+                                    <td><small>{{ filter.filter_type|default:"N/A" }}</small></td>
+                                    <td><small><strong>{{ filter.filter_value|default:"N/A" }}</strong></small></td>
+                                    <td><span class="badge bg-secondary">{{ filter.count|default:0 }}</span></td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="no-data-message">
+                        <small>No filter activity data available.</small>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="chart-container">
+                <div class="chart-title">
+                    <i class="fas fa-trophy"></i>Top Reports
+                </div>
+                <div class="chart-content">
+                    {% if overview_metrics.most_viewed_reports %}
+                    <div class="table-responsive">
+                        <table class="table table-sm mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Build</th>
+                                    <th>Level</th>
+                                    <th>Unique Views</th>
+                                    <th>Total Views</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for report in overview_metrics.most_viewed_reports|slice:":5" %}
+                                <tr>
+                                    <td><small>{{ report.build_number|truncatechars:15 }}</small></td>
+                                    <td><small>{{ report.level_name|default:"N/A" }}</small></td>
+                                    <td><span class="badge bg-secondary">{{ report.view_count }}</span></td>
+                                    <td><span class="badge bg-secondary">{{ report.total_page_views|default:report.view_count }}</span></td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="no-data-message">
+                        <small>No report data available.</small>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Key Metrics Row -->
+    <div class="row mb-3">
+        <div class="col-md-2">
+            <div class="metric-card">
+                <div class="metric-value">{{ overview_metrics.total_page_views|default:"0" }}</div>
+                <div class="metric-label">Page Views</div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="metric-card">
+                <div class="metric-value">{{ overview_metrics.unique_sessions|default:"0" }}</div>
+                <div class="metric-label">Sessions</div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="metric-card">
+                <div class="metric-value">{{ overview_metrics.avg_session_duration|default:"0" }}s</div>
+                <div class="metric-label">Avg Duration</div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="metric-card">
+                <div class="metric-value">{{ overview_metrics.bounce_rate|floatformat:1|default:"0" }}%</div>
+                <div class="metric-label">Bounce Rate</div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="metric-card">
+                <div class="metric-value">{{ overview_metrics.total_interactions|default:"0" }}</div>
+                <div class="metric-label">Interactions</div>
+            </div>
+        </div>
+        <div class="col-md-2">
+            <div class="metric-card">
+                <div class="metric-value">
+                    {% if overview_metrics.total_page_views > 0 %}
+                        {{ overview_metrics.total_interactions|floatformat:1 }}
+                    {% else %}
+                        0
+                    {% endif %}
+                </div>
+                <div class="metric-label">Per Page</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="row mb-3">
+        <div class="col-12 mb-2">
+            {% if not use_server_charts %}
+            <a href="?use_server_charts=true&days={{ time_range.days_back }}{% if selected_build_number %}&build_number={{ selected_build_number }}{% endif %}" class="btn btn-sm btn-outline-secondary">
+                <i class="fas fa-image"></i> Switch to Server-Generated Charts
+            </a>
+            {% else %}
+            <a href="?use_server_charts=false&days={{ time_range.days_back }}{% if selected_build_number %}&build_number={{ selected_build_number }}{% endif %}" class="btn btn-sm btn-outline-secondary">
+                <i class="fas fa-chart-line"></i> Switch to Interactive Charts
+            </a>
+            {% endif %}
+        </div>
+    </div>
+    
+    {% if use_server_charts and chart_paths %}
+    <!-- Server-Generated Charts -->
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <div class="chart-container">
+                <div class="chart-title">
+                    <i class="fas fa-chart-line"></i>Page Views Over Time
+                </div>
+                <div class="chart-content">
+                    <img src="/{{ chart_paths.page_views_chart }}" alt="Page Views Chart" style="width: 100%; height: auto;">
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="chart-container">
+                <div class="chart-title">
+                    <i class="fas fa-mouse-pointer"></i>User Interactions Over Time
+                </div>
+                <div class="chart-content">
+                    <img src="/{{ chart_paths.interactions_chart }}" alt="Interactions Chart" style="width: 100%; height: auto;">
+                </div>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <!-- Chart.js Charts -->
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <div class="chart-container">
+                <div class="chart-title">
+                    <i class="fas fa-chart-line"></i>Page Views Over Time
+                </div>
+                <div class="chart-content">
+                    <canvas id="pageViewsChart" width="400" height="150"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="chart-container">
+                <div class="chart-title">
+                    <i class="fas fa-mouse-pointer"></i>User Interactions Over Time
+                </div>
+                <div class="chart-content">
+                    <canvas id="interactionsChart" width="400" height="150"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% else %}
+    <!-- No Data Message -->
+    <div class="chart-container">
+        <div class="chart-title">
+            <i class="fas fa-chart-line"></i>Analytics Data
+        </div>
+        <div class="chart-content">
+            <div class="no-data-message">
+                <i class="fas fa-chart-line fa-3x text-muted mb-3"></i>
+                <h4>No Analytics Data Available</h4>
+                <p>There is no user analytics data for the selected time range and filters.</p>
+                <p>Try adjusting your filters or check back later as users interact with ABA reports.</p>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% endif %}
+</div>
+
+<!-- Loading Overlay -->
+<div id="loading-overlay" class="loading-overlay" style="display: none;">
+    <div class="text-center">
+        <div class="loading-spinner"></div>
+        <p class="mt-3">Loading analytics data...</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js" onload="console.log('Chart.js loaded successfully:', typeof Chart);" onerror="console.error('Failed to load Chart.js from CDN');"></script>
+{% load webpack_assets %}
+{% webpack_js 'aba/analytics/report' %}
+{% webpack_js 'aba/analytics/dashboard' %}
+
+<script>
+// Pass data from Django template to JavaScript global variables
+// The dashboard.js will automatically initialize with this data when ready
+window.pageViewsData = {{ page_views_series|safe }};
+window.interactionsData = {{ interactions_series|safe }};
+
+console.log('Template data injected:', {
+    pageViewsData: window.pageViewsData ? window.pageViewsData.length + ' items' : 'undefined',
+    interactionsData: window.interactionsData ? window.interactionsData.length + ' items' : 'undefined'
+});
+</script>
+{% endblock %}

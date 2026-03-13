@@ -1,0 +1,204 @@
+{
+    "test_cases": [
+        {
+            "id": 1,
+            "query": "Modern Grid visualization export to Excel with null handling issues",
+            "expected_results": {
+                "expected_categories": [
+                    "Grid (Modern) Visualization & Export",
+                    "export",
+                    "excel"
+                ],
+                "expected_severity": [
+                    "high",
+                    "critical"
+                ],
+                "expected_issues": [
+                    "BCIN-6594",
+                    "BCVE-5836",
+                    "BCVE-5784"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find RCAs related to Modern Grid export problems including null handling and fit-to-content functionality"
+            }
+        },
+        {
+            "id": 2,
+            "query": "I-Server crashes when processing embedded color palettes in report themes",
+            "expected_results": {
+                "expected_categories": [
+                    "I-Server Engine Stability",
+                    "embedded objects",
+                    "color palettes"
+                ],
+                "expected_severity": [
+                    "critical",
+                    "high"
+                ],
+                "expected_issues": [
+                    "BCEN-4346",
+                    "BCEN-4303"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find RCAs about engine crashes related to NULL pointer checks and embedded object traversal"
+            }
+        },
+        {
+            "id": 3,
+            "query": "Iterator and pointer lifetime management causing use-after-free crashes",
+            "expected_results": {
+                "expected_categories": [
+                    "I-Server Engine",
+                    "Iterator / Pointer Management",
+                    "memory safety"
+                ],
+                "expected_severity": [
+                    "critical"
+                ],
+                "expected_issues": [
+                    "BCVE-5836",
+                    "BCVE-5784"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find RCAs about unsafe iterator ownership and memory management defects"
+            }
+        },
+        {
+            "id": 4,
+            "query": "Workstation filter editor import validation issues with large Excel files",
+            "expected_results": {
+                "expected_categories": [
+                    "Workstation",
+                    "Filter & Metric Editors",
+                    "AttributeFormListEditor"
+                ],
+                "expected_severity": [
+                    "high",
+                    "medium"
+                ],
+                "expected_issues": [
+                    "BCIN-6567"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find RCAs about filter editor state validation and Excel import problems"
+            }
+        },
+        {
+            "id": 5,
+            "query": "Level Editor failing to persist metric configuration changes",
+            "expected_results": {
+                "expected_categories": [
+                    "Workstation",
+                    "Filter & Metric Editors",
+                    "Level Editor"
+                ],
+                "expected_severity": [
+                    "high",
+                    "medium"
+                ],
+                "expected_issues": [
+                    "BCED-3909"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find RCAs about Level Editor persistence issues with derived metrics"
+            }
+        },
+        {
+            "id": 6,
+            "query": "JavaScript prototype modification conflicts in embedding library",
+            "expected_results": {
+                "expected_categories": [
+                    "Embedding & Client-Side JavaScript Integration"
+                ],
+                "expected_severity": [
+                    "medium",
+                    "high"
+                ],
+                "expected_issues": [
+                    "BCED-3889"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find RCAs about client-side JS prototype pollution and host application integration issues"
+            }
+        },
+        {
+            "id": 7,
+            "query": "Tooltip display showing incorrect maximize minimize text",
+            "expected_results": {
+                "expected_categories": [
+                    "Library & UI",
+                    "Tooltip"
+                ],
+                "expected_severity": [
+                    "low",
+                    "medium"
+                ],
+                "expected_issues": [
+                    "BCDA-7122"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find RCAs about UI tooltip correctness and state coupling issues"
+            }
+        },
+        {
+            "id": 8,
+            "query": "Transaction popup positioning broken with Pendo integration",
+            "expected_results": {
+                "expected_categories": [
+                    "Library & UI",
+                    "Transaction Popup",
+                    "Pendo Integration"
+                ],
+                "expected_severity": [
+                    "medium"
+                ],
+                "expected_issues": [
+                    "BCDA-6846"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find RCAs about UI positioning fragility with third-party integrations"
+            }
+        },
+        {
+            "id": 9,
+            "query": "NULL pointer exceptions in engine object traversal workflows",
+            "expected_results": {
+                "expected_categories": [
+                    "I-Server Engine Stability",
+                    "memory safety"
+                ],
+                "expected_severity": [
+                    "critical",
+                    "high"
+                ],
+                "expected_issues": [
+                    "BCEN-4346",
+                    "BCEN-4303"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find RCAs about missing defensive checks and null pointer dereferencing"
+            }
+        },
+        {
+            "id": 10,
+            "query": "Feature interaction defects combining Modern Grid with CGB and export",
+            "expected_results": {
+                "expected_categories": [
+                    "Grid (Modern) Visualization & Export",
+                    "I-Server Engine"
+                ],
+                "expected_severity": [
+                    "high",
+                    "critical"
+                ],
+                "expected_issues": [
+                    "BCVE-5836",
+                    "BCVE-5784",
+                    "BCIN-6594"
+                ],
+                "minimum_matches": 1,
+                "description": "Should find RCAs about complex combined workflows exposing integration fragility"
+            }
+        }
+    ]
+}

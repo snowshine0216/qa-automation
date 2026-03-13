@@ -1,0 +1,98 @@
+# Figma Service Configuration
+# Configuration for the Figma API integration service
+#
+# Design Reference:
+#   - qm_app/services/figma_service/docs/FIGMA_SERVICE_TDD_DESIGN.md
+#   - qm_app/services/figma_service/docs/FIGMA_RATE_LIMIT_OPTIMIZATION_TDD_PLAN.md
+
+figma:
+  # Authentication
+  # NOTE: access_token is loaded directly from Django settings (FIGMA_ACCESS_TOKEN)
+  # for consistent credential management. This YAML field is deprecated and not used.
+  # access_token: ${FIGMA_ACCESS_TOKEN}
+  base_url: https://api.figma.com
+
+  # Request settings
+  timeout_seconds: 60  # Increased from 30 to handle complex image renders
+  max_depth: 3 # Limit tree depth for file fetching
+
+  # Image export settings
+  image_format: png # png, svg, jpg, pdf
+  image_scale: 1.0 # 1x, 2x, 3x
+  image_export_batch_size: 15 # Max nodes per image export request (avoids API timeout)
+  max_concurrent_downloads: 5 # Parallel image downloads
+  max_total_image_size_mb: 50 # Stop processing if total image size exceeds this limit
+
+  # Rate limiting (Figma: 60 req/min)
+  rate_limit:
+    requests_per_minute: 60
+    burst_size: 10
+    # Quota exhaustion threshold: if Retry-After exceeds this (seconds),
+    # treat as quota exhaustion (fail fast, don't retry)
+    quota_threshold: 300  # 5 minutes
+    # Maximum Retry-After value to respect when retrying (seconds)
+    # Values above this are capped to prevent very long waits
+    max_retry_after: 300  # 5 minutes
+
+  # Retry settings
+  retry:
+    max_attempts: 5
+    min_wait: 0.5
+    max_wait: 60.0
+    jitter: 2.0
+
+  # Circuit breaker
+  circuit_breaker:
+    fail_max: 5
+    reset_timeout: 30
+
+  # =========================================================================
+  # Rate Limit Optimization Settings (NEW)
+  # See: FIGMA_RATE_LIMIT_OPTIMIZATION_TDD_PLAN.md
+  # =========================================================================
+
+  # Adaptive Batching Configuration
+  # Implements TCP Congestion Control-style algorithm (AIMD)
+  adaptive_batching:
+    enabled: true
+    initial_batch_size: 15           # Starting batch size
+    min_batch_size: 3                # Never go below this
+    max_batch_size: 25               # Never exceed this
+    decrease_factor: 0.5             # Halve on 429 (multiplicative decrease)
+    increase_factor: 1.1             # Slowly increase on success (additive-like)
+    success_streak_threshold: 5      # Increase after N consecutive successes
+
+  # Inter-Batch Throttling Configuration
+  # Proactive rate limiting between batch requests
+  throttling:
+    enabled: true
+    initial_delay_seconds: 1.0       # Starting delay between batches
+    max_delay_seconds: 10.0          # Maximum delay
+    delay_increase_factor: 2.0       # Double delay on 429
+    delay_decrease_factor: 0.9       # Slowly reduce on success
+    safety_factor: 1.2               # Multiply calculated delay by this
+
+  # Image Caching Configuration
+  # Cache-first strategy using Redis + MinIO
+  image_cache:
+    enabled: true
+    cache_key_prefix: "figma_img"    # Redis key prefix
+    ttl_seconds: 604800              # 7 days
+    version_aware: true              # Include file version in cache key
+    check_minio_on_miss: true        # Check S3 directly if Redis miss
+
+  # Lazy Fetching Configuration
+  # On-demand image fetching for large files
+  lazy_fetching:
+    enabled: true                    # Return metadata only by default
+    auto_fetch_thumbnail: true       # Always fetch file thumbnail
+    max_eager_images: 5              # Fetch up to N images eagerly if small file
+
+  # Metadata Caching Configuration
+  # Cache file/node metadata to avoid API calls when quota exhausted
+  # This is critical - without metadata caching, lazy_mode=True still hits API
+  metadata_cache:
+    enabled: true                    # Enable metadata caching
+    cache_key_prefix: "figma_meta"   # Redis key prefix
+    ttl_seconds: 3600                # 1 hour (metadata changes more often than images)
+    version_aware: false             # If false, ignore file version (more resilient to quota)
